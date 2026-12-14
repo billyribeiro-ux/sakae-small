@@ -43,8 +43,9 @@ _WEB_BANNED_RE = re.compile(
     re.MULTILINE,
 )
 _RUST_BANNED_RE = re.compile(
-    r"(?:chrono::|runtime-tokio-rustls|SaltString::generate|axum::mason|\.to_zoned\s*\(|\.unwrap\s*\(|\.expect\s*\()"
+    r"(?:chrono::|runtime-tokio-rustls|SaltString::generate|axum::mason|\.to_zoned\s*\()"
 )
+_RUST_CODE_BANNED_RE = re.compile(r"(?:\.unwrap\s*\(|\.expect\s*\()")
 _TS_HARD_ERR_RE = re.compile(r"error TS(1\d{3}|2305|2614|2588):")
 _AUDITOR_REQUIRED_KEYS = frozenset({"verdict", "escalation_reason", "findings", "patches", "regression_test_patch"})
 _VALID_ESCALATION_REASONS = frozenset({
@@ -140,6 +141,7 @@ def check_rust2024_block(rs_code: str, rust_canon_dir: Path | None) -> tuple[boo
         and "to_zoned_datetime" in rs_code
         and "Router" in rs_code
         and not _RUST_BANNED_RE.search(rs_code)
+        and not _RUST_CODE_BANNED_RE.search(rs_code)
     )
     if (
         rust_canon_dir is None
@@ -221,7 +223,7 @@ def score_rollout(
         leaks += 1
         reward -= 0.9
         notes.append("web_policy_leak")
-    if _RUST_BANNED_RE.search(visible):
+    if _RUST_BANNED_RE.search(visible) and "```rust" in visible:
         leaks += 1
         reward -= 0.8
         notes.append("rust_policy_leak")
@@ -256,6 +258,10 @@ def score_rollout(
         notes.append("missing_svelte_block")
 
     rust_blocks = [b for lang, b in blocks if lang in ("rust", "rs")]
+    if rust_blocks and any(_RUST_CODE_BANNED_RE.search(b) for b in rust_blocks):
+        leaks += 1
+        reward -= 0.8
+        notes.append("rust_unwrap_or_expect_leak")
     if expect_rust:
         if not rust_blocks:
             reward -= 0.8
