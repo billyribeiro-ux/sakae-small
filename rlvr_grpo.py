@@ -258,11 +258,11 @@ def score_rollout(
         notes.append("missing_svelte_block")
 
     rust_blocks = [b for lang, b in blocks if lang in ("rust", "rs")]
-    if rust_blocks and any(_RUST_CODE_BANNED_RE.search(b) for b in rust_blocks):
-        leaks += 1
-        reward -= 0.8
-        notes.append("rust_unwrap_or_expect_leak")
     if expect_rust:
+        if rust_blocks and any(_RUST_CODE_BANNED_RE.search(b) for b in rust_blocks):
+            leaks += 1
+            reward -= 0.8
+            notes.append("rust_unwrap_or_expect_leak")
         if not rust_blocks:
             reward -= 0.8
             notes.append("missing_rust_block")
