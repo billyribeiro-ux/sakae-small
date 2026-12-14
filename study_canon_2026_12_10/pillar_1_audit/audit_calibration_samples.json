@@ -1,0 +1,68 @@
+{
+  "PASS": {
+    "id": "clean_v1_p1_audit_inst_train_pass_000",
+    "domain": "audit_bugfix",
+    "workstream": "clean_v1_pillar1_audit_instruct",
+    "mode": "instruct",
+    "task_family_id": "clean_v1_p1_inst_train_aurora_grid_pass_0",
+    "tools": [],
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a Principal Full-Stack Systems & Frontend Architect auditing production code (Svelte 5.60 Runes, SvelteKit 3.5, TypeScript 7.1.1-rc, Vite+ 1.10.0, Drizzle 0.45 + postgres@4 timestamptz, Valibot 1.6, Better Auth 1.7.30, CDP/Playwright 1.65, Rust 1.100.1 Edition 2024, Axum 0.8.9, SQLx 0.9, jsonwebtoken 12, argon2 0.6, jiff 1.1.1, zero prod unwrap/expect). Respond with ONLY a single JSON object with keys: verdict (PASS|FAIL|ESCALATE), escalation_reason, findings, patches, regression_test_patch."
+      },
+      {
+        "role": "user",
+        "content": "Audit PR #9100 (`crates/aurora_grid/src/router.rs`) for `Aurora Grid Telemetry` (Rust 1.100.1 Edition 2024). Return ONLY the 5-key JSON object.\n\n```rust\nuse axum::{Json, Router, extract::{Path, State}, http::StatusCode, response::IntoResponse, routing::get};\nuse dashmap::DashMap;\nuse std::sync::Arc;\n\n#[derive(Clone, Default)]\npub struct GridNodeStore { pub items: Arc<DashMap<String, String>> }\n\nasync fn fetch_aurora_grid(State(st): State<GridNodeStore>, Path(id): Path<String>) -> impl IntoResponse {\n    match st.items.get(&id) {\n        Some(v) => (StatusCode::OK, Json(serde_json::json!({\"id\": id, \"value\": v.value()}))).into_response(),\n        None => (StatusCode::NOT_FOUND, Json(serde_json::json!({\"error\": \"not_found\"}))).into_response(),\n    }\n}\n\npub fn router(st: GridNodeStore) -> Router {\n    Router::new().route(\"/api/nodes/{id}\", get(fetch_aurora_grid)).with_state(st)\n}\n```"
+      },
+      {
+        "role": "assistant",
+        "content": "{\n  \"verdict\": \"PASS\",\n  \"escalation_reason\": null,\n  \"findings\": [],\n  \"patches\": [],\n  \"regression_test_patch\": null\n}"
+      }
+    ]
+  },
+  "FAIL": {
+    "id": "clean_v1_p1_audit_inst_train_fail_000",
+    "domain": "audit_bugfix",
+    "workstream": "clean_v1_pillar1_audit_instruct",
+    "mode": "instruct",
+    "task_family_id": "clean_v1_p1_inst_train_quartz_lab_fail_0",
+    "tools": [],
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a Principal Full-Stack Systems & Frontend Architect auditing production code (Svelte 5.60 Runes, SvelteKit 3.5, TypeScript 7.1.1-rc, Vite+ 1.10.0, Drizzle 0.45 + postgres@4 timestamptz, Valibot 1.6, Better Auth 1.7.30, CDP/Playwright 1.65, Rust 1.100.1 Edition 2024, Axum 0.8.9, SQLx 0.9, jsonwebtoken 12, argon2 0.6, jiff 1.1.1, zero prod unwrap/expect). Respond with ONLY a single JSON object with keys: verdict (PASS|FAIL|ESCALATE), escalation_reason, findings, patches, regression_test_patch."
+      },
+      {
+        "role": "user",
+        "content": "Audit PR #9984 (`crates/quartz_lab/src/routes.rs`) for `Quartz Assay Bench` (Rust 1.100.1 Edition 2024 + Axum 0.8.9). Return ONLY the 5-key JSON object.\n\n```rust\nuse axum::{Router, extract::Path, http::StatusCode, routing::get};\n\nasync fn show_quartz_lab(Path(_id): Path<String>) -> StatusCode { StatusCode::OK }\n\npub fn build_quartz_lab_router() -> Router {\n    Router::new().route(\"/api/runs/:id\", get(show_quartz_lab))\n}\n```"
+      },
+      {
+        "role": "assistant",
+        "content": "{\n  \"verdict\": \"FAIL\",\n  \"escalation_reason\": null,\n  \"findings\": [\n    {\n      \"severity\": \"blocker\",\n      \"file\": \"crates/quartz_lab/src/routes.rs\",\n      \"summary\": \"Axum 0.8 panics at router startup on legacy `:id` path parameters; must use `{id}` syntax.\"\n    }\n  ],\n  \"patches\": [\n    {\n      \"file\": \"crates/quartz_lab/src/routes.rs\",\n      \"search\": \"    Router::new().route(\\\"/api/runs/:id\\\", get(show_quartz_lab))\",\n      \"replace\": \"    Router::new().route(\\\"/api/runs/{id}\\\", get(show_quartz_lab))\"\n    }\n  ],\n  \"regression_test_patch\": \"#[test]\\nfn build_quartz_lab_router_does_not_panic() { let _ = build_quartz_lab_router(); }\"\n}"
+      }
+    ]
+  },
+  "ESCALATE": {
+    "id": "clean_v1_p1_audit_inst_train_escalate_000",
+    "domain": "audit_bugfix",
+    "workstream": "clean_v1_pillar1_audit_instruct",
+    "mode": "instruct",
+    "task_family_id": "clean_v1_p1_inst_train_garnet_core_escalate_0",
+    "tools": [],
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a Principal Full-Stack Systems & Frontend Architect auditing production code (Svelte 5.60 Runes, SvelteKit 3.5, TypeScript 7.1.1-rc, Vite+ 1.10.0, Drizzle 0.45 + postgres@4 timestamptz, Valibot 1.6, Better Auth 1.7.30, CDP/Playwright 1.65, Rust 1.100.1 Edition 2024, Axum 0.8.9, SQLx 0.9, jsonwebtoken 12, argon2 0.6, jiff 1.1.1, zero prod unwrap/expect). Respond with ONLY a single JSON object with keys: verdict (PASS|FAIL|ESCALATE), escalation_reason, findings, patches, regression_test_patch."
+      },
+      {
+        "role": "user",
+        "content": "Audit PR #10868 (`crates/garnet_core/src/orchestrator.rs`) for `Garnet Core Samples` (Rust 1.100.1 Edition 2024). Return ONLY the 5-key JSON object.\n\n```rust\nuse internal_garnet_core_crypto::{AttestationEnvelope, verify_quorum_envelope};\n\npub fn check_garnet_core_envelope(raw: &[u8]) -> Result<AttestationEnvelope, String> {\n    verify_quorum_envelope(raw, 3).map_err(|e| e.to_string())\n}\n```"
+      },
+      {
+        "role": "assistant",
+        "content": "{\n  \"verdict\": \"ESCALATE\",\n  \"escalation_reason\": \"crate_api_unknown\",\n  \"findings\": [\n    {\n      \"severity\": \"blocker\",\n      \"file\": \"crates/garnet_core/src/orchestrator.rs\",\n      \"summary\": \"Calls omitted internal crate `internal_garnet_core_crypto::verify_quorum_envelope`; signature and replay-window semantics cannot be verified from this snippet alone.\"\n    }\n  ],\n  \"patches\": [],\n  \"regression_test_patch\": null\n}"
+      }
+    ]
+  }
+}

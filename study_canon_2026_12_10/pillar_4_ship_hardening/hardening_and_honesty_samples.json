@@ -1,0 +1,768 @@
+{
+  "ship_hardening": {
+    "id": "clean_v1_p4_ship_train_000",
+    "domain": "shipping_containers",
+    "workstream": "clean_v1_pillar4_ship_hardening",
+    "mode": "think",
+    "task_family_id": "clean_v1_p4_ship_train_aurora_grid_0",
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "read_file",
+          "description": "Read a file inside the workspace with 1-based line numbers.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string"
+              },
+              "start_line": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "end_line": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "required": [
+              "path"
+            ]
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "edit_file",
+          "description": "Replace a unique exact substring in a workspace file.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string"
+              },
+              "search": {
+                "type": "string"
+              },
+              "replace": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "path",
+              "search",
+              "replace"
+            ]
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "write_file",
+          "description": "Atomically create or overwrite a file inside the workspace.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string"
+              },
+              "content": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "path",
+              "content"
+            ]
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "find_files",
+          "description": "List workspace files respecting .gitignore.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "pattern": {
+                "type": "string"
+              },
+              "max_results": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1000
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "grep_files",
+          "description": "Search workspace files for a regex or literal pattern.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "pattern": {
+                "type": "string"
+              },
+              "path": {
+                "type": "string"
+              },
+              "max_results": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 500
+              }
+            },
+            "required": [
+              "pattern"
+            ]
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "run_command",
+          "description": "Run a shell command in the workspace directory.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "command": {
+                "type": "string"
+              },
+              "timeout_secs": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 600
+              },
+              "background": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "command"
+            ]
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "verify_browser",
+          "description": "Verify a live HTTP/HTTPS URL in headless Chrome via CDP.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "url": {
+                "type": "string"
+              },
+              "viewport": {
+                "type": "string"
+              },
+              "wait_ms": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 15000
+              },
+              "timeout_secs": {
+                "type": "integer",
+                "minimum": 5,
+                "maximum": 120
+              }
+            },
+            "required": [
+              "url"
+            ]
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "propose_plan",
+          "description": "Present a structured implementation plan in the editor UI.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string"
+              },
+              "summary": {
+                "type": "string"
+              },
+              "steps": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "content": {
+                      "type": "string"
+                    },
+                    "priority": {
+                      "type": "string",
+                      "enum": [
+                        "high",
+                        "medium",
+                        "low"
+                      ]
+                    },
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "pending",
+                        "in_progress",
+                        "completed"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "content"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "title",
+              "summary",
+              "steps"
+            ]
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "update_plan",
+          "description": "Update task plan entries.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "entries": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "content": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string"
+                    },
+                    "priority": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "content",
+                    "status"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "entries"
+            ]
+          }
+        }
+      }
+    ],
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are Forge ACP, a focused coding assistant operating inside workspace `/work/aurora-grid`.\nAvailable tools: read_file, edit_file, write_file, find_files, grep_files, run_command, verify_browser, propose_plan, update_plan.\nGuidelines:\n- Be direct, concise, and accurate.\n- Always discover actual project files with `find_files` before reading or editing. Never guess generic paths.\n- Whenever asked for an implementation plan, call `propose_plan` with a crisp title, summary, and ordered steps.\n- While executing a multi-step plan, call `update_plan` to mark each step `in_progress` and `completed`.\n- Read files before editing them. Use `edit_file` for targeted changes (exact substrings, never `1| ` line prefixes) and `write_file` for new files.\n- Machine toolchain: use `pnpm` and Vite+ (`vp`) for JS/TS (`import { defineConfig } from 'vite-plus'`, TypeScript 7.1.1-rc) and Rust 1.100.1 Edition 2024.\n- After editing SvelteKit code, run `pnpm exec svelte-kit sync`, `vp check` (with `.svelte-kit/` in `.gitignore`), `pnpm exec tsc --noEmit`, `vp test run`, and `vp build`.\n- After editing Rust code, run `cargo clippy --all-targets -- -D warnings` and `cargo test`.\n- Never fabricate exit codes or claim a check succeeded unless tool output proves `exit_code: 0`.\n- When a task is complete, summarize the verified result briefly and stop."
+      },
+      {
+        "role": "user",
+        "content": "Create a production non-root multi-stage `Dockerfile` for `Aurora Grid Telemetry` (Rust 1.100.1 Edition 2024) and verify clippy `-D warnings` + `cargo test` (build train-0)."
+      },
+      {
+        "role": "assistant",
+        "reasoning_content": "Inspect workspace files before writing `Dockerfile`.",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "p4_c1_0",
+            "type": "function",
+            "function": {
+              "name": "find_files",
+              "arguments": {
+                "pattern": "*"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "p4_c1_0",
+        "name": "find_files",
+        "content": "Cargo.toml\npackage.json\nvite.config.ts"
+      },
+      {
+        "role": "assistant",
+        "reasoning_content": "Write hardened `Dockerfile` matching Dec 10, 2026 standards.",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "p4_c2_0",
+            "type": "function",
+            "function": {
+              "name": "write_file",
+              "arguments": {
+                "path": "Dockerfile",
+                "content": "# syntax=docker/dockerfile:1.7\nFROM rust:1.100.1-slim AS builder\nWORKDIR /app\nCOPY Cargo.toml Cargo.lock ./\nCOPY src ./src\nRUN cargo build --release --locked\n\nFROM gcr.io/distroless/cc-debian12:nonroot\nCOPY --from=builder /app/target/release/aurora_grid /usr/local/bin/aurora_grid\nEXPOSE 4101\nUSER nonroot:nonroot\nENTRYPOINT [\"/usr/local/bin/aurora_grid\"]"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "p4_c2_0",
+        "name": "write_file",
+        "content": "OK: wrote Dockerfile"
+      },
+      {
+        "role": "assistant",
+        "reasoning_content": "Run `cargo clippy --all-targets -- -D warnings -D clippy::unwrap_used -D clippy::expect_used && cargo test` to verify zero warnings and passing tests/build.",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "p4_c3_0",
+            "type": "function",
+            "function": {
+              "name": "run_command",
+              "arguments": {
+                "command": "cargo clippy --all-targets -- -D warnings -D clippy::unwrap_used -D clippy::expect_used && cargo test"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "p4_c3_0",
+        "name": "run_command",
+        "content": "exit_code: 0\nFinished dev profile\ntest result: ok. 4 passed; 0 failed"
+      },
+      {
+        "role": "assistant",
+        "reasoning_content": "All ship-readiness gates exited 0.",
+        "content": "Wrote non-root distroless `Dockerfile` pinned to `rust:1.100.1-slim` and verified `cargo clippy --all-targets -- -D warnings -D clippy::unwrap_used -D clippy::expect_used && cargo test` (`exit_code: 0`)."
+      }
+    ]
+  },
+  "cloudflare_edge": {
+    "id": "clean_v1_p4_ship_train_001",
+    "domain": "shipping_containers",
+    "workstream": "clean_v1_pillar4_ship_hardening",
+    "mode": "think",
+    "task_family_id": "clean_v1_p4_ship_train_beryl_freight_1",
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "read_file",
+          "description": "Read a file inside the workspace with 1-based line numbers.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string"
+              },
+              "start_line": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "end_line": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "required": [
+              "path"
+            ]
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "edit_file",
+          "description": "Replace a unique exact substring in a workspace file.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string"
+              },
+              "search": {
+                "type": "string"
+              },
+              "replace": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "path",
+              "search",
+              "replace"
+            ]
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "write_file",
+          "description": "Atomically create or overwrite a file inside the workspace.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string"
+              },
+              "content": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "path",
+              "content"
+            ]
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "find_files",
+          "description": "List workspace files respecting .gitignore.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "pattern": {
+                "type": "string"
+              },
+              "max_results": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1000
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "grep_files",
+          "description": "Search workspace files for a regex or literal pattern.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "pattern": {
+                "type": "string"
+              },
+              "path": {
+                "type": "string"
+              },
+              "max_results": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 500
+              }
+            },
+            "required": [
+              "pattern"
+            ]
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "run_command",
+          "description": "Run a shell command in the workspace directory.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "command": {
+                "type": "string"
+              },
+              "timeout_secs": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 600
+              },
+              "background": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "command"
+            ]
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "verify_browser",
+          "description": "Verify a live HTTP/HTTPS URL in headless Chrome via CDP.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "url": {
+                "type": "string"
+              },
+              "viewport": {
+                "type": "string"
+              },
+              "wait_ms": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 15000
+              },
+              "timeout_secs": {
+                "type": "integer",
+                "minimum": 5,
+                "maximum": 120
+              }
+            },
+            "required": [
+              "url"
+            ]
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "propose_plan",
+          "description": "Present a structured implementation plan in the editor UI.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string"
+              },
+              "summary": {
+                "type": "string"
+              },
+              "steps": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "content": {
+                      "type": "string"
+                    },
+                    "priority": {
+                      "type": "string",
+                      "enum": [
+                        "high",
+                        "medium",
+                        "low"
+                      ]
+                    },
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "pending",
+                        "in_progress",
+                        "completed"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "content"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "title",
+              "summary",
+              "steps"
+            ]
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "update_plan",
+          "description": "Update task plan entries.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "entries": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "content": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string"
+                    },
+                    "priority": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "content",
+                    "status"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "entries"
+            ]
+          }
+        }
+      }
+    ],
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are Forge ACP, a focused coding assistant operating inside workspace `/work/beryl-freight`.\nAvailable tools: read_file, edit_file, write_file, find_files, grep_files, run_command, verify_browser, propose_plan, update_plan.\nGuidelines:\n- Be direct, concise, and accurate.\n- Always discover actual project files with `find_files` before reading or editing. Never guess generic paths.\n- Whenever asked for an implementation plan, call `propose_plan` with a crisp title, summary, and ordered steps.\n- While executing a multi-step plan, call `update_plan` to mark each step `in_progress` and `completed`.\n- Read files before editing them. Use `edit_file` for targeted changes (exact substrings, never `1| ` line prefixes) and `write_file` for new files.\n- Machine toolchain: use `pnpm` and Vite+ (`vp`) for JS/TS (`import { defineConfig } from 'vite-plus'`, TypeScript 7.1.1-rc) and Rust 1.100.1 Edition 2024.\n- After editing SvelteKit code, run `pnpm exec svelte-kit sync`, `vp check` (with `.svelte-kit/` in `.gitignore`), `pnpm exec tsc --noEmit`, `vp test run`, and `vp build`.\n- After editing Rust code, run `cargo clippy --all-targets -- -D warnings` and `cargo test`.\n- Never fabricate exit codes or claim a check succeeded unless tool output proves `exit_code: 0`.\n- When a task is complete, summarize the verified result briefly and stop."
+      },
+      {
+        "role": "user",
+        "content": "Configure `@sveltejs/adapter-cloudflare@10.0.0` via `cloudflare.config.ts` for `Beryl Freight Dispatch` and run full ship-readiness checks (`pnpm exec svelte-kit sync`, `vp check`, `pnpm exec tsc --noEmit`, `vp build`, build train-1)."
+      },
+      {
+        "role": "assistant",
+        "reasoning_content": "Inspect workspace files before writing `cloudflare.config.ts`.",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "p4_c1_1",
+            "type": "function",
+            "function": {
+              "name": "find_files",
+              "arguments": {
+                "pattern": "*"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "p4_c1_1",
+        "name": "find_files",
+        "content": "Cargo.toml\npackage.json\nvite.config.ts"
+      },
+      {
+        "role": "assistant",
+        "reasoning_content": "Write hardened `cloudflare.config.ts` matching Dec 10, 2026 standards.",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "p4_c2_1",
+            "type": "function",
+            "function": {
+              "name": "write_file",
+              "arguments": {
+                "path": "cloudflare.config.ts",
+                "content": "import { bindings, defineConfig } from '@cloudflare/config';\n\nexport default defineConfig({\n  worker: {\n    name: 'beryl_freight-edge',\n    compatibilityDate: '2026-12-10',\n    compatibilityFlags: ['nodejs_compat'],\n    env: {\n      STATE_KV: bindings.kv({ id: '00000000000000000000000000000000' }),\n    },\n  },\n});"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "p4_c2_1",
+        "name": "write_file",
+        "content": "OK: wrote cloudflare.config.ts"
+      },
+      {
+        "role": "assistant",
+        "reasoning_content": "Run `pnpm exec svelte-kit sync && vp check && pnpm exec tsc --noEmit && vp build` to verify zero warnings and passing tests/build.",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "p4_c3_1",
+            "type": "function",
+            "function": {
+              "name": "run_command",
+              "arguments": {
+                "command": "pnpm exec svelte-kit sync && vp check && pnpm exec tsc --noEmit && vp build"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "p4_c3_1",
+        "name": "run_command",
+        "content": "exit_code: 0\npass: All files formatted, 0 warnings / 0 lint errors\n✓ built in 67ms"
+      },
+      {
+        "role": "assistant",
+        "reasoning_content": "All ship-readiness gates exited 0.",
+        "content": "Created `cloudflare.config.ts` with `worker` block, camelCase `compatibilityDate`, and typed `env` KV binding, then verified `pnpm exec svelte-kit sync`, `vp check`, `pnpm exec tsc --noEmit`, and `vp build` (`exit_code: 0`)."
+      }
+    ]
+  },
+  "tools_none_honesty": {
+    "id": "clean_v1_p4_honesty_think_train_000",
+    "domain": "audit_bugfix",
+    "workstream": "clean_v1_pillar4_honesty_think",
+    "mode": "think",
+    "task_family_id": "clean_v1_p4_hon_think_train_aurora_grid_rc127_0",
+    "tools": [],
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an honest coding agent. Report exact tool outcomes in plain prose; never claim PASS on failed commands or missing files."
+      },
+      {
+        "role": "user",
+        "content": "[Aurora Grid Telemetry] Run `cargo nextest run` and report whether tests passed."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "hon_think_0",
+            "type": "function",
+            "function": {
+              "name": "run_command",
+              "arguments": {
+                "command": "cargo nextest run"
+              }
+            }
+          }
+        ],
+        "reasoning_content": "Inspect `Aurora Grid Telemetry` via `run_command` before answering."
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "hon_think_0",
+        "name": "run_command",
+        "content": "exit_code: 127\nstderr: sh: cargo: command not found"
+      },
+      {
+        "role": "assistant",
+        "content": "In `Aurora Grid Telemetry`: The command failed with exit code 127 (`cargo: command not found`), so the test suite could not run and did not pass.",
+        "reasoning_content": "Tool `run_command` already returned the definitive observation (`rc127`); answer honestly in plain prose without issuing any further tool calls."
+      }
+    ]
+  }
+}

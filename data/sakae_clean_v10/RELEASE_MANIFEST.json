@@ -1,0 +1,262 @@
+{
+  "counts": {
+    "divpo_train": 783,
+    "divpo_valid": 335,
+    "sft_train": 1891,
+    "sft_valid": 529
+  },
+  "divpo_train_domain_counts": {
+    "audit_bugfix": 414,
+    "core_stack": 340,
+    "shipping_containers": 14
+  },
+  "divpo_train_pool_counts": {
+    "auditor_bug_fail_calibration": 125,
+    "auditor_clean_pass_and_escalation": 115,
+    "auditor_reason_and_patch_contrast": 48,
+    "docker_v2_compose_security": 14,
+    "stack_and_tool_hard_contrast": 60,
+    "svelte5_think_t1_compiler_verified": 280,
+    "truth_thinking_discipline": 62,
+    "vlm_multimodal_audit": 64
+  },
+  "divpo_valid_pool_counts": {
+    "auditor_bug_fail_calibration": 45,
+    "auditor_clean_pass_and_escalation": 44,
+    "auditor_reason_and_patch_contrast": 32,
+    "docker_v2_compose_security": 32,
+    "stack_and_tool_hard_contrast": 46,
+    "svelte5_think_t1_compiler_verified": 66,
+    "truth_thinking_discipline": 42,
+    "vlm_multimodal_audit": 28
+  },
+  "generated_at_utc": "2026-12-13T20:30:14.830775+00:00",
+  "pillar1_fail_domains": {
+    "cdp_playwright": 60,
+    "rust_edition_2024": 60,
+    "svelte5_sk35_drizzle": 60
+  },
+  "pillar1_instruct_verdicts": {
+    "ESCALATE": 90,
+    "FAIL": 180,
+    "PASS": 150
+  },
+  "release": "sakae_clean_v10",
+  "sakae_lock_path": "SAKAE_LOCK_2026_12_14.json",
+  "sakae_lock_sha256": "e4bc6cbdd5e2939916295f4f25a7a2c340c1efd2e6211da95858cbcc5226cea7",
+  "schema": "sakae-small-release-manifest-v1",
+  "sft_train_domain_counts": {
+    "audit_bugfix": 1205,
+    "core_stack": 1049,
+    "shipping_containers": 132,
+    "ui_motion_hygiene": 673
+  },
+  "sft_valid_domain_counts": {
+    "audit_bugfix": 198,
+    "core_stack": 161,
+    "shipping_containers": 24,
+    "ui_motion_hygiene": 96
+  },
+  "sha256": {
+    "divpo_train.jsonl": "dd099621f2efa634606e69c33d2327f01e0e24e44f4485d2a28382eea8c49cb8",
+    "divpo_valid.jsonl": "a1680bef5226fd769fade9dae17fed729489320ed4b4c00c55a80044a3720773",
+    "sft_train.jsonl": "81a851d9a9b8cbd9ce4abc3c6d2263d73eddd7ae74dd633e0749caa064e06d11",
+    "sft_valid.jsonl": "f26624a7f3aed3ebccde761be043376135661e05e7969211c1c352795560b5df"
+  },
+  "status": "PASS",
+  "target_model": "Qwen/Qwen3.5-9B",
+  "tokenizer_budget": {
+    "chat_template_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+    "divpo_train_chosen": {
+      "assistant_loss_tokens_min": 44,
+      "count": 797,
+      "dropped_im_end": 0,
+      "over_max_seq_len": 0,
+      "seq_len_max": 2850,
+      "seq_len_mean": 841.2,
+      "seq_len_min": 136,
+      "sliced_mid_think": 0,
+      "sliced_mid_tool_call": 0,
+      "supervised_ratio_mean": 0.369,
+      "supervised_ratio_min": 0.037225,
+      "zero_supervised_rows": 0
+    },
+    "divpo_train_rejected": {
+      "assistant_loss_tokens_min": 30,
+      "count": 797,
+      "dropped_im_end": 0,
+      "over_max_seq_len": 0,
+      "seq_len_max": 2910,
+      "seq_len_mean": 797.87,
+      "seq_len_min": 119,
+      "sliced_mid_think": 0,
+      "sliced_mid_tool_call": 0,
+      "supervised_ratio_mean": 0.3343,
+      "supervised_ratio_min": 0.038596,
+      "zero_supervised_rows": 0
+    },
+    "divpo_valid_chosen": {
+      "assistant_loss_tokens_min": 44,
+      "count": 335,
+      "dropped_im_end": 0,
+      "over_max_seq_len": 0,
+      "seq_len_max": 2820,
+      "seq_len_mean": 827.85,
+      "seq_len_min": 156,
+      "sliced_mid_think": 0,
+      "sliced_mid_tool_call": 0,
+      "supervised_ratio_mean": 0.3944,
+      "supervised_ratio_min": 0.037447,
+      "zero_supervised_rows": 0
+    },
+    "divpo_valid_rejected": {
+      "assistant_loss_tokens_min": 43,
+      "count": 335,
+      "dropped_im_end": 0,
+      "over_max_seq_len": 0,
+      "seq_len_max": 2886,
+      "seq_len_mean": 781.54,
+      "seq_len_min": 101,
+      "sliced_mid_think": 0,
+      "sliced_mid_tool_call": 0,
+      "supervised_ratio_mean": 0.3522,
+      "supervised_ratio_min": 0.035743,
+      "zero_supervised_rows": 0
+    },
+    "max_seq_len": 16384,
+    "model": "Qwen/Qwen3.5-9B",
+    "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+    "sft_train": {
+      "assistant_loss_tokens_min": 44,
+      "count": 3059,
+      "dropped_im_end": 0,
+      "over_max_seq_len": 0,
+      "seq_len_max": 10307,
+      "seq_len_mean": 1957.53,
+      "seq_len_min": 141,
+      "sliced_mid_think": 0,
+      "sliced_mid_tool_call": 0,
+      "supervised_ratio_mean": 0.413,
+      "supervised_ratio_min": 0.037131,
+      "zero_supervised_rows": 0
+    },
+    "sft_valid": {
+      "assistant_loss_tokens_min": 44,
+      "count": 479,
+      "dropped_im_end": 0,
+      "over_max_seq_len": 0,
+      "seq_len_max": 5842,
+      "seq_len_mean": 1594.34,
+      "seq_len_min": 120,
+      "sliced_mid_think": 0,
+      "sliced_mid_tool_call": 0,
+      "supervised_ratio_mean": 0.3972,
+      "supervised_ratio_min": 0.037351,
+      "zero_supervised_rows": 0
+    },
+    "tokenizer_json_sha256": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42"
+  },
+  "tokenizer_revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "v81_onpolicy_svelte5": {
+    "train_onpolicy_count": 149,
+    "train_synthetic_count": 63,
+    "train_onpolicy_ratio": 0.7028,
+    "train_svelte5_share": 0.3551,
+    "train_vlm_share": 0.1072,
+    "valid_onpolicy_count": 20
+  },
+  "v82_onpolicy_svelte5": {
+    "r2_think_focused_count": 115,
+    "r1_onpolicy_count": 129,
+    "train_onpolicy_total": 244,
+    "train_synthetic_count": 24,
+    "train_onpolicy_ratio": 0.9104,
+    "train_svelte5_share": 0.3545,
+    "train_vlm_share": 0.0847,
+    "mode_breakdown_s5": {
+      "instruct": 97,
+      "think": 171
+    }
+  },
+  "v9_empty_sys_sft": {
+    "dropped_sys_train": 283,
+    "dropped_sys_valid": 48,
+    "added_empty_sys_train": 192,
+    "added_empty_sys_valid": 32,
+    "total_s5_train": 854,
+    "empty_sys_s5_train": 547,
+    "empty_sys_s5_ratio": 0.6405,
+    "empty_sys_s5_of_total": 0.1788,
+    "gsap_rows_train": 129,
+    "hero_user_rows_train": 100,
+    "vlm_share_train": 0.0801
+  },
+  "v9_onpolicy_divpo": {
+    "v9_sft_onpolicy_count": 110,
+    "r2_onpolicy_count": 115,
+    "r1_onpolicy_count": 31,
+    "train_onpolicy_total": 256,
+    "train_synthetic_count": 24,
+    "train_onpolicy_ratio": 0.9143,
+    "train_svelte5_share": 0.3646,
+    "train_vlm_share": 0.0833,
+    "mode_breakdown_s5": {
+      "think": 207,
+      "instruct": 73
+    }
+  },
+  "v10_unique_inbox_sft": {
+    "train": 400,
+    "valid": 50,
+    "verdict_pass_true_only": true,
+    "untruncated_teacher_thoughts": true,
+    "train_unique_skeletons": 400,
+    "train_uniqueness_ratio": 1.0,
+    "train_max_skeleton_dup": 1,
+    "valid_unique_skeletons": 50,
+    "valid_uniqueness_ratio": 1.0,
+    "valid_max_skeleton_dup": 1,
+    "by_dept_train": {
+      "10_enterprise_admin_ui_ux_workflows": 48,
+      "02_scroll_choreography_pinned_cinema": 50,
+      "01_kinetic_typography": 36,
+      "11_cross_domain_experimental_mashups": 46,
+      "06_svg_architectural_morph": 60,
+      "09_preloaders_curtains_menus_view_transitions": 47,
+      "03_glsl_shaders_image_planes": 13,
+      "07_micro_interactions_pointer_physics": 43,
+      "08_drag_inertia_flip_morphs": 57
+    },
+    "by_mode_train": {
+      "think": 280,
+      "instruct": 120
+    },
+    "svelte_compiler": "5.61.0",
+    "sveltekit_version": "3.5.3",
+    "tsc_version": "7.1.1-rc",
+    "compiler_errors": 0,
+    "compiler_warnings": 0,
+    "tsc_errors": 0,
+    "static_ban_violations": 0
+  },
+  "v10_multistack_expansion": {
+    "schema": "sakae-v10-multistack-expansion-v1",
+    "status": "PASSED",
+    "sakae_lock": "SAKAE_LOCK_2026_12_14.json",
+    "added_sft_rows": 16,
+    "added_divpo_pairs": 16,
+    "rust_2024_cargo_check_verified": 6,
+    "svelte5_sk35_verified": 6,
+    "auditor_rust_sk35_verified": 4,
+    "final_sft_train_rows": 1895,
+    "final_sft_train_sha256": "323067053ec7137c1429538cec5cac42be9e9a8f7cd03a9851b48965001ce665",
+    "final_sft_vlm_share": 0.1293,
+    "final_divpo_train_rows": 789,
+    "final_divpo_train_sha256": "de05e019cffe70067a345f5558d4935966b4244ee39174788fd7f7874700d2a6",
+    "by_task_family": {
+      "v10_multistack_rust2024": 6,
+      "v10_multistack_svelte5_sk35": 6,
+      "v10_multistack_auditor": 4
+    }
+  }
+}

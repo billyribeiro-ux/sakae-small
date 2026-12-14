@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Direct oMLX Browser Test Console (Zero ACP / Zero Token Caps)</title>
+  <style>
+    :root {
+      --bg: oklch(0.13 0.01 260);
+      --surface: oklch(0.18 0.012 260);
+      --surface-2: oklch(0.22 0.014 260);
+      --border: oklch(0.29 0.015 260);
+      --ink: oklch(0.95 0.008 260);
+      --muted: oklch(0.70 0.015 260);
+      --accent: oklch(0.76 0.16 175);
+      --warn: oklch(0.78 0.16 70);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; height: 100dvh; display: grid; grid-template-rows: auto 1fr auto;
+      font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+      background: var(--bg); color: var(--ink);
+    }
+    header {
+      display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; justify-content: space-between;
+      padding: 0.85rem 1.25rem; background: var(--surface); border-bottom: 1px solid var(--border);
+    }
+    .controls { display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: center; font-size: 0.85rem; }
+    select, input[type="number"], input[type="text"] {
+      background: var(--bg); color: var(--ink); border: 1px solid var(--border);
+      border-radius: 6px; padding: 0.4rem 0.6rem; font-size: 0.84rem;
+    }
+    label { display: inline-flex; align-items: center; gap: 0.35rem; color: var(--muted); }
+    button {
+      background: var(--accent); color: oklch(0.14 0.02 260); border: 0; border-radius: 6px;
+      padding: 0.48rem 0.9rem; font-weight: 700; font-size: 0.84rem; cursor: pointer;
+    }
+    button.ghost { background: transparent; color: var(--ink); border: 1px solid var(--border); font-weight: 600; }
+    button.stop { background: oklch(0.64 0.21 25); color: white; }
+    main { overflow-y: auto; padding: 1.25rem; display: flex; flex-direction: column; gap: 1rem; max-width: 1120px; width: 100%; margin: 0 auto; }
+    .msg { padding: 1rem 1.15rem; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); }
+    .msg.user { background: var(--surface-2); border-color: color-mix(in oklch, var(--accent) 40%, var(--border)); }
+    .msg-head { display: flex; justify-content: space-between; font-size: 0.76rem; color: var(--muted); margin-bottom: 0.5rem; font-variant-numeric: tabular-nums; }
+    details.think {
+      margin-bottom: 0.75rem; padding: 0.6rem 0.8rem; border-radius: 8px;
+      background: oklch(0.15 0.01 260); border: 1px dashed var(--border); font-size: 0.84rem; color: var(--muted);
+    }
+    details.think summary { cursor: pointer; color: var(--warn); font-weight: 600; }
+    pre.raw { white-space: pre-wrap; word-break: break-word; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85rem; margin: 0.35rem 0 0; line-height: 1.5; }
+    footer {
+      padding: 0.85rem 1.25rem; background: var(--surface); border-top: 1px solid var(--border);
+      display: flex; gap: 0.75rem; max-width: 1120px; width: 100%; margin: 0 auto;
+    }
+    textarea {
+      flex: 1; min-height: 76px; max-height: 240px; resize: vertical;
+      background: var(--bg); color: var(--ink); border: 1px solid var(--border);
+      border-radius: 8px; padding: 0.75rem; font-family: inherit; font-size: 0.92rem; line-height: 1.45;
+    }
+    .foot-btns { display: flex; flex-direction: column; gap: 0.5rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div><strong>Direct oMLX Console</strong> <span id="status" style="color:var(--muted);font-size:0.8rem;margin-left:0.5rem;">connecting...</span></div>
+    <div class="controls">
+      <label>Endpoint <input id="baseUrl" type="text" value="http://127.0.0.1:8000" style="width:180px" /></label>
+      <label>Model <select id="modelSelect"></select></label>
+      <label>Temp <input id="temp" type="number" step="0.05" min="0" max="2" value="0.3" style="width:68px" /></label>
+      <label>Max Tok <input id="maxTok" type="number" step="1024" min="256" max="32768" value="16384" style="width:84px" /></label>
+      <label><input id="thinkToggle" type="checkbox" checked /> Thinking</label>
+      <button class="ghost" id="refreshBtn">Reload Models</button>
+      <button class="ghost" id="clearBtn">Clear</button>
+    </div>
+  </header>
+
+  <main id="chat"></main>
+
+  <footer>
+    <textarea id="prompt" placeholder="Paste any prompt directly to oMLX (Cmd+Enter to send, zero forge-acp, zero Zed token caps)..."></textarea>
+    <div class="foot-btns">
+      <button id="sendBtn">Send (⌘↵)</button>
+      <button id="stopBtn" class="stop" style="display:none">Stop</button>
+    </div>
+  </footer>
+
+  <script>
+    const chatEl = document.getElementById('chat');
+    const modelSel = document.getElementById('modelSelect');
+    const statusEl = document.getElementById('status');
+    const baseUrlEl = document.getElementById('baseUrl');
+    const promptEl = document.getElementById('prompt');
+    const sendBtn = document.getElementById('sendBtn');
+    const stopBtn = document.getElementById('stopBtn');
+    let history = [];
+    let abortCtrl = null;
+
+    async function loadModels() {
+      const base = baseUrlEl.value.replace(/\/$/, '');
+      try {
+        const r = await fetch(`${base}/v1/models`);
+        const d = await r.json();
+        const prev = modelSel.value;
+        modelSel.innerHTML = '';
+        for (const m of (d.data || [])) {
+          const opt = document.createElement('option');
+          opt.value = m.id; opt.textContent = m.id;
+          modelSel.appendChild(opt);
+        }
+        if (prev && [...modelSel.options].some(o => o.value === prev)) modelSel.value = prev;
+        else if ([...modelSel.options].some(o => o.value.includes('sakae-small'))) {
+          modelSel.value = [...modelSel.options].find(o => o.value.includes('sakae-small')).value;
+        }
+        statusEl.textContent = `connected (${(d.data || []).length} models)`;
+      } catch (e) {
+        statusEl.textContent = `offline: ${e.message}`;
+      }
+    }
+
+    function addMsg(role, text = '') {
+      const div = document.createElement('div');
+      div.className = `msg ${role}`;
+      div.innerHTML = `<div class="msg-head"><span>${role.toUpperCase()}</span><span class="meta"></span></div>
+        ${role === 'assistant' ? '<details class="think" open><summary>Reasoning (&lt;think&gt;)</summary><pre class="raw think-out"></pre></details>' : ''}
+        <pre class="raw content-out"></pre>`;
+      div.querySelector('.content-out').textContent = text;
+      chatEl.appendChild(div);
+      chatEl.scrollTop = chatEl.scrollHeight;
+      return div;
+    }
+
+    async function send() {
+      const content = promptEl.value.trim();
+      if (!content || abortCtrl) return;
+      promptEl.value = '';
+      history.push({ role: 'user', content });
+      addMsg('user', content);
+
+      const box = addMsg('assistant', '');
+      const thinkOut = box.querySelector('.think-out');
+      const thinkBox = box.querySelector('.think');
+      const contentOut = box.querySelector('.content-out');
+      const metaEl = box.querySelector('.meta');
+
+      abortCtrl = new AbortController();
+      sendBtn.style.display = 'none';
+      stopBtn.style.display = 'inline-block';
+      const t0 = performance.now();
+      let fullText = '', fullThink = '', chunks = 0, finish = '';
+
+      try {
+        const base = baseUrlEl.value.replace(/\/$/, '');
+        const body = {
+          model: modelSel.value,
+          messages: history,
+          temperature: parseFloat(document.getElementById('temp').value),
+          top_p: 0.9,
+          max_tokens: parseInt(document.getElementById('maxTok').value, 10),
+          stream: true,
+          chat_template_kwargs: { enable_thinking: document.getElementById('thinkToggle').checked },
+        };
+        const res = await fetch(`${base}/v1/chat/completions`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body),
+          signal: abortCtrl.signal,
+        });
+        const reader = res.body.getReader();
+        const dec = new TextDecoder();
+        let buf = '';
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          buf += dec.decode(value, { stream: true });
+          const lines = buf.split('\n');
+          buf = lines.pop() || '';
+          for (const line of lines) {
+            if (!line.startsWith('data: ')) continue;
+            const raw = line.slice(6).trim();
+            if (raw === '[DONE]') continue;
+            try {
+              const j = JSON.parse(raw);
+              const ch = j.choices?.[0];
+              if (ch?.finish_reason) finish = ch.finish_reason;
+              const delta = ch?.delta || {};
+              if (delta.reasoning_content) { fullThink += delta.reasoning_content; thinkOut.textContent = fullThink; chunks++; }
+              if (delta.content) { fullText += delta.content; contentOut.textContent = fullText; chunks++; }
+              const sec = (performance.now() - t0) / 1000;
+              metaEl.textContent = `${modelSel.value} · ~${chunks} tok · ${(chunks / Math.max(sec, 0.01)).toFixed(1)} tok/s · ${sec.toFixed(1)}s${finish ? ' · ' + finish : ''}`;
+              chatEl.scrollTop = chatEl.scrollHeight;
+            } catch {}
+          }
+        }
+        if (!fullThink) thinkBox.style.display = 'none';
+        history.push({ role: 'assistant', content: fullText });
+      } catch (e) {
+        if (e.name !== 'AbortError') contentOut.textContent += `\n[ERROR] ${e.message}`;
+      } finally {
+        abortCtrl = null;
+        sendBtn.style.display = 'inline-block';
+        stopBtn.style.display = 'none';
+      }
+    }
+
+    sendBtn.onclick = send;
+    stopBtn.onclick = () => abortCtrl?.abort();
+    document.getElementById('refreshBtn').onclick = loadModels;
+    document.getElementById('clearBtn').onclick = () => { history = []; chatEl.innerHTML = ''; };
+    promptEl.addEventListener('keydown', (e) => { if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') { e.preventDefault(); send(); } });
+    loadModels();
+  </script>
+</body>
+</html>

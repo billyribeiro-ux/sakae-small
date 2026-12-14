@@ -1,0 +1,27 @@
+# Model weights, adapters, and local exports
+exports/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.gguf
+*.tar
+*.tar.gz
+*.zip
+
+# Python & tooling caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+
+# Node / Rust build artifacts inside sandboxes
+node_modules/
+target/
+.svelte-kit/
+dist/
+
+# OS files
+.DS_Store
+._*

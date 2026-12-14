@@ -1,0 +1,20 @@
+{
+  "schema": "sakae-v10-multistack-expansion-v1",
+  "status": "PASSED",
+  "sakae_lock": "SAKAE_LOCK_2026_12_14.json",
+  "added_sft_rows": 16,
+  "added_divpo_pairs": 16,
+  "rust_2024_cargo_check_verified": 6,
+  "svelte5_sk35_verified": 6,
+  "auditor_rust_sk35_verified": 4,
+  "final_sft_train_rows": 1895,
+  "final_sft_train_sha256": "323067053ec7137c1429538cec5cac42be9e9a8f7cd03a9851b48965001ce665",
+  "final_sft_vlm_share": 0.1293,
+  "final_divpo_train_rows": 789,
+  "final_divpo_train_sha256": "de05e019cffe70067a345f5558d4935966b4244ee39174788fd7f7874700d2a6",
+  "by_task_family": {
+    "v10_multistack_rust2024": 6,
+    "v10_multistack_svelte5_sk35": 6,
+    "v10_multistack_auditor": 4
+  }
+}

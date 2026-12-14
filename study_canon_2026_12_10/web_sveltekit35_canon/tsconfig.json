@@ -1,0 +1,7 @@
+{
+  "extends": "$app/tsconfig",
+  "compilerOptions": {
+    "strict": true
+  },
+  "exclude": ["build", "dist", ".svelte-kit", "node_modules"]
+}
