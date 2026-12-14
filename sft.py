@@ -179,6 +179,97 @@ def attach_lora_and_verify(model: Any, *, r: int = 16, lora_alpha: int = 32) -> 
     return peft_model
 
 
+_FENCE_SVELTE_RE = re.compile(r"```svelte\n(.*?)```", re.DOTALL)
+_SVELTE_FILTER_SCRIPT = r"""
+const fs = require('fs');
+const { compile } = require('svelte/compiler');
+const blocks = JSON.parse(fs.readFileSync(0, 'utf8'));
+const out = blocks.map((code) => {
+  try {
+    const res = compile(code, { generate: 'client', runes: true });
+    return { ok: true, warnings: (res.warnings || []).length };
+  } catch (err) {
+    return { ok: false, warnings: 0 };
+  }
+});
+process.stdout.write(JSON.stringify(out));
+"""
+
+
+def filter_warning_svelte_rows(rows: list[dict[str, Any]], verifier_dir: Path | None) -> tuple[list[dict[str, Any]], int]:
+    """Drop training rows whose ```svelte blocks fail svelte@5.61.0 or emit compiler warnings."""
+    if verifier_dir is None or not verifier_dir.is_dir():
+        return rows, 0
+    import subprocess
+
+    blocks: list[str] = []
+    owners: list[int] = []
+    for idx, row in enumerate(rows):
+        for msg in row.get("messages") or []:
+            if msg.get("role") == "assistant" and isinstance(msg.get("content"), str):
+                for b in _FENCE_SVELTE_RE.findall(msg["content"]):
+                    if b.strip():
+                        blocks.append(b.strip())
+                        owners.append(idx)
+    if not blocks:
+        return rows, 0
+    bad_idx: set[int] = set()
+    for start in range(0, len(blocks), 100):
+        chunk = blocks[start : start + 100]
+        proc = subprocess.run(
+            ["node", "-e", _SVELTE_FILTER_SCRIPT],
+            input=json.dumps(chunk),
+            cwd=str(verifier_dir),
+            capture_output=True,
+            text=True,
+            timeout=30,
+        )
+        if proc.returncode != 0:
+            raise RuntimeError(f"Svelte filter failed: {proc.stderr[:200]}")
+        for offset, res in enumerate(json.loads(proc.stdout)):
+            if not res.get("ok") or int(res.get("warnings", 0)) > 0:
+                bad_idx.add(owners[start + offset])
+    clean = [r for i, r in enumerate(rows) if i not in bad_idx]
+    return clean, len(bad_idx)
+
+
+def _strip_reasoning_content(messages: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    out: list[dict[str, Any]] = []
+    for m in messages:
+        mm = dict(m)
+        mm.pop("reasoning_content", None)
+        out.append(mm)
+    return out
+
+
+def count_auditor_verdicts(rows: list[dict[str, Any]]) -> dict[str, int]:
+    counts: dict[str, int] = {}
+    for row in rows:
+        msgs = row.get("messages") or []
+        asst = [m for m in msgs if m.get("role") == "assistant"]
+        if not asst:
+            continue
+        c = str(asst[-1].get("content", "")).strip()
+        if not (c.startswith("{") and '"verdict"' in c):
+            continue
+        try:
+            v = str(json.loads(c).get("verdict", "")).upper()
+            if v in ("PASS", "FAIL", "ESCALATE"):
+                counts[v] = counts.get(v, 0) + 1
+        except Exception:
+            continue
+    return counts
+
+
+def compute_token_weights(token_counts: list[int]) -> list[float]:
+    """Exact token-normalized weights summing to 1.0 so short JSON rows don't overpower long rows."""
+    total = sum(max(0, int(c)) for c in token_counts)
+    if total <= 0:
+        n = max(1, len(token_counts))
+        return [1.0 / n] * len(token_counts)
+    return [float(max(0, int(c))) / float(total) for c in token_counts]
+
+
 def load_jsonl(path: Path) -> list[dict[str, Any]]:
     return [json.loads(ln) for ln in path.read_text(encoding="utf-8").splitlines() if ln.strip()]
 
@@ -209,12 +300,15 @@ def main() -> int:
     ap.add_argument("--image-root", type=Path, default=Path("/workspace/vlm_images"))
     ap.add_argument("--lock-path", type=Path, default=Path("SAKAE_LOCK_2026_12_14.json"))
     ap.add_argument("--epochs", type=float, default=1.0)
-    ap.add_argument("--lr", type=float, default=1e-5)
+    ap.add_argument("--lr", type=float, default=1.5e-5)
     ap.add_argument("--grad-accum", type=int, default=16)
-    ap.add_argument("--weight-decay", type=float, default=0.04)
+    ap.add_argument("--weight-decay", type=float, default=0.05)
     ap.add_argument("--max-seq-len", type=int, default=8192)
     ap.add_argument("--seed", type=int, default=20261214)
-    ap.add_argument("--include-divpo-svelte5-chosen", action="store_true", help="Also include compiler-verified Svelte 5 chosen rows from divpo_train.jsonl")
+    ap.add_argument("--verifier-dir", type=Path, default=None, help="Optional svelte@5.61.0 dir to filter warning-bearing Svelte rows")
+    ap.add_argument("--extra-jsonl", type=Path, action="append", default=[], help="Optional extra verified JSONL files to append to SFT")
+    ap.add_argument("--include-divpo-chosen", action="store_true", help="Include verified Svelte 5 + balanced Ship Auditor chosen rows from divpo_train.jsonl")
+    ap.add_argument("--include-divpo-svelte5-chosen", action="store_true", help="Legacy alias: include compiler-verified Svelte 5 chosen rows from divpo_train.jsonl")
     ap.add_argument("--max-steps", type=int, default=0, help="Optional cap for smoke testing (0 = full epochs)")
     args = ap.parse_args()
 
@@ -245,10 +339,43 @@ def main() -> int:
     model = attach_lora_and_verify(model, r=16, lora_alpha=32)
 
     train_rows = load_jsonl(args.data_dir / "sft_train.jsonl")
-    if args.include_divpo_svelte5_chosen and (args.data_dir / "divpo_train.jsonl").is_file():
+    if (args.include_divpo_chosen or args.include_divpo_svelte5_chosen) and (args.data_dir / "divpo_train.jsonl").is_file():
+        sv_added = 0
         for dr in load_jsonl(args.data_dir / "divpo_train.jsonl"):
-            if dr.get("pool") == "svelte5_think_t1_compiler_verified" and dr.get("chosen"):
-                train_rows.append({"id": dr.get("id", ""), "mode": dr.get("mode", "think"), "messages": dr["chosen"], "tools": dr.get("tools")})
+            pool = str(dr.get("pool", ""))
+            chosen = dr.get("chosen")
+            if not chosen:
+                continue
+            row_mode = str(dr.get("mode", "think"))
+            if pool == "svelte5_think_t1_compiler_verified":
+                msgs_clean = _strip_reasoning_content(chosen) if row_mode != "think" else chosen
+                train_rows.append({"id": dr.get("id", ""), "mode": row_mode, "messages": msgs_clean, "tools": dr.get("tools")})
+                sv_added += 1
+                if args.include_divpo_chosen and sv_added % 4 == 0:
+                    # Also teach empty-system-prompt Svelte 5 generalization (holdout10 regime)
+                    no_sys = [m for m in msgs_clean if m.get("role") != "system"]
+                    if len(no_sys) >= 2:
+                        train_rows.append({"id": f"{dr.get('id', '')}_nosys", "mode": row_mode, "messages": no_sys, "tools": dr.get("tools")})
+            elif args.include_divpo_chosen and pool in (
+                "auditor_clean_pass_and_escalation",
+                "auditor_bug_fail_calibration",
+                "auditor_reason_and_patch_contrast",
+                "sab70_eos_and_rust2024_contract",
+                "v10_multistack_compiler_verified",
+            ):
+                msgs_clean = _strip_reasoning_content(chosen) if row_mode != "think" else chosen
+                train_rows.append({"id": dr.get("id", ""), "mode": row_mode, "messages": msgs_clean, "tools": dr.get("tools")})
+
+    default_v14_patch = args.data_dir / "v14_verified_patch.jsonl"
+    extra_paths = list(args.extra_jsonl or [])
+    if default_v14_patch.is_file() and default_v14_patch not in extra_paths:
+        extra_paths.append(default_v14_patch)
+    for ep in extra_paths:
+        if ep.is_file():
+            train_rows.extend(load_jsonl(ep))
+
+    train_rows, filtered_svelte_warns = filter_warning_svelte_rows(train_rows, args.verifier_dir)
+    auditor_counts = count_auditor_verdicts(train_rows)
     valid_rows = load_jsonl(args.data_dir / "sft_valid.jsonl")
     rng = random.Random(args.seed)
     rng.shuffle(train_rows)
@@ -269,45 +396,73 @@ def main() -> int:
         return args.lr * (0.1 + 0.9 * 0.5 * (1.0 + math.cos(math.pi * min(1.0, prog))))
 
     init_val = evaluate_valid(model, valid_rows, processor, asst_prefix_ids, im_end_id, args.max_seq_len, args.image_root)
-    print(f"[sft] rows={len(train_rows)} target_rows={total_rows} opt_steps={total_opt_steps} init_val={init_val:.4f}", flush=True)
+    print(
+        f"[sft] rows={len(train_rows)} target_rows={total_rows} opt_steps={total_opt_steps} "
+        f"lr={args.lr:.2e} filtered_sv={filtered_svelte_warns} auditor={auditor_counts} init_val={init_val:.4f}",
+        flush=True,
+    )
 
-    opt_step, micro_step, skipped = 0, 0, 0
-    accum_loss = 0.0
+    opt_step, skipped = 0, 0
     loss_curve: list[dict[str, Any]] = []
+    val_curve: list[dict[str, Any]] = [{"step": 0, "val_loss": round(init_val, 4)}]
+    best_val = init_val
+    best_step = 0
+    args.output_dir.mkdir(parents=True, exist_ok=True)
+    eval_steps = {max(1, int(round(total_opt_steps * frac))) for frac in (0.50, 0.75)}
     optimizer.zero_grad(set_to_none=True)
 
     row_idx = 0
     while opt_step < total_opt_steps:
-        row = train_rows[row_idx % len(train_rows)]
-        row_idx += 1
-        batch = encode_row(row, processor, asst_prefix_ids, im_end_id, args.max_seq_len, args.image_root)
-        if batch is None:
-            skipped += 1
-            continue
-        batch = {k: v.to(model.device) for k, v in batch.items()}
-        loss = model(**batch).loss / args.grad_accum
-        loss.backward()
-        accum_loss += float(loss.item())
-        micro_step += 1
+        # Collect one macro-batch of encoded rows to compute exact token-normalized CE weights
+        macro_batches: list[dict[str, Any]] = []
+        macro_tok_counts: list[int] = []
+        while len(macro_batches) < args.grad_accum:
+            row = train_rows[row_idx % len(train_rows)]
+            row_idx += 1
+            batch = encode_row(row, processor, asst_prefix_ids, im_end_id, args.max_seq_len, args.image_root)
+            if batch is None:
+                skipped += 1
+                continue
+            n_tok = int((batch["labels"] != -100).sum().item())
+            macro_batches.append(batch)
+            macro_tok_counts.append(n_tok)
 
-        if micro_step % args.grad_accum == 0:
-            lr_now = lr_for_step(opt_step)
-            for pg in optimizer.param_groups:
-                pg["lr"] = lr_now
-            grad_norm = float(torch.nn.utils.clip_grad_norm_(trainable_params, 1.0).item())
-            optimizer.step()
-            optimizer.zero_grad(set_to_none=True)
-            opt_step += 1
-            loss_curve.append({"step": opt_step, "loss": round(accum_loss, 4), "lr": lr_now, "grad_norm": round(grad_norm, 4)})
-            if opt_step == 1 or opt_step % 10 == 0 or opt_step == total_opt_steps:
-                print(f"[sft] step={opt_step}/{total_opt_steps} loss={accum_loss:.4f} grad_norm={grad_norm:.3f} lr={lr_now:.2e} elapsed={time.time()-t0:.0f}s", flush=True)
-            accum_loss = 0.0
+        weights = compute_token_weights(macro_tok_counts)
+        accum_loss = 0.0
+        for batch, w in zip(macro_batches, weights):
+            batch_dev = {k: v.to(model.device) for k, v in batch.items()}
+            loss = model(**batch_dev).loss * w
+            loss.backward()
+            accum_loss += float(loss.item())
+            del batch_dev
+
+        lr_now = lr_for_step(opt_step)
+        for pg in optimizer.param_groups:
+            pg["lr"] = lr_now
+        grad_norm = float(torch.nn.utils.clip_grad_norm_(trainable_params, 1.0).item())
+        optimizer.step()
+        optimizer.zero_grad(set_to_none=True)
+        opt_step += 1
+        loss_curve.append({"step": opt_step, "loss": round(accum_loss, 4), "lr": lr_now, "grad_norm": round(grad_norm, 4)})
+        if opt_step == 1 or opt_step % 10 == 0 or opt_step == total_opt_steps:
+            print(f"[sft] step={opt_step}/{total_opt_steps} loss={accum_loss:.4f} grad_norm={grad_norm:.3f} lr={lr_now:.2e} elapsed={time.time()-t0:.0f}s", flush=True)
+        if opt_step in eval_steps and opt_step < total_opt_steps:
+            v_loss = evaluate_valid(model, valid_rows, processor, asst_prefix_ids, im_end_id, args.max_seq_len, args.image_root)
+            val_curve.append({"step": opt_step, "val_loss": round(v_loss, 4)})
+            print(f"[sft] val_check step={opt_step} val_loss={v_loss:.4f} (best={best_val:.4f})", flush=True)
+            if v_loss < best_val:
+                best_val = v_loss
+                best_step = opt_step
+                model.save_pretrained(str(args.output_dir))
 
     final_val = evaluate_valid(model, valid_rows, processor, asst_prefix_ids, im_end_id, args.max_seq_len, args.image_root)
-    args.output_dir.mkdir(parents=True, exist_ok=True)
-    model.save_pretrained(str(args.output_dir))
+    val_curve.append({"step": opt_step, "val_loss": round(final_val, 4)})
+    if final_val <= best_val or best_step == 0:
+        best_val = final_val
+        best_step = opt_step
+        model.save_pretrained(str(args.output_dir))
     receipt = {
-        "schema": "sakae-small-sft-receipt-v2",
+        "schema": "sakae-small-sft-receipt-v3",
         "base_model": MODEL_ID,
         "base_revision": MODEL_REV,
         "lora_r": 16,
@@ -317,11 +472,19 @@ def main() -> int:
         "target_regex": LORA_TARGET_REGEX,
         "visual_lora_tensors": 0,
         "mtp_lora_tensors": 0,
+        "token_normalized_loss": True,
+        "peak_lr": args.lr,
         "epochs": args.epochs,
+        "total_train_rows": len(train_rows),
+        "auditor_verdict_counts": auditor_counts,
         "opt_steps": opt_step,
+        "saved_best_step": best_step,
         "skipped_rows": skipped,
+        "filtered_warning_svelte_rows": filtered_svelte_warns,
         "init_val_loss": round(init_val, 4),
+        "best_val_loss": round(best_val, 4),
         "final_val_loss": round(final_val, 4),
+        "val_curve": val_curve,
         "elapsed_sec": round(time.time() - t0, 1),
         "loss_curve": loss_curve,
     }

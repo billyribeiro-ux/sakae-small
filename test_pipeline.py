@@ -115,6 +115,68 @@ class TestSakaePipeline(unittest.TestCase):
         self.assertEqual(res_rust["leaks"], 1)
         self.assertLess(res_rust["reward"], 0.0)
 
+        # Prompt-prefixed Qwen3.5 thinking output (no leading <think>) mentioning useState inside thought only
+        prefixed_good = (
+            "Do NOT use useState or React here; use Svelte 5 $state.\n</think>\n"
+            "```svelte\n"
+            '<script lang="ts">\n'
+            "  let count = $state(0);\n"
+            "</script>\n"
+            "<button type=\"button\" onclick={() => (count += 1)}>{count}</button>\n"
+            "```\n"
+        )
+        res_pref = rlvr_grpo.score_rollout(
+            prefixed_good, domain="core_stack", mode="think", has_tools=False, expected_verdict=None, verifier_dir=verifier_dir
+        )
+        self.assertIs(res_pref["svelte_ok"], True)
+        self.assertEqual(res_pref["leaks"], 0)
+        self.assertGreaterEqual(res_pref["reward"], 1.3)
+
+        # Compiler warning (state_referenced_locally) MUST receive negative reward
+        warn_svelte = (
+            "Use Svelte 5 runes carefully.\n</think>\n"
+            "```svelte\n"
+            '<script lang="ts">\n'
+            "  let { initial = 0 }: { initial?: number } = $props();\n"
+            "  let count = $state(initial);\n"
+            "</script>\n"
+            "<button type=\"button\" onclick={() => (count += 1)}>{count}</button>\n"
+            "```\n"
+        )
+        res_warn = rlvr_grpo.score_rollout(
+            warn_svelte, domain="core_stack", mode="think", has_tools=False, expected_verdict=None, verifier_dir=verifier_dir
+        )
+        self.assertIs(res_warn["svelte_ok"], False)
+        self.assertLess(res_warn["reward"], 0.0)
+
+        # Ship Auditor PASS verdict scoring
+        pass_ok = json.dumps({"verdict": "PASS", "escalation_reason": None, "findings": [], "patches": [], "regression_test_patch": None})
+        res_pass = rlvr_grpo.score_rollout(
+            pass_ok, domain="audit_bugfix", mode="instruct", has_tools=False, expected_verdict="PASS", verifier_dir=verifier_dir
+        )
+        self.assertGreaterEqual(res_pass["reward"], 1.0)
+        fail_fp = json.dumps({"verdict": "FAIL", "escalation_reason": None, "findings": [{"severity": "blocker"}], "patches": []})
+        res_fp = rlvr_grpo.score_rollout(
+            fail_fp, domain="audit_bugfix", mode="instruct", has_tools=False, expected_verdict="PASS", verifier_dir=verifier_dir
+        )
+        self.assertLessEqual(res_fp["reward"], -0.9)
+
+    def test_extract_expected_verdict_and_svelte_filter(self) -> None:
+        row_pass = {"chosen": [{"role": "user", "content": "audit"}, {"role": "assistant", "content": '{"verdict": "PASS", "findings": []}'}]}
+        self.assertEqual(rlvr_grpo.extract_expected_verdict(row_pass), "PASS")
+        row_think = {"chosen": [{"role": "user", "content": "audit"}, {"role": "assistant", "content": 'reasoning</think>{"verdict": "ESCALATE"}'}]}
+        self.assertEqual(rlvr_grpo.extract_expected_verdict(row_think), "ESCALATE")
+
+        verifier_dir = Path("/tmp/sakae_clean_v1_toolchain/web_sk35")
+        if (verifier_dir / "node_modules" / "svelte").is_dir():
+            rows = [
+                {"id": "ok", "messages": [{"role": "assistant", "content": "```svelte\n<script lang=\"ts\">\nlet x = $state(0);\n</script>\n<p>{x}</p>\n```"}]},
+                {"id": "warn", "messages": [{"role": "assistant", "content": "```svelte\n<script lang=\"ts\">\nlet x = $state(0);\n</script>\n<p>{x}</p>\n<style>.unused { color: red; }</style>\n```"}]},
+            ]
+            clean, dropped = sft.filter_warning_svelte_rows(rows, verifier_dir)
+            self.assertEqual(dropped, 1)
+            self.assertEqual([r["id"] for r in clean], ["ok"])
+
     def test_bf16_vs_q6_kl_parity(self) -> None:
         a = np.array([1.0, 2.0, -0.5, 0.2], dtype=np.float32)
         same = export_mlx6.compute_bf16_vs_q6_kl([a, a], [a, a])
@@ -154,6 +216,87 @@ class TestSakaePipeline(unittest.TestCase):
             loaded = mx.load(str(out_dir / "adapters.safetensors"))
             self.assertEqual(loaded["language_model.model.layers.0.linear_attn.in_proj_qkv.lora_a"].shape, (32, 16))
             self.assertEqual(loaded["language_model.model.layers.0.linear_attn.in_proj_qkv.lora_b"].shape, (16, 64))
+
+    def test_token_normalized_weights_prevents_short_pass_dominance(self) -> None:
+        w = sft.compute_token_weights([25, 450])
+        self.assertAlmostEqual(sum(w), 1.0, places=6)
+        self.assertAlmostEqual(w[0], 25.0 / 475.0, places=6)
+        self.assertAlmostEqual(w[1], 450.0 / 475.0, places=6)
+        self.assertEqual(sft.compute_token_weights([0, 0]), [0.5, 0.5])
+
+    def test_rlvr_score_rollout_rust2024_and_auditor_contract(self) -> None:
+        verifier_dir = Path("/tmp/sakae_clean_v1_toolchain/web_sk35")
+        rust_canon = Path(__file__).resolve().parent / "study_canon_2026_12_10" / "rust_2024_canon"
+        # Ship Auditor FAIL with no-op patch must be penalized
+        noop_fail = json.dumps({
+            "verdict": "FAIL",
+            "escalation_reason": None,
+            "findings": [{"severity": "blocker", "file": "a.rs", "summary": "bug"}],
+            "patches": [{"file": "a.rs", "search": "x", "replace": "x"}],
+            "regression_test_patch": None,
+        })
+        res_noop = rlvr_grpo.score_rollout(
+            noop_fail, domain="audit_bugfix", mode="instruct", has_tools=False, expected_verdict="FAIL", verifier_dir=verifier_dir
+        )
+        self.assertLess(res_noop["reward"], 0.0)
+        self.assertIn("fail_patch_noop", res_noop["notes"])
+
+        # Real Rust 2024 axum + jiff cargo check verification
+        if (rust_canon / "Cargo.lock").is_file():
+            good_rs = (
+                "```rust\n"
+                "use axum::{Json, Router, extract::Path, routing::get};\n"
+                "use jiff::{Timestamp, tz::TimeZone};\n"
+                "use serde::Serialize;\n"
+                "#[derive(Serialize)] struct R { id: String, utc: String }\n"
+                "async fn h(Path(id): Path<String>) -> Json<R> {\n"
+                "    Json(R { id, utc: Timestamp::now().to_zoned_datetime(TimeZone::UTC).to_string() })\n"
+                "}\n"
+                "pub fn router() -> Router { Router::new().route(\"/{id}\", get(h)) }\n"
+                "```\n"
+            )
+            res_rs = rlvr_grpo.score_rollout(
+                good_rs,
+                domain="core_stack",
+                mode="instruct",
+                has_tools=False,
+                expected_verdict=None,
+                verifier_dir=verifier_dir,
+                expect_rust=True,
+                rust_canon_dir=rust_canon,
+            )
+            self.assertGreaterEqual(res_rs["reward"], 1.0)
+            self.assertIn("rust2024_cargo_ok", res_rs["notes"])
+
+    def test_rlvr_prompt_prefix_alignment_zero_mismatches(self) -> None:
+        from transformers import AutoTokenizer
+
+        data_dir = Path(__file__).resolve().parent / "data" / "sakae_clean_v10"
+        snap = Path.home() / ".cache/huggingface/hub/models--Qwen--Qwen3.5-9B/snapshots" / sft.MODEL_REV
+        if not (data_dir / "divpo_train.jsonl").is_file() or not snap.is_dir():
+            self.skipTest("local v10 data or Qwen3.5-9B snapshot not present")
+        tok = AutoTokenizer.from_pretrained(str(snap))
+        prompts = rlvr_grpo.collect_verifiable_prompts(data_dir, seed=20261214)
+        self.assertGreater(len(prompts), 700)
+        mismatches = 0
+        over_2048 = 0
+        missed_think = 0
+        for item in prompts:
+            kw: dict = {"tokenize": False, "add_generation_prompt": True, "enable_thinking": item["mode"] == "think"}
+            if item.get("tools"):
+                kw["tools"] = item["tools"]
+            p_ids = tok.encode(tok.apply_chat_template(item["messages"], **kw))
+            if len(p_ids) > 2048:
+                over_2048 += 1
+            ckw = {k: v for k, v in kw.items() if k != "add_generation_prompt"}
+            c_ids = tok.encode(tok.apply_chat_template(item["chosen"], add_generation_prompt=False, **ckw))
+            if c_ids[: len(p_ids)] != p_ids:
+                mismatches += 1
+            if item["mode"] == "think" and not rlvr_grpo._chosen_has_thought(item["chosen"]):
+                missed_think += 1
+        self.assertEqual(mismatches, 0)
+        self.assertEqual(missed_think, 0)
+        self.assertEqual(over_2048, 0)
 
 
 if __name__ == "__main__":

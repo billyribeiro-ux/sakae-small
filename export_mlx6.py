@@ -345,9 +345,15 @@ def main() -> int:
             [sys.executable, str(evals / "run_greenfield_holdout_10.py"), "--model-dir", str(args.output_dir), "--out-json", str(args.eval_out_dir / "holdout10.json")],
             [sys.executable, str(evals / "run_sakae_small_full_eval.py"), "--model-dir", str(args.output_dir), "--out-dir", str(args.eval_out_dir)],
         ]
+        failures: list[str] = []
         for cmd in cmds:
             print(f"[eval] running: {' '.join(cmd)}", flush=True)
-            subprocess.run(cmd, check=True)
+            rc = subprocess.run(cmd, check=False).returncode
+            if rc != 0:
+                failures.append(f"{Path(cmd[1]).name}:rc={rc}")
+        if failures:
+            print(f"[eval] gate failures: {', '.join(failures)}", flush=True)
+            return 1
     return 0
 
 

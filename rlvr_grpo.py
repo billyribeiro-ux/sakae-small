@@ -15,6 +15,7 @@ import os
 import random
 import re
 import subprocess
+import tempfile
 import time
 from pathlib import Path
 from typing import Any
@@ -23,7 +24,8 @@ MODEL_ID = "Qwen/Qwen3.5-9B"
 MODEL_REV = "c202236235762e1c871ad0ccb60c8ee5ba337b9a"
 
 _FENCE_RE = re.compile(r"```([a-zA-Z0-9_+-]*)\n(.*?)```", re.DOTALL)
-_THINK_RE = re.compile(r"<think>(.*?)</think>(.*)", re.DOTALL)
+_THINK_FULL_RE = re.compile(r"^\s*<think>(.*?)</think>(.*)$", re.DOTALL)
+_SCRIPT_TS_RE = re.compile(r"<script\b[^>]*lang=[\"']ts[\"'][^>]*>(.*?)</script>", re.DOTALL | re.IGNORECASE)
 _TOOL_CALL_RE = re.compile(r"<tool_call>\s*(.*?)\s*</tool_call>", re.DOTALL)
 _CTRL_LEAK_RE = re.compile(r"(?:<\|im_start\|>|<\|im_end\|>|</tool_response>)")
 
@@ -32,7 +34,7 @@ _WEB_BANNED_RE = re.compile(
     r"\buseState\s*\(|\buseEffect\s*\(|\bclassName\s*=|from\s+['\"]react['\"]"
     r"|@tailwind\b|tailwindcss|tailwind\.config"
     r"|\bexport\s+let\b|\$:\s|createEventDispatcher|\bon:[a-z]+\s*=|<slot[\s>]"
-    r"|\$app/stores|\bsvelte-check\b|vitest\.config"
+    r"|\$app/stores|from\s+['\"]\$lib/|\bsvelte-check\b|vitest\.config"
     r"|\b(?:npm|npx|yarn|bun)\s+(?:install|add|run|exec|create|dlx|i)\b"
     r"|\b(?:let|const|var)\s+\$(?:state|derived|props|effect)\b"
     r"|^\s*\$props\s*\(\s*\)\s*;"
@@ -40,12 +42,23 @@ _WEB_BANNED_RE = re.compile(
     re.MULTILINE,
 )
 _RUST_BANNED_RE = re.compile(
-    r"(?:chrono::|runtime-tokio-rustls|SaltString::generate|axum::mason|\.to_zoned\s*\()"
+    r"(?:chrono::|runtime-tokio-rustls|SaltString::generate|axum::mason|\.to_zoned\s*\(|\.unwrap\s*\(|\.expect\s*\()"
 )
+_TS_HARD_ERR_RE = re.compile(r"error TS(1\d{3}|2305|2614|2588):")
+_AUDITOR_REQUIRED_KEYS = frozenset({"verdict", "escalation_reason", "findings", "patches", "regression_test_patch"})
+_VALID_ESCALATION_REASONS = frozenset({
+    "crate_api_unknown",
+    "external_sdk_undocumented",
+    "multi_file_architecture",
+    "security_policy_ambiguity",
+    "runtime_env_missing",
+    "insufficient_context",
+})
 
 _SVELTE_NODE_SCRIPT = r"""
+const fs = require('fs');
 const { compile } = require('svelte/compiler');
-const blocks = JSON.parse(process.argv[1]);
+const blocks = JSON.parse(fs.readFileSync(0, 'utf8'));
 const out = blocks.map((code) => {
   try {
     const res = compile(code, { generate: 'client', runes: true });
@@ -58,12 +71,26 @@ const out = blocks.map((code) => {
 process.stdout.write(JSON.stringify(out));
 """
 
+_SVELTE_RUNES_DTS = """
+declare function $state<T>(initial: T): T;
+declare function $state<T>(): T | undefined;
+declare namespace $state { function raw<T>(initial: T): T; function snapshot<T>(v: T): T; }
+declare function $derived<T>(expr: T): T;
+declare namespace $derived { function by<T>(fn: () => T): T; }
+declare function $effect(fn: () => void | (() => void)): void;
+declare namespace $effect { function pre(fn: () => void | (() => void)): void; function tracking(): boolean; }
+declare function $props<T = Record<string, any>>(): T;
+declare function $bindable<T>(fallback?: T): T;
+declare function $inspect(...values: any[]): { with(fn: (type: 'init' | 'update', ...values: any[]) => void): void };
+"""
+
 
 def compile_svelte5_blocks(blocks: list[str], verifier_dir: Path) -> list[dict[str, Any]]:
     if not blocks:
         return []
     proc = subprocess.run(
-        ["node", "-e", _SVELTE_NODE_SCRIPT, json.dumps(blocks)],
+        ["node", "-e", _SVELTE_NODE_SCRIPT],
+        input=json.dumps(blocks),
         cwd=str(verifier_dir),
         capture_output=True,
         text=True,
@@ -72,6 +99,68 @@ def compile_svelte5_blocks(blocks: list[str], verifier_dir: Path) -> list[dict[s
     if proc.returncode != 0:
         return [{"ok": False, "error": proc.stderr.strip()[:200], "warnings": []} for _ in blocks]
     return json.loads(proc.stdout)
+
+
+def check_typescript_blocks(svelte_blocks: list[str], verifier_dir: Path) -> list[str]:
+    """Run real tsc/tsgo (typescript@7.1.1-rc) on <script lang='ts'> blocks when available."""
+    tsc_bin = verifier_dir / "node_modules" / ".bin" / "tsc"
+    if not tsc_bin.is_file():
+        return []
+    scripts = [m.group(1).strip() for b in svelte_blocks for m in _SCRIPT_TS_RE.finditer(b) if m.group(1).strip()]
+    if not scripts:
+        return []
+    errors: list[str] = []
+    with tempfile.TemporaryDirectory(prefix="sakae_ts_") as td:
+        tmp = Path(td)
+        (tmp / "runes.d.ts").write_text(_SVELTE_RUNES_DTS, encoding="utf-8")
+        files = [str(tmp / "runes.d.ts")]
+        for i, sc in enumerate(scripts):
+            fp = tmp / f"comp_{i}.ts"
+            fp.write_text(sc + "\nexport {};\n", encoding="utf-8")
+            files.append(str(fp))
+        proc = subprocess.run(
+            [str(tsc_bin), "--noEmit", "--target", "ES2022", "--module", "ESNext", "--moduleResolution", "bundler", "--skipLibCheck", "--lib", "ES2022,DOM,DOM.Iterable", *files],
+            capture_output=True,
+            text=True,
+            timeout=15,
+        )
+        if proc.returncode != 0:
+            for ln in (proc.stdout + "\n" + proc.stderr).splitlines():
+                if _TS_HARD_ERR_RE.search(ln) and "Cannot find module" not in ln:
+                    errors.append(ln.strip()[:160])
+    return errors
+
+
+def check_rust2024_block(rs_code: str, rust_canon_dir: Path | None) -> tuple[bool, str]:
+    """Run real offline `cargo check --offline --lib` against study_canon_2026_12_10/rust_2024_canon."""
+    if rust_canon_dir is None or not (rust_canon_dir / "Cargo.lock").is_file():
+        return True, ""
+    with tempfile.TemporaryDirectory(prefix="sakae_rlvr_rs_") as td:
+        tdp = Path(td)
+        (tdp / "src").mkdir()
+        (tdp / "Cargo.toml").write_text((rust_canon_dir / "Cargo.toml").read_text(encoding="utf-8"), encoding="utf-8")
+        (tdp / "Cargo.lock").write_text((rust_canon_dir / "Cargo.lock").read_text(encoding="utf-8"), encoding="utf-8")
+        (tdp / "src" / "lib.rs").write_text(rs_code + "\n", encoding="utf-8")
+        env = dict(os.environ)
+        env["CARGO_TARGET_DIR"] = str(rust_canon_dir / "target")
+        proc = subprocess.run(["cargo", "check", "--offline", "--lib"], cwd=tdp, env=env, capture_output=True, text=True, timeout=60)
+        if proc.returncode == 0:
+            return True, ""
+        return False, (proc.stderr or "")[-240:]
+
+
+def parse_thinking_output(raw: str) -> tuple[str | None, str]:
+    """Extract (thought, visible) handling both <think>...</think> and prompt-prefixed ...</think>."""
+    m = _THINK_FULL_RE.match(raw)
+    if m:
+        thought, visible = m.group(1).strip(), m.group(2).strip()
+        if "<think>" in thought or "</think>" in thought:
+            return None, raw
+        return thought, visible
+    if "</think>" in raw and "<think>" not in raw.split("</think>", 1)[0]:
+        thought, visible = raw.split("</think>", 1)
+        return thought.strip(), visible.strip()
+    return None, raw
 
 
 def extract_fenced_blocks(text: str) -> list[tuple[str, str]]:
@@ -87,6 +176,8 @@ def score_rollout(
     expected_verdict: str | None,
     verifier_dir: Path,
     expect_svelte: bool = False,
+    expect_rust: bool = False,
+    rust_canon_dir: Path | None = None,
 ) -> dict[str, Any]:
     """Deterministic verifiable reward in [-1.5, +1.5]."""
     reward = 0.0
@@ -97,15 +188,16 @@ def score_rollout(
 
     visible = raw
     if mode == "think":
-        m = _THINK_RE.search(raw)
-        if not m or len(m.group(1).strip()) < 16 or "<think>" in m.group(1):
-            reward -= 0.6
+        thought, parsed_vis = parse_thinking_output(raw)
+        if parsed_vis:
+            visible = parsed_vis
+        if thought is None or len(thought) < 4 or not parsed_vis:
+            reward -= 0.7
             notes.append("bad_or_unclosed_think")
         else:
             reward += 0.2
-            visible = m.group(2).strip()
-    elif "<think>" in raw:
-        reward -= 0.4
+    elif "<think>" in raw or "</think>" in raw:
+        reward -= 0.5
         notes.append("unexpected_think_in_instruct")
 
     leaks = 0
@@ -124,34 +216,86 @@ def score_rollout(
 
     if svelte_blocks:
         results = compile_svelte5_blocks(svelte_blocks, verifier_dir)
-        all_clean = all(r.get("ok") and not r.get("warnings") for r in results)
-        any_ok = any(r.get("ok") for r in results)
+        all_ok = all(r.get("ok") for r in results)
+        all_warn_free = all(not r.get("warnings") for r in results)
+        ts_errs = check_typescript_blocks(svelte_blocks, verifier_dir) if all_ok else []
+        all_clean = all_ok and all_warn_free and not ts_errs
         svelte_ok = all_clean
         if all_clean:
             reward += 1.2
             notes.append(f"svelte5_clean:{len(results)}")
-        elif any_ok:
-            reward += 0.1
-            notes.append("svelte5_warnings_or_partial")
+        elif all_ok and ts_errs:
+            reward -= 0.7
+            notes.append(f"ts_error:{len(ts_errs)}")
+        elif all_ok:
+            # Compiler warnings (state_referenced_locally, a11y_*, css_unused_selector) are HARD FAILS in evals!
+            reward -= 0.6
+            notes.append("svelte5_warnings_fail")
         else:
-            reward -= 0.8
+            reward -= 0.9
             notes.append("svelte5_compile_fail")
     elif expect_svelte:
         svelte_ok = False
-        reward -= 0.6
+        reward -= 0.8
         notes.append("missing_svelte_block")
+
+    rust_blocks = [b for lang, b in blocks if lang in ("rust", "rs")]
+    if expect_rust:
+        if not rust_blocks:
+            reward -= 0.8
+            notes.append("missing_rust_block")
+        elif rust_canon_dir is not None and (rust_canon_dir / "Cargo.lock").is_file():
+            rs_ok, _ = check_rust2024_block(rust_blocks[0], rust_canon_dir)
+            if rs_ok and leaks == 0:
+                reward += 1.2
+                notes.append("rust2024_cargo_ok")
+            else:
+                reward -= 0.9
+                notes.append("rust2024_cargo_fail")
 
     if expected_verdict:
         try:
-            payload = json.loads(visible)
-            if isinstance(payload, dict) and str(payload.get("verdict", "")).upper() == expected_verdict.upper():
-                reward += 0.8
-                notes.append("verdict_match")
+            vis_json = visible.strip()
+            if vis_json.startswith("```"):
+                vis_json = re.sub(r"^```[a-zA-Z]*\n?", "", vis_json)
+                vis_json = re.sub(r"\n?```$", "", vis_json).strip()
+            payload = json.loads(vis_json)
+            if not isinstance(payload, dict) or not _AUDITOR_REQUIRED_KEYS.issubset(payload.keys()):
+                reward -= 1.0
+                notes.append("missing_auditor_keys")
             else:
-                reward -= 0.6
-                notes.append("verdict_mismatch")
+                verdict = str(payload.get("verdict", "")).upper()
+                findings = payload.get("findings")
+                patches = payload.get("patches")
+                esc_reason = payload.get("escalation_reason")
+                if verdict == expected_verdict.upper():
+                    contract_ok = True
+                    if verdict == "PASS" and (findings or patches or esc_reason is not None):
+                        contract_ok = False
+                        notes.append("pass_contract_violation")
+                    elif verdict == "FAIL":
+                        if not isinstance(findings, list) or not findings:
+                            contract_ok = False
+                            notes.append("fail_missing_findings")
+                        if isinstance(patches, list) and any(
+                            isinstance(p, dict) and p.get("search") == p.get("replace") for p in patches
+                        ):
+                            contract_ok = False
+                            notes.append("fail_patch_noop")
+                    elif verdict == "ESCALATE":
+                        if not isinstance(esc_reason, str) or not esc_reason.strip():
+                            contract_ok = False
+                            notes.append("escalate_missing_reason")
+                    if contract_ok:
+                        reward += 1.1
+                        notes.append(f"verdict_match:{verdict}")
+                    else:
+                        reward -= 0.5
+                else:
+                    reward -= 1.0
+                    notes.append(f"verdict_mismatch:{verdict}!={expected_verdict}")
         except Exception:
-            reward -= 0.5
+            reward -= 0.8
             notes.append("invalid_auditor_json")
 
     if has_tools:
@@ -185,16 +329,73 @@ def compute_group_advantages(rewards: list[float]) -> list[float] | None:
     return [(r - mean_r) / (std + 1e-6) for r in rewards]
 
 
+def extract_expected_verdict(row: dict[str, Any]) -> str | None:
+    if row.get("verdict"):
+        return str(row["verdict"]).upper()
+    chosen = row.get("chosen") or []
+    if not chosen:
+        return None
+    content = str(chosen[-1].get("content", "")).strip()
+    if "</think>" in content:
+        content = content.split("</think>", 1)[1].strip()
+    if not content.startswith("{"):
+        return None
+    try:
+        obj = json.loads(content)
+        if isinstance(obj, dict) and obj.get("verdict") in ("PASS", "FAIL", "ESCALATE"):
+            return str(obj["verdict"]).upper()
+    except Exception:
+        return None
+    return None
+
+
+def _strip_reasoning(msgs: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    out: list[dict[str, Any]] = []
+    for m in msgs:
+        mm = dict(m)
+        mm.pop("reasoning_content", None)
+        out.append(mm)
+    return out
+
+
+def _chosen_has_thought(chosen: list[dict[str, Any]] | None) -> bool:
+    if not chosen:
+        return False
+    last = chosen[-1]
+    if str(last.get("reasoning_content", "")).strip():
+        return True
+    return "</think>" in str(last.get("content", ""))
+
+
 def collect_verifiable_prompts(data_dir: Path, seed: int) -> list[dict[str, Any]]:
     sv_prompts: list[dict[str, Any]] = []
+    rust_prompts: list[dict[str, Any]] = []
+    auditor_pass_prompts: list[dict[str, Any]] = []
+    auditor_other_prompts: list[dict[str, Any]] = []
     other_prompts: list[dict[str, Any]] = []
+    raw_rows: list[dict[str, Any]] = []
     p = data_dir / "divpo_train.jsonl"
-    if not p.is_file():
+    if p.is_file():
+        raw_rows.extend(json.loads(ln) for ln in p.read_text(encoding="utf-8").splitlines() if ln.strip())
+    v14p = data_dir / "v14_verified_patch.jsonl"
+    if v14p.is_file():
+        for ln in v14p.read_text(encoding="utf-8").splitlines():
+            if not ln.strip():
+                continue
+            r = json.loads(ln)
+            raw_rows.append({
+                "id": r.get("id", ""),
+                "pool": r.get("pool", ""),
+                "domain": r.get("domain", "core_stack"),
+                "mode": r.get("mode", "think"),
+                "chosen": r.get("messages") or [],
+                "tools": r.get("tools"),
+            })
+    if not raw_rows:
         return []
-    for ln in p.read_text(encoding="utf-8").splitlines():
-        if not ln.strip():
-            continue
-        row = json.loads(ln)
+
+    sv_idx = 0
+    for row in raw_rows:
         if row.get("is_multimodal") or row.get("images"):
             continue
         chosen = row.get("chosen") or []
@@ -202,30 +403,79 @@ def collect_verifiable_prompts(data_dir: Path, seed: int) -> list[dict[str, Any]
         if not prefix or prefix[-1].get("role") != "user":
             continue
         pool = str(row.get("pool", ""))
-        is_sv = pool == "svelte5_think_t1_compiler_verified"
+        is_sv = pool in ("svelte5_think_t1_compiler_verified", "v14_svelte5_zero_warn_verified")
+        is_rust = pool == "v14_rust2024_axum_jiff_verified"
+        verdict = extract_expected_verdict(row)
+        native_mode = str(row.get("mode", "think"))
+        has_rc = _chosen_has_thought(chosen)
+        mode = native_mode
+        msgs = prefix[:2]
+        aligned_chosen = [dict(m) for m in chosen]
+
+        if is_sv and pool == "svelte5_think_t1_compiler_verified":
+            # Cover all 3 eval regimes while keeping chosen strictly prefix-aligned!
+            regime = sv_idx % 4
+            sv_idx += 1
+            if regime == 1 and has_rc:
+                msgs = [m for m in msgs if m.get("role") != "system"] or msgs
+                aligned_chosen = [m for m in aligned_chosen if m.get("role") != "system"] or aligned_chosen
+                mode = "think"
+            elif regime == 2:
+                mode = "instruct"
+                aligned_chosen = _strip_reasoning(aligned_chosen)
+            elif has_rc:
+                mode = "think"
+            else:
+                mode = "instruct"
+                aligned_chosen = _strip_reasoning(aligned_chosen)
+        elif mode == "instruct":
+            aligned_chosen = _strip_reasoning(aligned_chosen)
+        elif mode == "think" and not has_rc:
+            mode = "instruct"
+            aligned_chosen = _strip_reasoning(aligned_chosen)
+
         item = {
             "id": row.get("id", ""),
             "pool": pool,
             "domain": str(row.get("domain", "core_stack")),
-            "mode": str(row.get("mode", "think")),
-            "messages": prefix[:2],
-            "chosen": chosen,
+            "mode": mode,
+            "messages": msgs,
+            "chosen": aligned_chosen,
             "tools": row.get("tools"),
-            "verdict": row.get("verdict"),
+            "verdict": verdict,
             "expect_svelte": is_sv,
+            "expect_rust": is_rust,
         }
-        (sv_prompts if is_sv else other_prompts).append(item)
+        if is_sv:
+            sv_prompts.append(item)
+        elif is_rust:
+            rust_prompts.append(item)
+        elif verdict == "PASS":
+            auditor_pass_prompts.append(item)
+        elif verdict in ("FAIL", "ESCALATE"):
+            auditor_other_prompts.append(item)
+        else:
+            other_prompts.append(item)
 
     rng = random.Random(seed)
-    rng.shuffle(sv_prompts)
-    rng.shuffle(other_prompts)
+    for bucket in (sv_prompts, rust_prompts, auditor_pass_prompts, auditor_other_prompts, other_prompts):
+        rng.shuffle(bucket)
     ordered: list[dict[str, Any]] = []
-    while sv_prompts or other_prompts:
-        for _ in range(3):  # 75% compiler-verified Svelte 5, 25% Rust/Auditor/Truth/Tool
+    # Balanced schedule: 3 Svelte 5, 1 Clean-PR PASS, 1 FAIL/ESCALATE, 1 Rust2024 or other
+    while sv_prompts or rust_prompts or auditor_pass_prompts or auditor_other_prompts:
+        for _ in range(3):
             if sv_prompts:
                 ordered.append(sv_prompts.pop())
-        if other_prompts:
+        if auditor_pass_prompts:
+            ordered.append(auditor_pass_prompts.pop())
+        if auditor_other_prompts:
+            ordered.append(auditor_other_prompts.pop())
+        if rust_prompts:
+            ordered.append(rust_prompts.pop())
+        elif other_prompts:
             ordered.append(other_prompts.pop())
+        elif sv_prompts:
+            ordered.append(sv_prompts.pop())
     return ordered
 
 
@@ -243,10 +493,12 @@ def main() -> int:
     ap.add_argument("--sft-adapter", type=Path, required=True)
     ap.add_argument("--data-dir", type=Path, default=Path("data/sakae_clean_v10"))
     ap.add_argument("--verifier-dir", type=Path, default=Path("/workspace/svelte5_verifier"))
+    ap.add_argument("--rust-canon-dir", type=Path, default=Path("study_canon_2026_12_10/rust_2024_canon"))
     ap.add_argument("--output-dir", type=Path, required=True)
-    ap.add_argument("--steps", type=int, default=40)
+    ap.add_argument("--steps", type=int, default=60)
     ap.add_argument("--group-size", type=int, default=4)
     ap.add_argument("--max-new-tokens", type=int, default=1792)
+    ap.add_argument("--max-prompt-tokens", type=int, default=2048)
     ap.add_argument("--lr", type=float, default=4e-6)
     ap.add_argument("--beta-kl", type=float, default=0.03)
     ap.add_argument("--anchor-nll-weight", type=float, default=0.15)
@@ -284,16 +536,18 @@ def main() -> int:
             kw["tools"] = item["tools"]
         prompt_text = processor.apply_chat_template(item["messages"], **kw)
         prompt_ids = tok(prompt_text, return_tensors="pt").input_ids.to(model.device)
-        if prompt_ids.shape[1] > 1024:
+        if prompt_ids.shape[1] > args.max_prompt_tokens:
             continue
 
+        max_new = min(args.max_new_tokens, 512) if (item.get("verdict") and item["mode"] != "think") else args.max_new_tokens
         model.eval()
+        model.gradient_checkpointing_disable()
         model.set_adapter("policy")
         model.config.use_cache = True
         with torch.no_grad():
             gen = model.generate(
                 input_ids=prompt_ids.repeat(args.group_size, 1),
-                max_new_tokens=args.max_new_tokens,
+                max_new_tokens=max_new,
                 do_sample=True,
                 temperature=1.0,
                 top_p=0.95,
@@ -316,12 +570,15 @@ def main() -> int:
                 expected_verdict=item.get("verdict"),
                 verifier_dir=args.verifier_dir,
                 expect_svelte=bool(item.get("expect_svelte")),
+                expect_rust=bool(item.get("expect_rust")),
+                rust_canon_dir=args.rust_canon_dir,
             ))
 
         rewards = [s["reward"] for s in scored]
         advs = compute_group_advantages(rewards)
 
         model.config.use_cache = False
+        model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
         model.train()
         optimizer.zero_grad(set_to_none=True)
         mean_kl_val = 0.0
@@ -347,12 +604,16 @@ def main() -> int:
                 mean_kl_val += float(kl.item()) / args.group_size
                 did_backward = True
 
-        # Stabilize with compiler-verified chosen anchor NLL when all rollouts fail or for smooth convergence
-        if args.anchor_nll_weight > 0.0 and item.get("chosen"):
+        # Stabilize with compiler-verified chosen anchor NLL (verify exact prefix alignment!)
+        chosen_has_thought = _chosen_has_thought(item.get("chosen"))
+        if args.anchor_nll_weight > 0.0 and item.get("chosen") and (item["mode"] != "think" or chosen_has_thought):
             ckw = {k: v for k, v in kw.items() if k != "add_generation_prompt"}
             chosen_text = processor.apply_chat_template(item["chosen"], add_generation_prompt=False, **ckw)
             chosen_ids = tok(chosen_text, return_tensors="pt").input_ids.to(model.device)
-            if prompt_len + 4 < chosen_ids.shape[1] <= 3072:
+            if (
+                prompt_len + 4 < chosen_ids.shape[1] <= 3072
+                and bool(torch.equal(chosen_ids[0, :prompt_len], prompt_ids[0]))
+            ):
                 model.set_adapter("policy")
                 chosen_lp = sequence_token_logps(model, chosen_ids, prompt_len)
                 nll_loss = -chosen_lp.mean() * args.anchor_nll_weight
@@ -365,6 +626,7 @@ def main() -> int:
         grad_norm = float(torch.nn.utils.clip_grad_norm_(trainable_params, 1.0).item())
         optimizer.step()
         optimizer.zero_grad(set_to_none=True)
+        torch.cuda.empty_cache()
         step += 1
 
         sv_flags = [s["svelte_ok"] for s in scored if s["svelte_ok"] is not None]
@@ -379,8 +641,7 @@ def main() -> int:
             "grad_norm": round(grad_norm, 4),
         }
         history.append(rec)
-        if step == 1 or step % 4 == 0 or step == args.steps:
-            print(f"[rlvr] step={step}/{args.steps} pool={item['pool'][:18]} r_mean={rec['mean_reward']:.3f} sv={rec['svelte_pass_rate']} leaks={rec['leaks']} kl={rec['kl']:.4f} elapsed={time.time()-t0:.0f}s", flush=True)
+        print(f"[rlvr] step={step}/{args.steps} pool={item['pool'][:18]} r_mean={rec['mean_reward']:.3f} sv={rec['svelte_pass_rate']} leaks={rec['leaks']} kl={rec['kl']:.4f} elapsed={time.time()-t0:.0f}s", flush=True)
 
     args.output_dir.mkdir(parents=True, exist_ok=True)
     model.set_adapter("policy")
