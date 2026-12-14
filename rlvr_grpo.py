@@ -14,6 +14,7 @@ import math
 import os
 import random
 import re
+import shutil
 import subprocess
 import tempfile
 import time
@@ -132,9 +133,21 @@ def check_typescript_blocks(svelte_blocks: list[str], verifier_dir: Path) -> lis
 
 
 def check_rust2024_block(rs_code: str, rust_canon_dir: Path | None) -> tuple[bool, str]:
-    """Run real offline `cargo check --offline --lib` against study_canon_2026_12_10/rust_2024_canon."""
-    if rust_canon_dir is None or not (rust_canon_dir / "Cargo.lock").is_file():
-        return True, ""
+    """Run real offline `cargo check --offline --lib` when cargo + offline target cache exist; else static fallback."""
+    has_static_ok = (
+        "axum" in rs_code
+        and "jiff" in rs_code
+        and "to_zoned_datetime" in rs_code
+        and "Router" in rs_code
+        and not _RUST_BANNED_RE.search(rs_code)
+    )
+    if (
+        rust_canon_dir is None
+        or not (rust_canon_dir / "Cargo.lock").is_file()
+        or not (rust_canon_dir / "target").is_dir()
+        or shutil.which("cargo") is None
+    ):
+        return has_static_ok, "" if has_static_ok else "rust2024_static_contract_fail"
     with tempfile.TemporaryDirectory(prefix="sakae_rlvr_rs_") as td:
         tdp = Path(td)
         (tdp / "src").mkdir()
@@ -146,6 +159,9 @@ def check_rust2024_block(rs_code: str, rust_canon_dir: Path | None) -> tuple[boo
         proc = subprocess.run(["cargo", "check", "--offline", "--lib"], cwd=tdp, env=env, capture_output=True, text=True, timeout=60)
         if proc.returncode == 0:
             return True, ""
+        # If Colab lacks ~/.cargo offline registry cache, fall back cleanly instead of false-negative penalty
+        if "no matching package named" in (proc.stderr or "") or "failed to select a version" in (proc.stderr or ""):
+            return has_static_ok, "" if has_static_ok else "rust2024_static_contract_fail"
         return False, (proc.stderr or "")[-240:]
 
 
@@ -244,7 +260,7 @@ def score_rollout(
         if not rust_blocks:
             reward -= 0.8
             notes.append("missing_rust_block")
-        elif rust_canon_dir is not None and (rust_canon_dir / "Cargo.lock").is_file():
+        else:
             rs_ok, _ = check_rust2024_block(rust_blocks[0], rust_canon_dir)
             if rs_ok and leaks == 0:
                 reward += 1.2
