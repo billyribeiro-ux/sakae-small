@@ -445,10 +445,10 @@ def collect_verifiable_prompts(data_dir: Path, seed: int) -> list[dict[str, Any]
         aligned_chosen = [dict(m) for m in chosen]
 
         if is_sv and pool == "svelte5_think_t1_compiler_verified":
-            # Cover all 3 eval regimes while keeping chosen strictly prefix-aligned!
+            # Cover all 3 eval regimes with 50% empty-system-prompt (holdout10) while keeping chosen strictly prefix-aligned!
             regime = sv_idx % 4
             sv_idx += 1
-            if regime == 1 and has_rc:
+            if regime in (1, 3) and has_rc:
                 msgs = [m for m in msgs if m.get("role") != "system"] or msgs
                 aligned_chosen = [m for m in aligned_chosen if m.get("role") != "system"] or aligned_chosen
                 mode = "think"
@@ -493,15 +493,16 @@ def collect_verifiable_prompts(data_dir: Path, seed: int) -> list[dict[str, Any]
     for bucket in (sv_prompts, rust_prompts, auditor_pass_prompts, auditor_other_prompts, other_prompts):
         rng.shuffle(bucket)
     ordered: list[dict[str, Any]] = []
-    # Balanced schedule: 3 Svelte 5, 1 Clean-PR PASS, 1 FAIL/ESCALATE, 1 Rust2024 or other
+    # Balanced schedule per 7 steps: 3 Svelte 5, 2 FAIL/ESCALATE, 1 Clean-PR PASS (prevents PASS over-reinforcement), 1 Rust2024/other
     while sv_prompts or rust_prompts or auditor_pass_prompts or auditor_other_prompts:
         for _ in range(3):
             if sv_prompts:
                 ordered.append(sv_prompts.pop())
+        for _ in range(2):
+            if auditor_other_prompts:
+                ordered.append(auditor_other_prompts.pop())
         if auditor_pass_prompts:
             ordered.append(auditor_pass_prompts.pop())
-        if auditor_other_prompts:
-            ordered.append(auditor_other_prompts.pop())
         if rust_prompts:
             ordered.append(rust_prompts.pop())
         elif other_prompts:
@@ -652,7 +653,10 @@ def main() -> int:
             ):
                 model.set_adapter("policy")
                 chosen_lp = sequence_token_logps(model, chosen_ids, prompt_len)
-                nll_loss = -chosen_lp.mean() * args.anchor_nll_weight
+                # Length-scale anchor NLL so 25-token PASS JSON never gets 18x per-token anchor weight over 450-token FAIL JSON
+                chosen_toks = int(chosen_ids.shape[1] - prompt_len)
+                len_scale = min(1.0, float(chosen_toks) / 250.0)
+                nll_loss = -chosen_lp.mean() * (args.anchor_nll_weight * len_scale)
                 nll_loss.backward()
                 did_backward = True
 

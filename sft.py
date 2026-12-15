@@ -303,7 +303,7 @@ def main() -> int:
     ap.add_argument("--lr", type=float, default=3.0e-5)
     ap.add_argument("--grad-accum", type=int, default=16)
     ap.add_argument("--weight-decay", type=float, default=0.05)
-    ap.add_argument("--pass-repeat", type=int, default=3, help="Repeat Ship Auditor PASS rows under token-normalized CE to hit ~1:1.6 PASS:FAIL verdict balance")
+    ap.add_argument("--pass-repeat", type=int, default=2, help="Repeat Ship Auditor PASS rows under token-normalized CE to hit balanced PASS:FAIL verdict prior")
     ap.add_argument("--patch-repeat", type=int, default=2, help="Repeat verified v14 Rust2024+Svelte5 patch rows")
     ap.add_argument("--max-seq-len", type=int, default=8192)
     ap.add_argument("--seed", type=int, default=20261214)

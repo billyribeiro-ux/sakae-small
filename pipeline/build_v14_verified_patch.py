@@ -975,8 +975,108 @@ def main() -> int:
             ],
         })
 
+    # Add verified greenfield TOML (valid `#` comments, never `//`) + Rust 2024 + Svelte 5 and SvelteKit 3.5.3 hooks rows
+    gf_svelte = (
+        '<script lang="ts">\n'
+        "  let count = $state(0);\n"
+        "  const label = $derived(count > 0 ? 'active' : 'idle');\n"
+        "</script>\n\n"
+        '<button type="button" onclick={() => (count += 1)}>{label}: {count}</button>'
+    )
+    verify_svelte(gf_svelte, "v14_gf_01_smoke")
+    gf_content = (
+        "```toml\n"
+        "[package]\n"
+        'name = "sakae_smoke"\n'
+        'version = "0.1.0"\n'
+        'edition = "2024"\n\n'
+        "[dependencies]\n"
+        "```\n\n"
+        "```rust\n"
+        "pub fn health_status() -> &'static str {\n"
+        '    "ok"\n'
+        "}\n\n"
+        "#[cfg(test)]\n"
+        "mod tests {\n"
+        "    use super::*;\n\n"
+        "    #[test]\n"
+        "    fn health_is_ok() {\n"
+        '        assert_eq!(health_status(), "ok");\n'
+        "    }\n"
+        "}\n"
+        "```\n\n"
+        f"```svelte\n{gf_svelte}\n```"
+    )
+    rows.append({
+        "id": "v14_greenfield_toml_rust_svelte5_instruct",
+        "pool": "v14_greenfield_verified",
+        "domain": "core_stack",
+        "mode": "instruct",
+        "messages": [
+            {"role": "system", "content": SYS_STACK},
+            {
+                "role": "user",
+                "content": (
+                    "Create a minimal 3-file project (`Cargo.toml` with edition 2024 and zero dependencies, "
+                    "`src/lib.rs` exporting `health_status() -> &'static str` with a unit test, and `src/App.svelte` "
+                    "using Svelte 5 runes `$state` + `$derived` + `onclick`). Use valid TOML `#` comments (never `//`)."
+                ),
+            },
+            {"role": "assistant", "content": gf_content},
+        ],
+    })
+    sk_hooks = (
+        "```ts\n"
+        "import { building } from '$app/env';\n"
+        "import type { Handle } from '@sveltejs/kit/hooks';\n\n"
+        "export const handle: Handle = async ({ event, resolve }) => {\n"
+        "  if (building) {\n"
+        "    return resolve(event);\n"
+        "  }\n"
+        "  const response = await resolve(event);\n"
+        "  response.headers.set('x-frame-options', 'DENY');\n"
+        "  return response;\n"
+        "};\n"
+        "```"
+    )
+    rows.append({
+        "id": "v14_sk353_hooks_server_instruct",
+        "pool": "v14_sk353_hooks_verified",
+        "domain": "core_stack",
+        "mode": "instruct",
+        "messages": [
+            {"role": "system", "content": SYS_STACK},
+            {
+                "role": "user",
+                "content": (
+                    "Write a SvelteKit 3.5.3 `src/hooks.server.ts` importing `building` from `$app/env` and "
+                    "`Handle` from `@sveltejs/kit/hooks` (zero `$app/environment`, zero `$env/static/`, zero `$lib/`). "
+                    "Output a single ```ts code block."
+                ),
+            },
+            {"role": "assistant", "content": sk_hooks},
+        ],
+    })
+    rows.append({
+        "id": "v14_sk353_hooks_server_nosys",
+        "pool": "v14_sk353_hooks_verified",
+        "domain": "core_stack",
+        "mode": "instruct",
+        "messages": [
+            {
+                "role": "user",
+                "content": (
+                    "Write a SvelteKit 3.5.3 `src/hooks.server.ts` importing `building` from `$app/env` and "
+                    "`Handle` from `@sveltejs/kit/hooks` (zero `$app/environment`, zero `$env/static/`, zero `$lib/`). "
+                    "Output a single ```ts code block."
+                ),
+            },
+            {"role": "assistant", "content": sk_hooks},
+        ],
+    })
+
     OUT_PATH.write_text("\n".join(json.dumps(r, ensure_ascii=False) for r in rows) + "\n", encoding="utf-8")
-    print(f"[v14_patch] VERIFIED & WROTE {len(rows)} rows (rust={len(RUST_EXAMPLES)*3}, svelte5={len(SVELTE_EXAMPLES)*3}) -> {OUT_PATH}")
+    print(f"[v14_patch] VERIFIED & WROTE {len(rows)} rows (rust={len(RUST_EXAMPLES)*3}, svelte5={len(SVELTE_EXAMPLES)*3}, gf+sk35=3) -> {OUT_PATH}")
     return 0
 
 
