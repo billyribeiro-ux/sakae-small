@@ -378,6 +378,10 @@ def main() -> int:
             for _ in range(max(1, args.patch_repeat)):
                 train_rows.extend(loaded_extra)
 
+    default_v17_gold = args.data_dir / "v17_rust_svelte_gold.jsonl"
+    if default_v17_gold.is_file() and default_v17_gold not in extra_paths:
+        train_rows.extend(load_jsonl(default_v17_gold))
+
     if args.pass_repeat > 1:
         pass_rows: list[dict[str, Any]] = []
         for row in train_rows:

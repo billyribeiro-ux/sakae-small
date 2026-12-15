@@ -35,7 +35,7 @@ _WEB_BANNED_RE = re.compile(
     r"\buseState\s*\(|\buseEffect\s*\(|\bclassName\s*=|from\s+['\"]react['\"]"
     r"|@tailwind\b|tailwindcss|tailwind\.config"
     r"|\bexport\s+let\b|\$:\s|createEventDispatcher|\bon:[a-z]+\s*=|<slot[\s>]"
-    r"|\$app/stores|from\s+['\"]\$lib/|\bsvelte-check\b|vitest\.config"
+    r"|\$app/stores|from\s+['\"]\$lib/|from\s+['\"]svelte/store['\"]|\bsvelte-check\b|vitest\.config"
     r"|\b(?:npm|npx|yarn|bun)\s+(?:install|add|run|exec|create|dlx|i)\b"
     r"|\b(?:let|const|var)\s+\$(?:state|derived|props|effect)\b"
     r"|^\s*\$props\s*\(\s*\)\s*;"
@@ -46,7 +46,7 @@ _RUST_BANNED_RE = re.compile(
     r"(?:chrono::|runtime-tokio-rustls|SaltString::generate|axum::mason|\.to_zoned\s*\()"
 )
 _RUST_CODE_BANNED_RE = re.compile(r"(?:\.unwrap\s*\(|\.expect\s*\(|\banyhow::)")
-_TS_HARD_ERR_RE = re.compile(r"error TS(1\d{3}|2305|2614|2588):")
+_TS_HARD_ERR_RE = re.compile(r"error TS(1\d{3}|2305|2322|2339|2614|2588):")
 _AUDITOR_REQUIRED_KEYS = frozenset({"verdict", "escalation_reason", "findings", "patches", "regression_test_patch"})
 _VALID_ESCALATION_REASONS = frozenset({
     "crate_api_unknown",
@@ -237,11 +237,15 @@ def score_rollout(
         all_ok = all(r.get("ok") for r in results)
         all_warn_free = all(not r.get("warnings") for r in results)
         ts_errs = check_typescript_blocks(svelte_blocks, verifier_dir) if all_ok else []
-        all_clean = all_ok and all_warn_free and not ts_errs
+        unwired_canvas = any("<canvas" in b and "bind:this" not in b and "getContext" not in b for b in svelte_blocks)
+        all_clean = all_ok and all_warn_free and not ts_errs and not unwired_canvas
         svelte_ok = all_clean
         if all_clean:
             reward += 1.2
             notes.append(f"svelte5_clean:{len(results)}")
+        elif all_ok and unwired_canvas:
+            reward -= 0.6
+            notes.append("unwired_canvas")
         elif all_ok and ts_errs:
             reward -= 0.7
             notes.append(f"ts_error:{len(ts_errs)}")
