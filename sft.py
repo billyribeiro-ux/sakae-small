@@ -300,9 +300,11 @@ def main() -> int:
     ap.add_argument("--image-root", type=Path, default=Path("/workspace/vlm_images"))
     ap.add_argument("--lock-path", type=Path, default=Path("SAKAE_LOCK_2026_12_14.json"))
     ap.add_argument("--epochs", type=float, default=1.0)
-    ap.add_argument("--lr", type=float, default=1.5e-5)
+    ap.add_argument("--lr", type=float, default=3.0e-5)
     ap.add_argument("--grad-accum", type=int, default=16)
     ap.add_argument("--weight-decay", type=float, default=0.05)
+    ap.add_argument("--pass-repeat", type=int, default=3, help="Repeat Ship Auditor PASS rows under token-normalized CE to hit ~1:1.6 PASS:FAIL verdict balance")
+    ap.add_argument("--patch-repeat", type=int, default=2, help="Repeat verified v14 Rust2024+Svelte5 patch rows")
     ap.add_argument("--max-seq-len", type=int, default=8192)
     ap.add_argument("--seed", type=int, default=20261214)
     ap.add_argument("--verifier-dir", type=Path, default=None, help="Optional svelte@5.61.0 dir to filter warning-bearing Svelte rows")
@@ -372,7 +374,26 @@ def main() -> int:
         extra_paths.append(default_v14_patch)
     for ep in extra_paths:
         if ep.is_file():
-            train_rows.extend(load_jsonl(ep))
+            loaded_extra = load_jsonl(ep)
+            for _ in range(max(1, args.patch_repeat)):
+                train_rows.extend(loaded_extra)
+
+    if args.pass_repeat > 1:
+        pass_rows: list[dict[str, Any]] = []
+        for row in train_rows:
+            msgs = row.get("messages") or []
+            asst = [m for m in msgs if m.get("role") == "assistant"]
+            if not asst:
+                continue
+            c = str(asst[-1].get("content", "")).strip()
+            if c.startswith("{") and '"verdict"' in c:
+                try:
+                    if str(json.loads(c).get("verdict", "")).upper() == "PASS":
+                        pass_rows.append(row)
+                except Exception:
+                    pass
+        for _ in range(args.pass_repeat - 1):
+            train_rows.extend(pass_rows)
 
     train_rows, filtered_svelte_warns = filter_warning_svelte_rows(train_rows, args.verifier_dir)
     auditor_counts = count_auditor_verdicts(train_rows)

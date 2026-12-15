@@ -298,6 +298,31 @@ class TestSakaePipeline(unittest.TestCase):
         self.assertEqual(missed_think, 0)
         self.assertEqual(over_2048, 0)
 
+    def test_positive_only_weights_and_anyhow_ban(self) -> None:
+        advs = rlvr_grpo.compute_group_advantages([1.4, -0.6, -0.6, -0.6])
+        pw = rlvr_grpo.positive_only_weights([1.4, -0.6, -0.6, -0.6], advs)
+        self.assertIsNotNone(pw)
+        assert pw is not None
+        self.assertGreater(pw[0], 0.0)
+        self.assertEqual(pw[1:], [0.0, 0.0, 0.0])
+        # All negative rewards -> None (never reinforce bad rollouts)
+        advs_neg = rlvr_grpo.compute_group_advantages([-0.2, -0.8, -0.8, -0.8])
+        self.assertIsNone(rlvr_grpo.positive_only_weights([-0.2, -0.8, -0.8, -0.8], advs_neg))
+
+        verifier_dir = Path("/tmp/sakae_clean_v1_toolchain/web_sk35")
+        bad_anyhow = "```rust\nuse anyhow::Result;\npub fn f() -> Result<()> { Ok(()) }\n```"
+        res = rlvr_grpo.score_rollout(
+            bad_anyhow,
+            domain="core_stack",
+            mode="instruct",
+            has_tools=False,
+            expected_verdict=None,
+            verifier_dir=verifier_dir,
+            expect_rust=True,
+        )
+        self.assertLess(res["reward"], 0.0)
+        self.assertIn("rust_unwrap_or_expect_leak", res["notes"])
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

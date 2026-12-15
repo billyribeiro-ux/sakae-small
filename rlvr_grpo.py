@@ -45,7 +45,7 @@ _WEB_BANNED_RE = re.compile(
 _RUST_BANNED_RE = re.compile(
     r"(?:chrono::|runtime-tokio-rustls|SaltString::generate|axum::mason|\.to_zoned\s*\()"
 )
-_RUST_CODE_BANNED_RE = re.compile(r"(?:\.unwrap\s*\(|\.expect\s*\()")
+_RUST_CODE_BANNED_RE = re.compile(r"(?:\.unwrap\s*\(|\.expect\s*\(|\banyhow::)")
 _TS_HARD_ERR_RE = re.compile(r"error TS(1\d{3}|2305|2614|2588):")
 _AUDITOR_REQUIRED_KEYS = frozenset({"verdict", "escalation_reason", "findings", "patches", "regression_test_patch"})
 _VALID_ESCALATION_REASONS = frozenset({
@@ -340,6 +340,16 @@ def score_rollout(
     return {"reward": round(max(-1.5, min(1.5, reward)), 4), "svelte_ok": svelte_ok, "leaks": leaks, "notes": notes}
 
 
+def positive_only_weights(rewards: list[float], advs: list[float] | None) -> list[float] | None:
+    """Zero out negative advantages and non-positive rollouts so RLVR never destroys valid syntax."""
+    if advs is None:
+        return None
+    weights = [max(0.0, a) if r > 0.0 else 0.0 for r, a in zip(rewards, advs)]
+    if sum(weights) <= 1e-6:
+        return None
+    return weights
+
+
 def compute_group_advantages(rewards: list[float]) -> list[float] | None:
     if len(rewards) < 2:
         return None
@@ -521,9 +531,10 @@ def main() -> int:
     ap.add_argument("--group-size", type=int, default=4)
     ap.add_argument("--max-new-tokens", type=int, default=1792)
     ap.add_argument("--max-prompt-tokens", type=int, default=2048)
-    ap.add_argument("--lr", type=float, default=4e-6)
-    ap.add_argument("--beta-kl", type=float, default=0.03)
+    ap.add_argument("--lr", type=float, default=3e-6)
+    ap.add_argument("--beta-kl", type=float, default=0.06)
     ap.add_argument("--anchor-nll-weight", type=float, default=0.15)
+    ap.add_argument("--allow-negative-adv", action="store_true", help="Legacy GRPO negative advantages (disabled by default; positive-only verified RFT prevents syntax degradation)")
     ap.add_argument("--seed", type=int, default=20261214)
     args = ap.parse_args()
 
@@ -597,7 +608,8 @@ def main() -> int:
             ))
 
         rewards = [s["reward"] for s in scored]
-        advs = compute_group_advantages(rewards)
+        raw_advs = compute_group_advantages(rewards)
+        advs = raw_advs if args.allow_negative_adv else positive_only_weights(rewards, raw_advs)
 
         model.config.use_cache = False
         model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
@@ -607,7 +619,9 @@ def main() -> int:
         did_backward = False
 
         if advs is not None:
-            for g in range(args.group_size):
+            active_g = [g for g in range(args.group_size) if args.allow_negative_adv or advs[g] > 0.0]
+            denom = max(1, len(active_g))
+            for g in active_g:
                 seq = gen[g : g + 1]
                 comp = seq[0, prompt_len:]
                 eos_pos = (comp == tok.eos_token_id).nonzero(as_tuple=False)
@@ -622,8 +636,8 @@ def main() -> int:
                 pol_lp = sequence_token_logps(model, seq, prompt_len)
                 kl = (torch.exp(ref_lp - pol_lp) - (ref_lp - pol_lp) - 1.0).clamp(min=0.0, max=20.0).mean()
                 pg_loss = -(advs[g] * pol_lp.mean()) + args.beta_kl * kl
-                (pg_loss / args.group_size).backward()
-                mean_kl_val += float(kl.item()) / args.group_size
+                (pg_loss / denom).backward()
+                mean_kl_val += float(kl.item()) / denom
                 did_backward = True
 
         # Stabilize with compiler-verified chosen anchor NLL (verify exact prefix alignment!)
