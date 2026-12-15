@@ -382,6 +382,10 @@ def main() -> int:
     if default_v17_gold.is_file() and default_v17_gold not in extra_paths:
         train_rows.extend(load_jsonl(default_v17_gold))
 
+    default_v18_nuclear = args.data_dir / "v18_nuclear_inkling_svelte.jsonl"
+    if default_v18_nuclear.is_file() and default_v18_nuclear not in extra_paths:
+        train_rows.extend(load_jsonl(default_v18_nuclear))
+
     if args.pass_repeat > 1:
         pass_rows: list[dict[str, Any]] = []
         for row in train_rows:
