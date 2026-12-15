@@ -390,6 +390,10 @@ def main() -> int:
     if default_v18_rust_aud.is_file() and default_v18_rust_aud not in extra_paths:
         train_rows.extend(load_jsonl(default_v18_rust_aud))
 
+    default_v18_motion = args.data_dir / "v18_nuclear_motion_and_svelte_fixes.jsonl"
+    if default_v18_motion.is_file() and default_v18_motion not in extra_paths:
+        train_rows.extend(load_jsonl(default_v18_motion))
+
     if args.pass_repeat > 1:
         pass_rows: list[dict[str, Any]] = []
         for row in train_rows:

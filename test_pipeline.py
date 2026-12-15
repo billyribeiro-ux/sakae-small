@@ -318,6 +318,16 @@ class TestSakaePipeline(unittest.TestCase):
         # No stop token -> unchanged
         self.assertEqual(rlvr_grpo.trim_at_stop_tokens([10, 20, 30], stop_ids), [10, 20, 30])
 
+    def test_auditor_mismatch_negative_gradient_only_on_auditor(self) -> None:
+        scored_mismatch = [{"reward": -1.0, "notes": ["verdict_mismatch:FAIL!=PASS"]}] * 4
+        # On code prompts (allow_auditor_mismatch_neg=False), 4/4 negative returns None (0% neg grad)
+        self.assertIsNone(
+            rlvr_grpo.positive_only_weights([-1.0] * 4, None, scored=scored_mismatch, allow_auditor_mismatch_neg=False)
+        )
+        # On Ship Auditor prompts (allow_auditor_mismatch_neg=True), 4/4 verdict_mismatch gets -0.5
+        w = rlvr_grpo.positive_only_weights([-1.0] * 4, None, scored=scored_mismatch, allow_auditor_mismatch_neg=True)
+        self.assertEqual(w, [-0.5, -0.5, -0.5, -0.5])
+
         verifier_dir = Path("/tmp/sakae_clean_v1_toolchain/web_sk35")
         bad_anyhow = "```rust\nuse anyhow::Result;\npub fn f() -> Result<()> { Ok(()) }\n```"
         res = rlvr_grpo.score_rollout(

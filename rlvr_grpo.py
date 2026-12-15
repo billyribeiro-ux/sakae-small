@@ -352,12 +352,41 @@ def trim_at_stop_tokens(token_ids: list[int], stop_ids: set[int]) -> list[int]:
     return token_ids
 
 
-def positive_only_weights(rewards: list[float], advs: list[float] | None) -> list[float] | None:
-    """Zero out negative advantages and non-positive rollouts so RLVR never destroys valid syntax."""
+def positive_only_weights(
+    rewards: list[float],
+    advs: list[float] | None,
+    *,
+    scored: list[dict[str, Any]] | None = None,
+    allow_auditor_mismatch_neg: bool = False,
+) -> list[float] | None:
+    """Zero out negative advantages on code rollouts so RFT never destroys valid syntax.
+
+    When allow_auditor_mismatch_neg=True (Ship Auditor prompts only), allow a gentle
+    clamped negative weight (-0.5) on explicit `verdict_mismatch:*` rollouts so clean PRs
+    that predict 4/4 FAIL receive a clean gradient away from false positives.
+    """
     if advs is None:
+        if allow_auditor_mismatch_neg and scored is not None:
+            neg_w = [
+                -0.5 if any(str(n).startswith("verdict_mismatch:") for n in s.get("notes", [])) else 0.0
+                for s in scored
+            ]
+            if any(w < 0.0 for w in neg_w):
+                return neg_w
         return None
-    weights = [max(0.0, a) if r > 0.0 else 0.0 for r, a in zip(rewards, advs)]
-    if sum(weights) <= 1e-6:
+    weights: list[float] = []
+    for idx, (r, a) in enumerate(zip(rewards, advs)):
+        if r > 0.0 and a > 0.0:
+            weights.append(a)
+        elif (
+            allow_auditor_mismatch_neg
+            and scored is not None
+            and any(str(n).startswith("verdict_mismatch:") for n in scored[idx].get("notes", []))
+        ):
+            weights.append(max(-0.5, min(-0.25, a)))
+        else:
+            weights.append(0.0)
+    if sum(abs(w) for w in weights) <= 1e-6:
         return None
     return weights
 
@@ -540,12 +569,12 @@ def main() -> int:
     ap.add_argument("--verifier-dir", type=Path, default=Path("/workspace/svelte5_verifier"))
     ap.add_argument("--rust-canon-dir", type=Path, default=Path("study_canon_2026_12_10/rust_2024_canon"))
     ap.add_argument("--output-dir", type=Path, required=True)
-    ap.add_argument("--steps", type=int, default=60)
+    ap.add_argument("--steps", type=int, default=40)
     ap.add_argument("--group-size", type=int, default=4)
     ap.add_argument("--max-new-tokens", type=int, default=1792)
     ap.add_argument("--max-prompt-tokens", type=int, default=2048)
-    ap.add_argument("--lr", type=float, default=3e-6)
-    ap.add_argument("--beta-kl", type=float, default=0.06)
+    ap.add_argument("--lr", type=float, default=2e-6)
+    ap.add_argument("--beta-kl", type=float, default=0.08)
     ap.add_argument("--anchor-nll-weight", type=float, default=0.15)
     ap.add_argument("--allow-negative-adv", action="store_true", help="Legacy GRPO negative advantages (disabled by default; positive-only verified RFT prevents syntax degradation)")
     ap.add_argument("--seed", type=int, default=20261214)
@@ -590,7 +619,8 @@ def main() -> int:
         if prompt_ids.shape[1] > args.max_prompt_tokens:
             continue
 
-        max_new = min(args.max_new_tokens, 512) if (item.get("verdict") and item["mode"] != "think") else args.max_new_tokens
+        # Always give full max_new_tokens (1792) even for instruct Ship Auditor FAIL JSONs (600-1200 toks)
+        max_new = args.max_new_tokens
         model.eval()
         model.gradient_checkpointing_disable()
         model.set_adapter("policy")
@@ -625,7 +655,16 @@ def main() -> int:
 
         rewards = [s["reward"] for s in scored]
         raw_advs = compute_group_advantages(rewards)
-        advs = raw_advs if args.allow_negative_adv else positive_only_weights(rewards, raw_advs)
+        advs = (
+            raw_advs
+            if args.allow_negative_adv
+            else positive_only_weights(
+                rewards,
+                raw_advs,
+                scored=scored,
+                allow_auditor_mismatch_neg=bool(item.get("verdict")),
+            )
+        )
 
         model.config.use_cache = False
         model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
@@ -635,7 +674,7 @@ def main() -> int:
         did_backward = False
 
         if advs is not None:
-            active_g = [g for g in range(args.group_size) if args.allow_negative_adv or advs[g] > 0.0]
+            active_g = [g for g in range(args.group_size) if abs(advs[g]) > 1e-6]
             denom = max(1, len(active_g))
             for g in active_g:
                 seq = gen[g : g + 1]
