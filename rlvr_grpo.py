@@ -450,20 +450,22 @@ def collect_verifiable_prompts(data_dir: Path, seed: int) -> list[dict[str, Any]
     p = data_dir / "divpo_train.jsonl"
     if p.is_file():
         raw_rows.extend(json.loads(ln) for ln in p.read_text(encoding="utf-8").splitlines() if ln.strip())
-    v14p = data_dir / "v14_verified_patch.jsonl"
-    if v14p.is_file():
-        for ln in v14p.read_text(encoding="utf-8").splitlines():
-            if not ln.strip():
-                continue
-            r = json.loads(ln)
-            raw_rows.append({
-                "id": r.get("id", ""),
-                "pool": r.get("pool", ""),
-                "domain": r.get("domain", "core_stack"),
-                "mode": r.get("mode", "think"),
-                "chosen": r.get("messages") or [],
-                "tools": r.get("tools"),
-            })
+    for extra_name in ("v14_verified_patch.jsonl", "v18_nuclear_rust_and_auditor.jsonl"):
+        ep = data_dir / extra_name
+        if ep.is_file():
+            for ln in ep.read_text(encoding="utf-8").splitlines():
+                if not ln.strip():
+                    continue
+                r = json.loads(ln)
+                pool_name = str(r.get("pool") or r.get("pillar") or "")
+                raw_rows.append({
+                    "id": r.get("id", ""),
+                    "pool": pool_name,
+                    "domain": r.get("domain", "core_stack"),
+                    "mode": r.get("mode", "think"),
+                    "chosen": r.get("messages") or [],
+                    "tools": r.get("tools"),
+                })
     if not raw_rows:
         return []
 
@@ -477,7 +479,7 @@ def collect_verifiable_prompts(data_dir: Path, seed: int) -> list[dict[str, Any]
             continue
         pool = str(row.get("pool", ""))
         is_sv = pool in ("svelte5_think_t1_compiler_verified", "v14_svelte5_zero_warn_verified")
-        is_rust = pool == "v14_rust2024_axum_jiff_verified"
+        is_rust = pool in ("v14_rust2024_axum_jiff_verified", "rust2024")
         verdict = extract_expected_verdict(row)
         native_mode = str(row.get("mode", "think"))
         has_rc = _chosen_has_thought(chosen)
@@ -534,22 +536,20 @@ def collect_verifiable_prompts(data_dir: Path, seed: int) -> list[dict[str, Any]
     for bucket in (sv_prompts, rust_prompts, auditor_pass_prompts, auditor_other_prompts, other_prompts):
         rng.shuffle(bucket)
     ordered: list[dict[str, Any]] = []
-    # Balanced schedule per 7 steps: 3 Svelte 5, 2 FAIL/ESCALATE, 1 Clean-PR PASS (prevents PASS over-reinforcement), 1 Rust2024/other
-    while sv_prompts or rust_prompts or auditor_pass_prompts or auditor_other_prompts:
-        for _ in range(3):
-            if sv_prompts:
-                ordered.append(sv_prompts.pop())
-        for _ in range(2):
-            if auditor_other_prompts:
-                ordered.append(auditor_other_prompts.pop())
+    # Stratified B=4 quads: [Svelte 5, Auditor FAIL/ESCALATE, Auditor PASS, Rust 2024]
+    # Cycle smaller buckets cleanly so every B=4 optimizer step contains all 4 pillars.
+    n_quads = max(len(sv_prompts), len(auditor_other_prompts), 40)
+    for q in range(n_quads):
+        if sv_prompts:
+            ordered.append(sv_prompts[q % len(sv_prompts)])
+        if auditor_other_prompts:
+            ordered.append(auditor_other_prompts[q % len(auditor_other_prompts)])
         if auditor_pass_prompts:
-            ordered.append(auditor_pass_prompts.pop())
+            ordered.append(auditor_pass_prompts[q % len(auditor_pass_prompts)])
         if rust_prompts:
-            ordered.append(rust_prompts.pop())
+            ordered.append(rust_prompts[q % len(rust_prompts)])
         elif other_prompts:
-            ordered.append(other_prompts.pop())
-        elif sv_prompts:
-            ordered.append(sv_prompts.pop())
+            ordered.append(other_prompts[q % len(other_prompts)])
     return ordered
 
 
@@ -569,7 +569,10 @@ def main() -> int:
     ap.add_argument("--verifier-dir", type=Path, default=Path("/workspace/svelte5_verifier"))
     ap.add_argument("--rust-canon-dir", type=Path, default=Path("study_canon_2026_12_10/rust_2024_canon"))
     ap.add_argument("--output-dir", type=Path, required=True)
-    ap.add_argument("--steps", type=int, default=40)
+    ap.add_argument("--steps", type=int, default=30, help="Number of optimizer steps (each step accumulates --prompts-per-step stratified prompts)")
+    ap.add_argument("--prompts-per-step", type=int, default=4, help="Stratified prompts accumulated per optimizer.step() (default 4 = 16 rollouts/step)")
+    ap.add_argument("--save-every", type=int, default=10, help="Save intermediate adapter checkpoint every N optimizer steps (0 to disable)")
+    ap.add_argument("--require-real-cargo", action="store_true", help="Fail fast if real offline cargo check --lib is unavailable (no regex fallback)")
     ap.add_argument("--group-size", type=int, default=4)
     ap.add_argument("--max-new-tokens", type=int, default=1792)
     ap.add_argument("--max-prompt-tokens", type=int, default=2048)
@@ -604,117 +607,169 @@ def main() -> int:
     trainable_params = [p for p in model.parameters() if p.requires_grad]
     optimizer = torch.optim.AdamW(trainable_params, lr=args.lr, weight_decay=0.01, betas=(0.9, 0.95))
     prompts = collect_verifiable_prompts(args.data_dir, args.seed)
-    print(f"[rlvr] prompts={len(prompts)} steps={args.steps} G={args.group_size} max_new={args.max_new_tokens} lr={args.lr}", flush=True)
+    prompts_per_step = max(1, int(args.prompts_per_step))
+
+    # Verify real offline cargo compiler availability before step 1 (zero silent fallback when --require-real-cargo)
+    real_cargo_ready = (
+        args.rust_canon_dir is not None
+        and (args.rust_canon_dir / "Cargo.lock").is_file()
+        and (args.rust_canon_dir / "target").is_dir()
+        and shutil.which("cargo") is not None
+    )
+    if real_cargo_ready:
+        smoke_ok, smoke_err = check_rust2024_block(
+            "use axum::{Router, routing::get};\nuse jiff::{Timestamp, tz::TimeZone};\n"
+            "pub fn now_iso() -> String { Timestamp::now().to_zoned_datetime(TimeZone::UTC).to_string() }\n"
+            "pub fn router() -> Router { Router::new().route(\"/health\", get(|| async { \"ok\" })) }\n",
+            args.rust_canon_dir,
+        )
+        real_cargo_ready = bool(smoke_ok)
+        if not smoke_ok and args.require_real_cargo:
+            raise RuntimeError(f"--require-real-cargo smoke check failed: {smoke_err}")
+    elif args.require_real_cargo:
+        raise RuntimeError(f"--require-real-cargo set, but cargo or offline cache missing at {args.rust_canon_dir}")
+    rust_compiler_mode = "real_cargo_offline" if real_cargo_ready else "regex_fallback"
+
+    def _save_policy_adapter(dest: Path) -> None:
+        dest.mkdir(parents=True, exist_ok=True)
+        model.set_adapter("policy")
+        model.save_pretrained(str(dest), selected_adapters=["policy"])
+        sub = dest / "policy"
+        if sub.is_dir():
+            for fp in sub.iterdir():
+                fp.replace(dest / fp.name)
+            sub.rmdir()
+
+    print(
+        f"[rlvr] prompts={len(prompts)} opt_steps={args.steps} B={prompts_per_step} G={args.group_size} "
+        f"max_new={args.max_new_tokens} lr={args.lr} beta_kl={args.beta_kl} rust={rust_compiler_mode}",
+        flush=True,
+    )
 
     history: list[dict[str, Any]] = []
+    saved_checkpoints: list[str] = []
     step, p_idx = 0, 0
     while step < args.steps and p_idx < len(prompts):
-        item = prompts[p_idx]
-        p_idx += 1
-        kw: dict[str, Any] = {"tokenize": False, "add_generation_prompt": True, "enable_thinking": item["mode"] == "think"}
-        if item.get("tools"):
-            kw["tools"] = item["tools"]
-        prompt_text = processor.apply_chat_template(item["messages"], **kw)
-        prompt_ids = tok(prompt_text, return_tensors="pt").input_ids.to(model.device)
-        if prompt_ids.shape[1] > args.max_prompt_tokens:
-            continue
-
-        # Always give full max_new_tokens (1792) even for instruct Ship Auditor FAIL JSONs (600-1200 toks)
-        max_new = args.max_new_tokens
-        model.eval()
-        model.gradient_checkpointing_disable()
-        model.set_adapter("policy")
-        model.config.use_cache = True
-        with torch.no_grad():
-            gen = model.generate(
-                input_ids=prompt_ids.repeat(args.group_size, 1),
-                max_new_tokens=max_new,
-                do_sample=True,
-                temperature=1.0,
-                top_p=0.95,
-                top_k=20,
-                eos_token_id=stop_token_ids,
-                pad_token_id=pad_tid,
-            )
-        prompt_len = int(prompt_ids.shape[1])
-        scored: list[dict[str, Any]] = []
-        for g in range(args.group_size):
-            comp_list = trim_at_stop_tokens(gen[g, prompt_len:].tolist(), stop_token_set)
-            comp_text = tok.decode(comp_list, skip_special_tokens=False)
-            scored.append(score_rollout(
-                comp_text,
-                domain=item["domain"],
-                mode=item["mode"],
-                has_tools=bool(item.get("tools")),
-                expected_verdict=item.get("verdict"),
-                verifier_dir=args.verifier_dir,
-                expect_svelte=bool(item.get("expect_svelte")),
-                expect_rust=bool(item.get("expect_rust")),
-                rust_canon_dir=args.rust_canon_dir,
-            ))
-
-        rewards = [s["reward"] for s in scored]
-        raw_advs = compute_group_advantages(rewards)
-        advs = (
-            raw_advs
-            if args.allow_negative_adv
-            else positive_only_weights(
-                rewards,
-                raw_advs,
-                scored=scored,
-                allow_auditor_mismatch_neg=bool(item.get("verdict")),
-            )
-        )
-
-        model.config.use_cache = False
-        model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
-        model.train()
         optimizer.zero_grad(set_to_none=True)
-        mean_kl_val = 0.0
-        did_backward = False
+        batch_recs: list[dict[str, Any]] = []
+        batch_did_backward = False
+        batch_processed = 0
 
-        if advs is not None:
-            active_g = [g for g in range(args.group_size) if abs(advs[g]) > 1e-6]
-            denom = max(1, len(active_g))
-            for g in active_g:
-                seq = gen[g : g + 1]
-                comp_trimmed = trim_at_stop_tokens(seq[0, prompt_len:].tolist(), stop_token_set)
-                # Keep up to +1 stop token so policy reinforces clean EOS termination
-                keep_len = min(int(seq.shape[1] - prompt_len), len(comp_trimmed) + 1)
-                seq = seq[:, : prompt_len + keep_len]
-                if seq.shape[1] <= prompt_len + 1:
-                    continue
-                with torch.no_grad():
-                    model.set_adapter("sft_ref")
-                    ref_lp = sequence_token_logps(model, seq, prompt_len)
-                model.set_adapter("policy")
-                pol_lp = sequence_token_logps(model, seq, prompt_len)
-                kl = (torch.exp(ref_lp - pol_lp) - (ref_lp - pol_lp) - 1.0).clamp(min=0.0, max=20.0).mean()
-                pg_loss = -(advs[g] * pol_lp.mean()) + args.beta_kl * kl
-                (pg_loss / denom).backward()
-                mean_kl_val += float(kl.item()) / denom
-                did_backward = True
+        while batch_processed < prompts_per_step and p_idx < len(prompts):
+            item = prompts[p_idx]
+            p_idx += 1
+            kw: dict[str, Any] = {"tokenize": False, "add_generation_prompt": True, "enable_thinking": item["mode"] == "think"}
+            if item.get("tools"):
+                kw["tools"] = item["tools"]
+            prompt_text = processor.apply_chat_template(item["messages"], **kw)
+            prompt_ids = tok(prompt_text, return_tensors="pt").input_ids.to(model.device)
+            if prompt_ids.shape[1] > args.max_prompt_tokens:
+                continue
 
-        # Stabilize with compiler-verified chosen anchor NLL (verify exact prefix alignment!)
-        chosen_has_thought = _chosen_has_thought(item.get("chosen"))
-        if args.anchor_nll_weight > 0.0 and item.get("chosen") and (item["mode"] != "think" or chosen_has_thought):
-            ckw = {k: v for k, v in kw.items() if k != "add_generation_prompt"}
-            chosen_text = processor.apply_chat_template(item["chosen"], add_generation_prompt=False, **ckw)
-            chosen_ids = tok(chosen_text, return_tensors="pt").input_ids.to(model.device)
-            if (
-                prompt_len + 4 < chosen_ids.shape[1] <= 3072
-                and bool(torch.equal(chosen_ids[0, :prompt_len], prompt_ids[0]))
-            ):
-                model.set_adapter("policy")
-                chosen_lp = sequence_token_logps(model, chosen_ids, prompt_len)
-                # Length-scale anchor NLL so 25-token PASS JSON never gets 18x per-token anchor weight over 450-token FAIL JSON
-                chosen_toks = int(chosen_ids.shape[1] - prompt_len)
-                len_scale = min(1.0, float(chosen_toks) / 250.0)
-                nll_loss = -chosen_lp.mean() * (args.anchor_nll_weight * len_scale)
-                nll_loss.backward()
-                did_backward = True
+            # Always give full max_new_tokens (1792) even for instruct Ship Auditor FAIL JSONs (600-1200 toks)
+            max_new = args.max_new_tokens
+            model.eval()
+            model.gradient_checkpointing_disable()
+            model.set_adapter("policy")
+            model.config.use_cache = True
+            with torch.no_grad():
+                gen = model.generate(
+                    input_ids=prompt_ids.repeat(args.group_size, 1),
+                    max_new_tokens=max_new,
+                    do_sample=True,
+                    temperature=1.0,
+                    top_p=0.95,
+                    top_k=20,
+                    eos_token_id=stop_token_ids,
+                    pad_token_id=pad_tid,
+                )
+            prompt_len = int(prompt_ids.shape[1])
+            scored: list[dict[str, Any]] = []
+            for g in range(args.group_size):
+                comp_list = trim_at_stop_tokens(gen[g, prompt_len:].tolist(), stop_token_set)
+                comp_text = tok.decode(comp_list, skip_special_tokens=False)
+                scored.append(score_rollout(
+                    comp_text,
+                    domain=item["domain"],
+                    mode=item["mode"],
+                    has_tools=bool(item.get("tools")),
+                    expected_verdict=item.get("verdict"),
+                    verifier_dir=args.verifier_dir,
+                    expect_svelte=bool(item.get("expect_svelte")),
+                    expect_rust=bool(item.get("expect_rust")),
+                    rust_canon_dir=args.rust_canon_dir,
+                ))
 
-        if not did_backward:
+            rewards = [s["reward"] for s in scored]
+            raw_advs = compute_group_advantages(rewards)
+            advs = (
+                raw_advs
+                if args.allow_negative_adv
+                else positive_only_weights(
+                    rewards,
+                    raw_advs,
+                    scored=scored,
+                    allow_auditor_mismatch_neg=bool(item.get("verdict")),
+                )
+            )
+
+            model.config.use_cache = False
+            model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
+            model.train()
+            mean_kl_val = 0.0
+
+            if advs is not None:
+                active_g = [g for g in range(args.group_size) if abs(advs[g]) > 1e-6]
+                denom = max(1, len(active_g)) * prompts_per_step
+                for g in active_g:
+                    seq = gen[g : g + 1]
+                    comp_trimmed = trim_at_stop_tokens(seq[0, prompt_len:].tolist(), stop_token_set)
+                    # Keep up to +1 stop token so policy reinforces clean EOS termination
+                    keep_len = min(int(seq.shape[1] - prompt_len), len(comp_trimmed) + 1)
+                    seq = seq[:, : prompt_len + keep_len]
+                    if seq.shape[1] <= prompt_len + 1:
+                        continue
+                    with torch.no_grad():
+                        model.set_adapter("sft_ref")
+                        ref_lp = sequence_token_logps(model, seq, prompt_len)
+                    model.set_adapter("policy")
+                    pol_lp = sequence_token_logps(model, seq, prompt_len)
+                    kl = (torch.exp(ref_lp - pol_lp) - (ref_lp - pol_lp) - 1.0).clamp(min=0.0, max=20.0).mean()
+                    pg_loss = -(advs[g] * pol_lp.mean()) + args.beta_kl * kl
+                    (pg_loss / denom).backward()
+                    mean_kl_val += float(kl.item()) / max(1, len(active_g))
+                    batch_did_backward = True
+
+            # Stabilize with compiler-verified chosen anchor NLL (verify exact prefix alignment!)
+            chosen_has_thought = _chosen_has_thought(item.get("chosen"))
+            if args.anchor_nll_weight > 0.0 and item.get("chosen") and (item["mode"] != "think" or chosen_has_thought):
+                ckw = {k: v for k, v in kw.items() if k != "add_generation_prompt"}
+                chosen_text = processor.apply_chat_template(item["chosen"], add_generation_prompt=False, **ckw)
+                chosen_ids = tok(chosen_text, return_tensors="pt").input_ids.to(model.device)
+                if (
+                    prompt_len + 4 < chosen_ids.shape[1] <= 3072
+                    and bool(torch.equal(chosen_ids[0, :prompt_len], prompt_ids[0]))
+                ):
+                    model.set_adapter("policy")
+                    chosen_lp = sequence_token_logps(model, chosen_ids, prompt_len)
+                    chosen_toks = int(chosen_ids.shape[1] - prompt_len)
+                    len_scale = min(1.0, float(chosen_toks) / 250.0)
+                    nll_loss = -chosen_lp.mean() * (args.anchor_nll_weight * len_scale) / prompts_per_step
+                    nll_loss.backward()
+                    batch_did_backward = True
+
+            sv_flags = [s["svelte_ok"] for s in scored if s["svelte_ok"] is not None]
+            batch_recs.append({
+                "pool": item["pool"],
+                "mean_reward": round(sum(rewards) / len(rewards), 4),
+                "max_reward": max(rewards),
+                "svelte_pass_rate": round(sum(1 for x in sv_flags if x) / len(sv_flags), 3) if sv_flags else None,
+                "leaks": sum(s["leaks"] for s in scored),
+                "kl": round(mean_kl_val, 5),
+            })
+            batch_processed += 1
+
+        if not batch_did_backward or not batch_recs:
             continue
 
         grad_norm = float(torch.nn.utils.clip_grad_norm_(trainable_params, 1.0).item())
@@ -723,39 +778,45 @@ def main() -> int:
         torch.cuda.empty_cache()
         step += 1
 
-        sv_flags = [s["svelte_ok"] for s in scored if s["svelte_ok"] is not None]
+        step_mean_r = round(sum(r["mean_reward"] for r in batch_recs) / len(batch_recs), 4)
+        step_mean_kl = round(sum(r["kl"] for r in batch_recs) / len(batch_recs), 5)
         rec = {
             "step": step,
-            "pool": item["pool"],
-            "mean_reward": round(sum(rewards) / len(rewards), 4),
-            "max_reward": max(rewards),
-            "svelte_pass_rate": round(sum(1 for x in sv_flags if x) / len(sv_flags), 3) if sv_flags else None,
-            "leaks": sum(s["leaks"] for s in scored),
-            "kl": round(mean_kl_val, 5),
+            "mean_reward": step_mean_r,
+            "kl": step_mean_kl,
             "grad_norm": round(grad_norm, 4),
+            "prompts": batch_recs,
         }
         history.append(rec)
-        print(f"[rlvr] step={step}/{args.steps} pool={item['pool'][:18]} r_mean={rec['mean_reward']:.3f} sv={rec['svelte_pass_rate']} leaks={rec['leaks']} kl={rec['kl']:.4f} elapsed={time.time()-t0:.0f}s", flush=True)
+        pools_str = ",".join(f"{r['pool'][:10]}:{r['mean_reward']:+.2f}" for r in batch_recs)
+        print(
+            f"[rlvr] step={step}/{args.steps} r_mean={step_mean_r:+.3f} kl={step_mean_kl:.4f} "
+            f"gn={grad_norm:.3f} [{pools_str}] elapsed={time.time()-t0:.0f}s",
+            flush=True,
+        )
 
-    args.output_dir.mkdir(parents=True, exist_ok=True)
-    model.set_adapter("policy")
-    model.save_pretrained(str(args.output_dir), selected_adapters=["policy"])
-    sub = args.output_dir / "policy"
-    if sub.is_dir():
-        for fp in sub.iterdir():
-            fp.replace(args.output_dir / fp.name)
-        sub.rmdir()
+        if args.save_every > 0 and step % args.save_every == 0 and step < args.steps:
+            ckpt_dir = args.output_dir / f"checkpoint_step_{step}"
+            _save_policy_adapter(ckpt_dir)
+            saved_checkpoints.append(str(ckpt_dir))
+            print(f"[rlvr] saved intermediate checkpoint -> {ckpt_dir}", flush=True)
+
+    _save_policy_adapter(args.output_dir)
 
     receipt = {
-        "schema": "sakae-small-rlvr-grpo-receipt-v2",
+        "schema": "sakae-small-rlvr-grpo-receipt-v3",
         "base_model": MODEL_ID,
         "base_revision": MODEL_REV,
         "sft_adapter": str(args.sft_adapter),
+        "rust_compiler_mode": rust_compiler_mode,
         "steps_completed": step,
+        "prompts_per_step": prompts_per_step,
         "group_size": args.group_size,
         "max_new_tokens": args.max_new_tokens,
+        "lr": args.lr,
         "beta_kl": args.beta_kl,
         "anchor_nll_weight": args.anchor_nll_weight,
+        "saved_checkpoints": saved_checkpoints,
         "elapsed_sec": round(time.time() - t0, 1),
         "mean_reward_first10": round(sum(h["mean_reward"] for h in history[:10]) / max(1, len(history[:10])), 4),
         "mean_reward_last10": round(sum(h["mean_reward"] for h in history[-10:]) / max(1, len(history[-10])), 4),

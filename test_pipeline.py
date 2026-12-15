@@ -328,6 +328,40 @@ class TestSakaePipeline(unittest.TestCase):
         w = rlvr_grpo.positive_only_weights([-1.0] * 4, None, scored=scored_mismatch, allow_auditor_mismatch_neg=True)
         self.assertEqual(w, [-0.5, -0.5, -0.5, -0.5])
 
+    def test_stratified_b4_quads_and_real_cargo_rejects_jiff_e0308(self) -> None:
+        data_dir = Path(__file__).resolve().parent / "data" / "sakae_clean_v10"
+        if (data_dir / "divpo_train.jsonl").is_file():
+            prompts = rlvr_grpo.collect_verifiable_prompts(data_dir, seed=20261214)
+            self.assertGreaterEqual(len(prompts), 120)
+            for q in range(30):
+                quad = prompts[q * 4 : (q + 1) * 4]
+                self.assertTrue(quad[0]["expect_svelte"], f"quad {q} slot 0 must be Svelte 5")
+                self.assertIn(quad[1]["verdict"], ("FAIL", "ESCALATE"), f"quad {q} slot 1 must be FAIL/ESCALATE")
+                self.assertEqual(quad[2]["verdict"], "PASS", f"quad {q} slot 2 must be PASS")
+                self.assertTrue(quad[3]["expect_rust"], f"quad {q} slot 3 must be Rust 2024")
+
+        rust_canon = Path(__file__).resolve().parent / "study_canon_2026_12_10" / "rust_2024_canon"
+        if (rust_canon / "target").is_dir() and (rust_canon / "Cargo.lock").is_file():
+            # Exact v16_rlvr E0308 bug: passes regex fallback, MUST FAIL real cargo check --offline --lib
+            buggy_jiff = (
+                "use axum::{Router, routing::get};\n"
+                "use jiff::{Timestamp, tz::TimeZone};\n"
+                "pub fn bad_ts() -> Timestamp { Timestamp::now().to_zoned_datetime(TimeZone::UTC) }\n"
+                "pub fn router() -> Router { Router::new().route(\"/h\", get(|| async { \"ok\" })) }\n"
+            )
+            ok_bad, err_bad = rlvr_grpo.check_rust2024_block(buggy_jiff, rust_canon)
+            self.assertFalse(ok_bad, "Real cargo check must reject E0308 ZonedDateTime -> Timestamp")
+            self.assertIn("E0308", err_bad)
+
+            good_jiff = (
+                "use axum::{Router, routing::get};\n"
+                "use jiff::{Timestamp, tz::TimeZone};\n"
+                "pub fn good_ts() -> Timestamp { Timestamp::now().to_zoned_datetime(TimeZone::UTC).timestamp() }\n"
+                "pub fn router() -> Router { Router::new().route(\"/h\", get(|| async { \"ok\" })) }\n"
+            )
+            ok_good, err_good = rlvr_grpo.check_rust2024_block(good_jiff, rust_canon)
+            self.assertTrue(ok_good, f"Expected valid jiff 1.1.1 code to pass cargo check, got: {err_good}")
+
         verifier_dir = Path("/tmp/sakae_clean_v1_toolchain/web_sk35")
         bad_anyhow = "```rust\nuse anyhow::Result;\npub fn f() -> Result<()> { Ok(()) }\n```"
         res = rlvr_grpo.score_rollout(
