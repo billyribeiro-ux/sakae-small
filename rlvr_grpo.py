@@ -344,6 +344,14 @@ def score_rollout(
     return {"reward": round(max(-1.5, min(1.5, reward)), 4), "svelte_ok": svelte_ok, "leaks": leaks, "notes": notes}
 
 
+def trim_at_stop_tokens(token_ids: list[int], stop_ids: set[int]) -> list[int]:
+    """Slice generated token IDs at the earliest stop token (<|im_end|> or <|endoftext|>)."""
+    for idx, tid in enumerate(token_ids):
+        if tid in stop_ids:
+            return token_ids[:idx]
+    return token_ids
+
+
 def positive_only_weights(rewards: list[float], advs: list[float] | None) -> list[float] | None:
     """Zero out negative advantages and non-positive rollouts so RLVR never destroys valid syntax."""
     if advs is None:
@@ -554,6 +562,11 @@ def main() -> int:
     t0 = time.time()
     processor = AutoProcessor.from_pretrained(MODEL_ID, revision=MODEL_REV)
     tok = processor.tokenizer
+    im_end_id = int(tok.convert_tokens_to_ids("<|im_end|>"))
+    eot_id = int(tok.convert_tokens_to_ids("<|endoftext|>"))
+    stop_token_ids = [tid for tid in (im_end_id, eot_id) if tid >= 0]
+    stop_token_set = set(stop_token_ids)
+    pad_tid = eot_id if eot_id >= 0 else im_end_id
     base = AutoModelForImageTextToText.from_pretrained(MODEL_ID, revision=MODEL_REV, dtype=torch.bfloat16, device_map="auto")
     model = PeftModel.from_pretrained(base, str(args.sft_adapter), adapter_name="policy", is_trainable=True)
     model.load_adapter(str(args.sft_adapter), adapter_name="sft_ref", is_trainable=False)
@@ -590,16 +603,14 @@ def main() -> int:
                 temperature=1.0,
                 top_p=0.95,
                 top_k=20,
-                pad_token_id=tok.eos_token_id,
+                eos_token_id=stop_token_ids,
+                pad_token_id=pad_tid,
             )
         prompt_len = int(prompt_ids.shape[1])
         scored: list[dict[str, Any]] = []
         for g in range(args.group_size):
-            comp = gen[g, prompt_len:]
-            eos_pos = (comp == tok.eos_token_id).nonzero(as_tuple=False)
-            if eos_pos.numel() > 0:
-                comp = comp[: int(eos_pos[0].item())]
-            comp_text = tok.decode(comp, skip_special_tokens=False)
+            comp_list = trim_at_stop_tokens(gen[g, prompt_len:].tolist(), stop_token_set)
+            comp_text = tok.decode(comp_list, skip_special_tokens=False)
             scored.append(score_rollout(
                 comp_text,
                 domain=item["domain"],
@@ -628,10 +639,10 @@ def main() -> int:
             denom = max(1, len(active_g))
             for g in active_g:
                 seq = gen[g : g + 1]
-                comp = seq[0, prompt_len:]
-                eos_pos = (comp == tok.eos_token_id).nonzero(as_tuple=False)
-                if eos_pos.numel() > 0:
-                    seq = seq[:, : prompt_len + int(eos_pos[0].item()) + 1]
+                comp_trimmed = trim_at_stop_tokens(seq[0, prompt_len:].tolist(), stop_token_set)
+                # Keep up to +1 stop token so policy reinforces clean EOS termination
+                keep_len = min(int(seq.shape[1] - prompt_len), len(comp_trimmed) + 1)
+                seq = seq[:, : prompt_len + keep_len]
                 if seq.shape[1] <= prompt_len + 1:
                     continue
                 with torch.no_grad():

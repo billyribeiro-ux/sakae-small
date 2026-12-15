@@ -386,6 +386,10 @@ def main() -> int:
     if default_v18_nuclear.is_file() and default_v18_nuclear not in extra_paths:
         train_rows.extend(load_jsonl(default_v18_nuclear))
 
+    default_v18_rust_aud = args.data_dir / "v18_nuclear_rust_and_auditor.jsonl"
+    if default_v18_rust_aud.is_file() and default_v18_rust_aud not in extra_paths:
+        train_rows.extend(load_jsonl(default_v18_rust_aud))
+
     if args.pass_repeat > 1:
         pass_rows: list[dict[str, Any]] = []
         for row in train_rows:

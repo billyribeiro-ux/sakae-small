@@ -309,6 +309,15 @@ class TestSakaePipeline(unittest.TestCase):
         advs_neg = rlvr_grpo.compute_group_advantages([-0.2, -0.8, -0.8, -0.8])
         self.assertIsNone(rlvr_grpo.positive_only_weights([-0.2, -0.8, -0.8, -0.8], advs_neg))
 
+    def test_trim_at_stop_tokens_both_im_end_and_eot(self) -> None:
+        stop_ids = {248046, 248044}
+        # Stops at <|endoftext|> (248044) even when <|im_end|> (248046) comes later as padding
+        self.assertEqual(rlvr_grpo.trim_at_stop_tokens([10, 20, 248044, 248046], stop_ids), [10, 20])
+        # Stops at <|im_end|> (248046) when it comes first
+        self.assertEqual(rlvr_grpo.trim_at_stop_tokens([10, 20, 248046, 99], stop_ids), [10, 20])
+        # No stop token -> unchanged
+        self.assertEqual(rlvr_grpo.trim_at_stop_tokens([10, 20, 30], stop_ids), [10, 20, 30])
+
         verifier_dir = Path("/tmp/sakae_clean_v1_toolchain/web_sk35")
         bad_anyhow = "```rust\nuse anyhow::Result;\npub fn f() -> Result<()> { Ok(()) }\n```"
         res = rlvr_grpo.score_rollout(
