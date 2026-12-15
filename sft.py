@@ -394,6 +394,12 @@ def main() -> int:
     if default_v18_motion.is_file() and default_v18_motion not in extra_paths:
         train_rows.extend(load_jsonl(default_v18_motion))
 
+    v19_staging_dir = args.data_dir.parent / "v19_staging"
+    if v19_staging_dir.is_dir():
+        for v19_fp in sorted(v19_staging_dir.glob("*.jsonl")):
+            if v19_fp not in extra_paths:
+                train_rows.extend(load_jsonl(v19_fp))
+
     if args.pass_repeat > 1:
         pass_rows: list[dict[str, Any]] = []
         for row in train_rows:
@@ -490,14 +496,18 @@ def main() -> int:
             if v_loss < best_val:
                 best_val = v_loss
                 best_step = opt_step
-                model.save_pretrained(str(args.output_dir))
+                best_dir = args.output_dir / "best_val_checkpoint"
+                best_dir.mkdir(parents=True, exist_ok=True)
+                model.save_pretrained(str(best_dir))
 
     final_val = evaluate_valid(model, valid_rows, processor, asst_prefix_ids, im_end_id, args.max_seq_len, args.image_root)
     val_curve.append({"step": opt_step, "val_loss": round(final_val, 4)})
     if final_val <= best_val or best_step == 0:
         best_val = final_val
         best_step = opt_step
-        model.save_pretrained(str(args.output_dir))
+    # ALWAYS save the final 100%-annealed end-of-epoch adapter to args.output_dir
+    # (never silently revert a 1-epoch cosine run back to a half-trained step-50% checkpoint!)
+    model.save_pretrained(str(args.output_dir))
     receipt = {
         "schema": "sakae-small-sft-receipt-v3",
         "base_model": MODEL_ID,
