@@ -135,11 +135,8 @@ def encode_row(
     batch = processor(**proc_kwargs)
     ids = batch["input_ids"][0].tolist()
     if len(ids) > max_seq_len:
-        if images:
-            return None  # never slice multimodal image tokens
-        ids = ids[:max_seq_len]
-        batch["input_ids"] = batch["input_ids"][:, :max_seq_len]
-        batch["attention_mask"] = batch["attention_mask"][:, :max_seq_len]
+        # Never slice code or multimodal sequences mid-block (prevents training on truncated/unclosed code!)
+        return None
     labels = build_assistant_labels(
         ids,
         asst_prefix_ids,
