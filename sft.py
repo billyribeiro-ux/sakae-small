@@ -351,6 +351,7 @@ def evaluate_valid(model: Any, rows: list[dict[str, Any]], processor: Any, asst_
 def main() -> int:
     ap = argparse.ArgumentParser(description="Clean all-linear SFT trainer for Sakae Small (Qwen3.5-9B)")
     ap.add_argument("--data-dir", type=Path, default=Path("data/sakae_clean_v10"))
+    ap.add_argument("--unified-jsonl", type=Path, default=None, help="Pre-assembled, compiler-verified unified SFT JSONL (bypasses multi-file staging & runtime repeats)")
     ap.add_argument("--output-dir", type=Path, required=True)
     ap.add_argument("--image-root", type=Path, default=Path("/workspace/vlm_images"))
     ap.add_argument("--lock-path", type=Path, default=Path("SAKAE_LOCK_2026_12_14.json"))
@@ -397,88 +398,101 @@ def main() -> int:
     model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
     model = attach_lora_and_verify(model, r=args.lora_r, lora_alpha=args.lora_alpha)
 
-    train_rows = load_jsonl(args.data_dir / "sft_train.jsonl")
-    if (args.include_divpo_chosen or args.include_divpo_svelte5_chosen) and (args.data_dir / "divpo_train.jsonl").is_file():
-        sv_added = 0
-        for dr in load_jsonl(args.data_dir / "divpo_train.jsonl"):
-            pool = str(dr.get("pool", ""))
-            chosen = dr.get("chosen")
-            if not chosen:
-                continue
-            row_mode = str(dr.get("mode", "think"))
-            if pool == "svelte5_think_t1_compiler_verified":
-                msgs_clean = _strip_reasoning_content(chosen) if row_mode != "think" else chosen
-                train_rows.append({"id": dr.get("id", ""), "mode": row_mode, "messages": msgs_clean, "tools": dr.get("tools")})
-                sv_added += 1
-                if args.include_divpo_chosen and sv_added % 4 == 0:
-                    # Also teach empty-system-prompt Svelte 5 generalization (holdout10 regime)
-                    no_sys = [m for m in msgs_clean if m.get("role") != "system"]
-                    if len(no_sys) >= 2:
-                        train_rows.append({"id": f"{dr.get('id', '')}_nosys", "mode": row_mode, "messages": no_sys, "tools": dr.get("tools")})
-            elif args.include_divpo_chosen and pool in (
-                "auditor_clean_pass_and_escalation",
-                "auditor_bug_fail_calibration",
-                "auditor_reason_and_patch_contrast",
-                "sab70_eos_and_rust2024_contract",
-                "v10_multistack_compiler_verified",
-            ):
-                msgs_clean = _strip_reasoning_content(chosen) if row_mode != "think" else chosen
-                train_rows.append({"id": dr.get("id", ""), "mode": row_mode, "messages": msgs_clean, "tools": dr.get("tools")})
+    if args.unified_jsonl is not None:
+        if not args.unified_jsonl.is_file():
+            raise FileNotFoundError(f"Unified SFT JSONL not found: {args.unified_jsonl}")
+        train_rows = load_jsonl(args.unified_jsonl)
+        # Still run safety filters as defense-in-depth (should drop 0 rows on verified v1 corpus)
+        train_rows, filtered_svelte_warns = filter_warning_svelte_rows(train_rows, args.verifier_dir)
+        train_rows, filtered_rust_bad = filter_contaminated_rust_rows(train_rows)
+        auditor_counts = count_auditor_verdicts(train_rows)
+        valid_path = args.unified_jsonl.parent / "sft_valid.jsonl"
+        if not valid_path.is_file():
+            valid_path = args.data_dir / "sft_valid.jsonl"
+        valid_rows = load_jsonl(valid_path)
+    else:
+        train_rows = load_jsonl(args.data_dir / "sft_train.jsonl")
+        if (args.include_divpo_chosen or args.include_divpo_svelte5_chosen) and (args.data_dir / "divpo_train.jsonl").is_file():
+            sv_added = 0
+            for dr in load_jsonl(args.data_dir / "divpo_train.jsonl"):
+                pool = str(dr.get("pool", ""))
+                chosen = dr.get("chosen")
+                if not chosen:
+                    continue
+                row_mode = str(dr.get("mode", "think"))
+                if pool == "svelte5_think_t1_compiler_verified":
+                    msgs_clean = _strip_reasoning_content(chosen) if row_mode != "think" else chosen
+                    train_rows.append({"id": dr.get("id", ""), "mode": row_mode, "messages": msgs_clean, "tools": dr.get("tools")})
+                    sv_added += 1
+                    if args.include_divpo_chosen and sv_added % 4 == 0:
+                        # Also teach empty-system-prompt Svelte 5 generalization (holdout10 regime)
+                        no_sys = [m for m in msgs_clean if m.get("role") != "system"]
+                        if len(no_sys) >= 2:
+                            train_rows.append({"id": f"{dr.get('id', '')}_nosys", "mode": row_mode, "messages": no_sys, "tools": dr.get("tools")})
+                elif args.include_divpo_chosen and pool in (
+                    "auditor_clean_pass_and_escalation",
+                    "auditor_bug_fail_calibration",
+                    "auditor_reason_and_patch_contrast",
+                    "sab70_eos_and_rust2024_contract",
+                    "v10_multistack_compiler_verified",
+                ):
+                    msgs_clean = _strip_reasoning_content(chosen) if row_mode != "think" else chosen
+                    train_rows.append({"id": dr.get("id", ""), "mode": row_mode, "messages": msgs_clean, "tools": dr.get("tools")})
 
-    default_v14_patch = args.data_dir / "v14_verified_patch.jsonl"
-    extra_paths = list(args.extra_jsonl or [])
-    if default_v14_patch.is_file() and default_v14_patch not in extra_paths:
-        extra_paths.append(default_v14_patch)
-    for ep in extra_paths:
-        if ep.is_file():
-            loaded_extra = load_jsonl(ep)
-            for _ in range(max(1, args.patch_repeat)):
-                train_rows.extend(loaded_extra)
+        default_v14_patch = args.data_dir / "v14_verified_patch.jsonl"
+        extra_paths = list(args.extra_jsonl or [])
+        if default_v14_patch.is_file() and default_v14_patch not in extra_paths:
+            extra_paths.append(default_v14_patch)
+        for ep in extra_paths:
+            if ep.is_file():
+                loaded_extra = load_jsonl(ep)
+                for _ in range(max(1, args.patch_repeat)):
+                    train_rows.extend(loaded_extra)
 
-    default_v17_gold = args.data_dir / "v17_rust_svelte_gold.jsonl"
-    if default_v17_gold.is_file() and default_v17_gold not in extra_paths:
-        train_rows.extend(load_jsonl(default_v17_gold))
+        default_v17_gold = args.data_dir / "v17_rust_svelte_gold.jsonl"
+        if default_v17_gold.is_file() and default_v17_gold not in extra_paths:
+            train_rows.extend(load_jsonl(default_v17_gold))
 
-    default_v18_nuclear = args.data_dir / "v18_nuclear_inkling_svelte.jsonl"
-    if default_v18_nuclear.is_file() and default_v18_nuclear not in extra_paths:
-        train_rows.extend(load_jsonl(default_v18_nuclear))
+        default_v18_nuclear = args.data_dir / "v18_nuclear_inkling_svelte.jsonl"
+        if default_v18_nuclear.is_file() and default_v18_nuclear not in extra_paths:
+            train_rows.extend(load_jsonl(default_v18_nuclear))
 
-    default_v18_rust_aud = args.data_dir / "v18_nuclear_rust_and_auditor.jsonl"
-    if default_v18_rust_aud.is_file() and default_v18_rust_aud not in extra_paths:
-        train_rows.extend(load_jsonl(default_v18_rust_aud))
+        default_v18_rust_aud = args.data_dir / "v18_nuclear_rust_and_auditor.jsonl"
+        if default_v18_rust_aud.is_file() and default_v18_rust_aud not in extra_paths:
+            train_rows.extend(load_jsonl(default_v18_rust_aud))
 
-    default_v18_motion = args.data_dir / "v18_nuclear_motion_and_svelte_fixes.jsonl"
-    if default_v18_motion.is_file() and default_v18_motion not in extra_paths:
-        train_rows.extend(load_jsonl(default_v18_motion))
+        default_v18_motion = args.data_dir / "v18_nuclear_motion_and_svelte_fixes.jsonl"
+        if default_v18_motion.is_file() and default_v18_motion not in extra_paths:
+            train_rows.extend(load_jsonl(default_v18_motion))
 
-    v19_staging_dir = args.data_dir.parent / "v19_staging"
-    if v19_staging_dir.is_dir():
-        for v19_fp in sorted(v19_staging_dir.glob("*.jsonl")):
-            if v19_fp not in extra_paths:
-                train_rows.extend(load_jsonl(v19_fp))
+        v19_staging_dir = args.data_dir.parent / "v19_staging"
+        if v19_staging_dir.is_dir():
+            for v19_fp in sorted(v19_staging_dir.glob("*.jsonl")):
+                if v19_fp not in extra_paths:
+                    train_rows.extend(load_jsonl(v19_fp))
 
-    if args.pass_repeat > 1:
-        pass_rows: list[dict[str, Any]] = []
-        for row in train_rows:
-            msgs = row.get("messages") or []
-            asst = [m for m in msgs if m.get("role") == "assistant"]
-            if not asst:
-                continue
-            c = str(asst[-1].get("content", "")).strip()
-            if c.startswith("{") and '"verdict"' in c:
-                try:
-                    if str(json.loads(c).get("verdict", "")).upper() == "PASS":
-                        pass_rows.append(row)
-                except Exception:
-                    pass
-        for _ in range(args.pass_repeat - 1):
-            train_rows.extend(pass_rows)
+        if args.pass_repeat > 1:
+            pass_rows: list[dict[str, Any]] = []
+            for row in train_rows:
+                msgs = row.get("messages") or []
+                asst = [m for m in msgs if m.get("role") == "assistant"]
+                if not asst:
+                    continue
+                c = str(asst[-1].get("content", "")).strip()
+                if c.startswith("{") and '"verdict"' in c:
+                    try:
+                        if str(json.loads(c).get("verdict", "")).upper() == "PASS":
+                            pass_rows.append(row)
+                    except Exception:
+                        pass
+            for _ in range(args.pass_repeat - 1):
+                train_rows.extend(pass_rows)
 
-    train_rows, filtered_svelte_warns = filter_warning_svelte_rows(train_rows, args.verifier_dir)
-    train_rows, filtered_rust_bad = filter_contaminated_rust_rows(train_rows)
-    train_rows = apply_rust_empty_sys_mix(train_rows)
-    auditor_counts = count_auditor_verdicts(train_rows)
-    valid_rows = load_jsonl(args.data_dir / "sft_valid.jsonl")
+        train_rows, filtered_svelte_warns = filter_warning_svelte_rows(train_rows, args.verifier_dir)
+        train_rows, filtered_rust_bad = filter_contaminated_rust_rows(train_rows)
+        train_rows = apply_rust_empty_sys_mix(train_rows)
+        auditor_counts = count_auditor_verdicts(train_rows)
+        valid_rows = load_jsonl(args.data_dir / "sft_valid.jsonl")
     rng = random.Random(args.seed)
     rng.shuffle(train_rows)
 
