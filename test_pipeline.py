@@ -517,6 +517,57 @@ class TestSakaePipeline(unittest.TestCase):
         self.assertLess(res["reward"], 0.0)
         self.assertIn("rust_unwrap_or_expect_leak", res["notes"])
 
+    def test_sk35_multiblock_wasm_compat_and_bare_test_unwrap(self) -> None:
+        verifier_dir = Path("/tmp/sakae_clean_v1_toolchain/web_sk35")
+        wasm_canon = Path("/tmp/sakae_v19_wasm_canon")
+
+        # 1. Multi-block SK3.5: block 0 has schema, block 1 imports $app/server -> must pass!
+        multi_sk35 = (
+            "```ts\nexport interface Note { id: string; title: string; }\n```\n\n"
+            "```ts\nimport { query } from '$app/server';\nimport * as v from 'valibot';\n"
+            "export const getNote = query(v.string(), async (id) => ({ id, title: 'ok' }));\n```"
+        )
+        res_multi = rlvr_grpo.score_rollout(
+            multi_sk35,
+            domain="core_stack",
+            mode="instruct",
+            has_tools=False,
+            expected_verdict=None,
+            verifier_dir=verifier_dir,
+            expect_sk35=True,
+            required_sk35_tokens=["$app/server"],
+        )
+        self.assertGreater(res_multi["reward"], 0.0, f"multi-block SK3.5 should pass: {res_multi}")
+        self.assertIn("sk35_ts_ok", res_multi["notes"])
+
+        # 2. Bare #[tokio::test] without #[cfg(test)] should not trigger prod .unwrap() ban
+        bare_test_rs = (
+            "pub fn ok_fn(x: Option<i32>) -> i32 { x.unwrap_or(0) }\n"
+            "#[tokio::test]\nasync fn t() { assert_eq!(Some(1).unwrap(), 1); }\n"
+        )
+        self.assertFalse(rlvr_grpo.has_rust_code_ban(bare_test_rs))
+
+        # 3. Every collected SK3.5 prompt's required_sk35_tokens must appear in its chosen TS blocks,
+        #    and every collected WASM prompt must compile cleanly against wasm_canon.
+        prompts = rlvr_grpo.collect_verifiable_prompts(Path("data/sakae_clean_v10"), seed=42)
+        seen: set[tuple[str, str]] = set()
+        for p in prompts:
+            key = (str(p.get("id", "")), str(p.get("pool", "")))
+            if key in seen:
+                continue
+            seen.add(key)
+            chosen_asst = str(p["chosen"][-1].get("content", ""))
+            blocks = rlvr_grpo.extract_fenced_blocks(chosen_asst)
+            if p.get("expect_sk35"):
+                ts_joined = "\n".join(b for lang, b in blocks if lang in ("ts", "typescript"))
+                for req in p.get("required_sk35_tokens") or []:
+                    self.assertIn(req, ts_joined, f"{p['id']} required {req} missing from chosen TS blocks")
+            if p.get("expect_wasm") and wasm_canon.is_dir():
+                rs_blocks = [b for lang, b in blocks if lang in ("rust", "rs")]
+                self.assertTrue(rs_blocks, f"{p['id']} missing rust block")
+                ok, err = rlvr_grpo.check_wasm32_block(rs_blocks[0], wasm_canon)
+                self.assertTrue(ok, f"{p['id']} failed wasm32 check: {err}")
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

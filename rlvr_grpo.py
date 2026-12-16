@@ -136,8 +136,8 @@ def check_typescript_blocks(svelte_blocks: list[str], verifier_dir: Path) -> lis
 
 
 def _strip_rust_test_section(code: str) -> str:
-    idx = code.find("#[cfg(test)]")
-    return code[:idx] if idx != -1 else code
+    indices = [idx for marker in ("#[cfg(test)]", "#[tokio::test]", "#[test]") if (idx := code.find(marker)) != -1]
+    return code[: min(indices)] if indices else code
 
 
 def has_rust_code_ban(code: str) -> bool:
@@ -398,7 +398,18 @@ def score_rollout(
             reward -= 0.8
             notes.append("missing_ts_block")
         else:
-            sk_ok, sk_err = check_sk35_ts_block(ts_blocks[0], verifier_dir, required_sk35_tokens)
+            sk_ok, sk_err = True, ""
+            for blk in ts_blocks:
+                blk_ok, blk_err = check_sk35_ts_block(blk, verifier_dir, required_tokens=None)
+                if not blk_ok:
+                    sk_ok, sk_err = False, blk_err
+                    break
+            if sk_ok and required_sk35_tokens:
+                joined_ts = "\n".join(ts_blocks)
+                for req in required_sk35_tokens:
+                    if req not in joined_ts:
+                        sk_ok, sk_err = False, f"sk35_missing_required:{req}"
+                        break
             if sk_ok and leaks == 0:
                 reward += 1.2
                 notes.append("sk35_ts_ok")
@@ -661,8 +672,6 @@ def collect_verifiable_prompts(data_dir: Path, seed: int) -> list[dict[str, Any]
         data_dir.parent / "v19_staging" / "v19_rust2024_e2e_backend.jsonl",
         data_dir.parent / "v19_staging" / "v19_rust2024_dec2026_auth_garde_jwt.jsonl",
         data_dir.parent / "v19_staging" / "v19_auditor_playwright_balance.jsonl",
-        data_dir.parent / "v19_staging" / "v19_rust_wasm_fullstack.jsonl",
-        data_dir.parent / "v19_staging" / "v19_rust_wasm_batch2.jsonl",
         data_dir.parent / "v19_staging" / "v19_sk35_ts_expansion.jsonl",
         data_dir.parent / "v19_staging" / "v19_drizzle_valibot_auth.jsonl",
     ]
@@ -761,9 +770,12 @@ def collect_verifiable_prompts(data_dir: Path, seed: int) -> list[dict[str, Any]
 
         req_sk35: list[str] = []
         if is_sk35:
-            if "$app/server" in prompt_blob or "$app/server" in chosen_asst:
+            chosen_ts_joined = "\n".join(
+                b for lang, b in extract_fenced_blocks(chosen_asst) if lang in ("ts", "typescript")
+            )
+            if "$app/server" in chosen_ts_joined:
                 req_sk35.append("$app/server")
-            if "$app/env" in prompt_blob or "$app/env" in chosen_asst:
+            if "$app/env" in chosen_ts_joined:
                 req_sk35.append("$app/env")
 
         item = {
@@ -900,6 +912,30 @@ def main() -> int:
         raise RuntimeError(f"--require-real-cargo set, but cargo or offline cache missing at {args.rust_canon_dir}")
     rust_compiler_mode = "real_cargo_offline" if real_cargo_ready else "regex_fallback"
 
+    # Verify real offline wasm32-unknown-unknown compiler availability (detect silent fallback via negative probe)
+    real_wasm_ready = (
+        args.wasm_canon_dir is not None
+        and (args.wasm_canon_dir / "Cargo.lock").is_file()
+        and (args.wasm_canon_dir / "target").is_dir()
+        and shutil.which("cargo") is not None
+    )
+    if real_wasm_ready:
+        wasm_ok_pos, wasm_err_pos = check_wasm32_block(
+            "#![forbid(unsafe_code)]\nuse wasm_bindgen::prelude::*;\n#[wasm_bindgen]\npub fn add_u32(a: u32, b: u32) -> u32 { a.wrapping_add(b) }\n",
+            args.wasm_canon_dir,
+        )
+        wasm_ok_neg, wasm_err_neg = check_wasm32_block(
+            "#![forbid(unsafe_code)]\nuse std::sync::Arc;\nuse wasm_bindgen::prelude::*;\n"
+            "#[wasm_bindgen]\npub fn bad_arc() { let a = Arc::new(1u32); *a = 2; }\n",
+            args.wasm_canon_dir,
+        )
+        real_wasm_ready = bool(wasm_ok_pos and (not wasm_ok_neg) and wasm_err_neg != "wasm32_static_contract_fail")
+        if not real_wasm_ready and args.require_real_cargo:
+            raise RuntimeError(f"--require-real-cargo wasm32 smoke check failed: pos=({wasm_ok_pos},{wasm_err_pos}) neg=({wasm_ok_neg},{wasm_err_neg})")
+    elif args.require_real_cargo:
+        raise RuntimeError(f"--require-real-cargo set, but wasm32 offline cache missing at {args.wasm_canon_dir}")
+    wasm_compiler_mode = "real_wasm32_offline" if real_wasm_ready else "regex_fallback"
+
     def _save_policy_adapter(dest: Path) -> None:
         dest.mkdir(parents=True, exist_ok=True)
         model.set_adapter("policy")
@@ -912,7 +948,7 @@ def main() -> int:
 
     print(
         f"[rlvr] prompts={len(prompts)} opt_steps={args.steps} B={prompts_per_step} G={args.group_size} "
-        f"max_new={args.max_new_tokens} lr={args.lr} beta_kl={args.beta_kl} rust={rust_compiler_mode}",
+        f"max_new={args.max_new_tokens} lr={args.lr} beta_kl={args.beta_kl} rust={rust_compiler_mode} wasm={wasm_compiler_mode}",
         flush=True,
     )
 
@@ -1088,6 +1124,7 @@ def main() -> int:
         "base_revision": MODEL_REV,
         "sft_adapter": str(args.sft_adapter),
         "rust_compiler_mode": rust_compiler_mode,
+        "wasm_compiler_mode": wasm_compiler_mode,
         "steps_completed": step,
         "prompts_per_step": prompts_per_step,
         "group_size": args.group_size,

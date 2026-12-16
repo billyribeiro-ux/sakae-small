@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the unified, 100%-compiler-verified `sakae-small v1` corpus (`data/sakae_small_v1/`).
+r"""Build the unified, 100%-compiler-verified `sakae-small v1` corpus (`data/sakae_small_v1/`).
 
 Assembles all verified data sources into a single clean JSONL (`sft_train.jsonl`) with:
   1. Global live hygiene filtering:
