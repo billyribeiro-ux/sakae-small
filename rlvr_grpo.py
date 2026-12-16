@@ -685,9 +685,12 @@ def main() -> int:
             model.gradient_checkpointing_disable()
             model.set_adapter("policy")
             model.config.use_cache = True
+            batched_ids = prompt_ids.repeat(args.group_size, 1)
+            batched_mask = torch.ones_like(batched_ids)
             with torch.no_grad():
                 gen = model.generate(
-                    input_ids=prompt_ids.repeat(args.group_size, 1),
+                    input_ids=batched_ids,
+                    attention_mask=batched_mask,
                     max_new_tokens=max_new,
                     do_sample=True,
                     temperature=1.0,
