@@ -258,13 +258,71 @@ def count_auditor_verdicts(rows: list[dict[str, Any]]) -> dict[str, int]:
     return counts
 
 
-def compute_token_weights(token_counts: list[int]) -> list[float]:
-    """Exact token-normalized weights summing to 1.0 so short JSON rows don't overpower long rows."""
-    total = sum(max(0, int(c)) for c in token_counts)
+def compute_token_weights(token_counts: list[int], max_tokens_cap: int = 1024) -> list[float]:
+    """Capped token-normalized weights summing to 1.0.
+
+    Preserves exact linear proportionality for short rows (so 25-token PASS JSONs never
+    overpower 450-token FAIL JSONs) while capping per-row weight at `max_tokens_cap` (1024)
+    so 5,000-token animation/WebGL files cannot starve Rust 2024, Ship Auditor, or Tools/ACP.
+    """
+    capped = [min(max(0, int(c)), max_tokens_cap) for c in token_counts]
+    total = sum(capped)
     if total <= 0:
         n = max(1, len(token_counts))
         return [1.0 / n] * len(token_counts)
-    return [float(max(0, int(c))) / float(total) for c in token_counts]
+    return [float(c) / float(total) for c in capped]
+
+
+_RUST_FENCE_RE = re.compile(r"```(?:rust|rs)\n(.*?)```", re.DOTALL)
+_RUST_AXUM07_COLON_RE = re.compile(r'route\s*\(\s*"[^"]*/:[a-zA-Z_]')
+_RUST_UNWRAP_RE = re.compile(r"(?:\.unwrap\s*\(|\.expect\s*\()")
+
+
+def filter_contaminated_rust_rows(rows: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], int]:
+    """Drop Rust SFT rows containing Axum 0.7 `/:param` routes or non-test `.unwrap()`/`.expect()`."""
+    clean: list[dict[str, Any]] = []
+    dropped = 0
+    for row in rows:
+        bad = False
+        for msg in row.get("messages") or []:
+            if msg.get("role") == "assistant" and isinstance(msg.get("content"), str):
+                for code in _RUST_FENCE_RE.findall(msg["content"]):
+                    if _RUST_AXUM07_COLON_RE.search(code):
+                        bad = True
+                        break
+                    # Check non-test production code (before #[cfg(test)] or #[tokio::test] or #[test])
+                    prod_part = re.split(r"#\[(?:cfg\(test\)|tokio::test|test)\]", code, maxsplit=1)[0]
+                    if _RUST_UNWRAP_RE.search(prod_part):
+                        bad = True
+                        break
+            if bad:
+                break
+        if bad:
+            dropped += 1
+        else:
+            clean.append(row)
+    return clean, dropped
+
+
+def apply_rust_empty_sys_mix(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Strip system prompt on 50% of Rust 2024 rows so zero-system-prompt Rust prompts activate cleanly."""
+    out: list[dict[str, Any]] = []
+    rs_idx = 0
+    for row in rows:
+        msgs = row.get("messages") or []
+        asst = [m for m in msgs if m.get("role") == "assistant"]
+        c = str(asst[-1].get("content", "")) if asst else ""
+        if "```rust" in c and any(m.get("role") == "system" for m in msgs):
+            rs_idx += 1
+            if rs_idx % 2 == 0:
+                no_sys = [m for m in msgs if m.get("role") != "system"]
+                if len(no_sys) >= 2:
+                    nr = dict(row)
+                    nr["messages"] = no_sys
+                    out.append(nr)
+                    continue
+        out.append(row)
+    return out
 
 
 def load_jsonl(path: Path) -> list[dict[str, Any]]:
@@ -298,6 +356,8 @@ def main() -> int:
     ap.add_argument("--lock-path", type=Path, default=Path("SAKAE_LOCK_2026_12_14.json"))
     ap.add_argument("--epochs", type=float, default=1.0)
     ap.add_argument("--lr", type=float, default=3.0e-5)
+    ap.add_argument("--lora-r", type=int, default=32, help="LoRA rank across all 248 LM linears (default 32 for 8-domain capacity)")
+    ap.add_argument("--lora-alpha", type=int, default=64, help="LoRA alpha (default 64, scale=2.0)")
     ap.add_argument("--grad-accum", type=int, default=16)
     ap.add_argument("--weight-decay", type=float, default=0.05)
     ap.add_argument("--pass-repeat", type=int, default=2, help="Repeat Ship Auditor PASS rows under token-normalized CE to hit balanced PASS:FAIL verdict prior")
@@ -335,7 +395,7 @@ def main() -> int:
     )
     model.config.use_cache = False
     model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
-    model = attach_lora_and_verify(model, r=16, lora_alpha=32)
+    model = attach_lora_and_verify(model, r=args.lora_r, lora_alpha=args.lora_alpha)
 
     train_rows = load_jsonl(args.data_dir / "sft_train.jsonl")
     if (args.include_divpo_chosen or args.include_divpo_svelte5_chosen) and (args.data_dir / "divpo_train.jsonl").is_file():
@@ -415,6 +475,8 @@ def main() -> int:
             train_rows.extend(pass_rows)
 
     train_rows, filtered_svelte_warns = filter_warning_svelte_rows(train_rows, args.verifier_dir)
+    train_rows, filtered_rust_bad = filter_contaminated_rust_rows(train_rows)
+    train_rows = apply_rust_empty_sys_mix(train_rows)
     auditor_counts = count_auditor_verdicts(train_rows)
     valid_rows = load_jsonl(args.data_dir / "sft_valid.jsonl")
     rng = random.Random(args.seed)
@@ -509,14 +571,16 @@ def main() -> int:
         "schema": "sakae-small-sft-receipt-v3",
         "base_model": MODEL_ID,
         "base_revision": MODEL_REV,
-        "lora_r": 16,
-        "lora_alpha": 32,
+        "lora_r": args.lora_r,
+        "lora_alpha": args.lora_alpha,
         "lora_modules": EXPECTED_LORA_MODULES,
         "lora_tensors": EXPECTED_LORA_TENSORS,
         "target_regex": LORA_TARGET_REGEX,
         "visual_lora_tensors": 0,
         "mtp_lora_tensors": 0,
         "token_normalized_loss": True,
+        "token_weight_cap": 1024,
+        "filtered_contaminated_rust_rows": filtered_rust_bad,
         "peak_lr": args.lr,
         "epochs": args.epochs,
         "total_train_rows": len(train_rows),

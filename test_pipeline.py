@@ -363,6 +363,27 @@ class TestSakaePipeline(unittest.TestCase):
             ok_good, err_good = rlvr_grpo.check_rust2024_block(good_jiff, rust_canon)
             self.assertTrue(ok_good, f"Expected valid jiff 1.1.1 code to pass cargo check, got: {err_good}")
 
+    def test_capped_token_weights_and_rust_hygiene_filters(self) -> None:
+        # 5000-token animation row capped at 1024 so it cannot starve 300-token rows
+        w = sft.compute_token_weights([5000, 1024, 256, 32])
+        self.assertAlmostEqual(sum(w), 1.0, places=6)
+        self.assertAlmostEqual(w[0], w[1], places=6)  # 5000 capped to 1024
+        self.assertGreater(w[2], w[3] * 7.0)  # 256-tok FAIL still outweighs 32-tok PASS by 8x
+
+        # Rust hygiene filter drops Axum 0.7 /:id and non-test .unwrap(), keeps test .unwrap()
+        rows = [
+            {"id": "bad_colon", "messages": [{"role": "user", "content": "x"}, {"role": "assistant", "content": '```rust\nRouter::new().route("/v1/:id", get(h))\n```'}]},
+            {"id": "bad_unwrap", "messages": [{"role": "user", "content": "x"}, {"role": "assistant", "content": '```rust\npub fn f(x: Option<i32>) -> i32 { x.unwrap() }\n```'}]},
+            {"id": "good_test_unwrap", "messages": [{"role": "system", "content": "sys"}, {"role": "user", "content": "x"}, {"role": "assistant", "content": '```rust\npub fn f(x: Option<i32>) -> i32 { x.unwrap_or(0) }\n#[cfg(test)]\nmod tests { #[test] fn t() { Some(1).unwrap(); } }\n```'}]},
+            {"id": "good_second", "messages": [{"role": "system", "content": "sys"}, {"role": "user", "content": "y"}, {"role": "assistant", "content": '```rust\npub fn g() -> i32 { 1 }\n```'}]},
+        ]
+        clean, dropped = sft.filter_contaminated_rust_rows(rows)
+        self.assertEqual(dropped, 2)
+        self.assertEqual([r["id"] for r in clean], ["good_test_unwrap", "good_second"])
+        mixed = sft.apply_rust_empty_sys_mix(clean)
+        empty_sys_count = sum(1 for r in mixed if not any(m["role"] == "system" for m in r["messages"]))
+        self.assertEqual(empty_sys_count, 1)
+
         verifier_dir = Path("/tmp/sakae_clean_v1_toolchain/web_sk35")
         bad_anyhow = "```rust\nuse anyhow::Result;\npub fn f() -> Result<()> { Ok(()) }\n```"
         res = rlvr_grpo.score_rollout(
