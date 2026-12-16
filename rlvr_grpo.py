@@ -45,16 +45,18 @@ _WEB_BANNED_RE = re.compile(
 _RUST_BANNED_RE = re.compile(
     r"(?:chrono::|runtime-tokio-rustls|SaltString::generate|axum::mason|\.to_zoned\s*\()"
 )
-_RUST_CODE_BANNED_RE = re.compile(r"(?:\.unwrap\s*\(|\.expect\s*\(|\banyhow::)")
+_RUST_PROD_BANNED_RE = re.compile(r"(?:\.unwrap\s*\(|\.expect\s*\()")
+_RUST_ANYHOW_RE = re.compile(r"\banyhow::")
+_SK35_LEGACY_RE = re.compile(
+    r"(?:from\s+['\"]svelte/store['\"]|\$lib/|\$app/environment|\$app/stores|\bexport\s+let\s+\w+|\bon:click=|<slot\b)"
+)
 _TS_HARD_ERR_RE = re.compile(r"error TS(1\d{3}|2305|2322|2339|2614|2588):")
+_TS_SYNTAX_ERR_RE = re.compile(r"error\s+TS1\d{3}:")
 _AUDITOR_REQUIRED_KEYS = frozenset({"verdict", "escalation_reason", "findings", "patches", "regression_test_patch"})
 _VALID_ESCALATION_REASONS = frozenset({
-    "crate_api_unknown",
-    "external_sdk_undocumented",
     "multi_file_architecture",
-    "security_policy_ambiguity",
-    "runtime_env_missing",
-    "insufficient_context",
+    "crate_api_unknown",
+    "non_monotonic_errors",
 })
 
 _SVELTE_NODE_SCRIPT = r"""
@@ -133,15 +135,24 @@ def check_typescript_blocks(svelte_blocks: list[str], verifier_dir: Path) -> lis
     return errors
 
 
+def _strip_rust_test_section(code: str) -> str:
+    idx = code.find("#[cfg(test)]")
+    return code[:idx] if idx != -1 else code
+
+
+def has_rust_code_ban(code: str) -> bool:
+    if _RUST_ANYHOW_RE.search(code):
+        return True
+    prod = _strip_rust_test_section(code)
+    return bool(_RUST_PROD_BANNED_RE.search(prod))
+
+
 def check_rust2024_block(rs_code: str, rust_canon_dir: Path | None) -> tuple[bool, str]:
-    """Run real offline `cargo check --offline --lib` when cargo + offline target cache exist; else static fallback."""
+    """Run real offline `cargo test --offline --lib --no-run` so #[cfg(test)] oneshot tests compile too."""
     has_static_ok = (
-        "axum" in rs_code
-        and "jiff" in rs_code
-        and "to_zoned_datetime" in rs_code
-        and "Router" in rs_code
+        ("axum" in rs_code or "jsonwebtoken" in rs_code or "garde" in rs_code or "sqlx" in rs_code or "tonic" in rs_code)
         and not _RUST_BANNED_RE.search(rs_code)
-        and not _RUST_CODE_BANNED_RE.search(rs_code)
+        and not has_rust_code_ban(rs_code)
     )
     if (
         rust_canon_dir is None
@@ -158,13 +169,86 @@ def check_rust2024_block(rs_code: str, rust_canon_dir: Path | None) -> tuple[boo
         (tdp / "src" / "lib.rs").write_text(rs_code + "\n", encoding="utf-8")
         env = dict(os.environ)
         env["CARGO_TARGET_DIR"] = str(rust_canon_dir / "target")
-        proc = subprocess.run(["cargo", "check", "--offline", "--lib"], cwd=tdp, env=env, capture_output=True, text=True, timeout=60)
+        proc = subprocess.run(
+            ["cargo", "test", "--offline", "--lib", "--no-run"],
+            cwd=tdp,
+            env=env,
+            capture_output=True,
+            text=True,
+            timeout=90,
+        )
         if proc.returncode == 0:
             return True, ""
         # If Colab lacks ~/.cargo offline registry cache, fall back cleanly instead of false-negative penalty
         if "no matching package named" in (proc.stderr or "") or "failed to select a version" in (proc.stderr or ""):
             return has_static_ok, "" if has_static_ok else "rust2024_static_contract_fail"
         return False, (proc.stderr or "")[-240:]
+
+
+def check_wasm32_block(rs_code: str, wasm_canon_dir: Path | None) -> tuple[bool, str]:
+    """Run real offline `cargo check --target wasm32-unknown-unknown --offline`."""
+    has_static_ok = (
+        "wasm_bindgen" in rs_code
+        and not _RUST_BANNED_RE.search(rs_code)
+        and not has_rust_code_ban(rs_code)
+    )
+    if (
+        wasm_canon_dir is None
+        or not (wasm_canon_dir / "Cargo.lock").is_file()
+        or not (wasm_canon_dir / "target").is_dir()
+        or shutil.which("cargo") is None
+    ):
+        return has_static_ok, "" if has_static_ok else "wasm32_static_contract_fail"
+    with tempfile.TemporaryDirectory(prefix="sakae_rlvr_wasm_") as td:
+        tdp = Path(td)
+        (tdp / "src").mkdir()
+        (tdp / "Cargo.toml").write_text((wasm_canon_dir / "Cargo.toml").read_text(encoding="utf-8"), encoding="utf-8")
+        (tdp / "Cargo.lock").write_text((wasm_canon_dir / "Cargo.lock").read_text(encoding="utf-8"), encoding="utf-8")
+        (tdp / "src" / "lib.rs").write_text(rs_code + "\n", encoding="utf-8")
+        env = dict(os.environ)
+        env["CARGO_TARGET_DIR"] = str(wasm_canon_dir / "target")
+        proc = subprocess.run(
+            ["cargo", "check", "--target", "wasm32-unknown-unknown", "--offline"],
+            cwd=tdp,
+            env=env,
+            capture_output=True,
+            text=True,
+            timeout=60,
+        )
+        if proc.returncode == 0:
+            return True, ""
+        if "no matching package named" in (proc.stderr or "") or "can't find crate for `core`" in (proc.stderr or ""):
+            return has_static_ok, "" if has_static_ok else "wasm32_static_contract_fail"
+        return False, (proc.stderr or "")[-240:]
+
+
+def check_sk35_ts_block(
+    ts_code: str,
+    verifier_dir: Path,
+    required_tokens: list[str] | None = None,
+) -> tuple[bool, str]:
+    """Verify SvelteKit 3.5 TypeScript module with tsc@7.1.1-rc syntax check + $app/server/$app/env rules."""
+    if _SK35_LEGACY_RE.search(ts_code):
+        return False, "sk35_legacy_import"
+    for req in (required_tokens or []):
+        if req not in ts_code:
+            return False, f"sk35_missing_required:{req}"
+    tsc_bin = verifier_dir / "node_modules" / ".bin" / "tsc"
+    if not tsc_bin.is_file():
+        return True, ""
+    with tempfile.TemporaryDirectory(prefix="sakae_rlvr_sk35_") as td:
+        fp = Path(td) / "module.ts"
+        fp.write_text(ts_code + "\n", encoding="utf-8")
+        proc = subprocess.run(
+            [str(tsc_bin), "--noEmit", "--target", "es2022", "--module", "esnext", str(fp)],
+            capture_output=True,
+            text=True,
+            timeout=20,
+        )
+        bad = [ln.strip()[:160] for ln in (proc.stdout + "\n" + proc.stderr).splitlines() if _TS_SYNTAX_ERR_RE.search(ln)]
+        if bad:
+            return False, f"sk35_ts_syntax:{bad[0]}"
+    return True, ""
 
 
 def parse_thinking_output(raw: str) -> tuple[str | None, str]:
@@ -196,6 +280,12 @@ def score_rollout(
     expect_svelte: bool = False,
     expect_rust: bool = False,
     rust_canon_dir: Path | None = None,
+    expect_wasm: bool = False,
+    wasm_canon_dir: Path | None = None,
+    expect_sk35: bool = False,
+    required_sk35_tokens: list[str] | None = None,
+    prompt_text: str | None = None,
+    expected_escalation_reason: str | None = None,
 ) -> dict[str, Any]:
     """Deterministic verifiable reward in [-1.5, +1.5]."""
     reward = 0.0
@@ -241,7 +331,7 @@ def score_rollout(
         all_clean = all_ok and all_warn_free and not ts_errs and not unwired_canvas
         svelte_ok = all_clean
         if all_clean:
-            reward += 1.2
+            reward += 0.7 if expect_wasm else 1.2
             notes.append(f"svelte5_clean:{len(results)}")
         elif all_ok and unwired_canvas:
             reward -= 0.6
@@ -263,7 +353,7 @@ def score_rollout(
 
     rust_blocks = [b for lang, b in blocks if lang in ("rust", "rs")]
     if expect_rust:
-        if rust_blocks and any(_RUST_CODE_BANNED_RE.search(b) for b in rust_blocks):
+        if rust_blocks and any(has_rust_code_ban(b) for b in rust_blocks):
             leaks += 1
             reward -= 0.8
             notes.append("rust_unwrap_or_expect_leak")
@@ -282,6 +372,40 @@ def score_rollout(
                 reward -= 0.9
                 notes.append("rust2024_cargo_fail")
 
+    if expect_wasm:
+        if rust_blocks and any(has_rust_code_ban(b) for b in rust_blocks):
+            leaks += 1
+            reward -= 0.8
+            notes.append("rust_unwrap_or_expect_leak")
+        if not rust_blocks:
+            reward -= 0.8
+            notes.append("missing_wasm_rust_block")
+        else:
+            wasm_ok, _ = check_wasm32_block(rust_blocks[0], wasm_canon_dir)
+            if wasm_ok and leaks == 0:
+                reward += 0.8 if expect_svelte else 1.2
+                notes.append("wasm32_cargo_ok")
+                if "#![forbid(unsafe_code)]" in rust_blocks[0]:
+                    reward += 0.1
+                    notes.append("rust_forbid_unsafe_ok")
+            else:
+                reward -= 0.9
+                notes.append("wasm32_cargo_fail")
+
+    ts_blocks = [b for lang, b in blocks if lang in ("ts", "typescript")]
+    if expect_sk35:
+        if not ts_blocks:
+            reward -= 0.8
+            notes.append("missing_ts_block")
+        else:
+            sk_ok, sk_err = check_sk35_ts_block(ts_blocks[0], verifier_dir, required_sk35_tokens)
+            if sk_ok and leaks == 0:
+                reward += 1.2
+                notes.append("sk35_ts_ok")
+            else:
+                reward -= 0.9
+                notes.append(sk_err or "sk35_ts_fail")
+
     if expected_verdict:
         try:
             vis_json = visible.strip()
@@ -297,31 +421,72 @@ def score_rollout(
                 findings = payload.get("findings")
                 patches = payload.get("patches")
                 esc_reason = payload.get("escalation_reason")
+                rtp = payload.get("regression_test_patch")
                 if verdict == expected_verdict.upper():
                     contract_ok = True
-                    if verdict == "PASS" and (findings or patches or esc_reason is not None):
+                    if verdict == "PASS" and (findings or patches or esc_reason is not None or rtp is not None):
                         contract_ok = False
                         notes.append("pass_contract_violation")
                     elif verdict == "FAIL":
+                        if esc_reason is not None:
+                            contract_ok = False
+                            notes.append("fail_nonnull_escalation_reason")
                         if not isinstance(findings, list) or not findings:
                             contract_ok = False
                             notes.append("fail_missing_findings")
-                        if isinstance(patches, list) and any(
-                            isinstance(p, dict) and p.get("search") == p.get("replace") for p in patches
-                        ):
+                        if not isinstance(patches, list) or not patches:
                             contract_ok = False
-                            notes.append("fail_patch_noop")
+                            notes.append("fail_missing_patches")
+                        else:
+                            for p in patches:
+                                if not isinstance(p, dict):
+                                    contract_ok = False
+                                    notes.append("fail_patch_not_dict")
+                                    continue
+                                p_file = p.get("file")
+                                p_search = p.get("search")
+                                p_replace = p.get("replace")
+                                if not isinstance(p_file, str) or not p_file.strip():
+                                    contract_ok = False
+                                    notes.append("fail_patch_empty_file")
+                                if not isinstance(p_search, str) or not p_search.strip():
+                                    contract_ok = False
+                                    notes.append("fail_patch_empty_search")
+                                if not isinstance(p_replace, str):
+                                    contract_ok = False
+                                    notes.append("fail_patch_nonstring_replace")
+                                elif p_search == p_replace:
+                                    contract_ok = False
+                                    notes.append("fail_patch_noop")
+                                if prompt_text and isinstance(p_file, str) and p_file.strip() and p_file.strip() not in prompt_text:
+                                    contract_ok = False
+                                    notes.append("fail_patch_file_not_in_prompt")
+                                if prompt_text and isinstance(p_search, str) and p_search and p_search not in prompt_text:
+                                    contract_ok = False
+                                    notes.append("fail_patch_search_not_verbatim")
                     elif verdict == "ESCALATE":
-                        if not isinstance(esc_reason, str) or not esc_reason.strip():
+                        if not isinstance(esc_reason, str) or esc_reason not in _VALID_ESCALATION_REASONS:
                             contract_ok = False
-                            notes.append("escalate_missing_reason")
+                            notes.append("escalate_invalid_reason")
+                        elif expected_escalation_reason and esc_reason != expected_escalation_reason:
+                            contract_ok = False
+                            notes.append(f"escalate_reason_mismatch:{esc_reason}!={expected_escalation_reason}")
+                        if not isinstance(findings, list) or not findings:
+                            contract_ok = False
+                            notes.append("escalate_missing_findings")
+                        if isinstance(patches, list) and len(patches) > 0:
+                            contract_ok = False
+                            notes.append("escalate_nonempty_patches")
+                        if rtp is not None:
+                            contract_ok = False
+                            notes.append("escalate_nonnull_rtp")
                     if contract_ok:
                         # Slightly higher reward on FAIL/ESCALATE (+1.2) vs PASS (+0.9) so GRPO
                         # never over-pulls toward lazy PASS (protects blocker_tpr >= 0.80 while cutting clean_pr_fpr)
                         reward += 0.9 if verdict == "PASS" else 1.2
                         notes.append(f"verdict_match:{verdict}")
                     else:
-                        reward -= 0.5
+                        reward -= 0.7
                 else:
                     reward -= 1.0
                     notes.append(f"verdict_mismatch:{verdict}!={expected_verdict}")
@@ -357,6 +522,18 @@ def trim_at_stop_tokens(token_ids: list[int], stop_ids: set[int]) -> list[int]:
     return token_ids
 
 
+def _is_auditor_neg_trigger(notes: list[Any]) -> bool:
+    for n in notes:
+        s = str(n)
+        if (
+            s.startswith("verdict_mismatch:")
+            or s.startswith("escalate_reason_mismatch:")
+            or s in ("escalate_invalid_reason", "fail_patch_search_not_verbatim")
+        ):
+            return True
+    return False
+
+
 def positive_only_weights(
     rewards: list[float],
     advs: list[float] | None,
@@ -367,13 +544,13 @@ def positive_only_weights(
     """Zero out negative advantages on code rollouts so RFT never destroys valid syntax.
 
     When allow_auditor_mismatch_neg=True (Ship Auditor prompts only), allow a gentle
-    clamped negative weight (-0.5) on explicit `verdict_mismatch:*` rollouts so clean PRs
-    that predict 4/4 FAIL receive a clean gradient away from false positives.
+    clamped negative weight (-0.25) on explicit verdict/reason/verbatim-patch mismatches
+    so clean PRs that predict 4/4 FAIL receive a clean gradient away from false positives.
     """
     if advs is None:
         if allow_auditor_mismatch_neg and scored is not None:
             neg_w = [
-                -0.25 if any(str(n).startswith("verdict_mismatch:") for n in s.get("notes", [])) else 0.0
+                -0.25 if _is_auditor_neg_trigger(s.get("notes", [])) else 0.0
                 for s in scored
             ]
             if any(w < 0.0 for w in neg_w):
@@ -386,7 +563,7 @@ def positive_only_weights(
         elif (
             allow_auditor_mismatch_neg
             and scored is not None
-            and any(str(n).startswith("verdict_mismatch:") for n in scored[idx].get("notes", []))
+            and _is_auditor_neg_trigger(scored[idx].get("notes", []))
         ):
             weights.append(max(-0.25, min(-0.15, a)))
         else:
@@ -427,6 +604,26 @@ def extract_expected_verdict(row: dict[str, Any]) -> str | None:
     return None
 
 
+def extract_expected_escalation_reason(row: dict[str, Any]) -> str | None:
+    if row.get("escalation_reason") in _VALID_ESCALATION_REASONS:
+        return str(row["escalation_reason"])
+    chosen = row.get("chosen") or []
+    if not chosen:
+        return None
+    content = str(chosen[-1].get("content", "")).strip()
+    if "</think>" in content:
+        content = content.split("</think>", 1)[1].strip()
+    if not content.startswith("{"):
+        return None
+    try:
+        obj = json.loads(content)
+        if isinstance(obj, dict) and obj.get("escalation_reason") in _VALID_ESCALATION_REASONS:
+            return str(obj["escalation_reason"])
+    except Exception:
+        return None
+    return None
+
+
 def _strip_reasoning(msgs: list[dict[str, Any]]) -> list[dict[str, Any]]:
     out: list[dict[str, Any]] = []
     for m in msgs:
@@ -448,6 +645,7 @@ def _chosen_has_thought(chosen: list[dict[str, Any]] | None) -> bool:
 def collect_verifiable_prompts(data_dir: Path, seed: int) -> list[dict[str, Any]]:
     sv_prompts: list[dict[str, Any]] = []
     rust_prompts: list[dict[str, Any]] = []
+    sk35_wasm_prompts: list[dict[str, Any]] = []
     auditor_pass_prompts: list[dict[str, Any]] = []
     auditor_other_prompts: list[dict[str, Any]] = []
     other_prompts: list[dict[str, Any]] = []
@@ -455,7 +653,7 @@ def collect_verifiable_prompts(data_dir: Path, seed: int) -> list[dict[str, Any]
     p = data_dir / "divpo_train.jsonl"
     if p.is_file():
         raw_rows.extend(json.loads(ln) for ln in p.read_text(encoding="utf-8").splitlines() if ln.strip())
-    for extra_path in (
+    extra_paths: list[Path] = [
         data_dir / "v14_verified_patch.jsonl",
         data_dir / "v18_nuclear_rust_and_auditor.jsonl",
         data_dir.parent / "v19_staging" / "v19_rust2024_deep.jsonl",
@@ -463,13 +661,21 @@ def collect_verifiable_prompts(data_dir: Path, seed: int) -> list[dict[str, Any]
         data_dir.parent / "v19_staging" / "v19_rust2024_e2e_backend.jsonl",
         data_dir.parent / "v19_staging" / "v19_rust2024_dec2026_auth_garde_jwt.jsonl",
         data_dir.parent / "v19_staging" / "v19_auditor_playwright_balance.jsonl",
-    ):
+        data_dir.parent / "v19_staging" / "v19_rust_wasm_fullstack.jsonl",
+        data_dir.parent / "v19_staging" / "v19_rust_wasm_batch2.jsonl",
+        data_dir.parent / "v19_staging" / "v19_sk35_ts_expansion.jsonl",
+        data_dir.parent / "v19_staging" / "v19_drizzle_valibot_auth.jsonl",
+    ]
+    v2_staging = data_dir.parent / "v2_staging"
+    if v2_staging.is_dir():
+        extra_paths.extend(sorted(v2_staging.glob("*.jsonl")))
+    for extra_path in extra_paths:
         if extra_path.is_file():
             for ln in extra_path.read_text(encoding="utf-8").splitlines():
                 if not ln.strip():
                     continue
                 r = json.loads(ln)
-                pool_name = str(r.get("pool") or r.get("pillar") or "")
+                pool_name = str(r.get("pool") or r.get("pillar") or extra_path.stem)
                 raw_rows.append({
                     "id": r.get("id", ""),
                     "pool": pool_name,
@@ -486,13 +692,45 @@ def collect_verifiable_prompts(data_dir: Path, seed: int) -> list[dict[str, Any]
         if row.get("is_multimodal") or row.get("images"):
             continue
         chosen = row.get("chosen") or []
-        prefix = [m for m in chosen if m.get("role") in ("system", "user")]
-        if not prefix or prefix[-1].get("role") != "user":
+        if sum(1 for m in chosen if m.get("role") == "assistant") != 1:
+            continue
+        prefix = [m for m in chosen[:-1] if m.get("role") in ("system", "user")]
+        if not prefix or prefix[-1].get("role") != "user" or len(prefix) != len(chosen) - 1:
             continue
         pool = str(row.get("pool", ""))
-        is_sv = pool in ("svelte5_think_t1_compiler_verified", "v14_svelte5_zero_warn_verified")
-        is_rust = pool in ("v14_rust2024_axum_jiff_verified", "rust2024", "rust2024_deep", "rust2024_e2e_backend")
+        chosen_asst = str(chosen[-1].get("content", "")) if chosen else ""
+        prompt_blob = "\n".join(str(m.get("content") or "") for m in prefix)
+        is_wasm = pool in ("v2_wasm_svelte5", "rust_wasm_fullstack", "v19_rust_wasm_fullstack", "v19_rust_wasm_batch2") or (
+            "wasm_bindgen" in chosen_asst and "```rust" in chosen_asst
+        )
+        is_sk35 = (
+            not is_wasm
+            and (
+                pool in ("v2_sk35_remote_valibot", "v19_sk35_ts_expansion", "v19_drizzle_valibot_auth", "sveltekit35_ts", "drizzle_valibot_auth")
+                or (("$app/server" in chosen_asst or "$app/env" in chosen_asst) and ("```ts" in chosen_asst or "```typescript" in chosen_asst))
+            )
+        )
+        is_sv = (
+            not is_wasm
+            and not is_sk35
+            and pool in (
+                "svelte5_think_t1_compiler_verified",
+                "v14_svelte5_zero_warn_verified",
+                "v2_svelte5_interactive_a11y",
+            )
+        )
+        is_rust = (
+            not is_wasm
+            and pool in (
+                "v14_rust2024_axum_jiff_verified",
+                "rust2024",
+                "rust2024_deep",
+                "rust2024_e2e_backend",
+                "v2_rust2024_multicrate",
+            )
+        )
         verdict = extract_expected_verdict(row)
+        esc_reason = extract_expected_escalation_reason(row) if verdict == "ESCALATE" else None
         native_mode = str(row.get("mode", "think"))
         has_rc = _chosen_has_thought(chosen)
         mode = native_mode
@@ -521,6 +759,13 @@ def collect_verifiable_prompts(data_dir: Path, seed: int) -> list[dict[str, Any]
             mode = "instruct"
             aligned_chosen = _strip_reasoning(aligned_chosen)
 
+        req_sk35: list[str] = []
+        if is_sk35:
+            if "$app/server" in prompt_blob or "$app/server" in chosen_asst:
+                req_sk35.append("$app/server")
+            if "$app/env" in prompt_blob or "$app/env" in chosen_asst:
+                req_sk35.append("$app/env")
+
         item = {
             "id": row.get("id", ""),
             "pool": pool,
@@ -530,13 +775,20 @@ def collect_verifiable_prompts(data_dir: Path, seed: int) -> list[dict[str, Any]
             "chosen": aligned_chosen,
             "tools": row.get("tools"),
             "verdict": verdict,
-            "expect_svelte": is_sv,
+            "expected_escalation_reason": esc_reason,
+            "prompt_blob": prompt_blob,
+            "expect_svelte": is_sv or (is_wasm and "```svelte" in chosen_asst),
             "expect_rust": is_rust,
+            "expect_wasm": is_wasm,
+            "expect_sk35": is_sk35,
+            "required_sk35_tokens": req_sk35,
         }
         if is_sv:
             sv_prompts.append(item)
         elif is_rust:
             rust_prompts.append(item)
+        elif is_wasm or is_sk35:
+            sk35_wasm_prompts.append(item)
         elif verdict == "PASS":
             auditor_pass_prompts.append(item)
         elif verdict in ("FAIL", "ESCALATE"):
@@ -545,13 +797,13 @@ def collect_verifiable_prompts(data_dir: Path, seed: int) -> list[dict[str, Any]
             other_prompts.append(item)
 
     rng = random.Random(seed)
-    for bucket in (sv_prompts, rust_prompts, auditor_pass_prompts, auditor_other_prompts, other_prompts):
+    for bucket in (sv_prompts, rust_prompts, sk35_wasm_prompts, auditor_pass_prompts, auditor_other_prompts, other_prompts):
         rng.shuffle(bucket)
     ordered: list[dict[str, Any]] = []
-    # Stratified B=5 quints: [Svelte 5, Auditor FAIL/ESCALATE, Auditor FAIL/ESCALATE, Auditor PASS, Rust 2024]
+    # Stratified B=6 sextets: [Svelte 5, Auditor FAIL/ESCALATE, Auditor FAIL/ESCALATE, Auditor PASS, Rust 2024, SK3.5/WASM]
     # 2:1 FAIL/ESCALATE:PASS ratio protects blocker_tpr >= 0.80 while suppressing clean_pr_fpr <= 0.05.
-    n_quints = max(len(sv_prompts), len(auditor_other_prompts) // 2, 40)
-    for q in range(n_quints):
+    n_sextets = max(len(sv_prompts), len(auditor_other_prompts) // 2, 40)
+    for q in range(n_sextets):
         if sv_prompts:
             ordered.append(sv_prompts[q % len(sv_prompts)])
         if auditor_other_prompts:
@@ -561,6 +813,10 @@ def collect_verifiable_prompts(data_dir: Path, seed: int) -> list[dict[str, Any]
             ordered.append(auditor_pass_prompts[q % len(auditor_pass_prompts)])
         if rust_prompts:
             ordered.append(rust_prompts[q % len(rust_prompts)])
+        elif other_prompts:
+            ordered.append(other_prompts[q % len(other_prompts)])
+        if sk35_wasm_prompts:
+            ordered.append(sk35_wasm_prompts[q % len(sk35_wasm_prompts)])
         elif other_prompts:
             ordered.append(other_prompts[q % len(other_prompts)])
     return ordered
@@ -581,11 +837,12 @@ def main() -> int:
     ap.add_argument("--data-dir", type=Path, default=Path("data/sakae_clean_v10"))
     ap.add_argument("--verifier-dir", type=Path, default=Path("/workspace/svelte5_verifier"))
     ap.add_argument("--rust-canon-dir", type=Path, default=Path("study_canon_2026_12_10/rust_2024_canon"))
+    ap.add_argument("--wasm-canon-dir", type=Path, default=Path("/tmp/sakae_v19_wasm_canon"))
     ap.add_argument("--output-dir", type=Path, required=True)
-    ap.add_argument("--steps", type=int, default=12, help="Number of optimizer steps (each step accumulates --prompts-per-step stratified prompts)")
-    ap.add_argument("--prompts-per-step", type=int, default=5, help="Stratified prompts accumulated per optimizer.step() (default 5: [Svelte5, FAIL, FAIL/ESC, PASS, Rust2024])")
-    ap.add_argument("--save-every", type=int, default=4, help="Save intermediate adapter checkpoint every N optimizer steps (0 to disable)")
-    ap.add_argument("--require-real-cargo", action="store_true", help="Fail fast if real offline cargo check --lib is unavailable (no regex fallback)")
+    ap.add_argument("--steps", type=int, default=32, help="Number of optimizer steps (each step accumulates --prompts-per-step stratified prompts)")
+    ap.add_argument("--prompts-per-step", type=int, default=6, help="Stratified prompts accumulated per optimizer.step() (default 6: [Svelte5, FAIL/ESC, FAIL/ESC, PASS, Rust2024, SK3.5/WASM])")
+    ap.add_argument("--save-every", type=int, default=8, help="Save intermediate adapter checkpoint every N optimizer steps (0 to disable)")
+    ap.add_argument("--require-real-cargo", action="store_true", help="Fail fast if real offline cargo test --lib --no-run is unavailable (no regex fallback)")
     ap.add_argument("--group-size", type=int, default=4)
     ap.add_argument("--max-new-tokens", type=int, default=1792)
     ap.add_argument("--max-prompt-tokens", type=int, default=2048)
@@ -714,6 +971,12 @@ def main() -> int:
                     expect_svelte=bool(item.get("expect_svelte")),
                     expect_rust=bool(item.get("expect_rust")),
                     rust_canon_dir=args.rust_canon_dir,
+                    expect_wasm=bool(item.get("expect_wasm")),
+                    wasm_canon_dir=args.wasm_canon_dir,
+                    expect_sk35=bool(item.get("expect_sk35")),
+                    required_sk35_tokens=item.get("required_sk35_tokens") or None,
+                    prompt_text=item.get("prompt_blob") or None,
+                    expected_escalation_reason=item.get("expected_escalation_reason"),
                 ))
 
             rewards = [s["reward"] for s in scored]

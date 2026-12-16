@@ -22,6 +22,7 @@ Assembles all verified data sources into a single clean JSONL (`sft_train.jsonl`
 """
 from __future__ import annotations
 
+import argparse
 import json
 import random
 import re
@@ -40,6 +41,7 @@ from transformers import AutoTokenizer
 
 DATA_V10 = REPO_ROOT / "data/sakae_clean_v10"
 DATA_V19 = REPO_ROOT / "data/v19_staging"
+DATA_V2 = REPO_ROOT / "data/v2_staging"
 OUT_DIR = REPO_ROOT / "data/sakae_small_v1"
 SVELTE_VERIFIER_DIR = Path("/tmp/sakae_clean_v1_toolchain/web_sk35")
 SVELTE_COMPILER_JS = SVELTE_VERIFIER_DIR / "node_modules/svelte/compiler"
@@ -364,7 +366,37 @@ for (const it of items) {{
     return len(items)
 
 
-def assemble_raw_rows(pass_repeat: int = 2, patch_repeat: int = 2) -> list[dict[str, Any]]:
+def verify_rustfmt_edition2024(rows: list[dict[str, Any]]) -> tuple[int, int]:
+    """Run `rustfmt --edition 2024` parse check on all full Rust module/crate blocks."""
+    checked = 0
+    parse_errs = 0
+    for r in rows:
+        for m in r.get("messages") or []:
+            if m.get("role") != "assistant" or not isinstance(m.get("content"), str):
+                continue
+            for hdr, code in FENCE_RE.findall(m["content"]):
+                lang = hdr.strip().split()[0].lower() if hdr.strip() else ""
+                if lang not in ("rust", "rs"):
+                    continue
+                body = code.strip()
+                if len(body.splitlines()) < 6 or not re.match(
+                    r"^(?://!|#!?\[|use |pub |mod |struct |enum |fn |async |type |const |impl )", body
+                ):
+                    continue
+                checked += 1
+                proc = subprocess.run(
+                    ["rustfmt", "--edition", "2024", "--emit", "stdout"],
+                    input=body + "\n",
+                    capture_output=True,
+                    text=True,
+                    timeout=15,
+                )
+                if proc.returncode != 0 and "error:" in (proc.stderr or ""):
+                    parse_errs += 1
+    return checked, parse_errs
+
+
+def assemble_raw_rows(pass_repeat: int = 2, patch_repeat: int = 2, include_v2: bool = False) -> list[dict[str, Any]]:
     rows = sft.load_jsonl(DATA_V10 / "sft_train.jsonl")
 
     divpo_path = DATA_V10 / "divpo_train.jsonl"
@@ -414,6 +446,13 @@ def assemble_raw_rows(pass_repeat: int = 2, patch_repeat: int = 2) -> list[dict[
         for v19_fp in sorted(DATA_V19.glob("*.jsonl")):
             rows.extend(sft.load_jsonl(v19_fp))
 
+    if include_v2 and DATA_V2.is_dir():
+        for v2_fp in sorted(DATA_V2.glob("*.jsonl")):
+            v2_rows = sft.load_jsonl(v2_fp)
+            # Repeat high-signal v2 reinforcement packs 2x so SFT strongly internalizes Dec-2026 APIs & A11y/Auditor patterns
+            for _ in range(2):
+                rows.extend([dict(r) for r in v2_rows])
+
     if pass_repeat > 1:
         pass_rows: list[dict[str, Any]] = []
         for row in rows:
@@ -434,9 +473,16 @@ def assemble_raw_rows(pass_repeat: int = 2, patch_repeat: int = 2) -> list[dict[
 
 
 def main() -> int:
-    rng = random.Random(20261215)
-    print("[v1-corpus] Assembling verified source files...", flush=True)
-    rows = assemble_raw_rows(pass_repeat=2, patch_repeat=2)
+    ap = argparse.ArgumentParser(description="Build unified compiler-verified Sakae Small corpus (v1 or v2)")
+    ap.add_argument("--version", choices=("v1", "v2"), default="v1")
+    args = ap.parse_args()
+    is_v2 = args.version == "v2"
+    out_dir = REPO_ROOT / ("data/sakae_small_v2" if is_v2 else "data/sakae_small_v1")
+    tag = "v2-corpus" if is_v2 else "v1-corpus"
+
+    rng = random.Random(20261216 if is_v2 else 20261215)
+    print(f"[{tag}] Assembling verified source files (include_v2={is_v2})...", flush=True)
+    rows = assemble_raw_rows(pass_repeat=2, patch_repeat=2, include_v2=is_v2)
     raw_count = len(rows)
 
     print(f"[v1-corpus] Running global svelte@5.61.0 (0-warn) & Rust 2024 hygiene filters on {raw_count} rows...", flush=True)
@@ -528,8 +574,11 @@ def main() -> int:
                     empty_sys_converted[pillar] += 1
 
     # 4. Final 100% Live Verification (Svelte 5 0-warn, Rust hygiene, Qwen3.5-9B tokenization + label masking)
-    print("[v1-corpus] Running final 100% live Svelte 5 0-warn verification...", flush=True)
+    print(f"[{tag}] Running final 100% live Svelte 5 0-warn & rustfmt 2024 verification...", flush=True)
     svelte_blocks_verified = verify_all_svelte_zero_warn(formatted_rows)
+    rustfmt_checked, rustfmt_errs = verify_rustfmt_edition2024(formatted_rows)
+    if rustfmt_errs != 0:
+        raise RuntimeError(f"rustfmt --edition 2024 parse check FAILED: {rustfmt_errs} parse errors across {rustfmt_checked} blocks!")
     _, post_rs_bad = sft.filter_contaminated_rust_rows(formatted_rows)
     if post_rs_bad != 0:
         raise RuntimeError(f"Post-format Rust hygiene regression: {post_rs_bad} bad rows!")
@@ -595,9 +644,9 @@ def main() -> int:
     valid_rows, valid_drop_sv = sft.filter_warning_svelte_rows(valid_rows, SVELTE_VERIFIER_DIR)
     valid_rows, valid_drop_rs = sft.filter_contaminated_rust_rows(valid_rows)
 
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
-    train_out = OUT_DIR / "sft_train.jsonl"
-    valid_out = OUT_DIR / "sft_valid.jsonl"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    train_out = out_dir / "sft_train.jsonl"
+    valid_out = out_dir / "sft_valid.jsonl"
     with train_out.open("w", encoding="utf-8") as f:
         for r in final_rows:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
@@ -608,7 +657,7 @@ def main() -> int:
     auditor_counts = sft.count_auditor_verdicts(final_rows)
     total_capped = max(1, sum(pillar_capped_toks.values()))
 
-    print("\n=== SAKAE-SMALL V1 UNIFIED CORPUS RECEIPT ===")
+    print(f"\n=== SAKAE-SMALL {args.version.upper()} UNIFIED CORPUS RECEIPT ===")
     print(f"{'PILLAR':24s} {'TOT':>5s} {'THINK':>6s} {'INST':>6s} {'INST%':>6s} {'NOSYS%':>7s} {'L10%':>6s} {'GRAD%':>6s}")
     summary_pillars: dict[str, dict[str, Any]] = {}
     for k, v in sorted(pillar_stats.items(), key=lambda kv: -kv[1]["total"]):
@@ -630,7 +679,7 @@ def main() -> int:
         }
 
     receipt = {
-        "schema": "sakae-small-v1-corpus-receipt-v1",
+        "schema": f"sakae-small-{args.version}-corpus-receipt-v1",
         "train_path": str(train_out.relative_to(REPO_ROOT)),
         "valid_path": str(valid_out.relative_to(REPO_ROOT)),
         "raw_assembled_rows": raw_count,
@@ -642,6 +691,8 @@ def main() -> int:
         "valid_dropped_sv": valid_drop_sv,
         "valid_dropped_rs": valid_drop_rs,
         "svelte_blocks_verified_0warn": svelte_blocks_verified,
+        "rustfmt_2024_blocks_checked": rustfmt_checked,
+        "rustfmt_2024_parse_errors": rustfmt_errs,
         "post_rust_contaminated": post_rs_bad,
         "double_think": double_think,
         "empty_labels": empty_lbl,
@@ -652,10 +703,11 @@ def main() -> int:
         "auditor_verdict_counts": auditor_counts,
         "pillars": summary_pillars,
     }
-    (OUT_DIR / "V1_CORPUS_RECEIPT.json").write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
-    print(f"\n[v1-corpus] DONE: {len(final_rows)} train rows, {len(valid_rows)} valid rows")
-    print(f"[v1-corpus] svelte_blocks_0warn={svelte_blocks_verified}, double_think=0, empty_lbl=0, over_8k_dropped={dropped_over_8k}, max_seq={max_seq_seen}")
-    print(f"[v1-corpus] auditor_verdicts={auditor_counts}")
+    receipt_name = "V2_CORPUS_RECEIPT.json" if is_v2 else "V1_CORPUS_RECEIPT.json"
+    (out_dir / receipt_name).write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
+    print(f"\n[{tag}] DONE: {len(final_rows)} train rows, {len(valid_rows)} valid rows")
+    print(f"[{tag}] svelte_blocks_0warn={svelte_blocks_verified}, rustfmt_2024_checked={rustfmt_checked} (errs={rustfmt_errs}), double_think=0, empty_lbl=0, over_8k_dropped={dropped_over_8k}, max_seq={max_seq_seen}")
+    print(f"[{tag}] auditor_verdicts={auditor_counts}")
     return 0
 
 

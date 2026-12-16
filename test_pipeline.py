@@ -328,22 +328,26 @@ class TestSakaePipeline(unittest.TestCase):
         w = rlvr_grpo.positive_only_weights([-1.0] * 4, None, scored=scored_mismatch, allow_auditor_mismatch_neg=True)
         self.assertEqual(w, [-0.25, -0.25, -0.25, -0.25])
 
-    def test_stratified_b4_quads_and_real_cargo_rejects_jiff_e0308(self) -> None:
+    def test_stratified_b6_sextets_and_real_cargo_test_rejects_jiff_and_broken_tests(self) -> None:
         data_dir = Path(__file__).resolve().parent / "data" / "sakae_clean_v10"
         if (data_dir / "divpo_train.jsonl").is_file():
             prompts = rlvr_grpo.collect_verifiable_prompts(data_dir, seed=20261214)
-            self.assertGreaterEqual(len(prompts), 150)
+            self.assertGreaterEqual(len(prompts), 180)
             for q in range(20):
-                quint = prompts[q * 5 : (q + 1) * 5]
-                self.assertTrue(quint[0]["expect_svelte"], f"quint {q} slot 0 must be Svelte 5")
-                self.assertIn(quint[1]["verdict"], ("FAIL", "ESCALATE"), f"quint {q} slot 1 must be FAIL/ESCALATE")
-                self.assertIn(quint[2]["verdict"], ("FAIL", "ESCALATE"), f"quint {q} slot 2 must be FAIL/ESCALATE")
-                self.assertEqual(quint[3]["verdict"], "PASS", f"quint {q} slot 3 must be PASS")
-                self.assertTrue(quint[4]["expect_rust"], f"quint {q} slot 4 must be Rust 2024")
+                sextet = prompts[q * 6 : (q + 1) * 6]
+                self.assertTrue(sextet[0]["expect_svelte"], f"sextet {q} slot 0 must be Svelte 5")
+                self.assertIn(sextet[1]["verdict"], ("FAIL", "ESCALATE"), f"sextet {q} slot 1 must be FAIL/ESCALATE")
+                self.assertIn(sextet[2]["verdict"], ("FAIL", "ESCALATE"), f"sextet {q} slot 2 must be FAIL/ESCALATE")
+                self.assertEqual(sextet[3]["verdict"], "PASS", f"sextet {q} slot 3 must be PASS")
+                self.assertTrue(sextet[4]["expect_rust"], f"sextet {q} slot 4 must be Rust 2024")
+                self.assertTrue(
+                    sextet[5]["expect_wasm"] or sextet[5]["expect_sk35"],
+                    f"sextet {q} slot 5 must be SK3.5 or WASM",
+                )
 
         rust_canon = Path(__file__).resolve().parent / "study_canon_2026_12_10" / "rust_2024_canon"
         if (rust_canon / "target").is_dir() and (rust_canon / "Cargo.lock").is_file():
-            # Exact v16_rlvr E0308 bug: passes regex fallback, MUST FAIL real cargo check --offline --lib
+            # Exact v16_rlvr E0308 bug: passes regex fallback, MUST FAIL real cargo test --offline --lib --no-run
             buggy_jiff = (
                 "use axum::{Router, routing::get};\n"
                 "use jiff::{Timestamp, tz::TimeZone};\n"
@@ -351,17 +355,132 @@ class TestSakaePipeline(unittest.TestCase):
                 "pub fn router() -> Router { Router::new().route(\"/h\", get(|| async { \"ok\" })) }\n"
             )
             ok_bad, err_bad = rlvr_grpo.check_rust2024_block(buggy_jiff, rust_canon)
-            self.assertFalse(ok_bad, "Real cargo check must reject E0308 ZonedDateTime -> Timestamp")
+            self.assertFalse(ok_bad, "Real cargo test --no-run must reject E0308 ZonedDateTime -> Timestamp")
             self.assertIn("E0308", err_bad)
+
+            # Broken #[cfg(test)] block MUST FAIL cargo test --offline --lib --no-run even if lib compiles!
+            broken_test = (
+                "use axum::{Router, routing::get};\n"
+                "pub fn router() -> Router { Router::new().route(\"/h\", get(|| async { \"ok\" })) }\n"
+                "#[cfg(test)]\nmod tests {\n"
+                "  #[test] fn broken() { let x: i32 = \"not_an_int\"; let _ = x; }\n"
+                "}\n"
+            )
+            ok_bt, err_bt = rlvr_grpo.check_rust2024_block(broken_test, rust_canon)
+            self.assertFalse(ok_bt, "Broken #[cfg(test)] must fail cargo test --no-run")
+            self.assertIn("E0308", err_bt)
 
             good_jiff = (
                 "use axum::{Router, routing::get};\n"
                 "use jiff::{Timestamp, tz::TimeZone};\n"
                 "pub fn good_ts() -> Timestamp { Timestamp::now().to_zoned_datetime(TimeZone::UTC).timestamp() }\n"
                 "pub fn router() -> Router { Router::new().route(\"/h\", get(|| async { \"ok\" })) }\n"
+                "#[cfg(test)]\nmod tests {\n"
+                "  use super::*;\n"
+                "  #[test] fn works() { assert!(good_ts().as_second() > 0); }\n"
+                "}\n"
             )
             ok_good, err_good = rlvr_grpo.check_rust2024_block(good_jiff, rust_canon)
-            self.assertTrue(ok_good, f"Expected valid jiff 1.1.1 code to pass cargo check, got: {err_good}")
+            self.assertTrue(ok_good, f"Expected valid jiff 1.1.1 + test code to pass cargo test --no-run, got: {err_good}")
+
+    def test_v2_wasm32_sk35_and_strict_auditor_verifiers(self) -> None:
+        verifier_dir = Path("/tmp/sakae_clean_v1_toolchain/web_sk35")
+        wasm_canon = Path("/tmp/sakae_v19_wasm_canon")
+        if (wasm_canon / "target").is_dir() and (wasm_canon / "Cargo.lock").is_file():
+            bad_wasm = (
+                "```rust\n#![forbid(unsafe_code)]\nuse std::sync::Arc;\nuse wasm_bindgen::prelude::*;\n"
+                "#[wasm_bindgen] pub struct S { v: Arc<Vec<u8>> }\n"
+                "#[wasm_bindgen] impl S { pub fn push(&self, x: u8) { self.v.push(x); } }\n```\n"
+            )
+            res_bw = rlvr_grpo.score_rollout(
+                bad_wasm, domain="core_stack", mode="instruct", has_tools=False, expected_verdict=None,
+                verifier_dir=verifier_dir, expect_wasm=True, wasm_canon_dir=wasm_canon,
+            )
+            self.assertLess(res_bw["reward"], 0.0)
+            self.assertIn("wasm32_cargo_fail", res_bw["notes"])
+
+            good_wasm = (
+                "```rust\n#![forbid(unsafe_code)]\nuse wasm_bindgen::prelude::*;\n"
+                "#[wasm_bindgen] pub struct Buf { v: Vec<u8> }\n"
+                "#[wasm_bindgen] impl Buf {\n"
+                "  #[wasm_bindgen(constructor)] pub fn new() -> Self { Self { v: Vec::new() } }\n"
+                "  pub fn push(&mut self, x: u8) { self.v.push(x); }\n"
+                "}\n```\n"
+            )
+            res_gw = rlvr_grpo.score_rollout(
+                good_wasm, domain="core_stack", mode="instruct", has_tools=False, expected_verdict=None,
+                verifier_dir=verifier_dir, expect_wasm=True, wasm_canon_dir=wasm_canon,
+            )
+            self.assertGreaterEqual(res_gw["reward"], 1.2)
+            self.assertIn("wasm32_cargo_ok", res_gw["notes"])
+
+        if (verifier_dir / "node_modules" / ".bin" / "tsc").is_file():
+            good_sk = (
+                "```ts\nimport { query, command } from '$app/server';\nimport * as v from 'valibot';\n"
+                "export const getItems = query(async () => []);\n"
+                "export const addItem = command(v.object({ name: v.string() }), async (d) => d.name);\n```\n"
+            )
+            res_sk = rlvr_grpo.score_rollout(
+                good_sk, domain="core_stack", mode="instruct", has_tools=False, expected_verdict=None,
+                verifier_dir=verifier_dir, expect_sk35=True, required_sk35_tokens=["$app/server"],
+            )
+            self.assertGreaterEqual(res_sk["reward"], 1.2)
+            self.assertIn("sk35_ts_ok", res_sk["notes"])
+
+            missing_sk = "```ts\nimport * as v from 'valibot';\nexport const x = v.string();\n```\n"
+            res_msk = rlvr_grpo.score_rollout(
+                missing_sk, domain="core_stack", mode="instruct", has_tools=False, expected_verdict=None,
+                verifier_dir=verifier_dir, expect_sk35=True, required_sk35_tokens=["$app/server"],
+            )
+            self.assertLess(res_msk["reward"], 0.0)
+            self.assertIn("sk35_missing_required:$app/server", res_msk["notes"])
+
+        # Strict Ship Auditor: verbatim search + exact escalation_reason enum
+        prompt_blob = "File: src/lib.rs\n```rust\nlet x = val.unwrap();\n```"
+        non_verbatim = json.dumps({
+            "verdict": "FAIL",
+            "escalation_reason": None,
+            "findings": [{"severity": "blocker", "file": "src/lib.rs", "summary": "unwrap"}],
+            "patches": [{"file": "src/lib.rs", "search": "let x = val.expect();", "replace": "let x = val?;"}],
+            "regression_test_patch": None,
+        })
+        res_nv = rlvr_grpo.score_rollout(
+            non_verbatim, domain="audit_bugfix", mode="instruct", has_tools=False, expected_verdict="FAIL",
+            verifier_dir=verifier_dir, prompt_text=prompt_blob,
+        )
+        self.assertLess(res_nv["reward"], 0.0)
+        self.assertIn("fail_patch_search_not_verbatim", res_nv["notes"])
+        w_nv = rlvr_grpo.positive_only_weights([res_nv["reward"]] * 4, None, scored=[res_nv] * 4, allow_auditor_mismatch_neg=True)
+        self.assertEqual(w_nv, [-0.25, -0.25, -0.25, -0.25])
+
+        verbatim_ok = json.dumps({
+            "verdict": "FAIL",
+            "escalation_reason": None,
+            "findings": [{"severity": "blocker", "file": "src/lib.rs", "summary": "unwrap"}],
+            "patches": [{"file": "src/lib.rs", "search": "let x = val.unwrap();", "replace": "let x = val.ok_or(Err)?;"}],
+            "regression_test_patch": None,
+        })
+        res_vok = rlvr_grpo.score_rollout(
+            verbatim_ok, domain="audit_bugfix", mode="instruct", has_tools=False, expected_verdict="FAIL",
+            verifier_dir=verifier_dir, prompt_text=prompt_blob,
+        )
+        self.assertGreaterEqual(res_vok["reward"], 1.1)
+
+        bad_esc = json.dumps({
+            "verdict": "ESCALATE",
+            "escalation_reason": "multi_file_architecture",
+            "findings": [{"severity": "blocker", "file": "src/lib.rs", "summary": "unknown crate"}],
+            "patches": [],
+            "regression_test_patch": None,
+        })
+        res_be = rlvr_grpo.score_rollout(
+            bad_esc, domain="audit_bugfix", mode="instruct", has_tools=False, expected_verdict="ESCALATE",
+            verifier_dir=verifier_dir, expected_escalation_reason="crate_api_unknown",
+        )
+        self.assertLess(res_be["reward"], 0.0)
+        self.assertIn("escalate_reason_mismatch:multi_file_architecture!=crate_api_unknown", res_be["notes"])
+        w_be = rlvr_grpo.positive_only_weights([res_be["reward"]] * 4, None, scored=[res_be] * 4, allow_auditor_mismatch_neg=True)
+        self.assertEqual(w_be, [-0.25, -0.25, -0.25, -0.25])
 
     def test_capped_token_weights_and_rust_hygiene_filters(self) -> None:
         # 5000-token animation row capped at 1024 so it cannot starve 300-token rows
