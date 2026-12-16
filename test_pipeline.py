@@ -326,7 +326,7 @@ class TestSakaePipeline(unittest.TestCase):
         )
         # On Ship Auditor prompts (allow_auditor_mismatch_neg=True), 4/4 verdict_mismatch gets -0.5
         w = rlvr_grpo.positive_only_weights([-1.0] * 4, None, scored=scored_mismatch, allow_auditor_mismatch_neg=True)
-        self.assertEqual(w, [-0.5, -0.5, -0.5, -0.5])
+        self.assertEqual(w, [-0.25, -0.25, -0.25, -0.25])
 
     def test_stratified_b4_quads_and_real_cargo_rejects_jiff_e0308(self) -> None:
         data_dir = Path(__file__).resolve().parent / "data" / "sakae_clean_v10"

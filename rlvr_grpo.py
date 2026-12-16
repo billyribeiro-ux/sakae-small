@@ -373,7 +373,7 @@ def positive_only_weights(
     if advs is None:
         if allow_auditor_mismatch_neg and scored is not None:
             neg_w = [
-                -0.5 if any(str(n).startswith("verdict_mismatch:") for n in s.get("notes", [])) else 0.0
+                -0.25 if any(str(n).startswith("verdict_mismatch:") for n in s.get("notes", [])) else 0.0
                 for s in scored
             ]
             if any(w < 0.0 for w in neg_w):
@@ -388,7 +388,7 @@ def positive_only_weights(
             and scored is not None
             and any(str(n).startswith("verdict_mismatch:") for n in scored[idx].get("notes", []))
         ):
-            weights.append(max(-0.5, min(-0.25, a)))
+            weights.append(max(-0.25, min(-0.15, a)))
         else:
             weights.append(0.0)
     if sum(abs(w) for w in weights) <= 1e-6:
@@ -461,6 +461,8 @@ def collect_verifiable_prompts(data_dir: Path, seed: int) -> list[dict[str, Any]
         data_dir.parent / "v19_staging" / "v19_rust2024_deep.jsonl",
         data_dir.parent / "v19_staging" / "v19_rust2024_batch2.jsonl",
         data_dir.parent / "v19_staging" / "v19_rust2024_e2e_backend.jsonl",
+        data_dir.parent / "v19_staging" / "v19_rust2024_dec2026_auth_garde_jwt.jsonl",
+        data_dir.parent / "v19_staging" / "v19_auditor_playwright_balance.jsonl",
     ):
         if extra_path.is_file():
             for ln in extra_path.read_text(encoding="utf-8").splitlines():
