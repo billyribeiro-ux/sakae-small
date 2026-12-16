@@ -154,7 +154,7 @@ class TestSakaePipeline(unittest.TestCase):
         res_pass = rlvr_grpo.score_rollout(
             pass_ok, domain="audit_bugfix", mode="instruct", has_tools=False, expected_verdict="PASS", verifier_dir=verifier_dir
         )
-        self.assertGreaterEqual(res_pass["reward"], 1.0)
+        self.assertGreaterEqual(res_pass["reward"], 0.85)
         fail_fp = json.dumps({"verdict": "FAIL", "escalation_reason": None, "findings": [{"severity": "blocker"}], "patches": []})
         res_fp = rlvr_grpo.score_rollout(
             fail_fp, domain="audit_bugfix", mode="instruct", has_tools=False, expected_verdict="PASS", verifier_dir=verifier_dir
@@ -332,13 +332,14 @@ class TestSakaePipeline(unittest.TestCase):
         data_dir = Path(__file__).resolve().parent / "data" / "sakae_clean_v10"
         if (data_dir / "divpo_train.jsonl").is_file():
             prompts = rlvr_grpo.collect_verifiable_prompts(data_dir, seed=20261214)
-            self.assertGreaterEqual(len(prompts), 120)
-            for q in range(30):
-                quad = prompts[q * 4 : (q + 1) * 4]
-                self.assertTrue(quad[0]["expect_svelte"], f"quad {q} slot 0 must be Svelte 5")
-                self.assertIn(quad[1]["verdict"], ("FAIL", "ESCALATE"), f"quad {q} slot 1 must be FAIL/ESCALATE")
-                self.assertEqual(quad[2]["verdict"], "PASS", f"quad {q} slot 2 must be PASS")
-                self.assertTrue(quad[3]["expect_rust"], f"quad {q} slot 3 must be Rust 2024")
+            self.assertGreaterEqual(len(prompts), 150)
+            for q in range(20):
+                quint = prompts[q * 5 : (q + 1) * 5]
+                self.assertTrue(quint[0]["expect_svelte"], f"quint {q} slot 0 must be Svelte 5")
+                self.assertIn(quint[1]["verdict"], ("FAIL", "ESCALATE"), f"quint {q} slot 1 must be FAIL/ESCALATE")
+                self.assertIn(quint[2]["verdict"], ("FAIL", "ESCALATE"), f"quint {q} slot 2 must be FAIL/ESCALATE")
+                self.assertEqual(quint[3]["verdict"], "PASS", f"quint {q} slot 3 must be PASS")
+                self.assertTrue(quint[4]["expect_rust"], f"quint {q} slot 4 must be Rust 2024")
 
         rust_canon = Path(__file__).resolve().parent / "study_canon_2026_12_10" / "rust_2024_canon"
         if (rust_canon / "target").is_dir() and (rust_canon / "Cargo.lock").is_file():

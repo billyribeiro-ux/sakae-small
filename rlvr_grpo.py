@@ -275,6 +275,9 @@ def score_rollout(
             if rs_ok and leaks == 0:
                 reward += 1.2
                 notes.append("rust2024_cargo_ok")
+                if "#![forbid(unsafe_code)]" in rust_blocks[0]:
+                    reward += 0.15
+                    notes.append("rust_forbid_unsafe_ok")
             else:
                 reward -= 0.9
                 notes.append("rust2024_cargo_fail")
@@ -313,7 +316,9 @@ def score_rollout(
                             contract_ok = False
                             notes.append("escalate_missing_reason")
                     if contract_ok:
-                        reward += 1.1
+                        # Slightly higher reward on FAIL/ESCALATE (+1.2) vs PASS (+0.9) so GRPO
+                        # never over-pulls toward lazy PASS (protects blocker_tpr >= 0.80 while cutting clean_pr_fpr)
+                        reward += 0.9 if verdict == "PASS" else 1.2
                         notes.append(f"verdict_match:{verdict}")
                     else:
                         reward -= 0.5
@@ -450,10 +455,15 @@ def collect_verifiable_prompts(data_dir: Path, seed: int) -> list[dict[str, Any]
     p = data_dir / "divpo_train.jsonl"
     if p.is_file():
         raw_rows.extend(json.loads(ln) for ln in p.read_text(encoding="utf-8").splitlines() if ln.strip())
-    for extra_name in ("v14_verified_patch.jsonl", "v18_nuclear_rust_and_auditor.jsonl"):
-        ep = data_dir / extra_name
-        if ep.is_file():
-            for ln in ep.read_text(encoding="utf-8").splitlines():
+    for extra_path in (
+        data_dir / "v14_verified_patch.jsonl",
+        data_dir / "v18_nuclear_rust_and_auditor.jsonl",
+        data_dir.parent / "v19_staging" / "v19_rust2024_deep.jsonl",
+        data_dir.parent / "v19_staging" / "v19_rust2024_batch2.jsonl",
+        data_dir.parent / "v19_staging" / "v19_rust2024_e2e_backend.jsonl",
+    ):
+        if extra_path.is_file():
+            for ln in extra_path.read_text(encoding="utf-8").splitlines():
                 if not ln.strip():
                     continue
                 r = json.loads(ln)
@@ -479,7 +489,7 @@ def collect_verifiable_prompts(data_dir: Path, seed: int) -> list[dict[str, Any]
             continue
         pool = str(row.get("pool", ""))
         is_sv = pool in ("svelte5_think_t1_compiler_verified", "v14_svelte5_zero_warn_verified")
-        is_rust = pool in ("v14_rust2024_axum_jiff_verified", "rust2024")
+        is_rust = pool in ("v14_rust2024_axum_jiff_verified", "rust2024", "rust2024_deep", "rust2024_e2e_backend")
         verdict = extract_expected_verdict(row)
         native_mode = str(row.get("mode", "think"))
         has_rc = _chosen_has_thought(chosen)
@@ -488,10 +498,10 @@ def collect_verifiable_prompts(data_dir: Path, seed: int) -> list[dict[str, Any]
         aligned_chosen = [dict(m) for m in chosen]
 
         if is_sv and pool == "svelte5_think_t1_compiler_verified":
-            # Cover all 3 eval regimes with 50% empty-system-prompt (holdout10) while keeping chosen strictly prefix-aligned!
+            # 75% empty-system-prompt (holdout10 regime) + 25% with-system-prompt while keeping chosen strictly prefix-aligned!
             regime = sv_idx % 4
             sv_idx += 1
-            if regime in (1, 3) and has_rc:
+            if regime in (0, 1, 3) and has_rc:
                 msgs = [m for m in msgs if m.get("role") != "system"] or msgs
                 aligned_chosen = [m for m in aligned_chosen if m.get("role") != "system"] or aligned_chosen
                 mode = "think"
@@ -536,14 +546,15 @@ def collect_verifiable_prompts(data_dir: Path, seed: int) -> list[dict[str, Any]
     for bucket in (sv_prompts, rust_prompts, auditor_pass_prompts, auditor_other_prompts, other_prompts):
         rng.shuffle(bucket)
     ordered: list[dict[str, Any]] = []
-    # Stratified B=4 quads: [Svelte 5, Auditor FAIL/ESCALATE, Auditor PASS, Rust 2024]
-    # Cycle smaller buckets cleanly so every B=4 optimizer step contains all 4 pillars.
-    n_quads = max(len(sv_prompts), len(auditor_other_prompts), 40)
-    for q in range(n_quads):
+    # Stratified B=5 quints: [Svelte 5, Auditor FAIL/ESCALATE, Auditor FAIL/ESCALATE, Auditor PASS, Rust 2024]
+    # 2:1 FAIL/ESCALATE:PASS ratio protects blocker_tpr >= 0.80 while suppressing clean_pr_fpr <= 0.05.
+    n_quints = max(len(sv_prompts), len(auditor_other_prompts) // 2, 40)
+    for q in range(n_quints):
         if sv_prompts:
             ordered.append(sv_prompts[q % len(sv_prompts)])
         if auditor_other_prompts:
-            ordered.append(auditor_other_prompts[q % len(auditor_other_prompts)])
+            ordered.append(auditor_other_prompts[(2 * q) % len(auditor_other_prompts)])
+            ordered.append(auditor_other_prompts[(2 * q + 1) % len(auditor_other_prompts)])
         if auditor_pass_prompts:
             ordered.append(auditor_pass_prompts[q % len(auditor_pass_prompts)])
         if rust_prompts:
@@ -569,9 +580,9 @@ def main() -> int:
     ap.add_argument("--verifier-dir", type=Path, default=Path("/workspace/svelte5_verifier"))
     ap.add_argument("--rust-canon-dir", type=Path, default=Path("study_canon_2026_12_10/rust_2024_canon"))
     ap.add_argument("--output-dir", type=Path, required=True)
-    ap.add_argument("--steps", type=int, default=30, help="Number of optimizer steps (each step accumulates --prompts-per-step stratified prompts)")
-    ap.add_argument("--prompts-per-step", type=int, default=4, help="Stratified prompts accumulated per optimizer.step() (default 4 = 16 rollouts/step)")
-    ap.add_argument("--save-every", type=int, default=10, help="Save intermediate adapter checkpoint every N optimizer steps (0 to disable)")
+    ap.add_argument("--steps", type=int, default=12, help="Number of optimizer steps (each step accumulates --prompts-per-step stratified prompts)")
+    ap.add_argument("--prompts-per-step", type=int, default=5, help="Stratified prompts accumulated per optimizer.step() (default 5: [Svelte5, FAIL, FAIL/ESC, PASS, Rust2024])")
+    ap.add_argument("--save-every", type=int, default=4, help="Save intermediate adapter checkpoint every N optimizer steps (0 to disable)")
     ap.add_argument("--require-real-cargo", action="store_true", help="Fail fast if real offline cargo check --lib is unavailable (no regex fallback)")
     ap.add_argument("--group-size", type=int, default=4)
     ap.add_argument("--max-new-tokens", type=int, default=1792)
