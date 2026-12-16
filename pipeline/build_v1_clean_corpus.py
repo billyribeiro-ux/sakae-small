@@ -149,8 +149,31 @@ def _infer_filename(lang: str, code: str, pre_context: str, idx: int) -> str:
 
 
 def add_rust_l10_banners(code: str, title: str) -> str:
-    """Insert factual //! crate doc header and clean section banners without altering Rust semantics."""
+    """Insert factual //! crate doc header, #![forbid(unsafe_code)] on safe crate roots, and section banners."""
     stripped = code.lstrip()
+    lines = stripped.splitlines()
+    is_crate_root = (
+        len(lines) >= 8
+        and ("use " in stripped or "fn main(" in stripped)
+        and not re.search(r"\bunsafe\b", stripped)
+        and "#![forbid(unsafe_code)]" not in stripped
+        and "#![deny(unsafe_code)]" not in stripped
+    )
+
+    if is_crate_root:
+        # Insert #![forbid(unsafe_code)] right after any leading //! doc comments and #![...] inner attrs
+        insert_at = 0
+        while insert_at < len(lines) and (
+            lines[insert_at].startswith("//!")
+            or lines[insert_at].startswith("#![")
+            or lines[insert_at].strip() == ""
+        ):
+            insert_at += 1
+        lines.insert(insert_at, "#![forbid(unsafe_code)]")
+        if insert_at + 1 < len(lines) and lines[insert_at + 1].strip() != "":
+            lines.insert(insert_at + 1, "")
+        stripped = "\n".join(lines)
+
     if stripped.startswith("//!"):
         out = stripped
     else:
