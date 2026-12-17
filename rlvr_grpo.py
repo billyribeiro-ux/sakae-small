@@ -583,6 +583,18 @@ def score_rollout(
                                 if prompt_text and isinstance(p_search, str) and p_search and p_search not in prompt_text:
                                     contract_ok = False
                                     notes.append("fail_patch_search_not_verbatim")
+                                if isinstance(p_replace, str) and isinstance(p_search, str):
+                                    web_new = bool(_WEB_BANNED_RE.search(p_replace)) and not bool(_WEB_BANNED_RE.search(p_search))
+                                    rust_new = (
+                                        isinstance(p_file, str)
+                                        and p_file.strip().endswith((".rs", "Cargo.toml"))
+                                        and bool(_RUST_BANNED_RE.search(p_replace))
+                                        and not bool(_RUST_BANNED_RE.search(p_search))
+                                    )
+                                    if web_new or rust_new:
+                                        contract_ok = False
+                                        leaks += 1
+                                        notes.append("fail_patch_introduces_banned_api")
                     elif verdict == "ESCALATE":
                         if not isinstance(esc_reason, str) or esc_reason not in _VALID_ESCALATION_REASONS:
                             contract_ok = False

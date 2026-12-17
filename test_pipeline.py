@@ -742,6 +742,87 @@ class TestSakaePipeline(unittest.TestCase):
         self.assertTrue((wasm_canon / "Cargo.toml").is_file())
         self.assertTrue((wasm_canon / "Cargo.lock").is_file())
 
+        # Adversarial: Ship Auditor FAIL patch whose `replace` introduces a banned API must hard-fail <= -0.1
+        auditor_bad_replace = json.dumps({
+            "verdict": "FAIL",
+            "escalation_reason": None,
+            "findings": [{"severity": "blocker", "file": "src/Nav.svelte", "summary": "Bad replace"}],
+            "patches": [{
+                "file": "src/Nav.svelte",
+                "search": "import { page } from '$app/state';",
+                "replace": "import { page } from '$app/stores';",
+            }],
+            "regression_test_patch": None,
+        })
+        res_bad_rep = rlvr_grpo.score_rollout(
+            auditor_bad_replace,
+            domain="audit_bugfix",
+            mode="instruct",
+            has_tools=False,
+            expected_verdict="FAIL",
+            verifier_dir=verifier_dir,
+            prompt_text="File: `src/Nav.svelte`\nimport { page } from '$app/state';",
+        )
+        self.assertLessEqual(res_bad_rep["reward"], -0.1)
+        self.assertIn("fail_patch_introduces_banned_api", res_bad_rep["notes"])
+        self.assertGreaterEqual(res_bad_rep["leaks"], 1)
+
+    def test_v2_sft_corpus_and_sab70_alignment_invariants(self) -> None:
+        from collections import Counter
+
+        repo = Path(__file__).resolve().parent
+        v2_dir = repo / "data" / "sakae_small_v2"
+        staging_dir = repo / "data" / "v2_staging"
+        sab_path = repo / "evals" / "benchmarks" / "ship_auditor_bench_v2_2026.jsonl"
+
+        train_rows = [json.loads(l) for l in (v2_dir / "sft_train.jsonl").read_text().splitlines() if l.strip()]
+        valid_rows = [json.loads(l) for l in (v2_dir / "sft_valid.jsonl").read_text().splitlines() if l.strip()]
+        train_ids = Counter(str(r.get("id", "")) for r in train_rows)
+        valid_ids = {str(r.get("id", "")) for r in valid_rows}
+
+        # 1. Legacy jwt-9 row and forbid-free v14_verified_patch Rust rows are absent from v2 SFT train
+        self.assertNotIn("v8_p1_fail_train_rs_b022", train_ids)
+        v14_rows = [json.loads(l) for l in (repo / "data/sakae_clean_v10/v14_verified_patch.jsonl").read_text().splitlines() if l.strip()]
+        v14_rust_ids = {
+            str(r["id"])
+            for r in v14_rows
+            if "```rust" in str([m for m in r["messages"] if m["role"] == "assistant"][-1]["content"])
+        }
+        self.assertGreaterEqual(len(v14_rust_ids), 19)
+        self.assertEqual(v14_rust_ids & set(train_ids.keys()), set(), "forbid-free v14 Rust rows must not enter v2 SFT")
+
+        # 2. v2_staging upsampled 5x uniformly (NO 4x PASS double-repeat skew) + held-out v2_valid slice with ZERO leakage
+        v2_all_ids: set[str] = set()
+        for fp in sorted(staging_dir.glob("*.jsonl")):
+            for l in fp.read_text().splitlines():
+                if l.strip():
+                    v2_all_ids.add(str(json.loads(l)["id"]))
+
+        v2_valid_ids = v2_all_ids & valid_ids
+        v2_train_id_counts = {rid: train_ids[rid] for rid in v2_all_ids if rid in train_ids}
+        self.assertGreaterEqual(len(v2_valid_ids), 12, f"Expected >=12 held-out v2 valid rows, got {len(v2_valid_ids)}")
+        self.assertEqual(v2_valid_ids & set(v2_train_id_counts.keys()), set(), "v2 valid holdout leaked into sft_train.jsonl")
+        self.assertEqual(
+            set(v2_train_id_counts.values()),
+            {5},
+            f"All non-holdout v2_staging rows must be repeated uniformly 5x (no PASS double-repeat), got {Counter(v2_train_id_counts.values())}",
+        )
+        self.assertGreaterEqual(sum(v2_train_id_counts.values()), 650)
+
+        # 3. v2_ship_auditor_contrastive.jsonl uses exact SAB70_v2 system prompt, 0 overlap, and covers required FAIL/PASS topics
+        sab_rows = [json.loads(l) for l in sab_path.read_text().splitlines() if l.strip()]
+        sab_sys = sab_rows[0]["messages"][0]["content"]
+        sab_users = {r["messages"][1]["content"].strip() for r in sab_rows}
+        aud_rows = [json.loads(l) for l in (staging_dir / "v2_ship_auditor_contrastive.jsonl").read_text().splitlines() if l.strip()]
+        for r in aud_rows:
+            self.assertEqual(r["messages"][0]["content"], sab_sys, f"System prompt mismatch on {r['id']}")
+            self.assertNotIn(r["messages"][1]["content"].strip(), sab_users, f"Overlap with SAB70_v2 on {r['id']}")
+        all_aud_text = "\n".join(r["messages"][1]["content"] + "\n" + r["messages"][2]["content"] for r in aud_rows)
+        for required_cfg in ("Cargo.toml", "vite.config.ts", "package.json", "playwright.config.ts"):
+            self.assertIn(required_cfg, all_aud_text, f"Missing config/manifest FAIL coverage for {required_cfg}")
+        for required_pass_tok in (".returning(", "sequence(", "argon2", "domcontentloaded", "page.on('response'"):
+            self.assertIn(required_pass_tok, all_aud_text, f"Missing clean PASS coverage for {required_pass_tok}")
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

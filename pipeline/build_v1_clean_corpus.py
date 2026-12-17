@@ -396,7 +396,70 @@ def verify_rustfmt_edition2024(rows: list[dict[str, Any]]) -> tuple[int, int]:
     return checked, parse_errs
 
 
-def assemble_raw_rows(pass_repeat: int = 2, patch_repeat: int = 2, include_v2: bool = False) -> list[dict[str, Any]]:
+def select_v2_valid_holdout() -> tuple[list[dict[str, Any]], set[str]]:
+    """Deterministically hold out a stratified v2_staging validation slice (~10-12%, zero train leakage)."""
+    if not DATA_V2.is_dir():
+        return [], set()
+    holdout: list[dict[str, Any]] = []
+    holdout_ids: set[str] = set()
+    quotas: dict[str, int] = {
+        "v2_rust2024_multicrate.jsonl": 3,
+        "v2_svelte5_interactive_a11y.jsonl": 3,
+        "v2_sk35_remote_valibot.jsonl": 2,
+        "v2_wasm_svelte5.jsonl": 2,
+    }
+    for fname, k in quotas.items():
+        fp = DATA_V2 / fname
+        if not fp.is_file():
+            continue
+        pack = sft.load_jsonl(fp)
+        if not pack or k <= 0:
+            continue
+        # Evenly spaced deterministic indices across the pack (covers both base and expanded rows)
+        step = max(1, len(pack) // k)
+        picked = [pack[(i * step + step // 2) % len(pack)] for i in range(min(k, len(pack)))]
+        for r in picked:
+            rid = str(r.get("id", ""))
+            if rid and rid not in holdout_ids:
+                holdout_ids.add(rid)
+                holdout.append(dict(r))
+
+    # Stratified 2 PASS / 2 FAIL / 2 ESCALATE holdout from v2_ship_auditor_contrastive.jsonl
+    aud_fp = DATA_V2 / "v2_ship_auditor_contrastive.jsonl"
+    if aud_fp.is_file():
+        by_verdict: dict[str, list[dict[str, Any]]] = {"PASS": [], "FAIL": [], "ESCALATE": []}
+        for r in sft.load_jsonl(aud_fp):
+            asst = [m for m in (r.get("messages") or []) if m.get("role") == "assistant"]
+            if not asst:
+                continue
+            try:
+                v = str(json.loads(str(asst[-1].get("content", ""))).get("verdict", "")).upper()
+            except Exception:
+                continue
+            if v in by_verdict:
+                by_verdict[v].append(r)
+        for v in ("PASS", "FAIL", "ESCALATE"):
+            bucket = by_verdict[v]
+            if not bucket:
+                continue
+            idxs = [len(bucket) // 3, (2 * len(bucket)) // 3] if len(bucket) >= 2 else [0]
+            for idx in idxs:
+                r = bucket[idx]
+                rid = str(r.get("id", ""))
+                if rid and rid not in holdout_ids:
+                    holdout_ids.add(rid)
+                    holdout.append(dict(r))
+
+    return holdout, holdout_ids
+
+
+def assemble_raw_rows(
+    pass_repeat: int = 2,
+    patch_repeat: int = 2,
+    include_v2: bool = False,
+    v2_repeat: int = 5,
+    v2_holdout_ids: set[str] | None = None,
+) -> list[dict[str, Any]]:
     rows = sft.load_jsonl(DATA_V10 / "sft_train.jsonl")
 
     divpo_path = DATA_V10 / "divpo_train.jsonl"
@@ -429,6 +492,16 @@ def assemble_raw_rows(pass_repeat: int = 2, patch_repeat: int = 2, include_v2: b
     v14_patch = DATA_V10 / "v14_verified_patch.jsonl"
     if v14_patch.is_file():
         loaded = sft.load_jsonl(v14_patch)
+        if include_v2:
+            # P0-2/P0-3: Drop forbid-free/test-free v14_verified_patch Rust rows (0/19 forbid, 1/19 tests) from v2 SFT
+            filtered_v14: list[dict[str, Any]] = []
+            for r in loaded:
+                asst = [m for m in (r.get("messages") or []) if m.get("role") == "assistant"]
+                content = str(asst[-1].get("content", "")) if asst else ""
+                if "```rust" in content or "```rs" in content:
+                    continue
+                filtered_v14.append(r)
+            loaded = filtered_v14
         for _ in range(max(1, patch_repeat)):
             rows.extend([dict(r) for r in loaded])
 
@@ -446,13 +519,7 @@ def assemble_raw_rows(pass_repeat: int = 2, patch_repeat: int = 2, include_v2: b
         for v19_fp in sorted(DATA_V19.glob("*.jsonl")):
             rows.extend(sft.load_jsonl(v19_fp))
 
-    if include_v2 and DATA_V2.is_dir():
-        for v2_fp in sorted(DATA_V2.glob("*.jsonl")):
-            v2_rows = sft.load_jsonl(v2_fp)
-            # Repeat high-signal v2 reinforcement packs 2x so SFT strongly internalizes Dec-2026 APIs & A11y/Auditor patterns
-            for _ in range(2):
-                rows.extend([dict(r) for r in v2_rows])
-
+    # P0-5: Run legacy PASS repeat BEFORE appending v2_staging so v2 PASS rows are NEVER double-repeated (4x skew)
     if pass_repeat > 1:
         pass_rows: list[dict[str, Any]] = []
         for row in rows:
@@ -468,6 +535,14 @@ def assemble_raw_rows(pass_repeat: int = 2, patch_repeat: int = 2, include_v2: b
                     pass
         for _ in range(pass_repeat - 1):
             rows.extend([dict(r) for r in pass_rows])
+
+    if include_v2 and DATA_V2.is_dir():
+        holdout = v2_holdout_ids or set()
+        for v2_fp in sorted(DATA_V2.glob("*.jsonl")):
+            v2_rows = [r for r in sft.load_jsonl(v2_fp) if str(r.get("id", "")) not in holdout]
+            # P0-5: Upsample high-signal v2 reinforcement packs (default 5x balanced across all 5 packs)
+            for _ in range(max(1, v2_repeat)):
+                rows.extend([dict(r) for r in v2_rows])
 
     # Drop legacy jwt-9 rows that teach non-Result `DecodingKey::from_secret(...)` syntax
     if include_v2:
@@ -485,8 +560,18 @@ def main() -> int:
     tag = "v2-corpus" if is_v2 else "v1-corpus"
 
     rng = random.Random(20261216 if is_v2 else 20261215)
-    print(f"[{tag}] Assembling verified source files (include_v2={is_v2})...", flush=True)
-    rows = assemble_raw_rows(pass_repeat=2, patch_repeat=2, include_v2=is_v2)
+    v2_valid_holdout, v2_holdout_ids = select_v2_valid_holdout() if is_v2 else ([], set())
+    print(
+        f"[{tag}] Assembling verified source files (include_v2={is_v2}, v2_holdout={len(v2_holdout_ids)})...",
+        flush=True,
+    )
+    rows = assemble_raw_rows(
+        pass_repeat=2,
+        patch_repeat=2,
+        include_v2=is_v2,
+        v2_repeat=5,
+        v2_holdout_ids=v2_holdout_ids,
+    )
     raw_count = len(rows)
 
     print(f"[v1-corpus] Running global svelte@5.61.0 (0-warn) & Rust 2024 hygiene filters on {raw_count} rows...", flush=True)
@@ -643,10 +728,34 @@ def main() -> int:
     if double_think != 0 or empty_lbl != 0:
         raise RuntimeError(f"Tokenization integrity FAILED: double_think={double_think}, empty_lbl={empty_lbl}")
 
-    # Verify & copy sft_valid.jsonl into data/sakae_small_v1/
+    # Verify & copy sft_valid.jsonl into data/sakae_small_v{1,2}/ (+ held-out v2_staging slice for v2)
     valid_rows = sft.load_jsonl(DATA_V10 / "sft_valid.jsonl")
+    if is_v2 and v2_valid_holdout:
+        v2_valid_fmt: list[dict[str, Any]] = []
+        for vr in v2_valid_holdout:
+            pillar = classify_row(vr)
+            vr_fmt, did_l10 = format_code_row_l10(vr, pillar)
+            if did_l10 and token_len(vr_fmt) <= 8192:
+                v2_valid_fmt.append(vr_fmt)
+            else:
+                v2_valid_fmt.append(vr)
+        valid_rows.extend(v2_valid_fmt)
     valid_rows, valid_drop_sv = sft.filter_warning_svelte_rows(valid_rows, SVELTE_VERIFIER_DIR)
     valid_rows, valid_drop_rs = sft.filter_contaminated_rust_rows(valid_rows)
+    if is_v2 and v2_holdout_ids:
+        train_id_set = {str(r.get("id", "")) for r in final_rows}
+        leaked_ids = train_id_set & v2_holdout_ids
+        if leaked_ids:
+            raise RuntimeError(f"v2 validation holdout leaked into sft_train.jsonl: {sorted(leaked_ids)}")
+
+    # Track v2_staging train share for the corpus receipt
+    v2_all_ids: set[str] = set()
+    if is_v2 and DATA_V2.is_dir():
+        for v2_fp in sorted(DATA_V2.glob("*.jsonl")):
+            for r in sft.load_jsonl(v2_fp):
+                v2_all_ids.add(str(r.get("id", "")))
+    v2_train_rows = sum(1 for r in final_rows if str(r.get("id", "")) in v2_all_ids)
+    v2_valid_rows_count = sum(1 for r in valid_rows if str(r.get("id", "")) in v2_all_ids)
 
     out_dir.mkdir(parents=True, exist_ok=True)
     train_out = out_dir / "sft_train.jsonl"
@@ -692,6 +801,8 @@ def main() -> int:
         "dropped_over_8k": dropped_over_8k,
         "final_train_rows": len(final_rows),
         "final_valid_rows": len(valid_rows),
+        "v2_staging_train_rows": v2_train_rows,
+        "v2_staging_valid_holdout_rows": v2_valid_rows_count,
         "valid_dropped_sv": valid_drop_sv,
         "valid_dropped_rs": valid_drop_rs,
         "svelte_blocks_verified_0warn": svelte_blocks_verified,
