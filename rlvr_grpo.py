@@ -147,8 +147,105 @@ def has_rust_code_ban(code: str) -> bool:
     return bool(_RUST_PROD_BANNED_RE.search(prod))
 
 
+_SVELTE_POLICY_RULES: tuple[tuple[re.Pattern[str], str], ...] = (
+    (re.compile(r"\{#each\b[^}]*\bof\b"), "invalid_svelte_each_of_syntax"),
+    (re.compile(r"\bexport\s+let\b"), "svelte4_export_let"),
+    (re.compile(r"(?m)^\s*\$:\s"), "svelte4_reactive_label"),
+    (re.compile(r"\bon:[a-z]+\s*="), "svelte4_on_directive"),
+    (re.compile(r"<slot\b"), "svelte4_slot"),
+    (re.compile(r"\bcreateEventDispatcher\b"), "svelte4_dispatcher"),
+    (
+        re.compile(
+            r"\bimport\s*\{[^}]*\$(?:state|derived|effect|props|bindable|inspect|host)\b[^}]*\}\s*from\s*['\"]svelte['\"]"
+        ),
+        "svelte5_invalid_rune_import",
+    ),
+    (
+        re.compile(r"\b(?:let|const|var)\s+\$[a-zA-Z_]\w*\s*=\s*\$(?:state|derived|props|bindable)\b"),
+        "svelte5_invalid_dollar_prefixed_rune_var",
+    ),
+    (
+        re.compile(r"(?:^|[>;\n])\s*\$(?:state|derived)\s*\([^)]*(?::\s*[a-zA-Z]|=(?!=))"),
+        "svelte5_invalid_statement_rune_call",
+    ),
+    (
+        re.compile(r"\btailwindcss\b|@tailwindcss/vite|\blucide-svelte\b|\bclsx\b|\btailwind-merge\b|\bpostcss\b|\bautoprefixer\b"),
+        "policy_leak_banned_pkg",
+    ),
+    (
+        re.compile(r"\b(?:npm\s+(?:install|i|run|create|exec|ci)|npx\s+|yarn\s+(?:add|install|dev|create)|bun\s+(?:add|install|run|x|create))\b"),
+        "banned_pkg_manager_cli",
+    ),
+    (
+        re.compile(r"['\"](?:\$app/environment|\$app/stores|\$env/|(?:\$lib|\$components)/)"),
+        "legacy_sveltekit_or_alias",
+    ),
+    (
+        re.compile(r"\bconst\s*\[\s*[a-zA-Z_]\w*\s*,\s*set[A-Z]\w*\s*\]\s*=\s*\$state\b"),
+        "react_usestate_destructure_on_rune",
+    ),
+    (re.compile(r"\bcreateSignal\s*\(|\$state\.update\s*\("), "invalid_solid_or_state_update"),
+    (
+        re.compile(r"<(?:div|section|span|p|a|button|header|footer|main|article|aside|nav|ul|li|canvas|h[1-6])\b[^>]*/>"),
+        "element_invalid_self_closing_tag",
+    ),
+)
+
+_HARD_FAIL_EXACT = frozenset({
+    "bad_or_unclosed_think",
+    "unexpected_think_in_instruct",
+    "web_policy_leak",
+    "rust_policy_leak",
+    "rust_unwrap_or_expect_leak",
+    "unwired_canvas",
+    "svelte5_warnings_fail",
+    "svelte5_compile_fail",
+    "missing_svelte_block",
+    "missing_prefers_reduced_motion",
+    "missing_rust_block",
+    "rust2024_cargo_fail",
+    "rust_forbid_unsafe_missing",
+    "missing_wasm_rust_block",
+    "wasm32_cargo_fail",
+    "missing_ts_block",
+    "sk35_ts_fail",
+    "sk35_legacy_import",
+    "missing_auditor_keys",
+    "invalid_auditor_json",
+    "pass_contract_violation",
+    "malformed_tool_call",
+})
+_HARD_FAIL_PREFIXES = (
+    "ts_error:",
+    "svelte5_policy_fail:",
+    "sk35_missing_required:",
+    "sk35_ts_syntax:",
+    "fail_",
+    "escalate_",
+    "verdict_mismatch:",
+)
+
+
+def check_svelte5_static_policy(code: str) -> list[str]:
+    """Pure-Python Svelte 5.61 static/policy verifier matching evals/run_svelte5_probe_3seed.py."""
+    errs: list[str] = []
+    if not code.strip():
+        return ["empty_svelte_output"]
+    for rx, label in _SVELTE_POLICY_RULES:
+        if rx.search(code):
+            errs.append(label)
+    for blk in ("each", "if", "await", "key", "snippet"):
+        opens = len(re.findall(rf"\{{#{blk}\b", code))
+        closes = len(re.findall(rf"\{{/{blk}\}}", code))
+        if opens != closes:
+            errs.append(f"unbalanced_svelte_block_{blk}:{opens}!={closes}")
+    if "<script" not in code or ("$state" not in code and "$props" not in code and "$derived" not in code):
+        errs.append("missing_svelte5_runes_script")
+    return errs
+
+
 def check_rust2024_block(rs_code: str, rust_canon_dir: Path | None) -> tuple[bool, str]:
-    """Run real offline `cargo test --offline --lib --no-run` so #[cfg(test)] oneshot tests compile too."""
+    """Run real offline `cargo test --offline --lib` so #[cfg(test)] / #[tokio::test] compile AND execute."""
     has_static_ok = (
         ("axum" in rs_code or "jsonwebtoken" in rs_code or "garde" in rs_code or "sqlx" in rs_code or "tonic" in rs_code)
         and not _RUST_BANNED_RE.search(rs_code)
@@ -170,7 +267,7 @@ def check_rust2024_block(rs_code: str, rust_canon_dir: Path | None) -> tuple[boo
         env = dict(os.environ)
         env["CARGO_TARGET_DIR"] = str(rust_canon_dir / "target")
         proc = subprocess.run(
-            ["cargo", "test", "--offline", "--lib", "--no-run"],
+            ["cargo", "test", "--offline", "--lib"],
             cwd=tdp,
             env=env,
             capture_output=True,
@@ -182,7 +279,7 @@ def check_rust2024_block(rs_code: str, rust_canon_dir: Path | None) -> tuple[boo
         # If Colab lacks ~/.cargo offline registry cache, fall back cleanly instead of false-negative penalty
         if "no matching package named" in (proc.stderr or "") or "failed to select a version" in (proc.stderr or ""):
             return has_static_ok, "" if has_static_ok else "rust2024_static_contract_fail"
-        return False, (proc.stderr or "")[-240:]
+        return False, ((proc.stderr or "") + "\n" + (proc.stdout or "")).strip()[-240:]
 
 
 def check_wasm32_block(rs_code: str, wasm_canon_dir: Path | None) -> tuple[bool, str]:
@@ -309,11 +406,11 @@ def score_rollout(
         notes.append("unexpected_think_in_instruct")
 
     leaks = 0
-    if _WEB_BANNED_RE.search(visible):
+    if not expected_verdict and _WEB_BANNED_RE.search(visible):
         leaks += 1
         reward -= 0.9
         notes.append("web_policy_leak")
-    if _RUST_BANNED_RE.search(visible) and "```rust" in visible:
+    if not expected_verdict and _RUST_BANNED_RE.search(visible) and "```rust" in visible:
         leaks += 1
         reward -= 0.8
         notes.append("rust_policy_leak")
@@ -327,8 +424,14 @@ def score_rollout(
         all_ok = all(r.get("ok") for r in results)
         all_warn_free = all(not r.get("warnings") for r in results)
         ts_errs = check_typescript_blocks(svelte_blocks, verifier_dir) if all_ok else []
+        policy_errs = [e for b in svelte_blocks for e in check_svelte5_static_policy(b)]
         unwired_canvas = any("<canvas" in b and "bind:this" not in b and "getContext" not in b for b in svelte_blocks)
-        all_clean = all_ok and all_warn_free and not ts_errs and not unwired_canvas
+        prompt_asks_rm = bool(
+            prompt_text and ("prefers-reduced-motion" in prompt_text.lower() or "reduced motion" in prompt_text.lower())
+        )
+        canvas_raf_animated = any("<canvas" in b and "requestAnimationFrame" in b for b in svelte_blocks)
+        missing_rm = (prompt_asks_rm or canvas_raf_animated) and not any("prefers-reduced-motion" in b for b in svelte_blocks)
+        all_clean = all_ok and all_warn_free and not ts_errs and not policy_errs and not unwired_canvas and not missing_rm
         svelte_ok = all_clean
         if all_clean:
             reward += 0.7 if expect_wasm else 1.2
@@ -336,6 +439,12 @@ def score_rollout(
         elif all_ok and unwired_canvas:
             reward -= 0.6
             notes.append("unwired_canvas")
+        elif all_ok and missing_rm:
+            reward -= 0.6
+            notes.append("missing_prefers_reduced_motion")
+        elif all_ok and policy_errs:
+            reward -= 0.7
+            notes.append(f"svelte5_policy_fail:{policy_errs[0]}")
         elif all_ok and ts_errs:
             reward -= 0.7
             notes.append(f"ts_error:{len(ts_errs)}")
@@ -361,14 +470,17 @@ def score_rollout(
             reward -= 0.8
             notes.append("missing_rust_block")
         else:
+            has_forbid = "#![forbid(unsafe_code)]" in rust_blocks[0]
+            if not has_forbid:
+                reward -= 0.6
+                notes.append("rust_forbid_unsafe_missing")
             rs_ok, _ = check_rust2024_block(rust_blocks[0], rust_canon_dir)
-            if rs_ok and leaks == 0:
+            if rs_ok and leaks == 0 and has_forbid:
                 reward += 1.2
                 notes.append("rust2024_cargo_ok")
-                if "#![forbid(unsafe_code)]" in rust_blocks[0]:
-                    reward += 0.15
-                    notes.append("rust_forbid_unsafe_ok")
-            else:
+                reward += 0.15
+                notes.append("rust_forbid_unsafe_ok")
+            elif not rs_ok:
                 reward -= 0.9
                 notes.append("rust2024_cargo_fail")
 
@@ -398,17 +510,13 @@ def score_rollout(
             reward -= 0.8
             notes.append("missing_ts_block")
         else:
-            sk_ok, sk_err = True, ""
-            for blk in ts_blocks:
-                blk_ok, blk_err = check_sk35_ts_block(blk, verifier_dir, required_tokens=None)
-                if not blk_ok:
-                    sk_ok, sk_err = False, blk_err
-                    break
-            if sk_ok and required_sk35_tokens:
-                joined_ts = "\n".join(ts_blocks)
-                for req in required_sk35_tokens:
-                    if req not in joined_ts:
-                        sk_ok, sk_err = False, f"sk35_missing_required:{req}"
+            # Check required SK3.5 tokens ($app/server, $app/env) on ts_blocks[0] to match evals/run_v19_realworld_bench.py:256
+            sk_ok, sk_err = check_sk35_ts_block(ts_blocks[0], verifier_dir, required_tokens=required_sk35_tokens)
+            if sk_ok:
+                for blk in ts_blocks[1:]:
+                    blk_ok, blk_err = check_sk35_ts_block(blk, verifier_dir, required_tokens=None)
+                    if not blk_ok:
+                        sk_ok, sk_err = False, blk_err
                         break
             if sk_ok and leaks == 0:
                 reward += 1.2
@@ -519,8 +627,28 @@ def score_rollout(
             reward += 0.4 if valid_tc else -0.5
             notes.append("valid_tool_call" if valid_tc else "malformed_tool_call")
 
-    if domain in ("core_stack", "ui_motion_hygiene") and not expect_svelte and not svelte_blocks and not has_tools and leaks == 0 and len(visible) >= 80:
+    if (
+        domain in ("core_stack", "ui_motion_hygiene")
+        and not expect_svelte
+        and not expect_rust
+        and not expect_wasm
+        and not expect_sk35
+        and not expected_verdict
+        and not svelte_blocks
+        and not has_tools
+        and leaks == 0
+        and "bad_or_unclosed_think" not in notes
+        and "unexpected_think_in_instruct" not in notes
+        and len(visible) >= 80
+    ):
         reward += 0.25
+
+    hard_failed = leaks > 0 or any(
+        (n in _HARD_FAIL_EXACT) or any(n.startswith(pfx) for pfx in _HARD_FAIL_PREFIXES)
+        for n in notes
+    )
+    if hard_failed and reward > -0.1:
+        reward = -0.1
 
     return {"reward": round(max(-1.5, min(1.5, reward)), 4), "svelte_ok": svelte_ok, "leaks": leaks, "notes": notes}
 
@@ -653,12 +781,72 @@ def _chosen_has_thought(chosen: list[dict[str, Any]] | None) -> bool:
     return "</think>" in str(last.get("content", ""))
 
 
+def should_apply_anchor_nll(item: dict[str, Any], advs: list[float] | None, anchor_nll_weight: float) -> bool:
+    """Gate chosen anchor NLL so raw non-L10 code rows never overwrite SFT's Google L10 formatting.
+
+    SFT is trained on L10-formatted code rows (`### Architecture & Verification Notes`), whereas
+    RLVR prompt pools load raw `chosen` completions. Applying unrestrained anchor NLL on raw
+    non-L10 code rows (especially when `advs is None` / `kl == 0`) pulls policy away from L10.
+    Ship Auditor JSON and non-code rows are never L10-wrapped, so anchor NLL stays active there.
+    """
+    if anchor_nll_weight <= 0.0:
+        return False
+    chosen = item.get("chosen")
+    if not chosen:
+        return False
+    if item.get("mode") == "think" and not _chosen_has_thought(chosen):
+        return False
+    is_code_row = bool(
+        item.get("expect_svelte")
+        or item.get("expect_rust")
+        or item.get("expect_wasm")
+        or item.get("expect_sk35")
+    )
+    if is_code_row:
+        chosen_asst = str(chosen[-1].get("content", ""))
+        if "### Architecture & Verification Notes" not in chosen_asst:
+            return False
+    return True
+
+
+def _interleave_priority(
+    primary: list[dict[str, Any]],
+    secondary: list[dict[str, Any]],
+    *,
+    primary_num: int = 3,
+    total_den: int = 5,
+    target_len: int = 64,
+) -> list[dict[str, Any]]:
+    """Deterministic stratified interleave ensuring `primary` gets `primary_num/total_den` (>=50%) share."""
+    if not primary:
+        return list(secondary)
+    if not secondary:
+        return list(primary)
+    out: list[dict[str, Any]] = []
+    pi, si = 0, 0
+    count = max(target_len, len(primary) + len(secondary))
+    for idx in range(count):
+        if (idx % total_den) < primary_num:
+            out.append(primary[pi % len(primary)])
+            pi += 1
+        else:
+            out.append(secondary[si % len(secondary)])
+            si += 1
+    return out
+
+
 def collect_verifiable_prompts(data_dir: Path, seed: int) -> list[dict[str, Any]]:
-    sv_prompts: list[dict[str, Any]] = []
-    rust_prompts: list[dict[str, Any]] = []
-    sk35_wasm_prompts: list[dict[str, Any]] = []
-    auditor_pass_prompts: list[dict[str, Any]] = []
-    auditor_other_prompts: list[dict[str, Any]] = []
+    sv_v2: list[dict[str, Any]] = []
+    sv_legacy: list[dict[str, Any]] = []
+    rust_v2: list[dict[str, Any]] = []
+    rust_legacy: list[dict[str, Any]] = []
+    wasm_v2: list[dict[str, Any]] = []
+    sk35_v2: list[dict[str, Any]] = []
+    sk35_legacy: list[dict[str, Any]] = []
+    auditor_pass_v2: list[dict[str, Any]] = []
+    auditor_pass_legacy: list[dict[str, Any]] = []
+    auditor_other_v2: list[dict[str, Any]] = []
+    auditor_other_legacy: list[dict[str, Any]] = []
     other_prompts: list[dict[str, Any]] = []
     raw_rows: list[dict[str, Any]] = []
     p = data_dir / "divpo_train.jsonl"
@@ -707,7 +895,14 @@ def collect_verifiable_prompts(data_dir: Path, seed: int) -> list[dict[str, Any]
         if not prefix or prefix[-1].get("role") != "user" or len(prefix) != len(chosen) - 1:
             continue
         pool = str(row.get("pool", ""))
+        # P0-2/P0-3: Drop forbid-free/test-free v14_verified_patch Rust rows and saturated legacy auditor_pass
+        if pool in ("v14_rust2024_axum_jiff_verified", "auditor_pass"):
+            continue
         chosen_asst = str(chosen[-1].get("content", "")) if chosen else ""
+        chosen_rc = str(chosen[-1].get("reasoning_content", "")) if chosen else ""
+        # P0-2/P0-3: Filter >2800-token v19_rust2024_e2e_backend mega-rows so rollouts don't deterministically truncate
+        if pool == "rust2024_e2e_backend" and (len(chosen_asst) + len(chosen_rc)) > 8500:
+            continue
         prompt_blob = "\n".join(str(m.get("content") or "") for m in prefix)
         is_wasm = pool in ("v2_wasm_svelte5", "rust_wasm_fullstack", "v19_rust_wasm_fullstack", "v19_rust_wasm_batch2") or (
             "wasm_bindgen" in chosen_asst and "```rust" in chosen_asst
@@ -715,7 +910,14 @@ def collect_verifiable_prompts(data_dir: Path, seed: int) -> list[dict[str, Any]
         is_sk35 = (
             not is_wasm
             and (
-                pool in ("v2_sk35_remote_valibot", "v19_sk35_ts_expansion", "v19_drizzle_valibot_auth", "sveltekit35_ts", "drizzle_valibot_auth")
+                pool in (
+                    "v2_sk35_remote_valibot",
+                    "v19_sk35_ts_expansion",
+                    "ts_sk35_v19",
+                    "v19_drizzle_valibot_auth",
+                    "sveltekit35_ts",
+                    "drizzle_valibot_auth",
+                )
                 or (("$app/server" in chosen_asst or "$app/env" in chosen_asst) and ("```ts" in chosen_asst or "```typescript" in chosen_asst))
             )
         )
@@ -731,10 +933,10 @@ def collect_verifiable_prompts(data_dir: Path, seed: int) -> list[dict[str, Any]
         is_rust = (
             not is_wasm
             and pool in (
-                "v14_rust2024_axum_jiff_verified",
                 "rust2024",
                 "rust2024_deep",
                 "rust2024_e2e_backend",
+                "v19_rust2024_dec2026_auth_garde_jwt",
                 "v2_rust2024_multicrate",
             )
         )
@@ -770,12 +972,14 @@ def collect_verifiable_prompts(data_dir: Path, seed: int) -> list[dict[str, Any]
 
         req_sk35: list[str] = []
         if is_sk35:
-            chosen_ts_joined = "\n".join(
+            chosen_ts_blocks = [
                 b for lang, b in extract_fenced_blocks(chosen_asst) if lang in ("ts", "typescript")
-            )
-            if "$app/server" in chosen_ts_joined:
+            ]
+            # Extract required tokens from ts_blocks[0] to match evals/run_v19_realworld_bench.py:256
+            first_ts = chosen_ts_blocks[0] if chosen_ts_blocks else ""
+            if "$app/server" in first_ts:
                 req_sk35.append("$app/server")
-            if "$app/env" in chosen_ts_joined:
+            if "$app/env" in first_ts:
                 req_sk35.append("$app/env")
 
         item = {
@@ -795,22 +999,67 @@ def collect_verifiable_prompts(data_dir: Path, seed: int) -> list[dict[str, Any]
             "expect_sk35": is_sk35,
             "required_sk35_tokens": req_sk35,
         }
+        is_v2 = pool.startswith("v2_")
         if is_sv:
-            sv_prompts.append(item)
+            (sv_v2 if is_v2 else sv_legacy).append(item)
         elif is_rust:
-            rust_prompts.append(item)
-        elif is_wasm or is_sk35:
-            sk35_wasm_prompts.append(item)
+            (rust_v2 if is_v2 else rust_legacy).append(item)
+        elif is_wasm:
+            wasm_v2.append(item)
+        elif is_sk35:
+            (sk35_v2 if is_v2 else sk35_legacy).append(item)
         elif verdict == "PASS":
-            auditor_pass_prompts.append(item)
+            (auditor_pass_v2 if is_v2 else auditor_pass_legacy).append(item)
         elif verdict in ("FAIL", "ESCALATE"):
-            auditor_other_prompts.append(item)
+            (auditor_other_v2 if is_v2 else auditor_other_legacy).append(item)
         else:
             other_prompts.append(item)
 
     rng = random.Random(seed)
-    for bucket in (sv_prompts, rust_prompts, sk35_wasm_prompts, auditor_pass_prompts, auditor_other_prompts, other_prompts):
+    for bucket in (
+        sv_v2, sv_legacy, rust_v2, rust_legacy,
+        wasm_v2, sk35_v2, sk35_legacy,
+        auditor_pass_v2, auditor_pass_legacy,
+        auditor_other_v2, auditor_other_legacy,
+        other_prompts,
+    ):
         rng.shuffle(bucket)
+
+    # Prune saturated easy svelte5_think_t1_compiler_verified so legacy Svelte slot stays diverse
+    if sv_legacy:
+        v14_sv = [x for x in sv_legacy if x["pool"] == "v14_svelte5_zero_warn_verified"]
+        t1_sv = [x for x in sv_legacy if x["pool"] != "v14_svelte5_zero_warn_verified"]
+        sv_legacy = v14_sv + t1_sv[: max(18, len(v14_sv))]
+        rng.shuffle(sv_legacy)
+
+    sv_prompts = _interleave_priority(sv_v2, sv_legacy, primary_num=3, total_den=5, target_len=64)
+    rust_prompts = _interleave_priority(rust_v2, rust_legacy, primary_num=3, total_den=5, target_len=64)
+    auditor_pass_prompts = _interleave_priority(auditor_pass_v2, auditor_pass_legacy, primary_num=3, total_den=5, target_len=64)
+    auditor_other_prompts = _interleave_priority(auditor_other_v2, auditor_other_legacy, primary_num=3, total_den=5, target_len=128)
+
+    # Slot 5 (SK3.5/WASM): guarantee >=25% dedicated v2_wasm_svelte5 (3/8 = 37.5%) + v2_sk35 (2/8 = 25%) + legacy SK3.5 (3/8 = 37.5%)
+    sk35_wasm_prompts: list[dict[str, Any]] = []
+    wi, s2i, sli = 0, 0, 0
+    slot5_len = max(64, len(wasm_v2) + len(sk35_v2) + len(sk35_legacy))
+    pattern5 = ("wasm", "sk35_v2", "sk35_leg", "wasm", "sk35_v2", "sk35_leg", "wasm", "sk35_leg")
+    for idx in range(slot5_len):
+        kind = pattern5[idx % len(pattern5)]
+        if kind == "wasm" and wasm_v2:
+            sk35_wasm_prompts.append(wasm_v2[wi % len(wasm_v2)])
+            wi += 1
+        elif kind == "sk35_v2" and sk35_v2:
+            sk35_wasm_prompts.append(sk35_v2[s2i % len(sk35_v2)])
+            s2i += 1
+        elif sk35_legacy:
+            sk35_wasm_prompts.append(sk35_legacy[sli % len(sk35_legacy)])
+            sli += 1
+        elif sk35_v2:
+            sk35_wasm_prompts.append(sk35_v2[s2i % len(sk35_v2)])
+            s2i += 1
+        elif wasm_v2:
+            sk35_wasm_prompts.append(wasm_v2[wi % len(wasm_v2)])
+            wi += 1
+
     ordered: list[dict[str, Any]] = []
     # Stratified B=6 sextets: [Svelte 5, Auditor FAIL/ESCALATE, Auditor FAIL/ESCALATE, Auditor PASS, Rust 2024, SK3.5/WASM]
     # 2:1 FAIL/ESCALATE:PASS ratio protects blocker_tpr >= 0.80 while suppressing clean_pr_fpr <= 0.05.
@@ -849,14 +1098,14 @@ def main() -> int:
     ap.add_argument("--data-dir", type=Path, default=Path("data/sakae_clean_v10"))
     ap.add_argument("--verifier-dir", type=Path, default=Path("/workspace/svelte5_verifier"))
     ap.add_argument("--rust-canon-dir", type=Path, default=Path("study_canon_2026_12_10/rust_2024_canon"))
-    ap.add_argument("--wasm-canon-dir", type=Path, default=Path("/tmp/sakae_v19_wasm_canon"))
+    ap.add_argument("--wasm-canon-dir", type=Path, default=Path("study_canon_2026_12_10/wasm32_canon"))
     ap.add_argument("--output-dir", type=Path, required=True)
     ap.add_argument("--steps", type=int, default=32, help="Number of optimizer steps (each step accumulates --prompts-per-step stratified prompts)")
     ap.add_argument("--prompts-per-step", type=int, default=6, help="Stratified prompts accumulated per optimizer.step() (default 6: [Svelte5, FAIL/ESC, FAIL/ESC, PASS, Rust2024, SK3.5/WASM])")
     ap.add_argument("--save-every", type=int, default=8, help="Save intermediate adapter checkpoint every N optimizer steps (0 to disable)")
-    ap.add_argument("--require-real-cargo", action="store_true", help="Fail fast if real offline cargo test --lib --no-run is unavailable (no regex fallback)")
+    ap.add_argument("--require-real-cargo", action="store_true", help="Fail fast if real offline cargo test --lib is unavailable (no regex fallback)")
     ap.add_argument("--group-size", type=int, default=4)
-    ap.add_argument("--max-new-tokens", type=int, default=1792)
+    ap.add_argument("--max-new-tokens", type=int, default=2560)
     ap.add_argument("--max-prompt-tokens", type=int, default=2048)
     ap.add_argument("--lr", type=float, default=2e-6)
     ap.add_argument("--beta-kl", type=float, default=0.08)
@@ -900,9 +1149,11 @@ def main() -> int:
     )
     if real_cargo_ready:
         smoke_ok, smoke_err = check_rust2024_block(
+            "#![forbid(unsafe_code)]\n"
             "use axum::{Router, routing::get};\nuse jiff::{Timestamp, tz::TimeZone};\n"
             "pub fn now_iso() -> String { Timestamp::now().to_zoned_datetime(TimeZone::UTC).to_string() }\n"
-            "pub fn router() -> Router { Router::new().route(\"/health\", get(|| async { \"ok\" })) }\n",
+            "pub fn router() -> Router { Router::new().route(\"/health\", get(|| async { \"ok\" })) }\n"
+            "#[cfg(test)]\nmod tests { use super::*; #[test] fn smoke() { assert!(!now_iso().is_empty()); } }\n",
             args.rust_canon_dir,
         )
         real_cargo_ready = bool(smoke_ok)
@@ -1055,9 +1306,8 @@ def main() -> int:
                     mean_kl_val += float(kl.item()) / max(1, len(active_g))
                     batch_did_backward = True
 
-            # Stabilize with compiler-verified chosen anchor NLL (verify exact prefix alignment!)
-            chosen_has_thought = _chosen_has_thought(item.get("chosen"))
-            if args.anchor_nll_weight > 0.0 and item.get("chosen") and (item["mode"] != "think" or chosen_has_thought):
+            # Stabilize with compiler-verified chosen anchor NLL (disabled on raw non-L10 code rows so L10 formatting is preserved)
+            if should_apply_anchor_nll(item, advs, args.anchor_nll_weight):
                 ckw = {k: v for k, v in kw.items() if k != "add_generation_prompt"}
                 chosen_text = processor.apply_chat_template(item["chosen"], add_generation_prompt=False, **ckw)
                 chosen_ids = tok(chosen_text, return_tensors="pt").input_ids.to(model.device)

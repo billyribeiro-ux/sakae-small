@@ -241,10 +241,11 @@ class TestSakaePipeline(unittest.TestCase):
         self.assertLess(res_noop["reward"], 0.0)
         self.assertIn("fail_patch_noop", res_noop["notes"])
 
-        # Real Rust 2024 axum + jiff cargo check verification
+        # Real Rust 2024 axum + jiff cargo test verification (with mandatory #![forbid(unsafe_code)])
         if (rust_canon / "Cargo.lock").is_file():
             good_rs = (
                 "```rust\n"
+                "#![forbid(unsafe_code)]\n"
                 "use axum::{Json, Router, extract::Path, routing::get};\n"
                 "use jiff::{Timestamp, tz::TimeZone};\n"
                 "use serde::Serialize;\n"
@@ -267,6 +268,22 @@ class TestSakaePipeline(unittest.TestCase):
             )
             self.assertGreaterEqual(res_rs["reward"], 1.0)
             self.assertIn("rust2024_cargo_ok", res_rs["notes"])
+            self.assertIn("rust_forbid_unsafe_ok", res_rs["notes"])
+
+            # Omitting #![forbid(unsafe_code)] must hard-fail with reward <= -0.1
+            no_forbid_rs = good_rs.replace("#![forbid(unsafe_code)]\n", "")
+            res_no_forbid = rlvr_grpo.score_rollout(
+                no_forbid_rs,
+                domain="core_stack",
+                mode="instruct",
+                has_tools=False,
+                expected_verdict=None,
+                verifier_dir=verifier_dir,
+                expect_rust=True,
+                rust_canon_dir=rust_canon,
+            )
+            self.assertLessEqual(res_no_forbid["reward"], -0.1)
+            self.assertIn("rust_forbid_unsafe_missing", res_no_forbid["notes"])
 
     def test_rlvr_prompt_prefix_alignment_zero_mismatches(self) -> None:
         from transformers import AutoTokenizer
@@ -519,16 +536,17 @@ class TestSakaePipeline(unittest.TestCase):
 
     def test_sk35_multiblock_wasm_compat_and_bare_test_unwrap(self) -> None:
         verifier_dir = Path("/tmp/sakae_clean_v1_toolchain/web_sk35")
-        wasm_canon = Path("/tmp/sakae_v19_wasm_canon")
+        wasm_canon = Path(__file__).resolve().parent / "study_canon_2026_12_10" / "wasm32_canon"
 
-        # 1. Multi-block SK3.5: block 0 has schema, block 1 imports $app/server -> must pass!
-        multi_sk35 = (
+        # 1. SK3.5 parity with evals/run_v19_realworld_bench.py:256:
+        #    required_sk35_tokens ($app/server, $app/env) MUST appear in ts_blocks[0].
+        wrong_order_sk35 = (
             "```ts\nexport interface Note { id: string; title: string; }\n```\n\n"
             "```ts\nimport { query } from '$app/server';\nimport * as v from 'valibot';\n"
             "export const getNote = query(v.string(), async (id) => ({ id, title: 'ok' }));\n```"
         )
-        res_multi = rlvr_grpo.score_rollout(
-            multi_sk35,
+        res_wrong = rlvr_grpo.score_rollout(
+            wrong_order_sk35,
             domain="core_stack",
             mode="instruct",
             has_tools=False,
@@ -537,8 +555,26 @@ class TestSakaePipeline(unittest.TestCase):
             expect_sk35=True,
             required_sk35_tokens=["$app/server"],
         )
-        self.assertGreater(res_multi["reward"], 0.0, f"multi-block SK3.5 should pass: {res_multi}")
-        self.assertIn("sk35_ts_ok", res_multi["notes"])
+        self.assertLessEqual(res_wrong["reward"], -0.1, f"SK3.5 missing token in ts_blocks[0] must fail: {res_wrong}")
+        self.assertIn("sk35_missing_required:$app/server", res_wrong["notes"])
+
+        primary_block_sk35 = (
+            "```ts\nimport { query } from '$app/server';\nimport * as v from 'valibot';\n"
+            "export const getNote = query(v.string(), async (id) => ({ id, title: 'ok' }));\n```\n\n"
+            "```ts\nexport interface Note { id: string; title: string; }\n```"
+        )
+        res_ok = rlvr_grpo.score_rollout(
+            primary_block_sk35,
+            domain="core_stack",
+            mode="instruct",
+            has_tools=False,
+            expected_verdict=None,
+            verifier_dir=verifier_dir,
+            expect_sk35=True,
+            required_sk35_tokens=["$app/server"],
+        )
+        self.assertGreater(res_ok["reward"], 0.0, f"SK3.5 with token in ts_blocks[0] should pass: {res_ok}")
+        self.assertIn("sk35_ts_ok", res_ok["notes"])
 
         # 2. Bare #[tokio::test] without #[cfg(test)] should not trigger prod .unwrap() ban
         bare_test_rs = (
@@ -547,8 +583,8 @@ class TestSakaePipeline(unittest.TestCase):
         )
         self.assertFalse(rlvr_grpo.has_rust_code_ban(bare_test_rs))
 
-        # 3. Every collected SK3.5 prompt's required_sk35_tokens must appear in its chosen TS blocks,
-        #    and every collected WASM prompt must compile cleanly against wasm_canon.
+        # 3. Every collected SK3.5 prompt's required_sk35_tokens must appear in its chosen ts_blocks[0],
+        #    and every collected WASM prompt must compile cleanly against tracked wasm32_canon.
         prompts = rlvr_grpo.collect_verifiable_prompts(Path("data/sakae_clean_v10"), seed=42)
         seen: set[tuple[str, str]] = set()
         for p in prompts:
@@ -559,14 +595,152 @@ class TestSakaePipeline(unittest.TestCase):
             chosen_asst = str(p["chosen"][-1].get("content", ""))
             blocks = rlvr_grpo.extract_fenced_blocks(chosen_asst)
             if p.get("expect_sk35"):
-                ts_joined = "\n".join(b for lang, b in blocks if lang in ("ts", "typescript"))
+                ts_blks = [b for lang, b in blocks if lang in ("ts", "typescript")]
+                first_ts = ts_blks[0] if ts_blks else ""
                 for req in p.get("required_sk35_tokens") or []:
-                    self.assertIn(req, ts_joined, f"{p['id']} required {req} missing from chosen TS blocks")
+                    self.assertIn(req, first_ts, f"{p['id']} required {req} missing from chosen ts_blocks[0]")
             if p.get("expect_wasm") and wasm_canon.is_dir():
                 rs_blocks = [b for lang, b in blocks if lang in ("rust", "rs")]
                 self.assertTrue(rs_blocks, f"{p['id']} missing rust block")
                 ok, err = rlvr_grpo.check_wasm32_block(rs_blocks[0], wasm_canon)
                 self.assertTrue(ok, f"{p['id']} failed wasm32 check: {err}")
+
+    def test_redteam_p0_p1_remediations(self) -> None:
+        verifier_dir = Path("/tmp/sakae_clean_v1_toolchain/web_sk35")
+        rust_canon = Path(__file__).resolve().parent / "study_canon_2026_12_10" / "rust_2024_canon"
+        wasm_canon = Path(__file__).resolve().parent / "study_canon_2026_12_10" / "wasm32_canon"
+
+        # P0-1: Fallback +0.25 must never rescue a failing rollout, and any hard-fail must clamp reward <= -0.1
+        unclosed_think_rs = (
+            "<think>plan\n"
+            "```rust\n#![forbid(unsafe_code)]\npub fn f() -> i32 { 1 }\n```\n"
+            + ("extra prose " * 15)
+        )
+        res_unclosed = rlvr_grpo.score_rollout(
+            unclosed_think_rs,
+            domain="core_stack",
+            mode="think",
+            has_tools=False,
+            expected_verdict=None,
+            verifier_dir=verifier_dir,
+            expect_rust=True,
+            rust_canon_dir=rust_canon,
+        )
+        self.assertLessEqual(res_unclosed["reward"], -0.1)
+        self.assertIn("bad_or_unclosed_think", res_unclosed["notes"])
+
+        # P0-1 + P1-4: Svelte 5 animated canvas missing prefers-reduced-motion must hard-fail <= -0.1
+        if (verifier_dir / "node_modules" / "svelte").is_dir():
+            no_rm_canvas = (
+                "```svelte\n<script lang=\"ts\">\n"
+                "  let canvas = $state<HTMLCanvasElement | null>(null);\n"
+                "  $effect(() => {\n"
+                "    if (!canvas) return;\n"
+                "    const ctx = canvas.getContext('2d');\n"
+                "    if (!ctx) return;\n"
+                "    let raf = 0;\n"
+                "    const loop = () => { ctx.clearRect(0, 0, 10, 10); raf = requestAnimationFrame(loop); };\n"
+                "    loop();\n"
+                "    return () => cancelAnimationFrame(raf);\n"
+                "  });\n"
+                "</script>\n<canvas bind:this={canvas} width={100} height={50}></canvas>\n```"
+            )
+            res_no_rm = rlvr_grpo.score_rollout(
+                no_rm_canvas,
+                domain="ui_motion_hygiene",
+                mode="instruct",
+                has_tools=False,
+                expected_verdict=None,
+                verifier_dir=verifier_dir,
+                expect_svelte=True,
+            )
+            self.assertLessEqual(res_no_rm["reward"], -0.1)
+            self.assertIn("missing_prefers_reduced_motion", res_no_rm["notes"])
+
+        # P0-1: Ship Auditor FAIL patch quoting `$app/stores` in search must NOT trigger false-positive web_policy_leak
+        auditor_stores_fix = json.dumps({
+            "verdict": "FAIL",
+            "escalation_reason": None,
+            "findings": [{"severity": "blocker", "file": "src/Nav.svelte", "summary": "Deprecated $app/stores"}],
+            "patches": [{
+                "file": "src/Nav.svelte",
+                "search": "import { page } from '$app/stores';",
+                "replace": "import { page } from '$app/state';",
+            }],
+            "regression_test_patch": None,
+        })
+        res_aud = rlvr_grpo.score_rollout(
+            auditor_stores_fix,
+            domain="audit_bugfix",
+            mode="instruct",
+            has_tools=False,
+            expected_verdict="FAIL",
+            verifier_dir=verifier_dir,
+            prompt_text="File: `src/Nav.svelte`\nimport { page } from '$app/stores';",
+        )
+        self.assertGreaterEqual(res_aud["reward"], 1.0)
+        self.assertEqual(res_aud["leaks"], 0)
+        self.assertNotIn("web_policy_leak", res_aud["notes"])
+
+        # P0-2/P0-3: Real `cargo test --offline --lib` MUST fail when a #[test] assertion fails
+        if (rust_canon / "Cargo.lock").is_file() and (rust_canon / "target").is_dir():
+            failing_test_rs = (
+                "#![forbid(unsafe_code)]\n"
+                "pub fn add(a: i32, b: i32) -> i32 { a + b }\n"
+                "#[cfg(test)]\nmod tests {\n"
+                "    use super::*;\n"
+                "    #[test]\n    fn intentionally_fails() { assert_eq!(add(2, 2), 5); }\n"
+                "}\n"
+            )
+            ok, _err = rlvr_grpo.check_rust2024_block(failing_test_rs, rust_canon)
+            self.assertFalse(ok, "cargo test --offline --lib must execute tests and fail on broken assert_eq!")
+
+        # P0-4 + P1-1: Rebalanced 32-step (192-prompt) RLVR prompt pool invariants
+        prompts = rlvr_grpo.collect_verifiable_prompts(Path("data/sakae_clean_v10"), seed=20261214)
+        first192 = prompts[:192]
+        v2_total = sum(1 for p in first192 if p["pool"].startswith("v2_"))
+        self.assertGreaterEqual(v2_total, 96, f"v2_staging must be >=50% of 192 prompts, got {v2_total}")
+        for slot_idx, label in ((0, "sv"), (3, "aud_pass"), (4, "rust"), (5, "sk35_wasm")):
+            slot_items = [first192[6 * s + slot_idx] for s in range(32)]
+            v2_slot = sum(1 for p in slot_items if p["pool"].startswith("v2_"))
+            self.assertGreaterEqual(v2_slot, 16, f"slot {label} must have >=50% v2_staging, got {v2_slot}/32")
+        aud_fail_items = [first192[6 * s + k] for s in range(32) for k in (1, 2)]
+        self.assertGreaterEqual(sum(1 for p in aud_fail_items if p["pool"].startswith("v2_")), 32)
+        slot5 = [first192[6 * s + 5] for s in range(32)]
+        wasm_slot5 = sum(1 for p in slot5 if p["pool"] == "v2_wasm_svelte5")
+        self.assertGreaterEqual(wasm_slot5, 8, f"v2_wasm_svelte5 must be >=25% of slot 5, got {wasm_slot5}/32")
+
+        all_pools = {p["pool"] for p in prompts}
+        all_ids = {p["id"] for p in prompts}
+        self.assertNotIn("v14_rust2024_axum_jiff_verified", all_pools)
+        self.assertNotIn("auditor_pass", all_pools)
+        self.assertNotIn("v19_e2e_auth_argon2_jwt_rbac_middleware", all_ids)
+        self.assertIn("v19_rust2024_dec2026_auth_garde_jwt", all_pools)
+        self.assertTrue(any(p["pool"] == "ts_sk35_v19" and p["expect_sk35"] for p in prompts))
+
+        # P1-3: should_apply_anchor_nll skips raw non-L10 code rows, allows L10 code & Ship Auditor JSON
+        raw_code_item = {
+            "mode": "instruct",
+            "expect_rust": True,
+            "chosen": [{"role": "user", "content": "hi"}, {"role": "assistant", "content": "```rust\nfn a(){}\n```"}],
+        }
+        l10_code_item = {
+            "mode": "instruct",
+            "expect_rust": True,
+            "chosen": [{"role": "user", "content": "hi"}, {"role": "assistant", "content": "### 1. `lib.rs`\n```rust\nfn a(){}\n```\n\n### Architecture & Verification Notes\n- ok"}],
+        }
+        auditor_item = {
+            "mode": "instruct",
+            "expect_rust": False,
+            "chosen": [{"role": "user", "content": "audit"}, {"role": "assistant", "content": '{"verdict":"PASS"}'}],
+        }
+        self.assertFalse(rlvr_grpo.should_apply_anchor_nll(raw_code_item, None, 0.05))
+        self.assertTrue(rlvr_grpo.should_apply_anchor_nll(l10_code_item, None, 0.05))
+        self.assertTrue(rlvr_grpo.should_apply_anchor_nll(auditor_item, None, 0.05))
+
+        # P1-5: Tracked study_canon_2026_12_10/wasm32_canon exists with Cargo.lock
+        self.assertTrue((wasm_canon / "Cargo.toml").is_file())
+        self.assertTrue((wasm_canon / "Cargo.lock").is_file())
 
 
 if __name__ == "__main__":

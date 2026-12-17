@@ -469,6 +469,10 @@ def assemble_raw_rows(pass_repeat: int = 2, patch_repeat: int = 2, include_v2: b
         for _ in range(pass_repeat - 1):
             rows.extend([dict(r) for r in pass_rows])
 
+    # Drop legacy jwt-9 rows that teach non-Result `DecodingKey::from_secret(...)` syntax
+    if include_v2:
+        rows = [r for r in rows if str(r.get("id", "")) != "v8_p1_fail_train_rs_b022"]
+
     return rows
 
 
