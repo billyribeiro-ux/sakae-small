@@ -1,0 +1,91 @@
+{
+  "sub": {
+    "output": "2b4f6aec4f38b7012d57e6647ee2e63e889c9ef9b37f319d384ebb968e889669",
+    "grade": "8655e0fcabd5e4f35e342623f0108e6c8770dc184adc0037d642324dd1579ae8",
+    "original_pass": true,
+    "extra": {
+      "excess": 0,
+      "issues": []
+    },
+    "issues": [],
+    "passed": true
+  },
+  "lathe": {
+    "output": "efe8f093e8c78533a331a193917e163f93ca0b5f099e5df3740e1ad05c900c58",
+    "grade": "ed6af002f1cb350ec606616ca218f3fe3c29ec247e776089accccec6dc984b2d",
+    "original_pass": false,
+    "extra": {},
+    "issues": [
+      "format color"
+    ],
+    "passed": false
+  },
+  "compass": {
+    "output": "3333538d434fc0413677cc1aba2601d2997894f6513048becbdbce248dd4d4d4",
+    "grade": "d22969d247a372395647d472a0115704eaeb122d8c55de072cf736cf5364dc6c",
+    "original_pass": true,
+    "extra": {
+      "excess": 0,
+      "issues": []
+    },
+    "issues": [],
+    "passed": true
+  },
+  "jack": {
+    "output": "7b1f66221ef46b9eb610f05b0aaffa42d305c05e03811b12d9aff8d9dae3c3a8",
+    "grade": "b8146d53c1aaa1f7d36d2d162f2ef385acba8ca732ea8d817c812724c84ebd6a",
+    "original_pass": true,
+    "extra": {
+      "excess": 0.08144218224185162,
+      "issues": [
+        "Moving subject crosses the frame. Reduce travel or part dimensions and keep the full path in the central image area."
+      ]
+    },
+    "issues": [
+      "Moving subject crosses the frame. Reduce travel or part dimensions and keep the full path in the central image area."
+    ],
+    "passed": false
+  },
+  "snail": {
+    "output": "b2dfc8172d338c3fb8d3a4dc07a00d54669efb1d36b21563831b0941af72e5e0",
+    "grade": "effeff1e44ed2d9f39320b8a6d30dcdc158c5b6e6e07d7ba8d24d7fb5ab1d1f4",
+    "original_pass": false,
+    "extra": {},
+    "issues": [
+      "format Expecting ',' delimiter: line 53 column 24 (char 2086)"
+    ],
+    "passed": false
+  },
+  "windmill": {
+    "output": "409a3670add28a750b4214338009bb1500ccf9302727856989c2c5c424fde3b7",
+    "grade": "2292a424c163808b51980d18a7d71d6ea785b0d0c61af8a503e8d55033156022",
+    "original_pass": true,
+    "extra": {
+      "excess": 0,
+      "issues": []
+    },
+    "issues": [],
+    "passed": true
+  },
+  "trolley": {
+    "output": "fd2385bab9ecb378a1428051151a4b83db7bf78ada900e433d21684263f345e7",
+    "grade": "df0328bf4c0d01c2f93d068866f6454fdf63b1f14f83eea6a451d413fa733177",
+    "original_pass": false,
+    "extra": {},
+    "issues": [
+      "format primitive"
+    ],
+    "passed": false
+  },
+  "drawer": {
+    "output": "09b4637fd1bc9f037e1ee6438429ccd16e8c23528beef58fadcebf4722777d42",
+    "grade": "7ffda90c118d5c452c9b34c17171b01474e57b7d2a2db63724f4f9d56c02e756",
+    "original_pass": true,
+    "extra": {
+      "excess": 0,
+      "issues": []
+    },
+    "issues": [],
+    "passed": true
+  }
+}

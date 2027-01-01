@@ -1,0 +1,6 @@
+press good True behavior_verified
+press bad False update; live status; cancellation
+lens good True behavior_verified
+lens bad False update; live status
+pulse good True behavior_verified
+pulse bad False cancellation

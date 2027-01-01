@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidal Window</title>
+<style>
+*{box-sizing:border-box}
+body,h1,p,figure{margin:0}
+button{font:inherit;color:inherit;cursor:pointer;min-height:48px;padding:.7rem 1.6rem;border:0}
+button:focus-visible{outline:2px solid currentColor;outline-offset:-5px}
+main{margin:auto;max-width:1230px;display:grid;gap:14px;padding:4vmin;height:100svh;min-height:480px;grid-template-rows:auto auto minmax(0,1fr) auto}
+h1{font:clamp(42px,9vw,14vh)/1 Georgia;letter-spacing:-.05em}
+svg{width:100%;height:100%}
+header,footer{display:flex;align-items:center;justify-content:space-between;font:14px monospace;border-top:1px solid;padding-top:1rem}
+button{font:600 17px system-ui}
+body{color:#133b45;background:#fff3df}
+button{background:#133b45;color:white;border-radius:30px}
+#water{transform:translateY(0)}
+svg.full #water{transform:translateY(-173px)}
+@media(prefers-reduced-motion:no-preference){#water{transition:transform 650ms cubic-bezier(.32,0,.22,1)}}
+</style>
+</head>
+<body>
+<main>
+<header>NORTH SEA <span>05:48 / 18:05</span></header>
+<h1>Tidal Window</h1>
+<svg viewBox="0 0 720 450" role="img" aria-label="Tide at the ferry pier">
+ <rect width="720" height="450" fill="#ffd5aa"/>
+ <circle cx="548" cy="155" r="106" fill="#f17346"/>
+ <path d="M0 259 Q152 195 235 219 T440 244 L720 195V450H0" fill="#8a7c8f"/>
+ <path d="M0 122H388V139H0Z M25 120V32H133V120Z M6 32L78 0L151 32Z" fill="#123a47"/>
+ <path d="M41 48H67V75H41Z M90 48H116V75H90Z" fill="#ffd5aa"/>
+ <path stroke="#123a47" stroke-width="17" d="M60 132V450M182 132V450M300 132V450M370 132V450"/>
+ <path stroke="#123a47" stroke-width="6" d="M182 138L293 245M300 138L188 245M370 125V82H145V125M290 82V125"/>
+ <g id="water">
+  <path fill="#086975" opacity=".95" d="M0 345q30 -12 60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0V700H0Z"/>
+  <path fill="none" stroke="#ffda96" stroke-width="6" d="M494 365H570M517 386H604M468 410H577M537 432H610M525 462H580"/>
+ </g>
+</svg>
+<footer><button aria-pressed="false">Flood</button><output>Low water</output></footer>
+</main>
+<script>
+const button=document.querySelector('button');
+button.onclick=()=>{
+ const full=document.querySelector('svg').classList.toggle('full');
+ button.setAttribute('aria-pressed',String(full));
+ document.querySelector('output').textContent=full?'High water':'Low water';
+};
+</script>
+</body>
+</html>

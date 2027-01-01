@@ -1,0 +1,29 @@
+{
+  "run": {
+    "start": "2027-01-01T19:47:10.749889+00:00",
+    "name": "sakae-r6-smoke-1798832830",
+    "mode": "--smoke-only",
+    "bundle": {
+      "archive": "01d00e8152aa76eb089f0f297840d8d7bec8dea58729bb926096a9c8749f0d9d",
+      "manifest": "f226fd2eeb87c65cb8c60fc8966aea1562df46590272efcac4cb764bd6a59996",
+      "worker": "sha256:8a26881bb4355f918a144ced4eb4e972aa5210bce96e1fc53b881940a03014a9",
+      "launcher": "a3feff1d0082f8839a4b8df1211733eaa895f8018085bec7c37d9eb4822a6356"
+    },
+    "rate": 3.19,
+    "limit_seconds": 3900,
+    "gpu": "NVIDIA H100 NVL",
+    "image": "runpod/pytorch:3.1.1-cu1320-torch2150-ubuntu2404",
+    "training": false,
+    "terminated": true,
+    "ended": "2027-01-01T19:47:55.747212+00:00",
+    "elapsed": 44.99631295900326,
+    "estimated": 0.03987173287200567
+  },
+  "log_sha256": "be11b92f3455791bff75a02390447b69f70670582814b7c1c9187518ca1f8921",
+  "evidence": [
+    "smoke.tgz: OK",
+    "ModuleNotFoundError: No module named 'PIL'",
+    "Verified teardown 44.99631295900326 0.03987173287200567",
+    "RuntimeError: Remote smoke failed"
+  ]
+}

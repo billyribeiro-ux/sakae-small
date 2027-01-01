@@ -1,0 +1,84 @@
+{
+  "binding": "48917d520494c4cd9f56cdfbc457ec4d08e817dc420aed4f0399c8a1555342cf",
+  "doc": {
+    "runs": [
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": false,
+        "issues": [],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "studio8_puck-chromium-360-motion-initial.png",
+            "sha256": "97a065ace55684e009cc911e72d76e9590e56897df66964ece47f98e5b75d97b"
+          },
+          "mid": {
+            "file": "studio8_puck-chromium-360-motion-mid.png",
+            "sha256": "97a065ace55684e009cc911e72d76e9590e56897df66964ece47f98e5b75d97b"
+          },
+          "end": {
+            "file": "studio8_puck-chromium-360-motion-end.png",
+            "sha256": "97a065ace55684e009cc911e72d76e9590e56897df66964ece47f98e5b75d97b"
+          },
+          "returning": {
+            "file": "studio8_puck-chromium-360-motion-returning.png",
+            "sha256": "97a065ace55684e009cc911e72d76e9590e56897df66964ece47f98e5b75d97b"
+          },
+          "recovered": {
+            "file": "studio8_puck-chromium-360-motion-recovered.png",
+            "sha256": "97a065ace55684e009cc911e72d76e9590e56897df66964ece47f98e5b75d97b"
+          },
+          "back": {
+            "file": "studio8_puck-chromium-360-motion-back.png",
+            "sha256": "97a065ace55684e009cc911e72d76e9590e56897df66964ece47f98e5b75d97b"
+          }
+        },
+        "clip": {
+          "x": 14.40625,
+          "y": 68.15625,
+          "width": 331.1875,
+          "height": 186.28125
+        },
+        "audits": {
+          "initial": [],
+          "end": []
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": true,
+        "issues": [],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "studio8_puck-chromium-360-still-initial.png",
+            "sha256": "97a065ace55684e009cc911e72d76e9590e56897df66964ece47f98e5b75d97b"
+          },
+          "early": {
+            "file": "studio8_puck-chromium-360-still-early.png",
+            "sha256": "97a065ace55684e009cc911e72d76e9590e56897df66964ece47f98e5b75d97b"
+          },
+          "end": {
+            "file": "studio8_puck-chromium-360-still-end.png",
+            "sha256": "97a065ace55684e009cc911e72d76e9590e56897df66964ece47f98e5b75d97b"
+          },
+          "back": {
+            "file": "studio8_puck-chromium-360-still-back.png",
+            "sha256": "97a065ace55684e009cc911e72d76e9590e56897df66964ece47f98e5b75d97b"
+          }
+        },
+        "clip": {
+          "x": 14.40625,
+          "y": 68.15625,
+          "width": 331.1875,
+          "height": 186.28125
+        }
+      }
+    ],
+    "warnings": []
+  }
+}

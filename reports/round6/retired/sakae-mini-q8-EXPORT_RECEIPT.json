@@ -1,0 +1,55 @@
+{
+  "schema": "sakae-small-mlx6-export-receipt-v3",
+  "status": "PASSED",
+  "quantization_bits": 8,
+  "generated_at_utc": "2026-12-29T19:38:16.377745+00:00",
+  "base_model": "Qwen/Qwen3.5-9B",
+  "base_revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "adapter_dir": "exports/sakae_small_v1/v3_google_dapo_r64_adapter/checkpoint_step_16",
+  "lora_modules_fused": 248,
+  "lora_conversion": {
+    "rank": 64,
+    "lora_alpha": 128,
+    "scale": 2.0,
+    "lora_tensors": 496,
+    "visual_lora_tensors": 0,
+    "keys": [
+      "linear_attn.in_proj_a",
+      "linear_attn.in_proj_b",
+      "linear_attn.in_proj_qkv",
+      "linear_attn.in_proj_z",
+      "linear_attn.out_proj",
+      "mlp.down_proj",
+      "mlp.gate_proj",
+      "mlp.up_proj",
+      "self_attn.k_proj",
+      "self_attn.o_proj",
+      "self_attn.q_proj",
+      "self_attn.v_proj"
+    ]
+  },
+  "bf16_vs_q6_kl_parity": {
+    "prompts_checked": 3,
+    "mean_kl": 0.000677,
+    "max_kl": 0.001595,
+    "max_mean_kl_contract": 0.015,
+    "max_peak_kl_contract": 0.05,
+    "bf16_vs_q6_kl_parity_passed": true
+  },
+  "generation_config": {
+    "do_sample": true,
+    "temperature": 0.35,
+    "top_p": 0.95,
+    "top_k": 20,
+    "presence_penalty": 0.4,
+    "repetition_penalty": null,
+    "eos_token_id": [
+      248046,
+      248044
+    ],
+    "pad_token_id": 248044
+  },
+  "visual_frozen_tensors": 333,
+  "mtp_exported_tensors": 29,
+  "elapsed_sec": 30.8
+}

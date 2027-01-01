@@ -1,0 +1,77 @@
+{
+  "id": "cargo",
+  "answer": "886a7e0ede8e9a9729b729fe26dbd46d4359ce58405a02cad0fdc38a2de86b23",
+  "grade": {
+    "passed": false,
+    "reason": "control missing",
+    "warnings": [],
+    "runs": [
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "control missing"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "cargo-chromium-360-motion-initial.png",
+            "sha256": "fbe3a6aa82be065dcaeafc19ca014f7beb87621d58c7bfc45bf9be11bc811259"
+          }
+        },
+        "clip": {
+          "x": 0,
+          "y": 0,
+          "width": 360,
+          "height": 820
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "control missing"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "cargo-chromium-1280-motion-initial.png",
+            "sha256": "39411acd48445aade325c498090114b42757ebd5c84e5bb7fcf7d2b799ec4a78"
+          }
+        },
+        "clip": {
+          "x": 0,
+          "y": 0,
+          "width": 1280,
+          "height": 820
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "control missing"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "cargo-chromium-360-still-initial.png",
+            "sha256": "fbe3a6aa82be065dcaeafc19ca014f7beb87621d58c7bfc45bf9be11bc811259"
+          }
+        },
+        "clip": {
+          "x": 0,
+          "y": 0,
+          "width": 360,
+          "height": 820
+        }
+      }
+    ]
+  }
+}

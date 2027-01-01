@@ -1,0 +1,9 @@
+{
+  "reward": -0.45,
+  "passed": false,
+  "reason": "cargo_test_failed",
+  "diagnostics": [
+    "error[E0271] L47:35: expected `{async block@...}` to be a future that resolves to `Result<(), ()>`, but it resolves to `()` — expected `Result<(), ()>`, found `()`"
+  ],
+  "id": "35077923a58c3f9ea5c5b4154c2caac689b82ace21dca9e6202e0152d553455a"
+}

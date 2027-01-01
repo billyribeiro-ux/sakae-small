@@ -1,0 +1,926 @@
+{
+  "engine": {
+    "records": [
+      {
+        "failures": [],
+        "mutation": null,
+        "name": "projection"
+      },
+      {
+        "failures": [
+          "aspect"
+        ],
+        "mutation": "aspect",
+        "name": "projection"
+      },
+      {
+        "failures": [
+          "matrix"
+        ],
+        "mutation": "matrix",
+        "name": "projection"
+      },
+      {
+        "failures": [],
+        "mutation": null,
+        "name": "ownership"
+      },
+      {
+        "failures": [
+          "shared"
+        ],
+        "mutation": "shared",
+        "name": "ownership"
+      },
+      {
+        "failures": [
+          "borrowed"
+        ],
+        "mutation": "borrowed",
+        "name": "ownership"
+      },
+      {
+        "failures": [],
+        "mutation": null,
+        "name": "instance"
+      },
+      {
+        "failures": [
+          "shrink"
+        ],
+        "mutation": "shrink",
+        "name": "instance"
+      },
+      {
+        "failures": [
+          "refresh"
+        ],
+        "mutation": "refresh",
+        "name": "instance"
+      },
+      {
+        "failures": [],
+        "mutation": null,
+        "name": "picking"
+      },
+      {
+        "failures": [
+          "vertical"
+        ],
+        "mutation": "vertical",
+        "name": "picking"
+      },
+      {
+        "failures": [
+          "offset"
+        ],
+        "mutation": "offset",
+        "name": "picking"
+      },
+      {
+        "failures": [],
+        "mutation": null,
+        "name": "lens"
+      },
+      {
+        "failures": [
+          "portrait"
+        ],
+        "mutation": "portrait",
+        "name": "lens"
+      },
+      {
+        "failures": [
+          "portrait",
+          "sphere"
+        ],
+        "mutation": "sphere",
+        "name": "lens"
+      },
+      {
+        "failures": [],
+        "mutation": null,
+        "name": "scrollmap"
+      },
+      {
+        "failures": [
+          "boundary"
+        ],
+        "mutation": "boundary",
+        "name": "scrollmap"
+      },
+      {
+        "failures": [
+          "overscroll"
+        ],
+        "mutation": "overscroll",
+        "name": "scrollmap"
+      },
+      {
+        "failures": [],
+        "mutation": null,
+        "name": "flipdelta"
+      },
+      {
+        "failures": [
+          "translation"
+        ],
+        "mutation": "translation",
+        "name": "flipdelta"
+      },
+      {
+        "failures": [
+          "accessible"
+        ],
+        "mutation": "accessible",
+        "name": "flipdelta"
+      },
+      {
+        "failures": [],
+        "mutation": null,
+        "name": "settle"
+      },
+      {
+        "failures": [
+          "units"
+        ],
+        "mutation": "units",
+        "name": "settle"
+      },
+      {
+        "failures": [
+          "precision"
+        ],
+        "mutation": "precision",
+        "name": "settle"
+      }
+    ]
+  },
+  "images": {
+    "workshop-Beacon-1280.png": "9fac2b67b8020b598a0df0b23f422b235913ec5da00fa38861f60b5c27bfba19",
+    "workshop-Beacon-390.png": "cd6cedda5e1c22e6f2ccff06e5f1e23fef08dd7ab7242e960a2fcfa1b4512ab3",
+    "workshop-Contact-1280.png": "c67964d234af4d745ab3e6605200f295ecdd773b2d95bb537638d571837421d2",
+    "workshop-Contact-390.png": "8e6f784b15465dd0a5e58798bd5dfeb7e31cd0608b9176a9c141d1b487fada85",
+    "workshop-Mineral-1280.png": "3f5289019312f70610eef872a1199346772cdc502793c009e1ffd08ae59730ad",
+    "workshop-Mineral-390.png": "09297c91b4eeeea0e5422ce939820d19d96f8b72bd1244539f6e3530119e8f0f",
+    "workshop-Orbit-1280.png": "0a0a4533537da755e18578eca3615d3362b1ca3a70e064b2fdbdaf5612055c62",
+    "workshop-Orbit-390.png": "1a9db437f746794b46f1679b5076693c9f91e09778d8c8853a2506b2cb9e78ac",
+    "workshop-Passage-1280.png": "e21d7c50a8c59ca9d25ad2ddceac8e3549efab970d17bc4ed2ec1e313a6cd3d6",
+    "workshop-Passage-390.png": "5e165a345ac849e6c36864c73df58ea4f17be4adbaabff99186b6228ff0bebf3",
+    "workshop-Reef-1280.png": "176010dd6507927892b315f8278d1733a9ee985366e55a7ebfdee0cf351c7efb",
+    "workshop-Reef-390.png": "2e91fa8809c6cbebad0fe0bd83b62f4b348aee18957cea3b48301a758dbc0dde",
+    "workshop-Ribbon-1280.png": "ab82ae9d9bf08200961b1a4a2fdaf8e656c03ec750fb80b693ed9557e4de0ab3",
+    "workshop-Ribbon-390.png": "f29d4d62919a62904d2d0864080989237f0eb1c2cbe256d5bbee6690ebb82ebf"
+  },
+  "server": {
+    "assertions": 192,
+    "engine": "postgres (PostgreSQL) 18.7",
+    "records": [
+      {
+        "checks": 14,
+        "defects": [],
+        "mutation": null,
+        "name": "Publish"
+      },
+      {
+        "checks": 14,
+        "defects": [
+          "rollback"
+        ],
+        "mutation": "rollback",
+        "name": "Publish"
+      },
+      {
+        "checks": 14,
+        "defects": [
+          "etag"
+        ],
+        "mutation": "etag",
+        "name": "Publish"
+      },
+      {
+        "checks": 12,
+        "defects": [],
+        "mutation": null,
+        "name": "Title"
+      },
+      {
+        "checks": 11,
+        "defects": [
+          "duplicate"
+        ],
+        "mutation": "duplicate",
+        "name": "Title"
+      },
+      {
+        "checks": 12,
+        "defects": [
+          "normalization"
+        ],
+        "mutation": "normalization",
+        "name": "Title"
+      },
+      {
+        "checks": 9,
+        "defects": [],
+        "mutation": null,
+        "name": "Digest"
+      },
+      {
+        "checks": 9,
+        "defects": [
+          "isolation"
+        ],
+        "mutation": "isolation",
+        "name": "Digest"
+      },
+      {
+        "checks": 9,
+        "defects": [
+          "caching"
+        ],
+        "mutation": "caching",
+        "name": "Digest"
+      },
+      {
+        "checks": 18,
+        "defects": [],
+        "mutation": null,
+        "name": "Reserve"
+      },
+      {
+        "checks": 17,
+        "defects": [
+          "quantity"
+        ],
+        "mutation": "quantity",
+        "name": "Reserve"
+      },
+      {
+        "checks": 18,
+        "defects": [
+          "race",
+          "ledger"
+        ],
+        "mutation": "race",
+        "name": "Reserve"
+      },
+      {
+        "checks": 12,
+        "defects": [],
+        "mutation": null,
+        "name": "Discard"
+      },
+      {
+        "checks": 12,
+        "defects": [
+          "race",
+          "tenant"
+        ],
+        "mutation": "tenant",
+        "name": "Discard"
+      },
+      {
+        "checks": 11,
+        "defects": [
+          "strong"
+        ],
+        "mutation": "strong",
+        "name": "Discard"
+      }
+    ]
+  },
+  "sources": {
+    "pipeline/v4_engine_units.py": "7245e58caeccbc934138675194f859d79f70dab92a3f78bb186b06ccf43d8fb7",
+    "pipeline/v4_workshop/probes/entry.ts": "c2ebc069541dee04f5246792509916b740deb0cd27f8c8198daf20d361afc657",
+    "pipeline/v4_workshop/probes/server.mjs": "7dd1dd224ae40e1172c5093f7ec9232769e431d1e7484320fc98f8dab326978e",
+    "pipeline/v4_workshop/probes/views.cjs": "7b52dbd1ac4033ff73549814338ce5f58e61d76dfa33f9a0206ca4b890da3e03",
+    "pipeline/v4_workshop/server/Digest.ts": "a1b95985f7ff60a2a3935a6023190677bd91ca82b6f814b8b0d96fe557ec7925",
+    "pipeline/v4_workshop/server/Discard.ts": "c35deab462cb1c26390bba82961567ce7bf8bacd68208275e0e199247e4b3d16",
+    "pipeline/v4_workshop/server/Publish.ts": "a1cfcc6f4c76cd57fc0d3e5a7add11570e747d80a764b9ae5896a4db66b5458d",
+    "pipeline/v4_workshop/server/Reserve.ts": "ee00e94f14236d9644df831c84c4ecac213af571767d6d8e7f2e0c6151c7e0c0",
+    "pipeline/v4_workshop/server/Title.ts": "048deeba3698fdb3811d94980c98604ccb96102def9d46c215252e5c5e942978",
+    "pipeline/v4_workshop/server/connection.ts": "8ac78c4d4090130fc15a177f566fbcfd14aa4f2ad0fcdc839b31db8e23753957",
+    "pipeline/v4_workshop/systems/batches.rs": "2a1c6ceff25e9065da1c8e51e5ce87c87c725d1a1d8d0da3758a2202a9624185",
+    "pipeline/v4_workshop/systems/queue.rs": "2eeb78b05d30472073ea829784ef544078615beea91f8af8a11c8a06a86b853b",
+    "pipeline/v4_workshop/systems/resume.rs": "7238d6edaf2cb7fd43e806a200242b32883c4b5e12442bff1ae694e3f142790f",
+    "pipeline/v4_workshop/systems/ring.rs": "5d3b1f78c8f3fc84d43cd47e14d0df51b3fe2ea99e3ae07457bb5bb20d3cde16",
+    "pipeline/v4_workshop/systems/spring.rs": "fc8adcf1aa715a9e22a0c7ec10288c818142bae82be2819b2d5fd845bc08464e",
+    "pipeline/v4_workshop/systems/surface.rs": "d3c56b8b2dedd0cd64b17279c50f56066f4d094c02d0556b540be95fbad3bc1c",
+    "pipeline/v4_workshop/ui/Beacon.svelte": "fbc212728686f3e5b35b6872c8efab65d672654694b906c07799b682e9834485",
+    "pipeline/v4_workshop/ui/Contact.svelte": "204050baeba40eb53e1c02a194201b794dd7807cb6d2b6314d09f78d586c0933",
+    "pipeline/v4_workshop/ui/Mineral.svelte": "3c752f2fe14ca462d8941ed9148bfb45f738809b197f01c65fb9e5553dc9ee19",
+    "pipeline/v4_workshop/ui/Passage.svelte": "47d48c8481d98acd333d34abe7bfb2486b1554d29a4d3f52c0a788afc8460449",
+    "pipeline/v4_workshop/ui/Reef.svelte": "7512cca67080c0269d0daaff5f4263a6d49b68a42fee03408b53d0e549fdd2e4",
+    "pipeline/v4_workshop/ui/Ribbon.svelte": "5e1ca43fe94237c608824190f4573ecde090e2e3a855dcb175685a40bb760a07",
+    "pipeline/v4_workshop_cases.py": "4a93deb72be42035fd5958551c480822eb35c5f89b69953ea44a3517c8739db5",
+    "pipeline/v4_workshop_gate.py": "fdabb3b7268bf04a5b2d044e02cdce24278f9d3ee8220c12126fd0393c813c91",
+    "runtime/references/Orbit.svelte": "d9d5179f9219cb7934536f42a827a5c3d85d437f7737db6599bdfa8e9fab9651",
+    "toolchains/v4/study/pnpm-lock.yaml": "7938b012272b7eeac26e6fc36be50fc0445c48c8a1c66bef699f35dd2268d932",
+    "toolchains/v4/web/pnpm-lock.yaml": "34dc4ac282da8a9a96c51551da7d645882590d17d712ce4a633a1727cd8865f8"
+  },
+  "systems": {
+    "records": [
+      {
+        "failures": 0,
+        "mutation": null,
+        "name": "batches",
+        "run": 2
+      },
+      {
+        "failures": 1,
+        "mutation": "boundary",
+        "name": "batches",
+        "run": 2
+      },
+      {
+        "failures": 1,
+        "mutation": "empty",
+        "name": "batches",
+        "run": 2
+      },
+      {
+        "failures": 0,
+        "mutation": null,
+        "name": "ring",
+        "run": 2
+      },
+      {
+        "failures": 1,
+        "mutation": "chronology",
+        "name": "ring",
+        "run": 2
+      },
+      {
+        "failures": 1,
+        "mutation": "retain_newest",
+        "name": "ring",
+        "run": 2
+      },
+      {
+        "failures": 0,
+        "mutation": null,
+        "name": "surface",
+        "run": 2
+      },
+      {
+        "failures": 2,
+        "mutation": "alignment",
+        "name": "surface",
+        "run": 2
+      },
+      {
+        "failures": 1,
+        "mutation": "bounds",
+        "name": "surface",
+        "run": 2
+      },
+      {
+        "failures": 0,
+        "mutation": null,
+        "name": "resume",
+        "run": 2
+      },
+      {
+        "failures": 1,
+        "mutation": "reverse_completion",
+        "name": "resume",
+        "run": 2
+      },
+      {
+        "failures": 1,
+        "mutation": "cancellation",
+        "name": "resume",
+        "run": 2
+      },
+      {
+        "failures": 0,
+        "mutation": null,
+        "name": "queue",
+        "run": 2
+      },
+      {
+        "failures": 1,
+        "mutation": "once",
+        "name": "queue",
+        "run": 2
+      },
+      {
+        "failures": 1,
+        "mutation": "no_partial_mutation",
+        "name": "queue",
+        "run": 2
+      },
+      {
+        "failures": 0,
+        "mutation": null,
+        "name": "spring",
+        "run": 2
+      },
+      {
+        "failures": 1,
+        "mutation": "independent_of_refresh_rate",
+        "name": "spring",
+        "run": 2
+      },
+      {
+        "failures": 1,
+        "mutation": "invalid_time",
+        "name": "spring",
+        "run": 2
+      }
+    ],
+    "version": "rustc 1.101.0 (4fe83d837 2026-12-22)"
+  },
+  "web": {
+    "chromium": "161.0.8219.4",
+    "records": [
+      {
+        "disposals": {
+          "mesh": 2,
+          "shape": 2,
+          "surface": 2
+        },
+        "draws": 40,
+        "failed": [],
+        "fault": null,
+        "instances": 432,
+        "name": "Reef",
+        "reduced": false,
+        "width": 390
+      },
+      {
+        "disposals": {
+          "mesh": 2,
+          "shape": 2,
+          "surface": 2
+        },
+        "draws": 43,
+        "failed": [],
+        "fault": null,
+        "instances": 432,
+        "name": "Reef",
+        "reduced": false,
+        "width": 1280
+      },
+      {
+        "disposals": {},
+        "draws": 0,
+        "failed": [],
+        "fault": null,
+        "instances": 0,
+        "name": "Reef",
+        "reduced": true,
+        "width": 390
+      },
+      {
+        "disposals": {},
+        "draws": 0,
+        "failed": [],
+        "fault": null,
+        "instances": 0,
+        "name": "Reef",
+        "reduced": true,
+        "width": 1280
+      },
+      {
+        "disposals": {
+          "mesh": 1,
+          "shape": 1,
+          "surface": 1
+        },
+        "draws": 30,
+        "failed": [
+          "instance_count"
+        ],
+        "fault": "instance_count",
+        "instances": 431,
+        "name": "Reef",
+        "reduced": false,
+        "width": 810
+      },
+      {
+        "disposals": {
+          "shape": 1,
+          "surface": 1
+        },
+        "draws": 30,
+        "failed": [
+          "instance_release"
+        ],
+        "fault": "instance_release",
+        "instances": 432,
+        "name": "Reef",
+        "reduced": false,
+        "width": 810
+      },
+      {
+        "disposals": {
+          "knot": 1,
+          "pigment": 1,
+          "renderer": 1
+        },
+        "draws": 6,
+        "failed": [],
+        "fault": null,
+        "instances": 0,
+        "name": "Mineral",
+        "reduced": false,
+        "width": 390
+      },
+      {
+        "disposals": {
+          "knot": 1,
+          "pigment": 1,
+          "renderer": 1
+        },
+        "draws": 6,
+        "failed": [],
+        "fault": null,
+        "instances": 0,
+        "name": "Mineral",
+        "reduced": false,
+        "width": 1280
+      },
+      {
+        "disposals": {
+          "knot": 1,
+          "pigment": 1,
+          "renderer": 1
+        },
+        "draws": 6,
+        "failed": [],
+        "fault": null,
+        "instances": 0,
+        "name": "Mineral",
+        "reduced": true,
+        "width": 390
+      },
+      {
+        "disposals": {
+          "knot": 1,
+          "pigment": 1,
+          "renderer": 1
+        },
+        "draws": 6,
+        "failed": [],
+        "fault": null,
+        "instances": 0,
+        "name": "Mineral",
+        "reduced": true,
+        "width": 1280
+      },
+      {
+        "disposals": {
+          "knot": 1,
+          "pigment": 1,
+          "renderer": 1
+        },
+        "draws": 6,
+        "failed": [
+          "glaze"
+        ],
+        "fault": "glaze",
+        "instances": 0,
+        "name": "Mineral",
+        "reduced": false,
+        "width": 810
+      },
+      {
+        "disposals": {
+          "pigment": 1,
+          "renderer": 1
+        },
+        "draws": 6,
+        "failed": [
+          "knot_release"
+        ],
+        "fault": "knot_release",
+        "instances": 0,
+        "name": "Mineral",
+        "reduced": false,
+        "width": 810
+      },
+      {
+        "disposals": {},
+        "draws": 30,
+        "failed": [],
+        "fault": null,
+        "instances": 0,
+        "name": "Orbit",
+        "reduced": false,
+        "width": 390
+      },
+      {
+        "disposals": {},
+        "draws": 30,
+        "failed": [],
+        "fault": null,
+        "instances": 0,
+        "name": "Orbit",
+        "reduced": false,
+        "width": 1280
+      },
+      {
+        "disposals": {},
+        "draws": 0,
+        "failed": [],
+        "fault": null,
+        "instances": 0,
+        "name": "Orbit",
+        "reduced": true,
+        "width": 390
+      },
+      {
+        "disposals": {},
+        "draws": 0,
+        "failed": [],
+        "fault": null,
+        "instances": 0,
+        "name": "Orbit",
+        "reduced": true,
+        "width": 1280
+      },
+      {
+        "disposals": {},
+        "draws": 34,
+        "failed": [
+          "clock_pause"
+        ],
+        "fault": "clock_pause",
+        "instances": 0,
+        "name": "Orbit",
+        "reduced": false,
+        "width": 810
+      },
+      {
+        "disposals": {},
+        "draws": 11,
+        "failed": [
+          "poster"
+        ],
+        "fault": "poster",
+        "instances": 0,
+        "name": "Orbit",
+        "reduced": true,
+        "width": 810
+      },
+      {
+        "disposals": {},
+        "draws": 0,
+        "failed": [],
+        "fault": null,
+        "instances": 0,
+        "name": "Passage",
+        "reduced": false,
+        "width": 390
+      },
+      {
+        "disposals": {},
+        "draws": 0,
+        "failed": [],
+        "fault": null,
+        "instances": 0,
+        "name": "Passage",
+        "reduced": false,
+        "width": 1280
+      },
+      {
+        "disposals": {},
+        "draws": 0,
+        "failed": [],
+        "fault": null,
+        "instances": 0,
+        "name": "Passage",
+        "reduced": true,
+        "width": 390
+      },
+      {
+        "disposals": {},
+        "draws": 0,
+        "failed": [],
+        "fault": null,
+        "instances": 0,
+        "name": "Passage",
+        "reduced": true,
+        "width": 1280
+      },
+      {
+        "disposals": {},
+        "draws": 0,
+        "failed": [
+          "last_tab"
+        ],
+        "fault": "last_tab",
+        "instances": 0,
+        "name": "Passage",
+        "reduced": false,
+        "width": 810
+      },
+      {
+        "disposals": {},
+        "draws": 0,
+        "failed": [
+          "previous"
+        ],
+        "fault": "previous",
+        "instances": 0,
+        "name": "Passage",
+        "reduced": false,
+        "width": 810
+      },
+      {
+        "disposals": {},
+        "draws": 0,
+        "failed": [],
+        "fault": null,
+        "instances": 0,
+        "name": "Contact",
+        "reduced": false,
+        "width": 390
+      },
+      {
+        "disposals": {},
+        "draws": 0,
+        "failed": [],
+        "fault": null,
+        "instances": 0,
+        "name": "Contact",
+        "reduced": false,
+        "width": 1280
+      },
+      {
+        "disposals": {},
+        "draws": 0,
+        "failed": [],
+        "fault": null,
+        "instances": 0,
+        "name": "Contact",
+        "reduced": true,
+        "width": 390
+      },
+      {
+        "disposals": {},
+        "draws": 0,
+        "failed": [],
+        "fault": null,
+        "instances": 0,
+        "name": "Contact",
+        "reduced": true,
+        "width": 1280
+      },
+      {
+        "disposals": {},
+        "draws": 0,
+        "failed": [
+          "capture"
+        ],
+        "fault": "capture",
+        "instances": 0,
+        "name": "Contact",
+        "reduced": false,
+        "width": 810
+      },
+      {
+        "disposals": {},
+        "draws": 0,
+        "failed": [
+          "layout"
+        ],
+        "fault": "layout",
+        "instances": 0,
+        "name": "Contact",
+        "reduced": false,
+        "width": 810
+      },
+      {
+        "disposals": {},
+        "draws": 0,
+        "failed": [],
+        "fault": null,
+        "instances": 0,
+        "name": "Ribbon",
+        "reduced": false,
+        "width": 390
+      },
+      {
+        "disposals": {},
+        "draws": 0,
+        "failed": [],
+        "fault": null,
+        "instances": 0,
+        "name": "Ribbon",
+        "reduced": false,
+        "width": 1280
+      },
+      {
+        "disposals": {},
+        "draws": 0,
+        "failed": [],
+        "fault": null,
+        "instances": 0,
+        "name": "Ribbon",
+        "reduced": true,
+        "width": 390
+      },
+      {
+        "disposals": {},
+        "draws": 0,
+        "failed": [],
+        "fault": null,
+        "instances": 0,
+        "name": "Ribbon",
+        "reduced": true,
+        "width": 1280
+      },
+      {
+        "disposals": {},
+        "draws": 0,
+        "failed": [
+          "milliseconds"
+        ],
+        "fault": "milliseconds",
+        "instances": 0,
+        "name": "Ribbon",
+        "reduced": false,
+        "width": 810
+      },
+      {
+        "disposals": {},
+        "draws": 0,
+        "failed": [
+          "destination"
+        ],
+        "fault": "destination",
+        "instances": 0,
+        "name": "Ribbon",
+        "reduced": false,
+        "width": 810
+      },
+      {
+        "disposals": {},
+        "draws": 0,
+        "failed": [],
+        "fault": null,
+        "instances": 0,
+        "name": "Beacon",
+        "reduced": false,
+        "width": 390
+      },
+      {
+        "disposals": {},
+        "draws": 0,
+        "failed": [],
+        "fault": null,
+        "instances": 0,
+        "name": "Beacon",
+        "reduced": false,
+        "width": 1280
+      },
+      {
+        "disposals": {},
+        "draws": 0,
+        "failed": [],
+        "fault": null,
+        "instances": 0,
+        "name": "Beacon",
+        "reduced": true,
+        "width": 390
+      },
+      {
+        "disposals": {},
+        "draws": 0,
+        "failed": [],
+        "fault": null,
+        "instances": 0,
+        "name": "Beacon",
+        "reduced": true,
+        "width": 1280
+      },
+      {
+        "disposals": {},
+        "draws": 0,
+        "failed": [
+          "replay"
+        ],
+        "fault": "replay",
+        "instances": 0,
+        "name": "Beacon",
+        "reduced": false,
+        "width": 810
+      },
+      {
+        "disposals": {},
+        "draws": 0,
+        "failed": [
+          "preference"
+        ],
+        "fault": "preference",
+        "instances": 0,
+        "name": "Beacon",
+        "reduced": true,
+        "width": 810
+      }
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+build existing 1391 2048
+step 512 8 18871711232
+bug_fix existing 1785 2048
+step 512 8 18938833868
+build existing 0 True cargo_test_ok
+build existing 1 True cargo_test_ok
+build existing 2 True cargo_test_ok
+build existing 3 True cargo_test_ok
+build existing 4 True cargo_test_ok
+build existing 5 True cargo_test_ok
+build existing 6 True cargo_test_ok
+build existing 7 True cargo_test_ok
+bug_fix existing 0 True cargo_test_ok
+bug_fix existing 1 True cargo_test_ok
+bug_fix existing 2 True cargo_test_ok
+bug_fix existing 3 True cargo_test_ok
+bug_fix existing 4 True cargo_test_ok
+bug_fix existing 5 True cargo_test_ok
+bug_fix existing 6 True cargo_test_ok
+bug_fix existing 7 True cargo_test_ok
+{'build': {'existing': 8}, 'bug_fix': {'existing': 8}}
+Retries 16 ['stress-build-0', 'stress-build-1', 'stress-build-2', 'stress-build-3', 'stress-build-4', 'stress-build-5', 'stress-build-6', 'stress-build-7', 'stress-bug_fix-0', 'stress-bug_fix-1', 'stress-bug_fix-2', 'stress-bug_fix-3', 'stress-bug_fix-4', 'stress-bug_fix-5', 'stress-bug_fix-6', 'stress-bug_fix-7']
+step 512 16 20151929480
+step 1024 16 20286147208
+stress-build-6 544 stop
+stress-build-1 545 stop
+stress-build-2 546 stop
+stress-build-3 552 stop
+stress-build-4 593 stop
+stress-build-0 615 stop
+stress-build-7 692 stop
+stress-build-5 702 stop
+stress-bug_fix-0 711 stop
+stress-bug_fix-1 711 stop
+stress-bug_fix-2 711 stop
+stress-bug_fix-3 711 stop
+stress-bug_fix-4 711 stop
+stress-bug_fix-7 711 stop
+step 1536 2 18238329770
+stress-bug_fix-5 792 stop
+stress-bug_fix-6 792 stop
+{'build-existing': (8, 8), 'bug_fix-existing': (8, 8), 'stress-build': (0, 3), 'stress-bug_fix': (0, 8)}

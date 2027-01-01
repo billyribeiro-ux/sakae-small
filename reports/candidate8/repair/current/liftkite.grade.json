@@ -1,0 +1,352 @@
+{
+  "binding": "5d908d85e92d77a8c26f159bef3edad48271b111113c7d4ab4aa925da2d896e1",
+  "doc": {
+    "runs": [
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": false,
+        "issues": [],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "liftkite-chromium-360-motion-initial.png",
+            "sha256": "e42b401ca66445f715abc0297b3c3c76471edde170564cd10aeba9ba265d7406"
+          },
+          "mid": {
+            "file": "liftkite-chromium-360-motion-mid.png",
+            "sha256": "7539d9f0eecbf97cc4b174ec47a1ea2d578b76afa8bc9694418446c178baf135"
+          },
+          "end": {
+            "file": "liftkite-chromium-360-motion-end.png",
+            "sha256": "ecd448addb21e05c3ebade612da3d26de4276b86a645936d692d6294acab9e24"
+          },
+          "returning": {
+            "file": "liftkite-chromium-360-motion-returning.png",
+            "sha256": "9c4a2e717d8a81f64aac0448f1189908af197324037dc38e6a9dd9e3af2c8902"
+          },
+          "recovered": {
+            "file": "liftkite-chromium-360-motion-recovered.png",
+            "sha256": "ecd448addb21e05c3ebade612da3d26de4276b86a645936d692d6294acab9e24"
+          },
+          "back": {
+            "file": "liftkite-chromium-360-motion-back.png",
+            "sha256": "01e464ceca042d581cfcf77e5b8dd6bf84596e64c9684e7456d186a198ab1afd"
+          }
+        },
+        "clip": {
+          "x": 16.203125,
+          "y": 71.1875,
+          "width": 327.59375,
+          "height": 184.265625
+        },
+        "audits": {
+          "initial": [],
+          "end": []
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 1280,
+        "reduced": false,
+        "issues": [],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "liftkite-chromium-1280-motion-initial.png",
+            "sha256": "1e19cdfe6cfa5871d2225bc05b3b215490173d36fa8019781d727f907785bcbc"
+          },
+          "mid": {
+            "file": "liftkite-chromium-1280-motion-mid.png",
+            "sha256": "3b3484b7a38dea57255479b6b643d608679d9c62723f475207eff0bf86cf2ca0"
+          },
+          "end": {
+            "file": "liftkite-chromium-1280-motion-end.png",
+            "sha256": "87cc53cdad55584f1c81de129182646191ef0775c95cdeb6a5ef67249b16e416"
+          },
+          "returning": {
+            "file": "liftkite-chromium-1280-motion-returning.png",
+            "sha256": "771e10a9c252fe7a56adf5a5cbdebd6b97544874651597deb1ba54505d4720be"
+          },
+          "recovered": {
+            "file": "liftkite-chromium-1280-motion-recovered.png",
+            "sha256": "87cc53cdad55584f1c81de129182646191ef0775c95cdeb6a5ef67249b16e416"
+          },
+          "back": {
+            "file": "liftkite-chromium-1280-motion-back.png",
+            "sha256": "1e19cdfe6cfa5871d2225bc05b3b215490173d36fa8019781d727f907785bcbc"
+          }
+        },
+        "clip": {
+          "x": 265,
+          "y": 146.15625,
+          "width": 750,
+          "height": 421.875
+        },
+        "audits": {
+          "initial": [],
+          "end": []
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": true,
+        "issues": [],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "liftkite-chromium-360-still-initial.png",
+            "sha256": "01e464ceca042d581cfcf77e5b8dd6bf84596e64c9684e7456d186a198ab1afd"
+          },
+          "early": {
+            "file": "liftkite-chromium-360-still-early.png",
+            "sha256": "ecd448addb21e05c3ebade612da3d26de4276b86a645936d692d6294acab9e24"
+          },
+          "end": {
+            "file": "liftkite-chromium-360-still-end.png",
+            "sha256": "ecd448addb21e05c3ebade612da3d26de4276b86a645936d692d6294acab9e24"
+          },
+          "back": {
+            "file": "liftkite-chromium-360-still-back.png",
+            "sha256": "01e464ceca042d581cfcf77e5b8dd6bf84596e64c9684e7456d186a198ab1afd"
+          }
+        },
+        "clip": {
+          "x": 16.203125,
+          "y": 71.1875,
+          "width": 327.59375,
+          "height": 184.265625
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 360,
+        "reduced": false,
+        "issues": [],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "liftkite-firefox-360-motion-initial.png",
+            "sha256": "9d2fa7f994861f88472893964cd3c74e8c0485256c6d9017e78c7897eaec5c05"
+          },
+          "mid": {
+            "file": "liftkite-firefox-360-motion-mid.png",
+            "sha256": "66339125a3d8ce2cb48bdbf6550284923d468bbf8aef9b1154060a595083a90a"
+          },
+          "end": {
+            "file": "liftkite-firefox-360-motion-end.png",
+            "sha256": "fc2d0e719ef56e88c9af188ae2923d8a881b8abd7fde7bc20445eef8ec33aa4e"
+          },
+          "returning": {
+            "file": "liftkite-firefox-360-motion-returning.png",
+            "sha256": "0693c75cca5cbe68dcc85d0a27492822d0d90a200326eba3c9db03d87b3ebe3a"
+          },
+          "recovered": {
+            "file": "liftkite-firefox-360-motion-recovered.png",
+            "sha256": "fc2d0e719ef56e88c9af188ae2923d8a881b8abd7fde7bc20445eef8ec33aa4e"
+          },
+          "back": {
+            "file": "liftkite-firefox-360-motion-back.png",
+            "sha256": "9d2fa7f994861f88472893964cd3c74e8c0485256c6d9017e78c7897eaec5c05"
+          }
+        },
+        "clip": {
+          "x": 16.200000762939453,
+          "y": 73.19999694824219,
+          "width": 327.6000175476074,
+          "height": 184.28334045410156
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 1280,
+        "reduced": false,
+        "issues": [],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "liftkite-firefox-1280-motion-initial.png",
+            "sha256": "da28a68759d6361b54bfbf9490203042ecc5e7afcf0b027d6d27c0a13be054ca"
+          },
+          "mid": {
+            "file": "liftkite-firefox-1280-motion-mid.png",
+            "sha256": "51c6ffb10a5d800f265402f41617d81c6f5f145d48b7089e95ab6935a6114e66"
+          },
+          "end": {
+            "file": "liftkite-firefox-1280-motion-end.png",
+            "sha256": "85d86c8c98ca5d621181d719b83d680b339595ede9134ae0807b21dd3253b0a8"
+          },
+          "returning": {
+            "file": "liftkite-firefox-1280-motion-returning.png",
+            "sha256": "891050c86ff74346eeed6c0cd94cccaf0eb6596ca566fd69211a9f51b2669138"
+          },
+          "recovered": {
+            "file": "liftkite-firefox-1280-motion-recovered.png",
+            "sha256": "85d86c8c98ca5d621181d719b83d680b339595ede9134ae0807b21dd3253b0a8"
+          },
+          "back": {
+            "file": "liftkite-firefox-1280-motion-back.png",
+            "sha256": "da28a68759d6361b54bfbf9490203042ecc5e7afcf0b027d6d27c0a13be054ca"
+          }
+        },
+        "clip": {
+          "x": 265,
+          "y": 148.1666717529297,
+          "width": 750,
+          "height": 421.88331604003906
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 360,
+        "reduced": true,
+        "issues": [],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "liftkite-firefox-360-still-initial.png",
+            "sha256": "9d2fa7f994861f88472893964cd3c74e8c0485256c6d9017e78c7897eaec5c05"
+          },
+          "early": {
+            "file": "liftkite-firefox-360-still-early.png",
+            "sha256": "fc2d0e719ef56e88c9af188ae2923d8a881b8abd7fde7bc20445eef8ec33aa4e"
+          },
+          "end": {
+            "file": "liftkite-firefox-360-still-end.png",
+            "sha256": "fc2d0e719ef56e88c9af188ae2923d8a881b8abd7fde7bc20445eef8ec33aa4e"
+          },
+          "back": {
+            "file": "liftkite-firefox-360-still-back.png",
+            "sha256": "9d2fa7f994861f88472893964cd3c74e8c0485256c6d9017e78c7897eaec5c05"
+          }
+        },
+        "clip": {
+          "x": 16.200000762939453,
+          "y": 73.19999694824219,
+          "width": 327.6000175476074,
+          "height": 184.28334045410156
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 360,
+        "reduced": false,
+        "issues": [],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "liftkite-webkit-360-motion-initial.png",
+            "sha256": "60ab4bdfb6d39e9933cd5597ed7b8b870ee3d3466fb21bbfc49ea57d9c20c4e8"
+          },
+          "mid": {
+            "file": "liftkite-webkit-360-motion-mid.png",
+            "sha256": "7159f3b155232d2ab7a783f91fa96a511a9bfa30471e1504f5e7766375c21be8"
+          },
+          "end": {
+            "file": "liftkite-webkit-360-motion-end.png",
+            "sha256": "c42a9abcbbb22ff92c957ebde6be0b6ee6ce8fc7054517e9dacb932d299c3d62"
+          },
+          "returning": {
+            "file": "liftkite-webkit-360-motion-returning.png",
+            "sha256": "6a93cdf8ffc93a520bf527abb2c682bc6ff8a67be8d4158af06b25e521f75b61"
+          },
+          "recovered": {
+            "file": "liftkite-webkit-360-motion-recovered.png",
+            "sha256": "c42a9abcbbb22ff92c957ebde6be0b6ee6ce8fc7054517e9dacb932d299c3d62"
+          },
+          "back": {
+            "file": "liftkite-webkit-360-motion-back.png",
+            "sha256": "60ab4bdfb6d39e9933cd5597ed7b8b870ee3d3466fb21bbfc49ea57d9c20c4e8"
+          }
+        },
+        "clip": {
+          "x": 16.203125,
+          "y": 71.1875,
+          "width": 327.59375,
+          "height": 184.265625
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 1280,
+        "reduced": false,
+        "issues": [],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "liftkite-webkit-1280-motion-initial.png",
+            "sha256": "f5d1a1de6a2b21d21dc9a788e03deb30491a866e150ec7e2f201d379c065ba64"
+          },
+          "mid": {
+            "file": "liftkite-webkit-1280-motion-mid.png",
+            "sha256": "0b7cc9979e8ffe0985dbbc4c8362c708fc3a059db9c6c6dca674a525fedede10"
+          },
+          "end": {
+            "file": "liftkite-webkit-1280-motion-end.png",
+            "sha256": "67f484e9c0071f9870115473bac2e5d1a1f8a97972aee6cd4362c700a0f8bb27"
+          },
+          "returning": {
+            "file": "liftkite-webkit-1280-motion-returning.png",
+            "sha256": "dc1a0264c7c7a5a57ca015582bc2edbaf7fac58c7fea9c6c4506d24b7830e69a"
+          },
+          "recovered": {
+            "file": "liftkite-webkit-1280-motion-recovered.png",
+            "sha256": "67f484e9c0071f9870115473bac2e5d1a1f8a97972aee6cd4362c700a0f8bb27"
+          },
+          "back": {
+            "file": "liftkite-webkit-1280-motion-back.png",
+            "sha256": "f5d1a1de6a2b21d21dc9a788e03deb30491a866e150ec7e2f201d379c065ba64"
+          }
+        },
+        "clip": {
+          "x": 265,
+          "y": 146.15625,
+          "width": 750,
+          "height": 421.875
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 360,
+        "reduced": true,
+        "issues": [],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "liftkite-webkit-360-still-initial.png",
+            "sha256": "60ab4bdfb6d39e9933cd5597ed7b8b870ee3d3466fb21bbfc49ea57d9c20c4e8"
+          },
+          "early": {
+            "file": "liftkite-webkit-360-still-early.png",
+            "sha256": "c42a9abcbbb22ff92c957ebde6be0b6ee6ce8fc7054517e9dacb932d299c3d62"
+          },
+          "end": {
+            "file": "liftkite-webkit-360-still-end.png",
+            "sha256": "c42a9abcbbb22ff92c957ebde6be0b6ee6ce8fc7054517e9dacb932d299c3d62"
+          },
+          "back": {
+            "file": "liftkite-webkit-360-still-back.png",
+            "sha256": "60ab4bdfb6d39e9933cd5597ed7b8b870ee3d3466fb21bbfc49ea57d9c20c4e8"
+          }
+        },
+        "clip": {
+          "x": 16.203125,
+          "y": 71.1875,
+          "width": 327.59375,
+          "height": 184.265625
+        }
+      }
+    ],
+    "warnings": []
+  }
+}

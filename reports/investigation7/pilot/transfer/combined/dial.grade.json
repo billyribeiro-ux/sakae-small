@@ -1,0 +1,152 @@
+{
+  "binding": "bb5fa27c37fb405cc93839cfb78b5b598aee5f533b8f0a6040ce7f89ab5600df",
+  "grade": {
+    "passed": false,
+    "reason": "Identifier 'right' has already been declared; activation; perspective draw; interruption state; reduced endpoint",
+    "warnings": [],
+    "runs": [
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "activation",
+          "perspective draw",
+          "interruption state"
+        ],
+        "errors": [
+          "Identifier 'right' has already been declared"
+        ],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_dial-chromium-360-motion-initial.png",
+            "sha256": "a46914c39b2449aea7507bd6c7797c14560d5631e34844f6d75d3ed2acc9ce2d"
+          },
+          "mid": {
+            "file": "pilot_dial-chromium-360-motion-mid.png",
+            "sha256": "ab49b2a6582e6affc84d5805e03fce484a2a4b7afd5b6010c475546e7b5ec318"
+          },
+          "end": {
+            "file": "pilot_dial-chromium-360-motion-end.png",
+            "sha256": "ab49b2a6582e6affc84d5805e03fce484a2a4b7afd5b6010c475546e7b5ec318"
+          },
+          "recovered": {
+            "file": "pilot_dial-chromium-360-motion-recovered.png",
+            "sha256": "ab49b2a6582e6affc84d5805e03fce484a2a4b7afd5b6010c475546e7b5ec318"
+          },
+          "back": {
+            "file": "pilot_dial-chromium-360-motion-back.png",
+            "sha256": "ab49b2a6582e6affc84d5805e03fce484a2a4b7afd5b6010c475546e7b5ec318"
+          }
+        },
+        "clip": {
+          "x": 0,
+          "y": 51,
+          "width": 360,
+          "height": 820
+        },
+        "violations": [],
+        "gl": {
+          "draws": 0,
+          "instances": 0,
+          "matrices": 0,
+          "perspective": 0
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "activation",
+          "perspective draw",
+          "interruption state"
+        ],
+        "errors": [
+          "Identifier 'right' has already been declared"
+        ],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_dial-chromium-1280-motion-initial.png",
+            "sha256": "7d702e7cd70c952035ef387c58bf30bc53e715398e845899b18b476bfec777a6"
+          },
+          "mid": {
+            "file": "pilot_dial-chromium-1280-motion-mid.png",
+            "sha256": "9d46d7635d5991b04a81243fcc109bb3a1601890797386ccb3ef1e7df8e6e5d0"
+          },
+          "end": {
+            "file": "pilot_dial-chromium-1280-motion-end.png",
+            "sha256": "9d46d7635d5991b04a81243fcc109bb3a1601890797386ccb3ef1e7df8e6e5d0"
+          },
+          "recovered": {
+            "file": "pilot_dial-chromium-1280-motion-recovered.png",
+            "sha256": "9d46d7635d5991b04a81243fcc109bb3a1601890797386ccb3ef1e7df8e6e5d0"
+          },
+          "back": {
+            "file": "pilot_dial-chromium-1280-motion-back.png",
+            "sha256": "9d46d7635d5991b04a81243fcc109bb3a1601890797386ccb3ef1e7df8e6e5d0"
+          }
+        },
+        "clip": {
+          "x": 0,
+          "y": 86,
+          "width": 1280,
+          "height": 820
+        },
+        "violations": [],
+        "gl": {
+          "draws": 0,
+          "instances": 0,
+          "matrices": 0,
+          "perspective": 0
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "reduced endpoint",
+          "activation",
+          "perspective draw"
+        ],
+        "errors": [
+          "Identifier 'right' has already been declared"
+        ],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_dial-chromium-360-still-initial.png",
+            "sha256": "a46914c39b2449aea7507bd6c7797c14560d5631e34844f6d75d3ed2acc9ce2d"
+          },
+          "early": {
+            "file": "pilot_dial-chromium-360-still-early.png",
+            "sha256": "ab49b2a6582e6affc84d5805e03fce484a2a4b7afd5b6010c475546e7b5ec318"
+          },
+          "end": {
+            "file": "pilot_dial-chromium-360-still-end.png",
+            "sha256": "ab49b2a6582e6affc84d5805e03fce484a2a4b7afd5b6010c475546e7b5ec318"
+          },
+          "back": {
+            "file": "pilot_dial-chromium-360-still-back.png",
+            "sha256": "ab49b2a6582e6affc84d5805e03fce484a2a4b7afd5b6010c475546e7b5ec318"
+          }
+        },
+        "clip": {
+          "x": 0,
+          "y": 51,
+          "width": 360,
+          "height": 820
+        },
+        "gl": {
+          "draws": 0,
+          "instances": 0,
+          "matrices": 0,
+          "perspective": 0
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "schema": "sakae-v4-dpo-dry-run",
+  "dry_run_ok": true,
+  "num_pairs": 1905,
+  "bad_pairs": 0,
+  "categories": {
+    "xml_tool_hygiene": 262,
+    "ship_auditor_contrastive": 586,
+    "rust_2024_canon": 144,
+    "component_edit": 17,
+    "svelte5_sk37_canon": 471,
+    "webgpu_motion": 175,
+    "drizzle_write": 18,
+    "axum_http": 224,
+    "visual_interaction": 8
+  },
+  "sha256": "76384ea5825c76d8bce75b3c3c983e068eb3c508193f1d8fdb10f852ac67ba59",
+  "density_adjusted_pairs": 0,
+  "batch_conflicts": {
+    "exposures": 1905,
+    "width": 16,
+    "before": 31,
+    "after": 0
+  },
+  "tokenized_pairs": 1905,
+  "max_length": 4622,
+  "config": {
+    "beta": 0.1,
+    "anchor_nll_weight": 0.1,
+    "lr": 1.5e-05,
+    "grad_accum": 16,
+    "epochs": 1.0,
+    "max_seq_len": 20480
+  }
+}

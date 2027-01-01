@@ -1,0 +1,87 @@
+{
+  "binding": "8336238b28d94c45d6ac75891d592415826cbacebcb0ce2565cf5e6634d6b96b",
+  "doc": {
+    "runs": [
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "reverse tween",
+          "return state"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "studio8_pod-chromium-360-motion-initial.png",
+            "sha256": "f1a7fe52716f6116437839847a3c4f2e8fe702282614abed3beddfa499b9a45e"
+          },
+          "mid": {
+            "file": "studio8_pod-chromium-360-motion-mid.png",
+            "sha256": "7bacd063163cf490408143e0047f88c393679608e5fee9f7c7dea2a1138414b4"
+          },
+          "end": {
+            "file": "studio8_pod-chromium-360-motion-end.png",
+            "sha256": "bdf3705918f756546067c82225a4ca8a47b639cb5041c30ecdc3d0b80f1f5242"
+          },
+          "returning": {
+            "file": "studio8_pod-chromium-360-motion-returning.png",
+            "sha256": "bdf3705918f756546067c82225a4ca8a47b639cb5041c30ecdc3d0b80f1f5242"
+          },
+          "recovered": {
+            "file": "studio8_pod-chromium-360-motion-recovered.png",
+            "sha256": "bdf3705918f756546067c82225a4ca8a47b639cb5041c30ecdc3d0b80f1f5242"
+          },
+          "back": {
+            "file": "studio8_pod-chromium-360-motion-back.png",
+            "sha256": "bdf3705918f756546067c82225a4ca8a47b639cb5041c30ecdc3d0b80f1f5242"
+          }
+        },
+        "clip": {
+          "x": 14.40625,
+          "y": 69.15625,
+          "width": 331.1875,
+          "height": 186.28125
+        },
+        "audits": {
+          "initial": [],
+          "end": []
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": true,
+        "issues": [],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "studio8_pod-chromium-360-still-initial.png",
+            "sha256": "f1a7fe52716f6116437839847a3c4f2e8fe702282614abed3beddfa499b9a45e"
+          },
+          "early": {
+            "file": "studio8_pod-chromium-360-still-early.png",
+            "sha256": "bdf3705918f756546067c82225a4ca8a47b639cb5041c30ecdc3d0b80f1f5242"
+          },
+          "end": {
+            "file": "studio8_pod-chromium-360-still-end.png",
+            "sha256": "bdf3705918f756546067c82225a4ca8a47b639cb5041c30ecdc3d0b80f1f5242"
+          },
+          "back": {
+            "file": "studio8_pod-chromium-360-still-back.png",
+            "sha256": "f1a7fe52716f6116437839847a3c4f2e8fe702282614abed3beddfa499b9a45e"
+          }
+        },
+        "clip": {
+          "x": 14.40625,
+          "y": 69.15625,
+          "width": 331.1875,
+          "height": 186.28125
+        }
+      }
+    ],
+    "warnings": []
+  }
+}

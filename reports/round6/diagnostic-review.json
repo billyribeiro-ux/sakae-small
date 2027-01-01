@@ -1,0 +1,41 @@
+{
+  "post_hoc": true,
+  "contributes_to_score": false,
+  "results": {
+    "fresh": {
+      "additional": {
+        "readchunk": [
+          "The cursor changes before a fallible read. Check that a truncated frame leaves it unchanged."
+        ],
+        "buckets": [
+          "An epsilon before flooring can change the bucket just below a boundary. Test nearby representable values."
+        ],
+        "baseline": [
+          "The calculation is unchanged. Verify the blocker with an example inside the stated input domain."
+        ],
+        "mscheck": [
+          "The calculation is unchanged. Verify the blocker with an example inside the stated input domain."
+        ]
+      },
+      "missed": [],
+      "alerts_on_passes": [],
+      "controls_flagged": [],
+      "examined": 36,
+      "failures": 26
+    },
+    "previous": {
+      "additional": {
+        "trimpeak": [
+          "Check the signed minimum before taking abs. Use unsigned_abs for an unsigned magnitude.",
+          "The ceiling division numerator can overflow usize on wasm32. Check zero, huge divisors and div_ceil."
+        ]
+      },
+      "missed": [],
+      "alerts_on_passes": [],
+      "controls_flagged": [],
+      "examined": 36,
+      "failures": 23
+    }
+  },
+  "source": "b7a78f743ac5ecd18d5fc420210f70707cc08b76871833ccc61eb12ee2464b08"
+}

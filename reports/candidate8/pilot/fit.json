@@ -1,0 +1,223 @@
+{
+  "plan": "4e4cad6bbf6664b2e8324411adb2679d584d7ee59354482ca3086025063028ef",
+  "script": "9c7ab564dcfc827208bb9639ede4bdc07b0c7c46be75d285d27ea85f547b098a",
+  "training": "f116e13d311b484f13885d9981b0fa2b490dc92952e00c7d2d1e6c619ecb242c",
+  "adapter": "b6a4d12f8f855a0b2fd3c6f0058e14711fb9db496fce9456b4323006928c309e",
+  "params": 5111808,
+  "tensors": 14,
+  "train_before": {
+    "rows": {
+      "studio8_balloon": {
+        "nll": 1.193665862083435,
+        "labels": 795
+      },
+      "studio8_pod": {
+        "nll": 1.1150270700454712,
+        "labels": 859
+      },
+      "studio8_hand": {
+        "nll": 1.1394699811935425,
+        "labels": 697
+      },
+      "studio8_whale": {
+        "nll": 1.305601716041565,
+        "labels": 789
+      },
+      "studio8_blade": {
+        "nll": 1.1228950023651123,
+        "labels": 819
+      },
+      "studio8_skip": {
+        "nll": 1.294890284538269,
+        "labels": 747
+      },
+      "studio8_sunrise": {
+        "nll": 1.261504054069519,
+        "labels": 730
+      },
+      "studio8_fork": {
+        "nll": 1.1400277614593506,
+        "labels": 790
+      },
+      "studio8_tram": {
+        "nll": 1.1787608861923218,
+        "labels": 1025
+      },
+      "studio8_hinge": {
+        "nll": 1.1053054332733154,
+        "labels": 975
+      },
+      "studio8_stack": {
+        "nll": 1.1943681240081787,
+        "labels": 913
+      },
+      "studio8_lid": {
+        "nll": 1.169344425201416,
+        "labels": 1001
+      },
+      "studio8_lever": {
+        "nll": 1.133475661277771,
+        "labels": 930
+      },
+      "studio8_lift": {
+        "nll": 1.159787654876709,
+        "labels": 975
+      },
+      "studio8_spool": {
+        "nll": 1.1147212982177734,
+        "labels": 942
+      },
+      "studio8_gate": {
+        "nll": 1.1676031351089478,
+        "labels": 980
+      }
+    },
+    "weighted": 1.1717387643259511
+  },
+  "train_after": {
+    "rows": {
+      "studio8_balloon": {
+        "nll": 1.082922101020813,
+        "labels": 795
+      },
+      "studio8_pod": {
+        "nll": 1.0134698152542114,
+        "labels": 859
+      },
+      "studio8_hand": {
+        "nll": 1.0256236791610718,
+        "labels": 697
+      },
+      "studio8_whale": {
+        "nll": 1.210118293762207,
+        "labels": 789
+      },
+      "studio8_blade": {
+        "nll": 1.012109637260437,
+        "labels": 819
+      },
+      "studio8_skip": {
+        "nll": 1.1787055730819702,
+        "labels": 747
+      },
+      "studio8_sunrise": {
+        "nll": 1.1429022550582886,
+        "labels": 730
+      },
+      "studio8_fork": {
+        "nll": 1.0285027027130127,
+        "labels": 790
+      },
+      "studio8_tram": {
+        "nll": 1.0816189050674438,
+        "labels": 1025
+      },
+      "studio8_hinge": {
+        "nll": 0.9969198703765869,
+        "labels": 975
+      },
+      "studio8_stack": {
+        "nll": 1.08358895778656,
+        "labels": 913
+      },
+      "studio8_lid": {
+        "nll": 1.063073754310608,
+        "labels": 1001
+      },
+      "studio8_lever": {
+        "nll": 1.0344680547714233,
+        "labels": 930
+      },
+      "studio8_lift": {
+        "nll": 1.0525202751159668,
+        "labels": 975
+      },
+      "studio8_spool": {
+        "nll": 1.0105528831481934,
+        "labels": 942
+      },
+      "studio8_gate": {
+        "nll": 1.0527865886688232,
+        "labels": 980
+      }
+    },
+    "weighted": 1.0641818104778986
+  },
+  "updates": [
+    {
+      "group": [
+        "studio8_stack",
+        "studio8_whale",
+        "studio8_lid",
+        "studio8_gate"
+      ],
+      "norm": 0.2466423660516739
+    },
+    {
+      "group": [
+        "studio8_hand",
+        "studio8_fork",
+        "studio8_balloon",
+        "studio8_spool"
+      ],
+      "norm": 0.2520250380039215
+    },
+    {
+      "group": [
+        "studio8_hinge",
+        "studio8_sunrise",
+        "studio8_skip",
+        "studio8_tram"
+      ],
+      "norm": 0.25832241773605347
+    },
+    {
+      "group": [
+        "studio8_lift",
+        "studio8_pod",
+        "studio8_lever",
+        "studio8_blade"
+      ],
+      "norm": 0.27301791310310364
+    },
+    {
+      "group": [
+        "studio8_skip",
+        "studio8_fork",
+        "studio8_sunrise",
+        "studio8_lift"
+      ],
+      "norm": 0.30686765909194946
+    },
+    {
+      "group": [
+        "studio8_hinge",
+        "studio8_pod",
+        "studio8_lid",
+        "studio8_tram"
+      ],
+      "norm": 0.29632073640823364
+    },
+    {
+      "group": [
+        "studio8_stack",
+        "studio8_whale",
+        "studio8_lever",
+        "studio8_hand"
+      ],
+      "norm": 0.31528884172439575
+    },
+    {
+      "group": [
+        "studio8_balloon",
+        "studio8_blade",
+        "studio8_spool",
+        "studio8_gate"
+      ],
+      "norm": 0.3510335385799408
+    }
+  ],
+  "seconds": 38.01732875000744,
+  "peak_bytes": 21903304924,
+  "device": "Apple M3 Ultra"
+}

@@ -1,0 +1,87 @@
+{
+  "response": "515582bf19c80a75988f13bc9449e3b314ac2a33188c6be6e163888f9d7a4efa",
+  "modelCredit": false,
+  "training": false,
+  "original": {
+    "hash": "39fcbabf4b91c061d69307d3fdd67499fff0ce6db1d8c8c78a0057dcb6315554",
+    "runs": {
+      "chromium": {
+        "calls": 0,
+        "started": false,
+        "state": {
+          "content": "",
+          "focused": true,
+          "selection": "C:\\fakepath\\b.txt"
+        },
+        "errors": []
+      },
+      "webkit": {
+        "calls": 0,
+        "started": false,
+        "state": {
+          "content": "",
+          "focused": true,
+          "selection": "C:\\fakepath\\b.txt"
+        },
+        "errors": []
+      },
+      "firefox": {
+        "calls": 0,
+        "started": false,
+        "state": {
+          "content": "",
+          "focused": true,
+          "selection": "C:\\fakepath\\b.txt"
+        },
+        "errors": []
+      }
+    },
+    "compiled": true,
+    "warnings": [
+      "event_directive_deprecated",
+      "legacy_mode_deprecated"
+    ],
+    "bundled": true
+  },
+  "human": {
+    "hash": "b53f4e797e99868c85e135a3e926b507bdd991c9a5d5ad3d02a6adfad3ca284e",
+    "runs": {
+      "chromium": {
+        "started": true,
+        "results": {
+          "obsoleteSuccess": true,
+          "obsoleteRejection": true,
+          "recoverable": true,
+          "retry": true,
+          "unmounted": true
+        },
+        "errors": []
+      },
+      "webkit": {
+        "started": true,
+        "results": {
+          "obsoleteSuccess": true,
+          "obsoleteRejection": true,
+          "recoverable": true,
+          "retry": true,
+          "unmounted": true
+        },
+        "errors": []
+      },
+      "firefox": {
+        "started": true,
+        "results": {
+          "obsoleteSuccess": true,
+          "obsoleteRejection": true,
+          "recoverable": true,
+          "retry": true,
+          "unmounted": true
+        },
+        "errors": []
+      }
+    },
+    "compiled": true,
+    "warnings": [],
+    "bundled": true
+  }
+}

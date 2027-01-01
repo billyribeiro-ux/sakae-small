@@ -1,0 +1,8 @@
+{
+  "id": "onion",
+  "answer": "d28e11a8c4c9e82c6f28642f4ac14f9257eeedfeb702357fbc60818bfdae0ebe",
+  "grade": {
+    "passed": false,
+    "reason": "compile: Attribute shorthand cannot be empty\nhttps://svelte.dev/e/attribute_empty_shorthand"
+  }
+}

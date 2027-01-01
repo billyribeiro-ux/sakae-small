@@ -1,0 +1,175 @@
+{
+  "counts": {
+    "other_new": 38,
+    "sft_train": 5246,
+    "sft_train_targets": 5246,
+    "sft_valid": 547,
+    "sft_valid_targets": 547,
+    "dpo_v4_train": 1897,
+    "dpo_v4_train_targets": 1897,
+    "rejections": 1897,
+    "rlvr_v4_prompts": 192,
+    "frozen": 300,
+    "open": 12,
+    "long": 3
+  },
+  "highest": 0.5104895104895105,
+  "nearest": {
+    "reserve": [
+      0.20625,
+      "other_new#3"
+    ],
+    "deadlines": [
+      0.1907514450867052,
+      "other_new#3"
+    ],
+    "paintorder": [
+      0.24050632911392406,
+      "other_new#4"
+    ],
+    "detach": [
+      0.24050632911392406,
+      "other_new#3"
+    ],
+    "headroom": [
+      0.19631901840490798,
+      "other_new#3"
+    ],
+    "requeue": [
+      0.1902439024390244,
+      "other_new#5"
+    ],
+    "duplex": [
+      0.1813953488372093,
+      "other_new#5"
+    ],
+    "graybox": [
+      0.14012738853503184,
+      "other_new#7"
+    ],
+    "raster": [
+      0.23333333333333334,
+      "other_new#10"
+    ],
+    "trimpeak": [
+      0.23333333333333334,
+      "other_new#9"
+    ],
+    "logcap": [
+      0.09574468085106383,
+      "other_new#12"
+    ],
+    "metrics": [
+      0.09574468085106383,
+      "other_new#11"
+    ],
+    "pitch": [
+      0.24113475177304963,
+      "other_new#15"
+    ],
+    "freshness": [
+      0.2348993288590604,
+      "other_new#13"
+    ],
+    "cropname": [
+      0.24113475177304963,
+      "other_new#13"
+    ],
+    "ticks": [
+      0.19642857142857142,
+      "other_new#15"
+    ],
+    "pairswap": [
+      0.18032786885245902,
+      "other_new#15"
+    ],
+    "debt": [
+      0.22580645161290322,
+      "other_new#15"
+    ],
+    "fetchpalette": [
+      0.022222222222222223,
+      "sft_valid#18"
+    ],
+    "editlabel": [
+      0.034482758620689655,
+      "frozen#279"
+    ],
+    "beacon": [
+      0.5,
+      "other_new#23"
+    ],
+    "rail": [
+      0.4861111111111111,
+      "other_new#23"
+    ],
+    "vault": [
+      0.5,
+      "other_new#21"
+    ],
+    "gauge": [
+      0.36,
+      "other_new#25"
+    ],
+    "turbine": [
+      0.36,
+      "other_new#24"
+    ],
+    "terrain": [
+      0.3237410071942446,
+      "other_new#24"
+    ],
+    "stacks": [
+      0.5104895104895105,
+      "other_new#28"
+    ],
+    "textile": [
+      0.5104895104895105,
+      "other_new#27"
+    ],
+    "isles": [
+      0.5070422535211268,
+      "other_new#28"
+    ],
+    "magnify": [
+      0.3684210526315789,
+      "other_new#34"
+    ],
+    "silence": [
+      0.3888888888888889,
+      "other_new#34"
+    ],
+    "sorter": [
+      0.3475177304964539,
+      "other_new#34"
+    ],
+    "steps3": [
+      0.3333333333333333,
+      "other_new#34"
+    ],
+    "zipper": [
+      0.3888888888888889,
+      "other_new#31"
+    ],
+    "watchroom": [
+      0.3333333333333333,
+      "other_new#34"
+    ],
+    "snapline": [
+      0.3888888888888889,
+      "other_new#34"
+    ],
+    "nowrap": [
+      0.40512820512820513,
+      "other_new#38"
+    ],
+    "framesec": [
+      0.40512820512820513,
+      "other_new#37"
+    ]
+  },
+  "previous_max": 0.11627906976744186,
+  "previous": 146,
+  "panel": "3a7321f5e0939446367570cf9407b1b8c009beabfac3542f59ee55313814a835",
+  "receipt": "a0f2205928fdefa584d842046d32641a49ee37832fb8f04ec4e1f6649f60c34f"
+}

@@ -1,0 +1,22 @@
+{
+  "secure": true,
+  "gpu": "NVIDIA H100 NVL",
+  "start": "2027-01-01T18:22:17.915062+00:00",
+  "ended": "2027-01-01T19:11:02.192097+00:00",
+  "elapsed": 2924.2654504579987,
+  "terminated": true,
+  "image": "runpod/pytorch:3.1.1-cu1320-torch2150-ubuntu2404",
+  "quote": 3.19,
+  "rate": 3.19,
+  "estimated": 2.591224107489171,
+  "transferred": {
+    "requests.json": "0e3f08120e71ce19c9b906502600897643b6b907d760be76b3ad1715a0ea4ceb",
+    "gpu6.py": "74719ac83958de99a9e46e62b9aec7b84e2d64075ab50166bd679f268a7dd1c0",
+    "remote6.sh": "8f482cae30c3ed438a12b36b70fc7dafaf75c7cbae1eff3d5ccb8ecd46ba2ceb",
+    "pipeline/v4_gpu_cache.py": "7cf04c88f9f59014265a48fe153a72ad5b3c3eda7681781b8f20054185da1242",
+    "linux-cu.lock": "b94fc3bfa506c0fe4aeefe2bd4293066dd31d5630eeea6c11a9e9acf2551d3e1",
+    "reports/v4_gpu_cache.json": "9aba4cc800d64cac04457fd911985ecfe8b3ae2dcd86d947c5a83ee2247489ac"
+  },
+  "limit_seconds": 2920,
+  "training": false
+}

@@ -1,0 +1,174 @@
+{
+  "grade": {
+    "passed": true,
+    "reason": "behavior_verified",
+    "runs": [
+      {
+        "errors": [],
+        "frames": {
+          "end": {
+            "file": "craft7_kiln-chromium-360-motion-end.png",
+            "sha256": "dc2af0b6b279374c16cb90b78895cc677a86830e26be28ab36117f4380846c61"
+          },
+          "initial": {
+            "file": "craft7_kiln-chromium-360-motion-initial.png",
+            "sha256": "68b7d6051ae0e4c4644b73372e2fb020cfdbdcc531f04a2e64fa43eff64eda5c"
+          }
+        },
+        "issues": [],
+        "name": "chromium",
+        "network": [],
+        "reduced": false,
+        "violations": [],
+        "width": 360
+      },
+      {
+        "errors": [],
+        "frames": {
+          "end": {
+            "file": "craft7_kiln-chromium-1280-motion-end.png",
+            "sha256": "482b5fb82da6c2a45c8979e043e8c1a84c244287fd7bf57d02e4b2a840d6b7c4"
+          },
+          "initial": {
+            "file": "craft7_kiln-chromium-1280-motion-initial.png",
+            "sha256": "6c202be48eb5339040efdf48a7df94ec3a5f31a3a8694ae3d140e59e10661104"
+          }
+        },
+        "issues": [],
+        "name": "chromium",
+        "network": [],
+        "reduced": false,
+        "violations": [],
+        "width": 1280
+      },
+      {
+        "errors": [],
+        "frames": {
+          "end": {
+            "file": "craft7_kiln-chromium-360-still-end.png",
+            "sha256": "dc2af0b6b279374c16cb90b78895cc677a86830e26be28ab36117f4380846c61"
+          },
+          "initial": {
+            "file": "craft7_kiln-chromium-360-still-initial.png",
+            "sha256": "68b7d6051ae0e4c4644b73372e2fb020cfdbdcc531f04a2e64fa43eff64eda5c"
+          }
+        },
+        "issues": [],
+        "name": "chromium",
+        "network": [],
+        "reduced": true,
+        "width": 360
+      },
+      {
+        "errors": [],
+        "frames": {
+          "end": {
+            "file": "craft7_kiln-firefox-360-motion-end.png",
+            "sha256": "5e4f4f8d14a2c897d97ae1b9b4e0ec5ff09c77337885a444aa6065facc34aaa4"
+          },
+          "initial": {
+            "file": "craft7_kiln-firefox-360-motion-initial.png",
+            "sha256": "0ddc160a1dc2bb70e2c7c505f982802d9b07ce722661cea56461db426be563b5"
+          }
+        },
+        "issues": [],
+        "name": "firefox",
+        "network": [],
+        "reduced": false,
+        "width": 360
+      },
+      {
+        "errors": [],
+        "frames": {
+          "end": {
+            "file": "craft7_kiln-firefox-1280-motion-end.png",
+            "sha256": "725af4835b7cc72c710665da0b547dcd32317bbcc36a986d0ab15fec9fae66d5"
+          },
+          "initial": {
+            "file": "craft7_kiln-firefox-1280-motion-initial.png",
+            "sha256": "ee3888c5bd8b781727b339911fa347b360ce62ff26d63d2e82072058363e05b5"
+          }
+        },
+        "issues": [],
+        "name": "firefox",
+        "network": [],
+        "reduced": false,
+        "width": 1280
+      },
+      {
+        "errors": [],
+        "frames": {
+          "end": {
+            "file": "craft7_kiln-firefox-360-still-end.png",
+            "sha256": "5e4f4f8d14a2c897d97ae1b9b4e0ec5ff09c77337885a444aa6065facc34aaa4"
+          },
+          "initial": {
+            "file": "craft7_kiln-firefox-360-still-initial.png",
+            "sha256": "0ddc160a1dc2bb70e2c7c505f982802d9b07ce722661cea56461db426be563b5"
+          }
+        },
+        "issues": [],
+        "name": "firefox",
+        "network": [],
+        "reduced": true,
+        "width": 360
+      },
+      {
+        "errors": [],
+        "frames": {
+          "end": {
+            "file": "craft7_kiln-webkit-360-motion-end.png",
+            "sha256": "e7fb5376a4245e58162d90dade99f79c84bf1552dce043956fb50c52eb4d5cb7"
+          },
+          "initial": {
+            "file": "craft7_kiln-webkit-360-motion-initial.png",
+            "sha256": "98c6ac79af11b7cec1fa1d85fc619703b8fe1374123ad9ed77945ddcc7b98d8f"
+          }
+        },
+        "issues": [],
+        "name": "webkit",
+        "network": [],
+        "reduced": false,
+        "width": 360
+      },
+      {
+        "errors": [],
+        "frames": {
+          "end": {
+            "file": "craft7_kiln-webkit-1280-motion-end.png",
+            "sha256": "73020ff8b8b26cc5278969d0380872b113c0ca4449a17d9dc90592415f726b35"
+          },
+          "initial": {
+            "file": "craft7_kiln-webkit-1280-motion-initial.png",
+            "sha256": "50de8e6fdaf8626e03639f8366dffebbaf1cae33476ab07f2d68ea7040081e83"
+          }
+        },
+        "issues": [],
+        "name": "webkit",
+        "network": [],
+        "reduced": false,
+        "width": 1280
+      },
+      {
+        "errors": [],
+        "frames": {
+          "end": {
+            "file": "craft7_kiln-webkit-360-still-end.png",
+            "sha256": "e7fb5376a4245e58162d90dade99f79c84bf1552dce043956fb50c52eb4d5cb7"
+          },
+          "initial": {
+            "file": "craft7_kiln-webkit-360-still-initial.png",
+            "sha256": "98c6ac79af11b7cec1fa1d85fc619703b8fe1374123ad9ed77945ddcc7b98d8f"
+          }
+        },
+        "issues": [],
+        "name": "webkit",
+        "network": [],
+        "reduced": true,
+        "width": 360
+      }
+    ],
+    "warnings": []
+  },
+  "inputs": "140cb540d4458d9281d3e68f0553a3ee1ef09dcad028c0a92fb02515e1155741"
+}

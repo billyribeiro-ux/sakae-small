@@ -1,0 +1,183 @@
+{
+  "briefs": "7a051f729bdc06fab4c96d8ca9e9b50e512affca4783d355ba7f62a481dc96cf",
+  "controls": {
+    "graphics": "67c904f907d2b0c067a10e023f8733db8ad4a1364b3d404fac223b09721888ba",
+    "layouts": "e1ff72f4b8d1c0e5f248343425c7c518ce3ded4bda081b293f589d523617d17a",
+    "native": "59de1c17833ce2805491b5a0ec7a42e8374fdac2e246dbfa60c2c0ef696dd2ae",
+    "services": "9ef87b81887189f9cc32d94f1a64775fc4de6fdfda0a70551918b9dd2eeeb7b8",
+    "state": "a9af7634d2cb222a3a5e0d0adc8f2f12300584b3d8b376f403089d3d009a8325",
+    "timeline": "30918024e39e58f43fb43ebd08d81e0c881cc95e708ad408ea54dfbeac262e9b"
+  },
+  "files": {
+    "data/sakae_mini_v4_ready/V4_APEX_CORPUS_RECEIPT.json": "d69c9c667b3681224baa4c69afab704db3a54bea27409e50e471b7eb44d8028c",
+    "data/sakae_mini_v4_ready/dpo_v4_train.jsonl": "7fee2d970bea957148bbb7b4adfaa44ac9722118df42015d7188e03b6623917b",
+    "data/sakae_mini_v4_ready/rlvr_v4_prompts.jsonl": "f948e269100660bc7ceb33e0727fa0cb430cda72cb485856e26c18abff27c8e8",
+    "data/sakae_mini_v4_ready/sft_train.jsonl": "3c0e3f48301514b8a401e478e54a65dbbdf0e03689dcaab6e2f0713b5aeba2fa",
+    "data/sakae_mini_v4_ready/sft_valid.jsonl": "a7f52884da0a7377edeed3f9887af75fc619fabca983729ec407c9fdddd2d11f",
+    "evals/blind/briefs.jsonl": "7a051f729bdc06fab4c96d8ca9e9b50e512affca4783d355ba7f62a481dc96cf",
+    "evals/blind/checks.py": "3878f7afaad22438846735e60300366e61a4ced188bc95cf34855836c6eb7c75",
+    "evals/blind/grade.py": "13c276e10db56c43a1a57cf54969dc5d78c871c098e1cd1184a978abffe32276",
+    "evals/blind/panel.py": "df230fc1c54c0cf89700bb4563a3dc8074c146ea9d6921a9ea3a6e3160fbe898",
+    "evals/blind/private.json": "df7dd9cd28947cd8b8053a101cfa850b318800f2fb17ac0bcc411eaa5998aa0d",
+    "evals/blind/run.py": "db17c9085487788083ef80b542f9d86e6d2d2bdf1672980df98da7df6e978fd8",
+    "evals/blind/rust_worker.py": "75688fc4d0a3c76c098155f63c1c6fceee5a2a7c0e1ec5f5674cd83a1c71a9f3",
+    "evals/blind/web.cjs": "9d650550652aa57350d3bb6c6a5b9f3af0c77d44d980e5b2d91ab7885375a4d7",
+    "evals/firstpass/briefs.jsonl": "7a6f6a4873e0ed8689919cb2bd96752ab865a129666204bf115316a8d3f1a4e9",
+    "evals/firstpass/infer.py": "2bd9ecdd642984e2181e1651783cd768f4f21e0360d9e09972007ba59c439c23",
+    "evals/firstpass/lock.json": "66168eb1b5940209cc578ce741c769bf224b3f704a7f3f6daa8ae18400be79bb",
+    "evals/firstpass/references.py": "0c5c4800172fe3bb608a3fec7091aeb54e35663adc66c3e3552545d7e335af32",
+    "evals/firstpass/score.py": "c88a820dfcdd8396f9baf31987fa55fafaae5323fd282d086458e7e4fcd729ef",
+    "evals/firstpass/seal.py": "3609b64c5c549cb71dba7f19ba2e303d61978f8ee3133c1c3c79d3dfa702b260",
+    "evals/firstpass/visual.py": "fbcf9ae2e9424ab252c66484eb69ba4aa611979f05ee995d29abc7703f32179a"
+  },
+  "overlap": {
+    "counts": {
+      "dpo_v4_train": 1881,
+      "dpo_v4_train_targets": 1881,
+      "frozen": 300,
+      "long": 3,
+      "open": 12,
+      "other_new": 32,
+      "rejections": 1881,
+      "rlvr_v4_prompts": 192,
+      "sft_train": 5215,
+      "sft_train_targets": 5215,
+      "sft_valid": 547,
+      "sft_valid_targets": 547
+    },
+    "highest": 0.5625,
+    "nearest": {
+      "archive": [
+        0.5510204081632653,
+        "other_new#27"
+      ],
+      "asset": [
+        0.23353293413173654,
+        "other_new#15"
+      ],
+      "chunk": [
+        0.3120567375886525,
+        "other_new#13"
+      ],
+      "codec": [
+        0.1722689075630252,
+        "other_new#5"
+      ],
+      "deck": [
+        0.5625,
+        "other_new#28"
+      ],
+      "dock": [
+        0.5459770114942529,
+        "other_new#21"
+      ],
+      "immutable": [
+        0.1292517006802721,
+        "other_new#11"
+      ],
+      "interval": [
+        0.1292517006802721,
+        "other_new#12"
+      ],
+      "journey": [
+        0.2911392405063291,
+        "other_new#31"
+      ],
+      "layers": [
+        0.24539877300613497,
+        "other_new#15"
+      ],
+      "lenses": [
+        0.19760479041916168,
+        "other_new#3"
+      ],
+      "lift": [
+        0.1722689075630252,
+        "other_new#7"
+      ],
+      "locker": [
+        0.31724137931034485,
+        "other_new#30"
+      ],
+      "loop": [
+        0.3014705882352941,
+        "other_new#13"
+      ],
+      "meter": [
+        0.31724137931034485,
+        "other_new#31"
+      ],
+      "mirror": [
+        0.20279720279720279,
+        "other_new#10"
+      ],
+      "output": [
+        0.18229166666666666,
+        "other_new#3"
+      ],
+      "palette": [
+        0.1848341232227488,
+        "other_new#2"
+      ],
+      "parcel": [
+        0.19883040935672514,
+        "other_new#3"
+      ],
+      "petals": [
+        0.33532934131736525,
+        "other_new#27"
+      ],
+      "prism": [
+        0.5459770114942529,
+        "other_new#22"
+      ],
+      "rack": [
+        0.19883040935672514,
+        "other_new#1"
+      ],
+      "record": [
+        0.536723163841808,
+        "other_new#22"
+      ],
+      "retention": [
+        0.2564102564102564,
+        "other_new#13"
+      ],
+      "retry": [
+        0.023809523809523808,
+        "other_new#19"
+      ],
+      "skiff": [
+        0.3333333333333333,
+        "other_new#25"
+      ],
+      "slope": [
+        0.20279720279720279,
+        "other_new#9"
+      ],
+      "snap": [
+        0.3120567375886525,
+        "other_new#18"
+      ],
+      "source": [
+        0.02564102564102564,
+        "sft_valid#18"
+      ],
+      "sprites": [
+        0.1532258064516129,
+        "other_new#7"
+      ],
+      "timeline": [
+        0.32748538011695905,
+        "other_new#25"
+      ],
+      "trip": [
+        0.5625,
+        "other_new#27"
+      ]
+    },
+    "prior_max": 0.1228813559322034
+  },
+  "rule": "All 32 required. One greedy completion per prompt. No system examples, history, added instructions, corrective feedback, retrieval or execution of model tool requests.",
+  "runner": "2bd9ecdd642984e2181e1651783cd768f4f21e0360d9e09972007ba59c439c23"
+}

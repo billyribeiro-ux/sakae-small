@@ -1,0 +1,15 @@
+{
+  "as_of": "2027-01-01T15:45:30-05:00",
+  "source": "runpodctl gpu list, user, pod list --all, billing pods (hourly)",
+  "secure_usd_hour": {
+    "NVIDIA A100-SXM4-80GB": 2.19,
+    "NVIDIA H100 NVL": 3.19,
+    "NVIDIA H100 80GB HBM3": 4.39,
+    "NVIDIA H200": 5.29
+  },
+  "active_pods": 0,
+  "spend_per_hour": 0,
+  "posted_for_pods": 3,
+  "posted_usd": 2.919805738143623,
+  "estimated_five_prior": 4.029673942081304
+}

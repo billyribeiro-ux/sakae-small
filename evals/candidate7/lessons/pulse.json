@@ -1,0 +1,18 @@
+[
+  "dpo",
+  "svelte",
+  "Provide a Svelte 5 metronome display with a Tempo lamp heading and eight indicator bars. Start beat advances at 240 bpm and announces Playing 240 bpm. Stop beat clears the timer, resets and returns the status to Ready to play. Guard duplicate starts and clean up on destroy. Wrap the component in one svelte fence.",
+  {
+    "title": "Tempo lamp",
+    "button": "Start beat",
+    "output": "Playing 240 bpm",
+    "kind": "toggle",
+    "details": [],
+    "initial": "Ready to play",
+    "undo": "Stop beat"
+  },
+  [
+    "live = false\n    value",
+    "live = true\n    value"
+  ]
+]

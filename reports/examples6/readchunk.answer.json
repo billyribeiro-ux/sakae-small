@@ -1,0 +1,11 @@
+{
+  "id": "readchunk",
+  "request": "e35b8719d29c325f0eaa1c4215978b2fff06c9339cd13b2ef1cbcc6ba18b7fdb",
+  "prompt": "30cb1f34a8d2abaa4517b241117b3e9753c762fc0596c30e47551fc3c7d17ab3",
+  "input_tokens": 530,
+  "response": "a0ab4664563d7760cc56a130bcd5a367ded19d8a2832d48a4853f022f1a03905",
+  "tokens": 109,
+  "sequence": "7c4c8066fab08a786e9ae4d406d9fb2f2028a2c88f0a9b48398e177a7c07b878",
+  "finish": "stop",
+  "text": "```rust\npub fn frame<'a>(input: &mut &'a [u8]) -> Option<&'a [u8]> {\n    let (header, data) = input.split_at_checked(2)?;\n    let size = u16::from_be_bytes([header[0], header[1]]) as usize;\n    *input = data;\n    let (out, tail) = data.split_at_checked(size)?;\n    *input = tail;\n    Some(out)\n}\n```"
+}

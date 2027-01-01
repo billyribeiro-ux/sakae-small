@@ -1,0 +1,178 @@
+{
+  "drivers": {
+    "data/sakae_mini_v4_ready/rlvr_v4_prompts.jsonl": "f948e269100660bc7ceb33e0727fa0cb430cda72cb485856e26c18abff27c8e8",
+    "evals/sakae_bench_200_grader.py": "c5ff12116c79963b1972d7e36633ab1834dab9195ce2c697ba8c01cb57f2a367",
+    "evals/sakae_stack_100_grader.py": "eb89d93059a397f4478a558345b1a2e6b0bd0b277f06bd6ffdc13323d7d5dd98",
+    "pipeline/v4_rust_coverage.py": "030c75a7f5dfb1d734ff5a5dc4eefe227e3dc4e52d8d7fc535d8c36ed85e8530",
+    "pipeline/v4_rust_fixture.py": "254ffda688f43d830ad8ee2ea61ccb1393f14fdfe1f4c03f3501b6608d08d238",
+    "pipeline/v4_rust_probe.py": "f4a88bfd043be93dc3bbf60a6c52ba6c356ff0251a3f39392e9db4d9ee6696e5",
+    "pipeline/v4_rust_repair.py": "bc7e8351c09e690b71d27fab8dc833b4d5de8aacb291b5fd04f1034224f09126",
+    "pipeline/v4_smoke_relay.py": "8f6cae85a3b28f42fe17bc88d335166fa9cb25d7fa5cb9fefb36d6e8bb24f35c",
+    "pipeline/v4_smoke_worker.py": "1dea1e12dde47eefafc3fd3a416b4d3d7f3aca2800fc836b9b65d4190a0bf174",
+    "toolchains/v4/rust_2024_canon/Cargo.lock": "8c363621e50c5e02c8aab7973b771110462934321082cb5cde2ad05cfa0db5ca",
+    "toolchains/v4/rust_2024_canon/Cargo.toml": "0b000594d4c2c72d684474e4f3d28cbc00db1514bddf79ad780c1bf2c81a742d"
+  },
+  "image": "sha256:8a26881bb4355f918a144ced4eb4e972aa5210bce96e1fc53b881940a03014a9",
+  "results": {
+    "rlvr3_rs_01_axum_sem": {
+      "called": "cargo_test_ok",
+      "comments": "incomplete_rust_contract",
+      "unused": "untested_rust_entrypoint"
+    },
+    "rlvr3_rs_02_jwt12": {
+      "called": "cargo_test_ok",
+      "comments": "incomplete_rust_contract",
+      "unused": "untested_rust_entrypoint"
+    },
+    "rlvr3_rs_03_argon2_garde": {
+      "called": "cargo_test_ok",
+      "comments": "incomplete_rust_contract",
+      "unused": "untested_rust_entrypoint"
+    },
+    "rlvr3_rs_04_tokio_tsrs": {
+      "called": "cargo_test_ok",
+      "comments": "incomplete_rust_contract",
+      "unused": "untested_rust_entrypoint"
+    },
+    "rlvr3_rs_05_axum_sem": {
+      "called": "cargo_test_ok",
+      "comments": "incomplete_rust_contract",
+      "unused": "untested_rust_entrypoint"
+    },
+    "rlvr3_rs_06_jwt12": {
+      "called": "cargo_test_ok",
+      "comments": "incomplete_rust_contract",
+      "unused": "untested_rust_entrypoint"
+    },
+    "rlvr3_rs_07_argon2_garde": {
+      "called": "cargo_test_ok",
+      "comments": "incomplete_rust_contract",
+      "unused": "untested_rust_entrypoint"
+    },
+    "rlvr3_rs_08_tokio_tsrs": {
+      "called": "cargo_test_ok",
+      "comments": "incomplete_rust_contract",
+      "unused": "untested_rust_entrypoint"
+    },
+    "rlvr3_rs_09_axum_sem": {
+      "called": "cargo_test_ok",
+      "comments": "incomplete_rust_contract",
+      "unused": "untested_rust_entrypoint"
+    },
+    "rlvr3_rs_10_jwt12": {
+      "called": "cargo_test_ok",
+      "comments": "incomplete_rust_contract",
+      "unused": "untested_rust_entrypoint"
+    },
+    "rlvr3_rs_11_argon2_garde": {
+      "called": "cargo_test_ok",
+      "comments": "incomplete_rust_contract",
+      "unused": "untested_rust_entrypoint"
+    },
+    "rlvr3_rs_12_tokio_tsrs": {
+      "called": "cargo_test_ok",
+      "comments": "incomplete_rust_contract",
+      "unused": "untested_rust_entrypoint"
+    },
+    "rlvr3_rs_13_axum_sem": {
+      "called": "cargo_test_ok",
+      "comments": "incomplete_rust_contract",
+      "unused": "untested_rust_entrypoint"
+    },
+    "rlvr3_rs_14_jwt12": {
+      "called": "cargo_test_ok",
+      "comments": "incomplete_rust_contract",
+      "unused": "untested_rust_entrypoint"
+    },
+    "rlvr3_rs_15_argon2_garde": {
+      "called": "cargo_test_ok",
+      "comments": "incomplete_rust_contract",
+      "unused": "untested_rust_entrypoint"
+    },
+    "rlvr3_rs_16_tokio_tsrs": {
+      "called": "cargo_test_ok",
+      "comments": "incomplete_rust_contract",
+      "unused": "untested_rust_entrypoint"
+    },
+    "rlvr3_rs_17_axum_sem": {
+      "called": "cargo_test_ok",
+      "comments": "incomplete_rust_contract",
+      "unused": "untested_rust_entrypoint"
+    },
+    "rlvr3_rs_18_jwt12": {
+      "called": "cargo_test_ok",
+      "comments": "incomplete_rust_contract",
+      "unused": "untested_rust_entrypoint"
+    },
+    "rlvr3_rs_19_argon2_garde": {
+      "called": "cargo_test_ok",
+      "comments": "incomplete_rust_contract",
+      "unused": "untested_rust_entrypoint"
+    },
+    "rlvr3_rs_20_tokio_tsrs": {
+      "called": "cargo_test_ok",
+      "comments": "incomplete_rust_contract",
+      "unused": "untested_rust_entrypoint"
+    },
+    "rlvr3_rs_21_axum_sem": {
+      "called": "cargo_test_ok",
+      "comments": "incomplete_rust_contract",
+      "unused": "untested_rust_entrypoint"
+    },
+    "rlvr3_rs_22_jwt12": {
+      "called": "cargo_test_ok",
+      "comments": "incomplete_rust_contract",
+      "unused": "untested_rust_entrypoint"
+    },
+    "rlvr3_rs_23_argon2_garde": {
+      "called": "cargo_test_ok",
+      "comments": "incomplete_rust_contract",
+      "unused": "untested_rust_entrypoint"
+    },
+    "rlvr3_rs_24_tokio_tsrs": {
+      "called": "cargo_test_ok",
+      "comments": "incomplete_rust_contract",
+      "unused": "untested_rust_entrypoint"
+    },
+    "rlvr3_rs_25_axum_sem": {
+      "called": "cargo_test_ok",
+      "comments": "incomplete_rust_contract",
+      "unused": "untested_rust_entrypoint"
+    },
+    "rlvr3_rs_26_jwt12": {
+      "called": "cargo_test_ok",
+      "comments": "incomplete_rust_contract",
+      "unused": "untested_rust_entrypoint"
+    },
+    "rlvr3_rs_27_argon2_garde": {
+      "called": "cargo_test_ok",
+      "comments": "incomplete_rust_contract",
+      "unused": "untested_rust_entrypoint"
+    },
+    "rlvr3_rs_28_tokio_tsrs": {
+      "called": "cargo_test_ok",
+      "comments": "incomplete_rust_contract",
+      "unused": "untested_rust_entrypoint"
+    },
+    "rlvr3_rs_29_axum_sem": {
+      "called": "cargo_test_ok",
+      "comments": "incomplete_rust_contract",
+      "unused": "untested_rust_entrypoint"
+    },
+    "rlvr3_rs_30_jwt12": {
+      "called": "cargo_test_ok",
+      "comments": "incomplete_rust_contract",
+      "unused": "untested_rust_entrypoint"
+    },
+    "rlvr3_rs_31_argon2_garde": {
+      "called": "cargo_test_ok",
+      "comments": "incomplete_rust_contract",
+      "unused": "untested_rust_entrypoint"
+    },
+    "rlvr3_rs_32_tokio_tsrs": {
+      "called": "cargo_test_ok",
+      "comments": "incomplete_rust_contract",
+      "unused": "untested_rust_entrypoint"
+    }
+  }
+}

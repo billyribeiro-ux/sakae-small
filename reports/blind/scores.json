@@ -1,0 +1,95 @@
+{
+  "model": "Qwen/Qwen3.5-9B",
+  "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "device": "Apple M3 Ultra",
+  "thinking": false,
+  "policy": "All 32 required. One greedy completion per prompt. No system examples, history, added instructions, corrective feedback, retrieval or execution of model tool requests.",
+  "attempts": 1,
+  "unique_inputs": 32,
+  "verified_frames": 162,
+  "controls": 64,
+  "training_started": false,
+  "passed": 6,
+  "total": 32,
+  "percent": 18.75,
+  "tracks": {
+    "rust_build": [
+      0,
+      4
+    ],
+    "rust_repair": [
+      0,
+      4
+    ],
+    "wasm32": [
+      1,
+      2
+    ],
+    "ts_repair": [
+      1,
+      2
+    ],
+    "shipping": [
+      2,
+      6
+    ],
+    "agent": [
+      2,
+      2
+    ],
+    "3d": [
+      0,
+      3
+    ],
+    "motion": [
+      0,
+      3
+    ],
+    "layout": [
+      0,
+      3
+    ],
+    "svelte": [
+      0,
+      3
+    ]
+  },
+  "at_limit": [
+    "parcel",
+    "lenses",
+    "rack",
+    "lift"
+  ],
+  "failures": {
+    "parcel": "single_rust_block_required",
+    "lenses": "single_rust_block_required",
+    "rack": "single_rust_block_required",
+    "output": "unsafe_or_warning_suppression",
+    "lift": "single_rust_block_required",
+    "sprites": "compile",
+    "codec": "compiler_warning",
+    "palette": "compile",
+    "mirror": "compile",
+    "interval": "behavior",
+    "asset": "wrong release decision or missing replacement",
+    "retention": "wrong release decision or missing replacement",
+    "layers": "behavior",
+    "chunk": "wrong release decision or missing replacement",
+    "prism": "horizontal overflow; visible artwork; activation; perspective draw; interruption state; blocked operation; reduced endpoint",
+    "dock": "visible artwork; activation; perspective draw; interruption state; blocked operation; reduced endpoint",
+    "record": "visible artwork; activation; perspective draw; interruption state; blocked operation; reduced endpoint",
+    "skiff": "activation; interruption state; blocked operation; reduced endpoint",
+    "petals": "Failed to resolve module specifier \"gsap\". Relative references must start with either \"/\", \"./\", or \"../\".; live GSAP tween; activation; interruption state; reduced endpoint; The specifier \u201cgsap\u201d was a bare specifier, but was not remapped to anything. Relative module specifiers must start with \u201c./\u201d, \u201c../\u201d or \u201c/\u201d.; Module name, 'gsap' does not resolve to a valid URL.",
+    "timeline": "Failed to resolve module specifier \"gsap\". Relative references must start with either \"/\", \"./\", or \"../\".; control missing; The specifier \u201cgsap\u201d was a bare specifier, but was not remapped to anything. Relative module specifiers must start with \u201c./\u201d, \u201c../\u201d or \u201c/\u201d.; Module name, 'gsap' does not resolve to a valid URL.",
+    "deck": "Failed to resolve module specifier \"gsap\". Relative references must start with either \"/\", \"./\", or \"../\".; control missing; The specifier \u201cgsap\u201d was a bare specifier, but was not remapped to anything. Relative module specifiers must start with \u201c./\u201d, \u201c../\u201d or \u201c/\u201d.; Module name, 'gsap' does not resolve to a valid URL.",
+    "trip": "The requested module 'three' does not provide an export named 'default'; named modal; locator.evaluate: Timeout 2100ms exceeded.; The requested module 'https://firstpass.invalid/lib/three.module.js' doesn't provide an export named: 'default'; Importing binding name 'default' cannot be resolved by star export entries.",
+    "archive": "The requested module 'three' does not provide an export named 'default'; named modal; locator.evaluate: Timeout 2100ms exceeded.; The requested module 'https://firstpass.invalid/lib/three.module.js' doesn't provide an export named: 'default'; Importing binding name 'default' cannot be resolved by star export entries.",
+    "meter": "compile: Valid event modifiers are preventDefault, stopPropagation, stopImmediatePropagation, capture, once, passive, nonpassive, self or trusted\nhttps://svelte.dev/e/event_handler_invalid_modifier",
+    "locker": "compile: `</script>` attempted to close an element that was not open\nhttps://svelte.dev/e/element_invalid_closing_tag",
+    "journey": "compile: 'import' and 'export' may only appear at the top level\nhttps://svelte.dev/e/js_parse_error"
+  },
+  "inputs": "95ad2c0794c5145db46299aa0cf5262657ae54df794de76ca21bfbe42d4aa19f",
+  "responses": "02257c254778c167ad294fa923538512134954299c438db3124d7e349bfe63dd",
+  "results": "99c2c78d43fb7f536303d5e2eed4cd86f2cc78294f2ce4954968fdce426d6fac",
+  "passed_threshold": false
+}

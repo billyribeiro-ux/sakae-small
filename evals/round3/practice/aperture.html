@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iris Works</title>
+<style>
+*{box-sizing:border-box}
+body,h1,p,figure{margin:0}
+button{font:inherit;color:inherit;cursor:pointer;min-height:48px;padding:.7rem 1.6rem;border:0}
+button:focus-visible{outline:2px solid currentColor;outline-offset:-5px}
+body{color:#272018;background:#eee5ce;font:18px/1.46 system-ui}
+main{padding:5vmin;min-height:480px;height:100svh;max-width:1400px;margin:auto;display:grid;grid-template-columns:minmax(16rem,34%) 1fr;gap:4vmin;align-items:center}
+h1{font:normal clamp(3.6rem,8vw,8.2rem)/.97 Georgia,serif;letter-spacing:-.067em;margin-block:.32em}
+.kicker,figcaption{font:12px monospace;letter-spacing:.1em;text-transform:uppercase}
+p{max-width:30ch}
+button{background:#342e26;color:#ffefcb;font-weight:bold;border-radius:60px;margin-top:1.7rem}
+output{display:block;margin-top:.9rem;font:16px monospace}
+figure{height:100%;position:relative;background:radial-gradient(circle,#e5bf82,transparent 63%)}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+figcaption{position:absolute;bottom:0;width:100%;text-align:center}
+@media(max-width:700px){
+ main{display:flex;flex-direction:column;justify-content:space-between}
+ .panel,figure{width:100%}
+ h1{font-size:clamp(2.4rem,13vw,5rem)}
+ p{font-size:16px;max-width:none}
+ button{margin-top:1rem;font-size:16px;padding:12px 18px}
+ output{display:inline-block;margin-left:6px;font-size:13px}
+ figure{flex:1;min-height:220px}
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="panel"><p class="kicker">Optics &nbsp; / &nbsp; Série mécanique</p>
+    <h1>Iris Works</h1>
+    <p>Watch twelve overlapping blades move as one to change the opening of a lens.</p>
+    <button type="button" aria-pressed="false">Stop down</button>
+    <output>Wide aperture</output>
+  </div>
+  <figure>
+    <canvas aria-label="Bronze lens mount with a working twelve-blade iris"></canvas>
+    <figcaption>12 BLADES &nbsp; / &nbsp; ANODIZED ALUMINIUM</figcaption>
+  </figure>
+</main>
+<script type="module">
+import * as T from 'three';
+const canvas=document.querySelector('canvas');
+const scene=new T.Scene();
+const camera=new T.PerspectiveCamera(34,1,.1,50);
+const renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+const lens=new T.Group();
+scene.add(lens,new T.HemisphereLight(0xffefd8,0xc3e2fc,1.35));
+const key=new T.DirectionalLight(0xfff5d0,3.4);
+key.position.set(-2,4,3);
+const rim=new T.DirectionalLight(0xb2d4ff,2.1);
+rim.position.set(5,-4,2);
+scene.add(key,rim);
+function part(parent,geo,tint,z,metal=.55,rough=.32){
+  const mesh=new T.Mesh(geo,new T.MeshStandardMaterial({
+    color:tint,metalness:metal,roughness:rough,side:T.DoubleSide
+  }));
+  mesh.position.z=z;
+  parent.add(mesh);
+  return mesh;
+}
+const ring=(r,d,z,tint)=>part(lens,new T.TorusGeometry(r,d,24,144),tint,z);
+ring(2,.27,-.12,0xb26923);
+ring(1.87,.125,.19,0xf6c06b);
+ring(2.17,.058,.13,0x342d23);
+part(lens,new T.CircleGeometry(1.82,120),0x172135,-.45,.3,.12);
+const gold=new T.BoxGeometry(.014,.12,.038);
+for(let i=0;i<96;i++){
+  const angle=2*Math.PI*i/96;
+  const tick=part(lens,gold,i%8?0xdef0d7:0xffffff,.19);
+  tick.position.set(2.08*Math.sin(angle),2.08*Math.cos(angle),.19);
+  tick.rotation.z=-angle;
+  if(i%8===0)tick.scale.x=3.8;
+}
+const profile=new T.Shape();
+profile.moveTo(-.25,0);
+profile.quadraticCurveTo(.1,.25,.36,.05);
+profile.quadraticCurveTo(.53,-.52,-.38,-1.72);
+profile.bezierCurveTo(-.65,-1.55,-.62,-.58,-.25,0);
+const leaf=new T.ExtrudeGeometry(profile,{depth:.016,bevelThickness:.012,bevelSize:.008,bevelSegments:2});
+const blades=Array.from({length:12},(_,i)=>{
+  const mount=new T.Group();
+  lens.add(mount);
+  mount.rotation.z=i*Math.PI/6;
+  const pivot=new T.Group();
+  pivot.position.set(0,1.67,i*.008);
+  mount.add(pivot);
+  part(pivot,leaf,i%2?0x4c5751:0x394343,0,.48);
+  return pivot;
+});
+const button=document.querySelector('button');
+const readout=document.querySelector('output');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+let position=0, goal=0, request=0;
+function draw(p){
+  position=p;
+  lens.rotation.set(.28,-.33,-.2+p*.28);
+  blades.forEach(b=>b.rotation.z=1.08-.71*p);
+  renderer.render(scene,camera);
+}
+function resize(){
+  const {clientWidth:w,clientHeight:h}=canvas;
+  if(!w||!h)return;
+  renderer.setSize(w,h,false);
+  camera.aspect=w/h;
+  camera.position.z=Math.max(9.8,9.2/camera.aspect);
+  camera.updateProjectionMatrix();
+  draw(position);
+}
+function settle(){
+  cancelAnimationFrame(request);
+  draw(goal);
+  readout.textContent=goal?'Small aperture':'Wide aperture';
+}
+button.addEventListener('click',()=>{
+  goal=1-goal;
+  button.setAttribute('aria-pressed',String(!!goal));
+  cancelAnimationFrame(request);
+  const start=performance.now(), from=position, span=Math.abs(goal-position)*600;
+  if(reduce.matches||!span)return settle();
+  readout.textContent='Adjusting';
+  function tick(now){
+    const fraction=Math.max(0,(now-start)/span);
+    if(fraction>=1)return settle();
+    draw(from+(goal-from)*Math.sin(fraction*Math.PI/2));
+    request=requestAnimationFrame(tick);
+  }
+  request=requestAnimationFrame(tick);
+});
+resize();
+new ResizeObserver(resize).observe(canvas);
+canvas.addEventListener('webglcontextrestored',resize);
+reduce.addEventListener('change',settle);
+</script>
+</body>
+</html>

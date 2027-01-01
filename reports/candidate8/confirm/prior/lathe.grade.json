@@ -1,0 +1,164 @@
+{
+  "binding": "18ac523421e52de1c3d916c13fcce988f6ca6539906e7dc7e1da6ec3e65d26ec",
+  "doc": {
+    "runs": [
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": false,
+        "issues": [],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "lathe-chromium-360-motion-initial.png",
+            "sha256": "a671f1d443f3f40e37ba500db6e9584e0b648081fa05cac5bfee43a7bc7cc774"
+          },
+          "mid": {
+            "file": "lathe-chromium-360-motion-mid.png",
+            "sha256": "fd4f17fac5dd60886b9232544425471f27b1d8705dc55f5e3bb8f06933e56187"
+          },
+          "end": {
+            "file": "lathe-chromium-360-motion-end.png",
+            "sha256": "176ebc5c7e895413cb108a9285255ebc5701901c7f3850c12f4bd9e554e1f115"
+          },
+          "returning": {
+            "file": "lathe-chromium-360-motion-returning.png",
+            "sha256": "c42601f38f925ff7f8bbf2fa795ae7c06e0bc94839764a6956346435ee785ec3"
+          },
+          "recovered": {
+            "file": "lathe-chromium-360-motion-recovered.png",
+            "sha256": "176ebc5c7e895413cb108a9285255ebc5701901c7f3850c12f4bd9e554e1f115"
+          },
+          "back": {
+            "file": "lathe-chromium-360-motion-back.png",
+            "sha256": "a671f1d443f3f40e37ba500db6e9584e0b648081fa05cac5bfee43a7bc7cc774"
+          }
+        },
+        "clip": {
+          "x": 16.203125,
+          "y": 71.1875,
+          "width": 327.59375,
+          "height": 184.265625
+        },
+        "audits": {
+          "initial": [],
+          "end": []
+        },
+        "start": {
+          "draws": 10,
+          "instances": 0,
+          "matrices": 4,
+          "perspective": 2
+        },
+        "end": {
+          "draws": 230,
+          "instances": 0,
+          "matrices": 126,
+          "perspective": 2
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 1280,
+        "reduced": false,
+        "issues": [],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "lathe-chromium-1280-motion-initial.png",
+            "sha256": "6017447e51ea30b83425368a3bcbbaa2097f5a71f08ee4a19326644f0d037cb7"
+          },
+          "mid": {
+            "file": "lathe-chromium-1280-motion-mid.png",
+            "sha256": "e674c531959ad18839b52df8aaeee957a4144f1743f7c54d22cb0e6d9545f859"
+          },
+          "end": {
+            "file": "lathe-chromium-1280-motion-end.png",
+            "sha256": "231914f7e6b23ec78161897ecbcedb1975d9fca878f87e0a57c32dee08fe4b0f"
+          },
+          "returning": {
+            "file": "lathe-chromium-1280-motion-returning.png",
+            "sha256": "ab670cbd7652da202192bc1a24c34bf06df480172a671a4dbb6eca4caa5ec2d2"
+          },
+          "recovered": {
+            "file": "lathe-chromium-1280-motion-recovered.png",
+            "sha256": "231914f7e6b23ec78161897ecbcedb1975d9fca878f87e0a57c32dee08fe4b0f"
+          },
+          "back": {
+            "file": "lathe-chromium-1280-motion-back.png",
+            "sha256": "6017447e51ea30b83425368a3bcbbaa2097f5a71f08ee4a19326644f0d037cb7"
+          }
+        },
+        "clip": {
+          "x": 265,
+          "y": 146.15625,
+          "width": 750,
+          "height": 421.875
+        },
+        "audits": {
+          "initial": [],
+          "end": []
+        },
+        "start": {
+          "draws": 10,
+          "instances": 0,
+          "matrices": 4,
+          "perspective": 2
+        },
+        "end": {
+          "draws": 220,
+          "instances": 0,
+          "matrices": 126,
+          "perspective": 2
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": true,
+        "issues": [],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "lathe-chromium-360-still-initial.png",
+            "sha256": "a671f1d443f3f40e37ba500db6e9584e0b648081fa05cac5bfee43a7bc7cc774"
+          },
+          "early": {
+            "file": "lathe-chromium-360-still-early.png",
+            "sha256": "176ebc5c7e895413cb108a9285255ebc5701901c7f3850c12f4bd9e554e1f115"
+          },
+          "end": {
+            "file": "lathe-chromium-360-still-end.png",
+            "sha256": "176ebc5c7e895413cb108a9285255ebc5701901c7f3850c12f4bd9e554e1f115"
+          },
+          "back": {
+            "file": "lathe-chromium-360-still-back.png",
+            "sha256": "a671f1d443f3f40e37ba500db6e9584e0b648081fa05cac5bfee43a7bc7cc774"
+          }
+        },
+        "clip": {
+          "x": 16.203125,
+          "y": 71.1875,
+          "width": 327.59375,
+          "height": 184.265625
+        },
+        "start": {
+          "draws": 10,
+          "instances": 0,
+          "matrices": 4,
+          "perspective": 2
+        },
+        "end": {
+          "draws": 15,
+          "instances": 0,
+          "matrices": 6,
+          "perspective": 2
+        }
+      }
+    ],
+    "warnings": []
+  }
+}

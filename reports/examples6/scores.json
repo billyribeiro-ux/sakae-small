@@ -1,0 +1,484 @@
+{
+  "training": false,
+  "first_pass": false,
+  "known_tasks": true,
+  "examples_per_task": 1,
+  "attempts": 1,
+  "release": "f226fd2eeb87c65cb8c60fc8966aea1562df46590272efcac4cb764bd6a59996",
+  "protocol": "0ab94bfa36f927d87e2795aae34c438ee7508dd1db4893c3e0a37d752e932f1d",
+  "run": {
+    "count": 38,
+    "plan": "0ab94bfa36f927d87e2795aae34c438ee7508dd1db4893c3e0a37d752e932f1d",
+    "seconds": 357.02702695899643,
+    "peak": 21077208615,
+    "device": "Apple M3 Ultra"
+  },
+  "total": {
+    "total": 38,
+    "passed": 12,
+    "gained": 4,
+    "lost": 4
+  },
+  "primary": {
+    "total": 32,
+    "passed": 11,
+    "gained": 3,
+    "lost": 4
+  },
+  "project": {
+    "total": 6,
+    "passed": 1,
+    "gained": 1,
+    "lost": 0
+  },
+  "tracks": {
+    "3d": {
+      "total": 4,
+      "passed": 0,
+      "gained": 0,
+      "lost": 0
+    },
+    "agent": {
+      "total": 2,
+      "passed": 1,
+      "gained": 0,
+      "lost": 1
+    },
+    "layout": {
+      "total": 4,
+      "passed": 0,
+      "gained": 0,
+      "lost": 0
+    },
+    "motion": {
+      "total": 4,
+      "passed": 0,
+      "gained": 0,
+      "lost": 0
+    },
+    "review": {
+      "total": 2,
+      "passed": 1,
+      "gained": 1,
+      "lost": 0
+    },
+    "rust_build": {
+      "total": 4,
+      "passed": 3,
+      "gained": 1,
+      "lost": 0
+    },
+    "rust_repair": {
+      "total": 4,
+      "passed": 0,
+      "gained": 0,
+      "lost": 1
+    },
+    "shipping": {
+      "total": 6,
+      "passed": 4,
+      "gained": 1,
+      "lost": 1
+    },
+    "svelte": {
+      "total": 4,
+      "passed": 0,
+      "gained": 0,
+      "lost": 0
+    },
+    "ts_repair": {
+      "total": 2,
+      "passed": 1,
+      "gained": 0,
+      "lost": 1
+    },
+    "wasm32": {
+      "total": 2,
+      "passed": 2,
+      "gained": 1,
+      "lost": 0
+    }
+  },
+  "decisions": {
+    "tilebytes": {
+      "track": "rust_build",
+      "before": true,
+      "example": "atelier_bounds_rgba",
+      "passed": true,
+      "reason": "cargo_test",
+      "answer": "927dd6827553eca33759aaf453c5ebdc34fc2fe15c660fdae9e042c401ef1784",
+      "grade": "ebaea1a9fbdb8e3627ba1f381667c3bca09d31184f311984712e7821474d35c7",
+      "frames": 0
+    },
+    "queueframes": {
+      "track": "rust_build",
+      "before": true,
+      "example": "atelier_evict",
+      "passed": true,
+      "reason": "cargo_test",
+      "answer": "cfc12d099bbe4c34e1013dc005b7e9c04e93a06a20482d91a028038d44b577b6",
+      "grade": "ebaea1a9fbdb8e3627ba1f381667c3bca09d31184f311984712e7821474d35c7",
+      "frames": 0
+    },
+    "flight": {
+      "track": "rust_build",
+      "before": false,
+      "example": "studio_watch",
+      "passed": false,
+      "reason": "single_rust_block_required",
+      "answer": "7eb8fad6c9fdf982d2b2871b8499a51459789e13e040828ae58658914b34f9eb",
+      "grade": "e9c103ea0fe489d22982e9642edf128ea7210abfcbadfeab5d4859afd8d0c3b8",
+      "frames": 0
+    },
+    "foldclip": {
+      "track": "rust_build",
+      "before": false,
+      "example": "atelier_lease",
+      "passed": true,
+      "reason": "cargo_test",
+      "answer": "02e43650b32eff7a948316b7d1a0bab7111319049ec8bc334b01f0e573671342",
+      "grade": "ebaea1a9fbdb8e3627ba1f381667c3bca09d31184f311984712e7821474d35c7",
+      "frames": 0
+    },
+    "thumbs": {
+      "track": "rust_repair",
+      "before": true,
+      "example": "atelier_evict",
+      "passed": false,
+      "reason": "compile",
+      "answer": "911890dc9f766afa41c4a93f883293174ffdaaa336288f49d02313686539c2c1",
+      "grade": "f8888f7892ada2a60a2aa03b9c9bad5319465563881a8f4e502df3848d1cb726",
+      "frames": 0
+    },
+    "readchunk": {
+      "track": "rust_repair",
+      "before": false,
+      "example": "atelier_lease",
+      "passed": false,
+      "reason": "test",
+      "answer": "2ec8dc1d38b90bc46bf744fad9f770037f6522aaa34b78457c3c3ef5cad144da",
+      "grade": "5a95179bf622c3525e47e756953d96692caf29f8ab290a1a770bdbe7323cdbe1",
+      "frames": 0
+    },
+    "lane": {
+      "track": "rust_repair",
+      "before": false,
+      "example": "studio_commit",
+      "passed": false,
+      "reason": "compile",
+      "answer": "dd9386114cf30208bba49cddb195c4b5b5eec1afdcee383166699a2943e65d3a",
+      "grade": "097465cf2c0e736e04747296e36b42eb93f3295640accd5d1f1a6623980c96fa",
+      "frames": 0
+    },
+    "handles": {
+      "track": "rust_repair",
+      "before": false,
+      "example": "atelier_lease",
+      "passed": false,
+      "reason": "compiler_warning",
+      "answer": "8452b98ed0e1aa0c5e2a962cf9904fbe00a66ae8fb38aa2948bda9e21e1a21e7",
+      "grade": "f9b536772cea4a23156aed685ea2c9f227ce7f41b6cf1dd2852d9df22b6f6a36",
+      "frames": 0
+    },
+    "unpackmask": {
+      "track": "wasm32",
+      "before": true,
+      "example": "studio_xy",
+      "passed": true,
+      "reason": "native_test_and_wasm_export",
+      "answer": "479d2845d09af7a94bd2682651947d47a68a6dfed0693f951f27b978d8c7dde1",
+      "grade": "a9cff561a155530b1ff782287b5967ae06eac64096aa243c17a77c16a471fbf1",
+      "frames": 0
+    },
+    "polarity": {
+      "track": "wasm32",
+      "before": false,
+      "example": "studio_xy",
+      "passed": true,
+      "reason": "native_test_and_wasm_export",
+      "answer": "22ecd0139643c249e026a10d5f81fa85e0cd79108338823dba37d476b1bd0039",
+      "grade": "a9cff561a155530b1ff782287b5967ae06eac64096aa243c17a77c16a471fbf1",
+      "frames": 0
+    },
+    "dragid": {
+      "track": "ts_repair",
+      "before": true,
+      "example": "studio_merge",
+      "passed": true,
+      "reason": "behavior_verified",
+      "answer": "05e229ff68f98d8e2e57847337305f88b3b0b69f733484b4e8ec99703829a9e0",
+      "grade": "b9b732bfe8e92d454c8c3b513315343248eec1468de8a2cc1e8e81de67bbaf67",
+      "frames": 0
+    },
+    "pinvalue": {
+      "track": "ts_repair",
+      "before": true,
+      "example": "studio_merge",
+      "passed": false,
+      "reason": "behavior",
+      "answer": "ac29c29d3e68b0270f1242fa9d5815f10d11d97c5c1914262ef704802d3cd0bd",
+      "grade": "b6172bd6818514d5553ad0342cf386d1c196939bae26e97eb062968a654637fc",
+      "frames": 0
+    },
+    "ratiobox": {
+      "track": "shipping",
+      "before": true,
+      "example": "studio_ease",
+      "passed": false,
+      "reason": "wrong release decision or missing replacement",
+      "answer": "52166324a16ea27369580e1caa018e5f59a42938fa10590c644f7e486a316455",
+      "grade": "8e75cde3aaebea73c4d0ac7e17d49982136548d93ad8490de9fcc874899e2168",
+      "frames": 0
+    },
+    "buckets": {
+      "track": "shipping",
+      "before": false,
+      "example": "studio_ease",
+      "passed": false,
+      "reason": "wrong release decision or missing replacement",
+      "answer": "de1f7285e5d477942abdfc49d2482801b3d03908ef52746e45149abd80d72327",
+      "grade": "8e75cde3aaebea73c4d0ac7e17d49982136548d93ad8490de9fcc874899e2168",
+      "frames": 0
+    },
+    "equalrgb": {
+      "track": "shipping",
+      "before": true,
+      "example": "studio_blend",
+      "passed": true,
+      "reason": "behavior_verified",
+      "answer": "baa76c9a3cfafeac925d115412fc1c3d90a03b1896a3450fb23250004418116a",
+      "grade": "b9b732bfe8e92d454c8c3b513315343248eec1468de8a2cc1e8e81de67bbaf67",
+      "frames": 0
+    },
+    "repaint": {
+      "track": "shipping",
+      "before": true,
+      "example": "studio_ease",
+      "passed": true,
+      "reason": "behavior_verified",
+      "answer": "69fa87bc0fa83f78c4433bca95b1ab93c0abac05cc47dea38b5e40e549f91e7e",
+      "grade": "b9b732bfe8e92d454c8c3b513315343248eec1468de8a2cc1e8e81de67bbaf67",
+      "frames": 0
+    },
+    "baseline": {
+      "track": "shipping",
+      "before": false,
+      "example": "studio_ease",
+      "passed": true,
+      "reason": "behavior_verified",
+      "answer": "f8c246c2652f6d2e2add43fbbee9b124ca617f6ca7425e55f268bba979412b71",
+      "grade": "b9b732bfe8e92d454c8c3b513315343248eec1468de8a2cc1e8e81de67bbaf67",
+      "frames": 0
+    },
+    "solo": {
+      "track": "shipping",
+      "before": true,
+      "example": "studio_ease",
+      "passed": true,
+      "reason": "behavior_verified",
+      "answer": "89d543a17c9b9aa1835339488cb1f13bc368eba15d16f6bbf8a61a4507c34179",
+      "grade": "b9b732bfe8e92d454c8c3b513315343248eec1468de8a2cc1e8e81de67bbaf67",
+      "frames": 0
+    },
+    "readcamera": {
+      "track": "agent",
+      "before": true,
+      "example": "refit_motion_repair_d56a1a7f9b32b510",
+      "passed": false,
+      "reason": "action_mismatch",
+      "answer": "34c5312a353d074785637f2e764b5af40331ea4a2c82fb66c3c8b8d740475729",
+      "grade": "bcc6d4df372045ea0e103a50edbee022efb4be8c03dd081e87fbbef84132f34e",
+      "frames": 0
+    },
+    "edittooltip": {
+      "track": "agent",
+      "before": true,
+      "example": "pattern_244e8bc291efb4d1ac8b",
+      "passed": true,
+      "reason": "correct_action",
+      "answer": "2fac1c28422579babe37461931048cc396fe88c944fed029aa629d902d5746f3",
+      "grade": "570566d0ccba5ca30a110a35899bd49ab098850eb07d038864098b398d246a5f",
+      "frames": 0
+    },
+    "cargo": {
+      "track": "3d",
+      "before": false,
+      "example": "studio_aperture",
+      "passed": false,
+      "reason": "horizontal overflow; activation; interruption state; reduced endpoint",
+      "answer": "7fc4a6cd715c2ebb60dee47234b6b82a1e4dc597e801f052157a2529c13ea18e",
+      "grade": "bdc4ad00f9d9b9dac43a5b6dd27e342570e48c1dac262fbe64a59aaa1363098c",
+      "frames": 14
+    },
+    "scope": {
+      "track": "3d",
+      "before": false,
+      "example": "studio_aperture",
+      "passed": false,
+      "reason": "lensGroup is not defined; accessibility; activation; perspective draw; interruption state; reduced endpoint",
+      "answer": "1e1ff13de3f384d0d9382fd3420c1b76450469d612e5fe559122c04113c6bca1",
+      "grade": "3d1e86637894e92a7c79f1542860752c10595bb42748c59f5ec7f80185d5d5f7",
+      "frames": 14
+    },
+    "pages": {
+      "track": "3d",
+      "before": false,
+      "example": "studio_aperture",
+      "passed": false,
+      "reason": "locator.click: Timeout 2100ms exceeded.",
+      "answer": "3f770511c72cb0f71d203acc54f227206caa47bb2b773a936205a3615b110aec",
+      "grade": "b30306b8d7ca008e3077d68d1f7ea30357c8e880b7414b1f3f4370099825d87b",
+      "frames": 9
+    },
+    "plunger": {
+      "track": "motion",
+      "before": false,
+      "example": "studio_thread",
+      "passed": false,
+      "reason": "locator.boundingBox: Timeout 2100ms exceeded.",
+      "answer": "ee345fabb5bfd49ed8d1820e659137de6c9b59c8db3a1a599042af6650c6c4d4",
+      "grade": "f5f16a595a5204f6833440bf06a4f76984a88be58e55848aea0fcb7a8c0970a1",
+      "frames": 0
+    },
+    "radar": {
+      "track": "motion",
+      "before": false,
+      "example": "studio_thread",
+      "passed": false,
+      "reason": "activation; locator.click: Timeout 2100ms exceeded.; control missing",
+      "answer": "c3b4534c1ea8aaa7c4792efecc32e8e3ee40ea38cd036e956a871c3993b2a22e",
+      "grade": "9877d35a36749ee8ba5f1556e8bb6d397e0b1f7eeb035ab4f50873b50f1b79f6",
+      "frames": 21
+    },
+    "shaft": {
+      "track": "motion",
+      "before": false,
+      "example": "studio_chart",
+      "passed": false,
+      "reason": "scroll range",
+      "answer": "6724c8b5b74bed4de6f3797677298330068bb0ac2cab51932e25f824ce1a09c1",
+      "grade": "b59ef307b459745068011ae03f805c40c9b8a599328ed9a9cbaed2874d0ff421",
+      "frames": 45
+    },
+    "clayroom": {
+      "track": "layout",
+      "before": false,
+      "example": "design_press",
+      "passed": false,
+      "reason": "locator.isVisible: Error: strict mode violation: getByRole('button', { name: 'Check firing', exact: true }) resolved to 3 elements:",
+      "answer": "dd8578d63e26abf8f07fc478fe2e859387718fc0ad45ea2c12b82ee5388bfbfe",
+      "grade": "6c187ff9c90ee9495ec0f29c0dd27e8e7ffc6019f751d57a41c93dd81e2d62d0",
+      "frames": 9
+    },
+    "hangar": {
+      "track": "layout",
+      "before": false,
+      "example": "design_press",
+      "passed": false,
+      "reason": "horizontal overflow; named modal; locator.evaluate: Timeout 2100ms exceeded.",
+      "answer": "f3dedb498e4183bd8ea101da95eba72e074c0f1d40d59ed0b802fff1952df77e",
+      "grade": "79379a91f8b5cf01132d888be426a4029b4b5e715b6183b285a4ee73b78652b9",
+      "frames": 9
+    },
+    "plum": {
+      "track": "layout",
+      "before": false,
+      "example": "design_press",
+      "passed": false,
+      "reason": "horizontal overflow; named modal; locator.evaluate: Timeout 2100ms exceeded.",
+      "answer": "7f1ab19bfc3e49906bd7eff2e9df113093cc7c4cfbd92aa665ffaf563528917d",
+      "grade": "50bc1d18a359a6d9cad49740ecfee49c8522e7ba626701342d174867fc9910e2",
+      "frames": 9
+    },
+    "onion": {
+      "track": "svelte",
+      "before": false,
+      "example": "atelier_folio",
+      "passed": false,
+      "reason": "event_directive_deprecated; Cannot read properties of undefined (reading 'position'); control missing; can't access property \"position\", onionSkinMesh is undefined; undefined is not an object (evaluating 'onionSkinMesh.position')",
+      "answer": "bf5d6492564e5aaaecaeea6a8436f86491d29e975efc9fc81d73ad2b9001e320",
+      "grade": "c88b0d195075cd98695d191c138cb2dd3feb68e173c8a2cec3fefbbc70b3c891",
+      "frames": 9
+    },
+    "freeze": {
+      "track": "svelte",
+      "before": false,
+      "example": "atelier_folio",
+      "passed": false,
+      "reason": "event_directive_deprecated; legacy_mode_deprecated; Cannot set properties of undefined (setting 'domElement'); Cannot read properties of undefined (reading 'stop'); Cannot read properties of undefined (reading 'appendChild'); initial value; live status; locator.click: Timeout 2100ms exceeded.; can't access property \"domElement\", get(...) is undefined; can't access property \"sto",
+      "answer": "66f57625653f4af3dbe3fc50ccaf0dde3244b9ff8277ff882aca6806180de8b7",
+      "grade": "76c1c8820524b8cf6f48c4c28f7240ba1b95bfb22911f76bb71af97374e55287",
+      "frames": 18
+    },
+    "spacing": {
+      "track": "svelte",
+      "before": false,
+      "example": "atelier_folio",
+      "passed": false,
+      "reason": "event_directive_deprecated; control missing",
+      "answer": "d6125806eb1d9d28c4112badb766ec6e575f7a769de03fdebb2a6f3a25c8dfef",
+      "grade": "3a345a7a9340802ffad95b5e5a0f2b443c2e7dc631f625b97fa43994bcc1031d",
+      "frames": 9
+    },
+    "glasshouse": {
+      "track": "3d",
+      "before": false,
+      "example": "studio_spiral",
+      "passed": false,
+      "reason": "compile: Optional chaining cannot appear in left-hand side\nhttps://svelte.dev/e/js_parse_error",
+      "answer": "1c2efd1de038276eaad94c711ab62759f125710707a806db351103d99c677359",
+      "grade": "ffcdc6a4922f65a99756bfbbafb217b7a432b4a85c4560774d64100d83a9e5d7",
+      "frames": 0
+    },
+    "sliderule": {
+      "track": "motion",
+      "before": false,
+      "example": "design_loom",
+      "passed": false,
+      "reason": "event_directive_deprecated; Cannot read properties of undefined (reading 'setAttribute'); control missing; can't access property \"setAttribute\", cursor is undefined; undefined is not an object (evaluating 'cursor.setAttribute')",
+      "answer": "483681c4e765f1ed35b275a45f65128eef293b38d171f1f864d543b8e7a4608a",
+      "grade": "380095794b4b008eed68bc18aa0f2bc1280056c95b168a262d040ffe6fc23f67",
+      "frames": 9
+    },
+    "tailor": {
+      "track": "layout",
+      "before": false,
+      "example": "design_press",
+      "passed": false,
+      "reason": "compile: Build failed with 2 errors:\nmemory:Candidate.svelte.js:8:1: ERROR: No matching export in \"toolchains/v4/web/node_modules/.pnpm/three@0.188.0/node_modules/three/build/three.module.js\" for import \"Canvas\"\nmemory:Candidate.svelte.js:9:1: ERROR: No matching export in \"toolchains/v4/web/node_modules/.pnpm/three@0.188.0/node",
+      "answer": "bf843cadfc0a272d0215a6d7afbceb9c9c212412462bf3aee64f5f2691bddb8e",
+      "grade": "7ea8cbe9bdf1bf732b6853718866785739e8639e8d18050354bba87ec2b0aea5",
+      "frames": 0
+    },
+    "filltool": {
+      "track": "svelte",
+      "before": false,
+      "example": "atelier_folio",
+      "passed": false,
+      "reason": "event_directive_deprecated; legacy_mode_deprecated; horizontal overflow; accessibility; update; live status; locator.click: Timeout 2100ms exceeded.",
+      "answer": "d7c088b0433bcb8bb13a9940f1020029dbfa59baa95f5c87c3db062bfa4a2b83",
+      "grade": "4ad218c03f092a9e0cff4b88884bc08c96684c15a61b4d2635524d597aa4ae2e",
+      "frames": 18
+    },
+    "mscheck": {
+      "track": "review",
+      "before": false,
+      "example": "studio_pixels",
+      "passed": true,
+      "reason": "behavior_verified",
+      "answer": "4ca2bc5a73f4f3e18107198d2bfc12a8d5037c6dc35713f168541f78912827b8",
+      "grade": "b9b732bfe8e92d454c8c3b513315343248eec1468de8a2cc1e8e81de67bbaf67",
+      "frames": 0
+    },
+    "bands": {
+      "track": "review",
+      "before": false,
+      "example": "studio_pixels",
+      "passed": false,
+      "reason": "verdict or review protocol",
+      "answer": "44c2aed2ceb72de87a6cc870fe29f1e3fa90d17ddfe264e1f0341c44a414b159",
+      "grade": "97624791f0dc67b8253f37f9ab8bd7b89cca7312554d786624a4c5cc42ba8660",
+      "frames": 0
+    }
+  }
+}

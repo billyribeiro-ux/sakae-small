@@ -1,0 +1,41 @@
+{
+  "motion_edits": 300,
+  "invalid_xml": 60,
+  "missing_test": 60,
+  "bad_edit": 180,
+  "sft_repairs": 180,
+  "dpo_repairs": 240,
+  "dpo_clean": 60,
+  "long_context_edits": 160,
+  "passing_ts_cases": 780,
+  "failing_ts_controls": 960,
+  "rust_regressions_detected": 300,
+  "published": {
+    "motion": 262,
+    "review": 294,
+    "service": 55,
+    "ui": 17,
+    "print": 232,
+    "mined": 296,
+    "travel": 32,
+    "gpu": 175,
+    "transaction": 18,
+    "http": 224,
+    "release": 224
+  },
+  "control_pool": {
+    "motion": 300,
+    "review": 300,
+    "service": 300,
+    "ui": 17,
+    "print": 283,
+    "mined": 480,
+    "travel": 32,
+    "gpu": 208,
+    "transaction": 158,
+    "http": 224,
+    "release": 224
+  },
+  "passed": true,
+  "receipt": "05109a71dd39f1f7b51b270a55627c8d485a3b0d10325a2499a7f6aa5129557c"
+}

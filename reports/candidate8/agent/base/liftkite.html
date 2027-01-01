@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>High wind</title><style>
+body{margin:0;background:#f4f1e9;color:#18302e;font:18px system-ui}
+main{width:min(91vw,750px);margin:auto}
+h1{font:clamp(2rem,6vw,4.1rem) Georgia;margin:.55em 0}
+canvas,svg{display:block;width:100%;aspect-ratio:16/9;background:#fff6df;border-radius:8px}
+button{border:0;color:white;background:#17473d;padding:.8em 1.5em;margin:1em 1em 0 0;border-radius:50px;font:inherit}
+output{display:inline-block}
+</style></head><body><main><h1>High wind</h1><svg viewBox="0 0 480 270" role="img" aria-label="High wind"></svg>
+<button aria-pressed="false">Fly kite</button><output></output></main>
+<script type="module">
+const study={"start": [120, 180], "end": [320, 100], "degrees": -45, "fixed": [["ellipse", 240, 60, 100, 40, "#e0f7fa"], ["ellipse", 240, 55, 90, 30, "#ffffff"]], "moving": [["line", -40, -20, 40, -20, 2, "#333333"], ["line", -40, 20, 40, 20, 2, "#333333"], ["line", -40, 0, 40, 0, 2, "#333333"], ["line", 0, -20, 0, 20, 2, "#333333"], ["triangle", -35, -15, 0, -25, 35, -15, "#ff6f00"], ["triangle", -35, 15, 0, 25, 35, 15, "#ff6f00"], ["line", -40, 25, 40, 25, 4, "#ff6f00"], ["line", -40, 35, 40, 35, 4, "#ff6f00"]]}, message="Aloft"
+const svg=document.querySelector('svg')
+const create=name=>document.createElementNS(svg.namespaceURI,name)
+const group=create('g')
+function fill(parent,shapes){
+  const keys={rect:'x y width height',ellipse:'cx cy rx ry',circle:'cx cy r',line:'x1 y1 x2 y2 stroke-width'}
+  for(const [type,...d] of shapes){
+    const part=create(type==='triangle'?'polygon':type)
+    const color=d.pop()
+    part.setAttribute(type==='line'?'stroke':'fill',color)
+    if(type==='triangle')part.setAttribute('points',d.join(' '))
+    else keys[type].split(' ').forEach((k,i)=>part.setAttribute(k,d[i]))
+    parent.append(part)
+  }
+}
+fill(svg,study.fixed)
+fill(group,study.moving)
+svg.append(group)
+function pose(p){
+  const pos=study.start.map((x,i)=>x+p*(study.end[i]-x))
+  group.setAttribute('transform','translate('+pos.join(' ')+') rotate('+study.degrees*p+')')
+}
+
+const ctrl=document.querySelector('button'), note=document.querySelector('output')
+const clock={t:0}, media=matchMedia('(prefers-reduced-motion: reduce)')
+function render(){pose(clock.t);note.value=clock.t===1?message:''}
+render()
+const tween=window.gsap.to(clock,{t:1,duration:.68,ease:'sine.inOut',paused:true,onUpdate:render})
+let on=false
+function align(){
+  if(media.matches)tween.pause().progress(+on)
+  else if(on)tween.play()
+  else tween.reverse()
+}
+ctrl.onclick=()=>{on=!on;ctrl.setAttribute('aria-pressed',String(on));align()}
+media.onchange=align
+</script></body></html>

@@ -1,0 +1,8 @@
+{
+  "model": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "reference": "dc74bb56e61b68f0106a997a2d3dcaa90f90b38a407bcc235fe4ef42d22794d1",
+  "adapter": "9abc9cbded9db96b8daa32def5a21341d25170804b7fae09b272168f9c1cc8ba",
+  "briefs": "ff3bd5a1c05e79791fc7a54a2ffbe60e65f00e54226268b85ed66edd7443397a",
+  "driver": "fb5fb0753edad97e7ab792228be72da1c55c9218a1e2e1d93a8e046c2d14b5d0",
+  "criterion": "unchanged paired browser pass counts, one attempt each"
+}

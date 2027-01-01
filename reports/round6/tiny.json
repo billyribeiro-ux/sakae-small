@@ -1,0 +1,735 @@
+{
+  "batches": [
+    {
+      "labels": 842,
+      "loss": 4.866063833236694,
+      "norm": 0.11116404831409454,
+      "rows": 16
+    },
+    {
+      "labels": 784,
+      "loss": 4.863140374422073,
+      "norm": 0.12433969974517822,
+      "rows": 16
+    },
+    {
+      "labels": 1292,
+      "loss": 4.861806929111481,
+      "norm": 0.09617528319358826,
+      "rows": 12
+    },
+    {
+      "labels": 6483,
+      "loss": 4.855665996670723,
+      "norm": 0.0853147953748703,
+      "rows": 12
+    },
+    {
+      "labels": 8875,
+      "loss": 4.863886568695307,
+      "norm": 0.05409158766269684,
+      "rows": 16
+    },
+    {
+      "labels": 7999,
+      "loss": 4.856532994657755,
+      "norm": 0.05525493994355202,
+      "rows": 16
+    },
+    {
+      "labels": 8741,
+      "loss": 4.86780009418726,
+      "norm": 0.05547523871064186,
+      "rows": 15
+    },
+    {
+      "labels": 9707,
+      "loss": 4.864639714360237,
+      "norm": 0.054845258593559265,
+      "rows": 6
+    }
+  ],
+  "dpo": {
+    "v4_review_columns": {
+      "lengths": [
+        176,
+        159,
+        27
+      ],
+      "loss": 1.1785115003585815
+    },
+    "v4_review_dpr": {
+      "lengths": [
+        160,
+        27,
+        152
+      ],
+      "loss": 1.1785738468170166
+    },
+    "v4_review_focus": {
+      "lengths": [
+        180,
+        27,
+        132
+      ],
+      "loss": 1.1783978939056396
+    },
+    "v4_review_hinge": {
+      "lengths": [
+        207,
+        174,
+        27
+      ],
+      "loss": 1.1810142993927002
+    },
+    "v4_review_horizon": {
+      "lengths": [
+        166,
+        27,
+        158
+      ],
+      "loss": 1.1788471937179565
+    },
+    "v4_review_names": {
+      "lengths": [
+        154,
+        27,
+        160
+      ],
+      "loss": 1.1784775257110596
+    },
+    "v4_review_percent": {
+      "lengths": [
+        185,
+        168,
+        27
+      ],
+      "loss": 1.178267002105713
+    },
+    "v4_review_queue": {
+      "lengths": [
+        181,
+        27,
+        162
+      ],
+      "loss": 1.1784839630126953
+    },
+    "v4_review_raf": {
+      "lengths": [
+        202,
+        27,
+        165
+      ],
+      "loss": 1.1782959699630737
+    },
+    "v4_review_remount": {
+      "lengths": [
+        174,
+        193,
+        27
+      ],
+      "loss": 1.1798527240753174
+    },
+    "v4_review_retrydelay": {
+      "lengths": [
+        168,
+        27,
+        152
+      ],
+      "loss": 1.1784324645996094
+    },
+    "v4_review_scrub": {
+      "lengths": [
+        175,
+        162,
+        27
+      ],
+      "loss": 1.1793770790100098
+    },
+    "v4_review_session": {
+      "lengths": [
+        163,
+        139,
+        27
+      ],
+      "loss": 1.1777613162994385
+    },
+    "v4_review_stagger": {
+      "lengths": [
+        184,
+        27,
+        171
+      ],
+      "loss": 1.178794026374817
+    },
+    "v4_review_timeline": {
+      "lengths": [
+        165,
+        140,
+        27
+      ],
+      "loss": 1.178876280784607
+    },
+    "v4_review_winding": {
+      "lengths": [
+        195,
+        213,
+        27
+      ],
+      "loss": 1.179290533065796
+    }
+  },
+  "kind": "tiny CPU model with folded text vocabulary",
+  "norm": 0.1807384192943573,
+  "receipt": "ddaa42176efc4a6553918b2a4da88e710d298cc8923142f470602603a4829ca0",
+  "reference_frozen": true,
+  "rows": {
+    "atelier_basin": {
+      "images": 0,
+      "labels": 2006,
+      "tokens": 2123
+    },
+    "atelier_bounds_rgba": {
+      "images": 0,
+      "labels": 294,
+      "tokens": 408
+    },
+    "atelier_cue_sheet": {
+      "images": 0,
+      "labels": 205,
+      "tokens": 320
+    },
+    "atelier_evict": {
+      "images": 0,
+      "labels": 70,
+      "tokens": 207
+    },
+    "atelier_flush": {
+      "images": 0,
+      "labels": 53,
+      "tokens": 178
+    },
+    "atelier_folio": {
+      "images": 0,
+      "labels": 1516,
+      "tokens": 1638
+    },
+    "atelier_lease": {
+      "images": 0,
+      "labels": 163,
+      "tokens": 258
+    },
+    "atelier_merge_stream": {
+      "images": 0,
+      "labels": 200,
+      "tokens": 317
+    },
+    "atelier_optic": {
+      "images": 0,
+      "labels": 1858,
+      "tokens": 1983
+    },
+    "atelier_popover": {
+      "images": 0,
+      "labels": 102,
+      "tokens": 293
+    },
+    "atelier_quantize": {
+      "images": 0,
+      "labels": 187,
+      "tokens": 293
+    },
+    "atelier_snapshot": {
+      "images": 0,
+      "labels": 117,
+      "tokens": 226
+    },
+    "atelier_variation": {
+      "images": 0,
+      "labels": 106,
+      "tokens": 296
+    },
+    "design_ascent": {
+      "images": 0,
+      "labels": 1599,
+      "tokens": 1723
+    },
+    "design_loom": {
+      "images": 0,
+      "labels": 1718,
+      "tokens": 1860
+    },
+    "design_lotus": {
+      "images": 0,
+      "labels": 1472,
+      "tokens": 1610
+    },
+    "design_press": {
+      "images": 0,
+      "labels": 1366,
+      "tokens": 1489
+    },
+    "design_radio": {
+      "images": 0,
+      "labels": 2007,
+      "tokens": 2149
+    },
+    "design_wall": {
+      "images": 0,
+      "labels": 1545,
+      "tokens": 1666
+    },
+    "kinetic_Estuary_component": {
+      "images": 4,
+      "labels": 1680,
+      "tokens": 3539
+    },
+    "kinetic_Estuary_concept": {
+      "images": 0,
+      "labels": 118,
+      "tokens": 171
+    },
+    "kinetic_Estuary_reverse": {
+      "images": 0,
+      "labels": 29,
+      "tokens": 435
+    },
+    "kinetic_Estuary_snap": {
+      "images": 0,
+      "labels": 37,
+      "tokens": 205
+    },
+    "kinetic_Luminaire_component": {
+      "images": 4,
+      "labels": 2436,
+      "tokens": 4302
+    },
+    "kinetic_Luminaire_concept": {
+      "images": 0,
+      "labels": 118,
+      "tokens": 168
+    },
+    "kinetic_Luminaire_range": {
+      "images": 0,
+      "labels": 28,
+      "tokens": 184
+    },
+    "kinetic_Luminaire_settle": {
+      "images": 0,
+      "labels": 41,
+      "tokens": 210
+    },
+    "kinetic_Pressing_component": {
+      "images": 4,
+      "labels": 1822,
+      "tokens": 3681
+    },
+    "kinetic_Pressing_concept": {
+      "images": 0,
+      "labels": 122,
+      "tokens": 165
+    },
+    "kinetic_Pressing_cut": {
+      "images": 0,
+      "labels": 21,
+      "tokens": 172
+    },
+    "kinetic_Pressing_selection": {
+      "images": 0,
+      "labels": 31,
+      "tokens": 179
+    },
+    "practice_async_flush": {
+      "images": 0,
+      "labels": 336,
+      "tokens": 397
+    },
+    "practice_bounded_fan_in": {
+      "images": 0,
+      "labels": 467,
+      "tokens": 532
+    },
+    "practice_cancel_safe_exclusion": {
+      "images": 0,
+      "labels": 341,
+      "tokens": 401
+    },
+    "practice_first_revision": {
+      "images": 0,
+      "labels": 284,
+      "tokens": 348
+    },
+    "practice_nightrun": {
+      "images": 0,
+      "labels": 2200,
+      "tokens": 2277
+    },
+    "practice_one_conversion": {
+      "images": 0,
+      "labels": 260,
+      "tokens": 333
+    },
+    "practice_secret_config": {
+      "images": 0,
+      "labels": 312,
+      "tokens": 380
+    },
+    "practice_shared_progress": {
+      "images": 0,
+      "labels": 306,
+      "tokens": 365
+    },
+    "practice_ship_columns": {
+      "images": 0,
+      "labels": 134,
+      "tokens": 263
+    },
+    "practice_ship_framing": {
+      "images": 0,
+      "labels": 234,
+      "tokens": 388
+    },
+    "practice_ship_hue": {
+      "images": 0,
+      "labels": 173,
+      "tokens": 331
+    },
+    "practice_ship_raf": {
+      "images": 0,
+      "labels": 210,
+      "tokens": 358
+    },
+    "practice_ship_retry": {
+      "images": 0,
+      "labels": 213,
+      "tokens": 353
+    },
+    "practice_ship_texture": {
+      "images": 0,
+      "labels": 193,
+      "tokens": 303
+    },
+    "practice_typed_boundary": {
+      "images": 0,
+      "labels": 428,
+      "tokens": 498
+    },
+    "practice_volute": {
+      "images": 0,
+      "labels": 2784,
+      "tokens": 2853
+    },
+    "repair_014d026450697c01": {
+      "images": 0,
+      "labels": 41,
+      "tokens": 1004
+    },
+    "repair_055840d081afcf66": {
+      "images": 0,
+      "labels": 54,
+      "tokens": 822
+    },
+    "repair_0b328754fdd04bbb": {
+      "images": 0,
+      "labels": 60,
+      "tokens": 1089
+    },
+    "repair_0d53dfc1c11ac029": {
+      "images": 0,
+      "labels": 72,
+      "tokens": 1253
+    },
+    "repair_0e6a9e7ee135b01a": {
+      "images": 0,
+      "labels": 38,
+      "tokens": 502
+    },
+    "repair_0e86ed6947983ef3": {
+      "images": 0,
+      "labels": 124,
+      "tokens": 1313
+    },
+    "repair_15bc0c9db510e2a8": {
+      "images": 0,
+      "labels": 109,
+      "tokens": 942
+    },
+    "repair_16f75d7ad9d6630b": {
+      "images": 0,
+      "labels": 44,
+      "tokens": 635
+    },
+    "repair_27f4742095b04ab0": {
+      "images": 0,
+      "labels": 74,
+      "tokens": 1256
+    },
+    "repair_29526a0a67859bc2": {
+      "images": 0,
+      "labels": 91,
+      "tokens": 1205
+    },
+    "repair_2a0219fc31440095": {
+      "images": 0,
+      "labels": 53,
+      "tokens": 1033
+    },
+    "repair_2cd8a6dce755de2a": {
+      "images": 0,
+      "labels": 24,
+      "tokens": 906
+    },
+    "repair_2da5b45ca3cbf519": {
+      "images": 0,
+      "labels": 37,
+      "tokens": 1015
+    },
+    "repair_2fa7405fcdc4c6be": {
+      "images": 0,
+      "labels": 36,
+      "tokens": 721
+    },
+    "repair_404f97a876e26d6e": {
+      "images": 0,
+      "labels": 104,
+      "tokens": 687
+    },
+    "repair_455bcacb7cd306ca": {
+      "images": 0,
+      "labels": 42,
+      "tokens": 788
+    },
+    "repair_4a46a2540e211802": {
+      "images": 0,
+      "labels": 97,
+      "tokens": 1254
+    },
+    "repair_4da84dbf1a00b833": {
+      "images": 0,
+      "labels": 83,
+      "tokens": 492
+    },
+    "repair_56349cd9b7917395": {
+      "images": 0,
+      "labels": 31,
+      "tokens": 998
+    },
+    "repair_5797e3b5f30376f9": {
+      "images": 0,
+      "labels": 51,
+      "tokens": 447
+    },
+    "repair_59a289375aa41ab4": {
+      "images": 0,
+      "labels": 26,
+      "tokens": 1127
+    },
+    "repair_59e4f3214efff8d0": {
+      "images": 0,
+      "labels": 79,
+      "tokens": 1215
+    },
+    "repair_5fbff5900d5c0298": {
+      "images": 0,
+      "labels": 110,
+      "tokens": 867
+    },
+    "repair_65a4dbb10f2682f0": {
+      "images": 0,
+      "labels": 58,
+      "tokens": 607
+    },
+    "repair_72d3b1b25a278ec0": {
+      "images": 0,
+      "labels": 25,
+      "tokens": 406
+    },
+    "repair_73f2f9459b7957a8": {
+      "images": 0,
+      "labels": 28,
+      "tokens": 400
+    },
+    "repair_7a7e42b7fca283af": {
+      "images": 0,
+      "labels": 34,
+      "tokens": 979
+    },
+    "repair_7e179524ae2f8cae": {
+      "images": 0,
+      "labels": 38,
+      "tokens": 584
+    },
+    "repair_876d61059c370cae": {
+      "images": 0,
+      "labels": 200,
+      "tokens": 649
+    },
+    "repair_8fd770f960bd2683": {
+      "images": 0,
+      "labels": 124,
+      "tokens": 1298
+    },
+    "repair_90348f7ce7c7d656": {
+      "images": 0,
+      "labels": 63,
+      "tokens": 889
+    },
+    "repair_946a5bae64c26998": {
+      "images": 0,
+      "labels": 31,
+      "tokens": 829
+    },
+    "repair_9839ba3e002274c6": {
+      "images": 0,
+      "labels": 34,
+      "tokens": 838
+    },
+    "repair_9fd5083ca569f092": {
+      "images": 0,
+      "labels": 52,
+      "tokens": 600
+    },
+    "repair_a58737ce9472f303": {
+      "images": 0,
+      "labels": 76,
+      "tokens": 999
+    },
+    "repair_a9c64ba6a1a1a5bd": {
+      "images": 0,
+      "labels": 44,
+      "tokens": 388
+    },
+    "repair_b77de1c66bddad8d": {
+      "images": 0,
+      "labels": 122,
+      "tokens": 428
+    },
+    "repair_b88fcb470c757112": {
+      "images": 0,
+      "labels": 30,
+      "tokens": 936
+    },
+    "repair_bdd214141dd7019d": {
+      "images": 0,
+      "labels": 32,
+      "tokens": 667
+    },
+    "repair_c13a8376efabc546": {
+      "images": 0,
+      "labels": 143,
+      "tokens": 518
+    },
+    "repair_d44d1375bb66abd6": {
+      "images": 0,
+      "labels": 90,
+      "tokens": 639
+    },
+    "repair_d7399d3a4f3d5aaf": {
+      "images": 0,
+      "labels": 20,
+      "tokens": 1172
+    },
+    "repair_dc68ecbfade7e26c": {
+      "images": 0,
+      "labels": 81,
+      "tokens": 431
+    },
+    "repair_de6355a5b9d3a2b0": {
+      "images": 0,
+      "labels": 113,
+      "tokens": 1721
+    },
+    "studio_aperture": {
+      "images": 0,
+      "labels": 1896,
+      "tokens": 2035
+    },
+    "studio_blend": {
+      "images": 0,
+      "labels": 92,
+      "tokens": 224
+    },
+    "studio_chart": {
+      "images": 0,
+      "labels": 1366,
+      "tokens": 1488
+    },
+    "studio_commit": {
+      "images": 0,
+      "labels": 163,
+      "tokens": 286
+    },
+    "studio_cull": {
+      "images": 0,
+      "labels": 163,
+      "tokens": 286
+    },
+    "studio_ease": {
+      "images": 0,
+      "labels": 50,
+      "tokens": 162
+    },
+    "studio_merge": {
+      "images": 0,
+      "labels": 86,
+      "tokens": 228
+    },
+    "studio_packets": {
+      "images": 0,
+      "labels": 254,
+      "tokens": 356
+    },
+    "studio_phase": {
+      "images": 0,
+      "labels": 145,
+      "tokens": 266
+    },
+    "studio_pixels": {
+      "images": 0,
+      "labels": 168,
+      "tokens": 301
+    },
+    "studio_quorum": {
+      "images": 0,
+      "labels": 209,
+      "tokens": 305
+    },
+    "studio_signals": {
+      "images": 0,
+      "labels": 259,
+      "tokens": 335
+    },
+    "studio_spiral": {
+      "images": 0,
+      "labels": 1415,
+      "tokens": 1537
+    },
+    "studio_studio": {
+      "images": 0,
+      "labels": 994,
+      "tokens": 1099
+    },
+    "studio_tempo": {
+      "images": 0,
+      "labels": 870,
+      "tokens": 994
+    },
+    "studio_thread": {
+      "images": 0,
+      "labels": 1239,
+      "tokens": 1360
+    },
+    "studio_watch": {
+      "images": 0,
+      "labels": 220,
+      "tokens": 305
+    },
+    "studio_xy": {
+      "images": 0,
+      "labels": 274,
+      "tokens": 363
+    }
+  },
+  "saved_weights": false,
+  "script": "de8688f6423eaa14a4a67b9c9e9dde4b11e6313fc14f60d68c042787f91c2133"
+}

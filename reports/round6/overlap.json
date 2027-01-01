@@ -1,0 +1,175 @@
+{
+  "counts": {
+    "other_new": 38,
+    "sft_train": 5252,
+    "sft_train_targets": 5252,
+    "sft_valid": 547,
+    "sft_valid_targets": 547,
+    "dpo_v4_train": 1897,
+    "dpo_v4_train_targets": 1897,
+    "rejections": 1897,
+    "rlvr_v4_prompts": 192,
+    "frozen": 300,
+    "open": 12,
+    "long": 3
+  },
+  "highest": 0.4931506849315068,
+  "nearest": {
+    "tilebytes": [
+      0.22424242424242424,
+      "other_new#3"
+    ],
+    "queueframes": [
+      0.21019108280254778,
+      "other_new#1"
+    ],
+    "flight": [
+      0.22424242424242424,
+      "other_new#1"
+    ],
+    "foldclip": [
+      0.22151898734177214,
+      "other_new#1"
+    ],
+    "thumbs": [
+      0.16810344827586207,
+      "other_new#8"
+    ],
+    "readchunk": [
+      0.1453900709219858,
+      "other_new#8"
+    ],
+    "lane": [
+      0.15267175572519084,
+      "other_new#8"
+    ],
+    "handles": [
+      0.16810344827586207,
+      "other_new#5"
+    ],
+    "unpackmask": [
+      0.21333333333333335,
+      "other_new#10"
+    ],
+    "polarity": [
+      0.21333333333333335,
+      "other_new#9"
+    ],
+    "dragid": [
+      0.1386861313868613,
+      "other_new#12"
+    ],
+    "pinvalue": [
+      0.1386861313868613,
+      "other_new#11"
+    ],
+    "ratiobox": [
+      0.27586206896551724,
+      "other_new#16"
+    ],
+    "buckets": [
+      0.22839506172839505,
+      "other_new#17"
+    ],
+    "equalrgb": [
+      0.22077922077922077,
+      "other_new#17"
+    ],
+    "repaint": [
+      0.27586206896551724,
+      "other_new#13"
+    ],
+    "baseline": [
+      0.2569444444444444,
+      "other_new#13"
+    ],
+    "solo": [
+      0.23076923076923078,
+      "other_new#17"
+    ],
+    "readcamera": [
+      0.022727272727272728,
+      "sft_valid#18"
+    ],
+    "edittooltip": [
+      0.01818181818181818,
+      "sft_valid#18"
+    ],
+    "cargo": [
+      0.4697986577181208,
+      "other_new#22"
+    ],
+    "scope": [
+      0.4697986577181208,
+      "other_new#21"
+    ],
+    "pages": [
+      0.45454545454545453,
+      "other_new#21"
+    ],
+    "plunger": [
+      0.35714285714285715,
+      "other_new#25"
+    ],
+    "radar": [
+      0.35714285714285715,
+      "other_new#24"
+    ],
+    "shaft": [
+      0.32608695652173914,
+      "other_new#25"
+    ],
+    "clayroom": [
+      0.4931506849315068,
+      "other_new#29"
+    ],
+    "hangar": [
+      0.4896551724137931,
+      "other_new#29"
+    ],
+    "plum": [
+      0.4931506849315068,
+      "other_new#27"
+    ],
+    "onion": [
+      0.3684210526315789,
+      "other_new#31"
+    ],
+    "freeze": [
+      0.3769230769230769,
+      "other_new#34"
+    ],
+    "spacing": [
+      0.3181818181818182,
+      "other_new#31"
+    ],
+    "glasshouse": [
+      0.3202614379084967,
+      "other_new#31"
+    ],
+    "sliderule": [
+      0.3769230769230769,
+      "other_new#31"
+    ],
+    "tailor": [
+      0.3288590604026846,
+      "other_new#31"
+    ],
+    "filltool": [
+      0.37404580152671757,
+      "other_new#31"
+    ],
+    "mscheck": [
+      0.45108695652173914,
+      "other_new#38"
+    ],
+    "bands": [
+      0.45108695652173914,
+      "other_new#37"
+    ]
+  },
+  "previous_max": 0.5205479452054794,
+  "previous": 184,
+  "panel": "6c3845c462a5fe28c733f9d7ca27d761a6dbc85cb782dfef36f8b8bc58dcdeb3",
+  "receipt": "ddaa42176efc4a6553918b2a4da88e710d298cc8923142f470602603a4829ca0"
+}

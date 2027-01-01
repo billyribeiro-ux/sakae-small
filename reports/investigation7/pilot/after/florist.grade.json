@@ -1,0 +1,189 @@
+{
+  "binding": "d7ac55941a64ec204edaa5e78367e883f7333404dc2a74d83262342b7ac62e2a",
+  "grade": {
+    "passed": false,
+    "reason": "Cannot read properties of null (reading 'addEventListener'); horizontal overflow; named modal; locator.evaluate: Timeout 2100ms exceeded.; can't access property \"addEventListener\", trigger is null; null is not an object (evaluating 'trigger.addEventListener')",
+    "warnings": [],
+    "runs": [
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "horizontal overflow",
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "errors": [
+          "Cannot read properties of null (reading 'addEventListener')"
+        ],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_florist-chromium-360-motion-initial.png",
+            "sha256": "1aaf2ed67b4bb637001beb6d6d5d892b9aa8e4de07bbfdafecdd30a38f2f48bb"
+          }
+        },
+        "violations": []
+      },
+      {
+        "name": "chromium",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "errors": [
+          "Cannot read properties of null (reading 'addEventListener')"
+        ],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_florist-chromium-1280-motion-initial.png",
+            "sha256": "a6305e61528ae565a35a70b70aee600d9cc651380a2321e6db047586d541e64e"
+          }
+        },
+        "violations": []
+      },
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "horizontal overflow",
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "errors": [
+          "Cannot read properties of null (reading 'addEventListener')"
+        ],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_florist-chromium-360-still-initial.png",
+            "sha256": "1aaf2ed67b4bb637001beb6d6d5d892b9aa8e4de07bbfdafecdd30a38f2f48bb"
+          }
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "horizontal overflow",
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "errors": [
+          "can't access property \"addEventListener\", trigger is null"
+        ],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_florist-firefox-360-motion-initial.png",
+            "sha256": "62dbce9146174c07dd02150976dacff187b4bbea35c3da44d175b728e86ffa7b"
+          }
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "errors": [
+          "can't access property \"addEventListener\", trigger is null"
+        ],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_florist-firefox-1280-motion-initial.png",
+            "sha256": "0aad2f38a7cc2e52fc7aa5056ef1b25479b8820b5d73fb3e276fba01042f4aa4"
+          }
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "horizontal overflow",
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "errors": [
+          "can't access property \"addEventListener\", trigger is null"
+        ],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_florist-firefox-360-still-initial.png",
+            "sha256": "62dbce9146174c07dd02150976dacff187b4bbea35c3da44d175b728e86ffa7b"
+          }
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "horizontal overflow",
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "errors": [
+          "null is not an object (evaluating 'trigger.addEventListener')"
+        ],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_florist-webkit-360-motion-initial.png",
+            "sha256": "9868bcbcf6696014a770c4066efcc9c72a858209b56b6a587b06016e4e126402"
+          }
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "errors": [
+          "null is not an object (evaluating 'trigger.addEventListener')"
+        ],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_florist-webkit-1280-motion-initial.png",
+            "sha256": "bb040de17c3730d7a00a324fd44594adb9631148a2007ac70a8c6740e27b9c6f"
+          }
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "horizontal overflow",
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "errors": [
+          "null is not an object (evaluating 'trigger.addEventListener')"
+        ],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_florist-webkit-360-still-initial.png",
+            "sha256": "9868bcbcf6696014a770c4066efcc9c72a858209b56b6a587b06016e4e126402"
+          }
+        }
+      }
+    ]
+  }
+}

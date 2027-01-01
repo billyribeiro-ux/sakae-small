@@ -1,0 +1,37 @@
+{
+  "schema": "sakae-rlvr-dapo-v3-dry-run",
+  "bank_sha256": "f948e269100660bc7ceb33e0727fa0cb430cda72cb485856e26c18abff27c8e8",
+  "dry_run_ok": true,
+  "num_prompts": 192,
+  "browser_grounded_audits": 32,
+  "numeric_witnesses": 32,
+  "tracks": [
+    "agentic_grounding",
+    "rust_2024",
+    "ship_auditor",
+    "sk35_ts",
+    "svelte5",
+    "wasm32"
+  ],
+  "first_6_scheduled_tracks": [
+    "agentic_grounding",
+    "rust_2024",
+    "ship_auditor",
+    "sk35_ts",
+    "svelte5",
+    "wasm32"
+  ],
+  "frozen_bench_leaks": [],
+  "xml_malformed_penalty": -2.0,
+  "clean_pr_fp_penalty": -1.5,
+  "config": {
+    "group_size": 8,
+    "max_steps": 64,
+    "save_every": 8,
+    "eps_low": 0.2,
+    "eps_high": 0.28,
+    "kl_beta": 0.04,
+    "max_kl_ema": 0.012,
+    "lr": 2.5e-06
+  }
+}

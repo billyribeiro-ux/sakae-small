@@ -1,0 +1,258 @@
+{
+  "browser": {
+    "bad": {
+      "frames": 363,
+      "runs": 126
+    },
+    "good": {
+      "frames": 372,
+      "runs": 126
+    }
+  },
+  "corpus": "5f6633469008ba98d155404e83c3412b85dd7b0693a84e44ac30cd12cadde3dc",
+  "cuda_candidate_tested": false,
+  "device": "MLX on Apple M3 Ultra",
+  "known_rust_task": true,
+  "launcher": "ed0605fdfc0ca9e7ce50224aa17368687cbed6b2e4114bf46f77f2155b2d98ae",
+  "markers": {
+    "after": {
+      "dpo_v4_train": {
+        "GSAP to or timeline": 4,
+        "HTML fence": 7,
+        "WebGLRenderer": 2,
+        "showModal": 3
+      },
+      "sft_train": {
+        "GSAP to or timeline": 15,
+        "HTML fence": 17,
+        "WebGLRenderer": 64,
+        "showModal": 14
+      }
+    },
+    "before": {
+      "dpo_v4_train": {
+        "GSAP to or timeline": 0,
+        "HTML fence": 0,
+        "WebGLRenderer": 0,
+        "showModal": 1
+      },
+      "sft_train": {
+        "GSAP to or timeline": 10,
+        "HTML fence": 9,
+        "WebGLRenderer": 62,
+        "showModal": 11
+      }
+    }
+  },
+  "parent": "ddaa42176efc4a6553918b2a4da88e710d298cc8923142f470602603a4829ca0",
+  "planning": {
+    "allocated_hours": [
+      11.069837502209046,
+      19.293461154887705
+    ],
+    "cloud_if_all_inference_local": [
+      15.36,
+      28.96
+    ],
+    "cloud_including_evaluation": [
+      28.88,
+      49.24
+    ],
+    "disk_per_gpu_hour": 0.012054794520547946,
+    "evaluation_only": [
+      13.52,
+      20.28
+    ],
+    "planning_cap_usd": 60,
+    "seconds_38": 1303.8939140329603,
+    "seconds_smoke": 1022.2626387499913,
+    "stages": {
+      "disposable_cuda": {
+        "gpu": "H100 NVL",
+        "hours": [
+          0.2839618440972198,
+          0.4259427661458297
+        ],
+        "usd": [
+          0.909261384352399,
+          1.3638920765285987
+        ]
+      },
+      "dpo": {
+        "gpu": "A100 SXM",
+        "hours": [
+          0.7138258949152595,
+          1.5074453789908624
+        ],
+        "usd": [
+          1.571883734351068,
+          3.319477324284673
+        ]
+      },
+      "one_final_315_and_14_redteam": {
+        "gpu": "H100 NVL",
+        "hours": [
+          3.1358267376962274,
+          4.703740106544341
+        ],
+        "usd": [
+          10.041089040225934,
+          15.061633560338901
+        ]
+      },
+      "rlvr": {
+        "gpu": "A100 SXM",
+        "hours": [
+          3.0378451178451176,
+          6.075690235690235
+        ],
+        "usd": [
+          6.68950140676168,
+          13.37900281352336
+        ]
+      },
+      "setup_reload_transfer": {
+        "gpu": "A100 SXM",
+        "hours": [
+          0.5,
+          1.5
+        ],
+        "usd": [
+          1.101027397260274,
+          3.303082191780822
+        ]
+      },
+      "sft": {
+        "gpu": "A100 SXM",
+        "hours": [
+          2.3117996459610874,
+          3.4507752749752374
+        ],
+        "usd": [
+          5.090709494359518,
+          7.5987962390721835
+        ]
+      },
+      "three_38_task_screens": {
+        "gpu": "H100 NVL",
+        "hours": [
+          1.0865782616941335,
+          1.6298673925412004
+        ],
+        "usd": [
+          3.479283132479503,
+          5.218924698719254
+        ]
+      }
+    },
+    "unit": "USD for one attempt, excluding prior charges and non-RunPod services"
+  },
+  "rust": {
+    "paired": {
+      "bug_fix": {
+        "after": 32,
+        "first": 29
+      },
+      "build": {
+        "after": 32,
+        "first": 28
+      }
+    },
+    "paired_groups": {
+      "20270125-bug_fix-existing": [
+        7,
+        8
+      ],
+      "20270125-build-existing": [
+        7,
+        8
+      ],
+      "20270127-bug_fix-existing": [
+        7,
+        8
+      ],
+      "20270127-build-existing": [
+        6,
+        8
+      ],
+      "20270129-bug_fix-existing": [
+        7,
+        8
+      ],
+      "20270129-build-existing": [
+        8,
+        8
+      ],
+      "20270131-bug_fix-existing": [
+        8,
+        8
+      ],
+      "20270131-build-existing": [
+        7,
+        8
+      ]
+    },
+    "pilot": {
+      "bug_fix-existing": [
+        7,
+        8
+      ],
+      "build-existing": [
+        7,
+        7
+      ],
+      "induced-E0271": [
+        0,
+        8
+      ]
+    },
+    "prior": {
+      "bug_fix": {
+        "after": 31,
+        "first": 29
+      },
+      "build": {
+        "after": 31,
+        "first": 28
+      }
+    },
+    "prospective": {
+      "bug_fix-existing": [
+        8,
+        8
+      ],
+      "build-existing": [
+        8,
+        8
+      ],
+      "stress-bug_fix": [
+        0,
+        8
+      ],
+      "stress-build": [
+        0,
+        3
+      ]
+    }
+  },
+  "scripts": {
+    "confirm7.py": "b86bda8491d65b03be322b13264e97e6933b340b88a4912726911cf82c446403",
+    "estimate7.py": "041a5025a6e0bf69c607b7bce95e080fd9a8e33c00603784488dc846a904c376",
+    "feedback7.py": "e93f909bf2b90109c3644b7f6011c12b497f6e1d3fbc75ae64712770534613ae",
+    "fresh7.py": "e3b1c8b54302b86ae2e0b60b8b53d35b57d56d8ad096479487e47dec9f5c4c7f",
+    "gallery7.py": "0b3092c9d16ada8a19e5584206cc8e9de0b99b3db1b16a7f967efab78dc5783c",
+    "host7.py": "49da5f52e23785d7f07746ec7d897b0cd774cd4f89b8e3f3f2aa396e85ac810a",
+    "integrate7.py": "795e2042af058f91fa493f326ead223ecd512caaea083b71a24e4784fc2355cd",
+    "local7.py": "1081087310493b12afbd5dcaa3348c619f885d8532583f206ec7adc806d0d085",
+    "policy7.py": "015341c9a36416c89c1acfecd2955d1830a9304b7dfde7e0f2d487eb09bb8baf",
+    "prospective7.py": "97114d4ad8d6486e17f8bb4ee89643383f1592d464edf235dae374552b39c591",
+    "rehearse7.py": "798778b815a97c61deeca6c9b068d0657609a6be93a0e95b0277b7e56bf8c47d",
+    "replay7.py": "d093b7237d3a08237828529d1f40a5389452031918c86cdf861dd8b3fadbbbe8",
+    "retry7.py": "314001355582b90487bf381b2cb670b7e28540f8003b0e46958a435eafa31750",
+    "tiny7.py": "867f21e11977b1ebbca200340d4557ca3d0b78566f219ec288ec59ae695d1334",
+    "verify7.py": "d98925e4623cbb845e91ad6dcd358d91cc46fbd7315b323b64ca60916d25149a",
+    "visual7.py": "20a0e35e9b1c97172184b08cc3dbdb920a7a5f04b7e0f4d6ff2648ebaa257b54",
+    "volumes7.py": "73dff6e4258a5140a20721a48e91c14a63af3240224685184bf856e482b653c8"
+  },
+  "trained": false
+}

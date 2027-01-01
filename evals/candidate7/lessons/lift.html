@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sky line</title>
+<style>
+body{background:#e6f5fa;color:#133657;margin:0}
+main{width:min(94%,54rem);margin:auto}h1{font:italic clamp(2rem,8vw,5rem) Georgia;margin:.3em 0}
+svg{display:block;width:100%;background:#aadbef;border-radius:1rem}
+button{font:bold 1rem system-ui;padding:.9rem 1.4rem;background:#14375b;color:white;border:0;border-radius:3rem;margin:1rem 0}
+output{font:1rem system-ui;padding-left:.7em}
+</style></head><body><main>
+<h1>Sky line</h1>
+<svg viewBox="0 0 700 370" role="img" aria-label="A vermilion gondola on a climbing cable">
+<circle cx="490" cy="94" r="58" fill="#fff1ac"/>
+<path d="M0 245L180 138 290 249 513 153 700 240V370H0" fill="#638baa"/>
+<path d="M0 308L155 271 232 309 602 179 700 235V370H0" fill="#24556b"/>
+<path d="M0 209L700 20" stroke="#173345" stroke-width="6"/>
+<g id="car" transform="translate(85 186.05)">
+<path d="M0 0V29" stroke="#242c43" stroke-width="7"/>
+<rect x="-51" y="26" width="102" height="74" rx="20" fill="#e64220"/>
+<path d="M-40 39H-5V70H-40ZM5 39H40V70H5Z" fill="#fff9df"/>
+</g></svg>
+<button type="button" aria-pressed="false">Ride up</button><output>Valley</output>
+</main><script type="module">
+const cabin=document.querySelector('#car'), button=document.querySelector('button')
+const state={x:85}, reduced=matchMedia('(prefers-reduced-motion: reduce)')
+const ride=window.gsap.to(state,{x:615,duration:.64,ease:'power1.inOut',paused:true,onUpdate(){
+  cabin.setAttribute('transform','translate('+state.x+' '+(209-.27*state.x)+')')
+}})
+let top=false
+function sync(){
+  if(reduced.matches) ride.pause().progress(Number(top))
+  else if(top) ride.play()
+  else ride.reverse()
+}
+button.onclick=()=>{
+  top=!top
+  button.setAttribute('aria-pressed',String(top))
+  document.querySelector('output').textContent=top?'Summit':'Valley'
+  sync()
+}
+reduced.onchange=sync
+</script></body></html>

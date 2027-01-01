@@ -1,0 +1,19 @@
+[
+  "sft",
+  "layout",
+  "Design a potter’s open studio page with Kiln sale as its main heading. Draw a jug in inline SVG beside an invitation, stacking for narrow screens. Visit studio opens a named modal containing Clay yard, Saturday at 11 am and Stall 6. Focus its close control, support Escape and restore focus every time. One offline html block please.",
+  {
+    "title": "Kiln sale",
+    "button": "Visit studio",
+    "output": "Clay yard",
+    "kind": "toggle",
+    "details": [
+      "Saturday at 11 am",
+      "Stall 6"
+    ]
+  },
+  [
+    "sheet.showModal()",
+    "sheet.show()"
+  ]
+]

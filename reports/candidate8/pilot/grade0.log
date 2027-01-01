@@ -1,0 +1,6 @@
+prior chess False ['horizontal overflow']
+current sled False ['activation', 'locator.click: Timeout 2100ms exceeded.', 'motion coverage']
+current parcel False ['end color-contrast', 'returning no intermediate frame']
+prior stapler False ['incomplete or missing fence']
+base seedling False ['initial color-contrast', 'live GSAP tween', 'activation']
+base beacon False ['live GSAP tween', 'reverse tween', 'return state']

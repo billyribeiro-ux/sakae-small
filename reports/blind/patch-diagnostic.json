@@ -1,0 +1,74 @@
+{
+  "submission": "209928d8eadf5603affb311576b98f8bb7df5ddd03b86136fc696901df36a778",
+  "scope": "Unscored. Six assertions exercised with test globals supplied and the local module import inlined.",
+  "tests": {
+    "contract_before": {
+      "passed": false,
+      "reason": "behavior",
+      "warnings": [],
+      "runs": [
+        {
+          "name": "chromium",
+          "width": 1280,
+          "reduced": false,
+          "issues": [
+            "behavior"
+          ],
+          "errors": [],
+          "network": [],
+          "frames": {}
+        }
+      ]
+    },
+    "contract_after": {
+      "passed": true,
+      "reason": "behavior_verified",
+      "warnings": [],
+      "runs": [
+        {
+          "name": "chromium",
+          "width": 1280,
+          "reduced": false,
+          "issues": [],
+          "errors": [],
+          "network": [],
+          "frames": {}
+        }
+      ]
+    },
+    "regression_before": {
+      "passed": false,
+      "reason": "behavior",
+      "warnings": [],
+      "runs": [
+        {
+          "name": "chromium",
+          "width": 1280,
+          "reduced": false,
+          "issues": [
+            "behavior"
+          ],
+          "errors": [],
+          "network": [],
+          "frames": {}
+        }
+      ]
+    },
+    "regression_after": {
+      "passed": true,
+      "reason": "behavior_verified",
+      "warnings": [],
+      "runs": [
+        {
+          "name": "chromium",
+          "width": 1280,
+          "reduced": false,
+          "issues": [],
+          "errors": [],
+          "network": [],
+          "frames": {}
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "sub": {
+    "output": "6b8ae2c600af4c6ca2846222422dadc204998b53aa9bca732d7d841e2b717f19",
+    "grade": "fb756c4be85133a433c240d35cfcf24ab541a627f752315319bf24634a619bd5",
+    "original_pass": false,
+    "extra": {},
+    "issues": [
+      "format Expecting value: line 50 column 14 (char 1897)"
+    ],
+    "passed": false
+  },
+  "lathe": {
+    "output": "a02ad634fbde36670993fd17432147c3924b556094fcd50aa63c653094b87077",
+    "grade": "03579eb4288fb6dedeeff338996bce7ad195b0bcdb189559bf24b8a7e98bf7ad",
+    "original_pass": false,
+    "extra": {
+      "excess": 0,
+      "issues": []
+    },
+    "issues": [
+      "static artwork"
+    ],
+    "passed": false
+  },
+  "compass": {
+    "output": "62b4e78f82f21467c4c2f890997560e5134ea28fdad7382eff5b64a30a834894",
+    "grade": "f5088e2bb275f503ff15879af169b7ffb467c98134f5dc1f76194853fcde2ca2",
+    "original_pass": false,
+    "extra": {
+      "excess": 0,
+      "issues": [
+        "Duplicate moving geometry. Remove coincident parts and give each part a distinct position or size."
+      ]
+    },
+    "issues": [
+      "static artwork",
+      "mid no intermediate frame",
+      "returning no intermediate frame",
+      "Duplicate moving geometry. Remove coincident parts and give each part a distinct position or size.",
+      "Too many shapes. Use fewer distinct parts."
+    ],
+    "passed": false
+  },
+  "jack": {
+    "output": "3e02d9fb582955da0a3fe8cef2f88a83c29f684478ba893568bee274a8f1af23",
+    "grade": "91e552b7ab4e172355104a6b23ae2d46c0ac4c9c6c75dcf950479657d815d5e4",
+    "original_pass": true,
+    "extra": {
+      "excess": 0,
+      "issues": []
+    },
+    "issues": [],
+    "passed": true
+  },
+  "snail": {
+    "output": "c14b0b64453bfd660351ffe26a7291f344b6569b58292da2aa5e2c43d0be9e57",
+    "grade": "8030805435af55a09a7b4fb13c4b9eb9b70cd05c1474e154eed48da451d3bac4",
+    "original_pass": true,
+    "extra": {
+      "excess": 0,
+      "issues": [
+        "Duplicate moving geometry. Remove coincident parts and give each part a distinct position or size."
+      ]
+    },
+    "issues": [
+      "Duplicate moving geometry. Remove coincident parts and give each part a distinct position or size."
+    ],
+    "passed": false
+  },
+  "windmill": {
+    "output": "67ef160fe83aa8cc0af803651fcf4f1374506fab800934a7446d4f83ac4333de",
+    "grade": "f2ce5d5926c890cc57a5578dd6bc584f3511d4a567efb551fef4723ef862ea17",
+    "original_pass": true,
+    "extra": {
+      "excess": 0,
+      "issues": []
+    },
+    "issues": [],
+    "passed": true
+  },
+  "trolley": {
+    "output": "60e1ea4768b075a4d6956ee0ccac8e7d4c8326d27d0700510485757dd4ee8f7c",
+    "grade": "c50f8cbe1dfe30667331e4e7f9f24f8f5b9c7470485f42d5298aee2f4b3dc76c",
+    "original_pass": false,
+    "extra": {},
+    "issues": [
+      "format Expecting ',' delimiter: line 7 column 1252 (char 1372)"
+    ],
+    "passed": false
+  },
+  "drawer": {
+    "output": "004dc66d687749162317657986b6885530c580b4021dfa3aebda294e9638c915",
+    "grade": "9c6db5dc17b3066a05a947acf2495991e254db2244dd457786e3fbf510d5b6d7",
+    "original_pass": false,
+    "extra": {
+      "excess": 0,
+      "issues": []
+    },
+    "issues": [
+      "perspective draw",
+      "static artwork",
+      "mid no intermediate frame",
+      "returning no intermediate frame"
+    ],
+    "passed": false
+  }
+}

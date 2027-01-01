@@ -1,0 +1,154 @@
+{
+  "binding": "dd7621b98316a7b3bf622ff5979f5fb6334d6ff1f1174c7220ddc49a71bf338e",
+  "grade": {
+    "passed": false,
+    "reason": "control missing",
+    "warnings": [],
+    "runs": [
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "control missing"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_florist-chromium-360-motion-initial.png",
+            "sha256": "cbb843e34c85003be0f1bddd71088817f5dc38780d7e85641c493ea9599951c1"
+          }
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "control missing"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_florist-chromium-1280-motion-initial.png",
+            "sha256": "78937b61b3c7acb2845cea1dea4944e166d161e1ad0e453a531261213482ba23"
+          }
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "control missing"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_florist-chromium-360-still-initial.png",
+            "sha256": "cbb843e34c85003be0f1bddd71088817f5dc38780d7e85641c493ea9599951c1"
+          }
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "control missing"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_florist-firefox-360-motion-initial.png",
+            "sha256": "b64ea71073ab6f628a7b3a819e469a81c95a5e7a9cb8158b1d829c101276febc"
+          }
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "control missing"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_florist-firefox-1280-motion-initial.png",
+            "sha256": "99773eea35e171c7a405f1dde4ccf8f4b93d6490586673d2906791a067629d68"
+          }
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "control missing"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_florist-firefox-360-still-initial.png",
+            "sha256": "b64ea71073ab6f628a7b3a819e469a81c95a5e7a9cb8158b1d829c101276febc"
+          }
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "control missing"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_florist-webkit-360-motion-initial.png",
+            "sha256": "08e294dab602853e0304927d6e6e48b37d887717e685bc8c4b246a6e1960702c"
+          }
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "control missing"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_florist-webkit-1280-motion-initial.png",
+            "sha256": "bd13a6936a8249f5fd7cd96e002d1ed46a5a13835c8eded79669f6758552b3b1"
+          }
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "control missing"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_florist-webkit-360-still-initial.png",
+            "sha256": "08e294dab602853e0304927d6e6e48b37d887717e685bc8c4b246a6e1960702c"
+          }
+        }
+      }
+    ]
+  }
+}

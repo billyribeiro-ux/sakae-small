@@ -1,0 +1,47 @@
+{
+  "script": "8b2f4f0d4b615736dd6af9e71141424b1806d1db3fac6d84514e63e0730aa11e",
+  "tiny_cpu": true,
+  "model_saved": false,
+  "active": false,
+  "changed": true,
+  "reference_frozen": true,
+  "norm": 0.08132680505514145,
+  "records": {
+    "interaction_fan": {
+      "tokens": "ed6804f0b69973c50adfd053b8bb65a72b1734e09bc08bd8a326fa095b6df6f9",
+      "loss": 1.1792473793029785,
+      "lengths": [
+        142,
+        1712,
+        1712
+      ]
+    },
+    "interaction_plotter": {
+      "tokens": "f0acdfbedcb1b0a5764a0d500c9156dc0f1e0c033fdeeaf1c6cbdcd51febcd98",
+      "loss": 1.1788060665130615,
+      "lengths": [
+        122,
+        1224,
+        1224
+      ]
+    },
+    "interaction_sail": {
+      "tokens": "85d1eff0f11c6c028a8bcce4f9e9bf06de605e6895dfe19f4e55b2fc53957af4",
+      "loss": 1.1797308921813965,
+      "lengths": [
+        124,
+        1587,
+        1589
+      ]
+    },
+    "interaction_tides": {
+      "tokens": "427d4482a87ab38b14487cb7d53d319c403140d610c7d98da2ac2cfb9326d45d",
+      "loss": 1.1789147853851318,
+      "lengths": [
+        119,
+        1441,
+        1440
+      ]
+    }
+  }
+}

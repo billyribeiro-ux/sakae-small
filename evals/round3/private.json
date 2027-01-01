@@ -1,0 +1,246 @@
+{
+  "permit": {
+    "good": "use std::sync::Arc;\nuse tokio::sync::{Semaphore,OwnedSemaphorePermit};\npub fn reserve(pool:Arc<Semaphore>,n:u32)->Option<OwnedSemaphorePermit>{\n if n==0{return None} pool.try_acquire_many_owned(n).ok()\n}",
+    "bad": "use std::sync::Arc;\nuse tokio::sync::{Semaphore,OwnedSemaphorePermit};\npub fn reserve(pool:Arc<Semaphore>,n:u32)->Option<OwnedSemaphorePermit>{\n  pool.try_acquire_many_owned(n).ok()\n}",
+    "test": "#[test]fn witness(){let p=std::sync::Arc::new(tokio::sync::Semaphore::new(4));assert!(reserve(p.clone(),0).is_none());let a=reserve(p.clone(),3).unwrap();assert_eq!(p.available_permits(),1);assert!(reserve(p.clone(),2).is_none());drop(a);assert_eq!(p.available_permits(),4);p.close();assert!(reserve(p,1).is_none());}"
+  },
+  "claim": {
+    "good": "pub fn pop(mail:&dashmap::DashMap<u64,String>,id:u64)->Option<String>{mail.remove(&id).map(|(_,s)|s)}",
+    "bad": "pub fn pop(mail:&dashmap::DashMap<u64,String>,id:u64)->Option<String>{mail.get(&id).map(|r|r.value().clone())}",
+    "test": "#[test]fn witness(){let m=dashmap::DashMap::new();m.insert(2,\"\u6c34\".to_string());m.insert(4,String::new());std::thread::scope(|s|{let jobs:Vec<_>=(0..8).map(|_|s.spawn(||pop(&m,2))).collect();let ok:Vec<_>=jobs.into_iter().filter_map(|j|j.join().unwrap()).collect();assert_eq!(ok,[\"\u6c34\"])});assert_eq!(pop(&m,2),None);assert_eq!(pop(&m,4),Some(String::new()));assert!(m.is_empty())}"
+  },
+  "scale": {
+    "good": "pub fn bytes(w:u32,h:u32,stride:u32)->Option<u32>{if w==0||h==0{return Some(0)}\n let last=w.checked_mul(4)?;if last>stride{return None}\n (h-1).checked_mul(stride)?.checked_add(last)}",
+    "bad": "pub fn bytes(w:u32,h:u32,stride:u32)->Option<u32>{if w==0||h==0{return Some(0)}\n let last=w.checked_mul(4)?;if last>stride{return None}\n (h-1).checked_mul(stride)?.checked_add(stride)}",
+    "test": "#[test]fn witness(){for w in [0,1,5,257,u32::MAX]{for h in [0,1,2,189,u32::MAX]{for s in [0,4,23,4096,u32::MAX]{let n=u128::from(w)*4;let expected=if w==0||h==0{Some(0)}else if n>u128::from(s){None}else{u32::try_from(n+u128::from(h-1)*u128::from(s)).ok()};assert_eq!(bytes(w,h,s),expected)}}}}"
+  },
+  "channel": {
+    "good": "pub async fn first(rx:&mut tokio::sync::mpsc::Receiver<Vec<u8>>)->Option<Vec<u8>>{loop{let msg=rx.recv().await?;if !msg.is_empty(){return Some(msg)}}}",
+    "bad": "pub async fn first(rx:&mut tokio::sync::mpsc::Receiver<Vec<u8>>)->Option<Vec<u8>>{loop{let msg=rx.recv().await?;if msg.len()>1{return Some(msg)}}}",
+    "test": "#[tokio::test]async fn witness(){let(t,mut r)=tokio::sync::mpsc::channel(4);for a in [vec![],vec![],vec![1],vec![4,2]]{t.send(a).await.unwrap()}drop(t);assert_eq!(first(&mut r).await,Some(vec![1]));assert_eq!(r.recv().await,Some(vec![4,2]));assert_eq!(first(&mut r).await,None)}"
+  },
+  "index": {
+    "good": "pub fn hit(m:&dashmap::DashMap<u64,u16>,key:u64)->u16{let mut v=m.entry(key).or_insert(0);let old=*v;*v=old.saturating_add(1);old}",
+    "bad": "pub fn hit(m:&dashmap::DashMap<u64,u16>,key:u64)->u16{let mut v=m.get_mut(&key).unwrap();let old=*v;*v=old.saturating_add(1);old}",
+    "test": "#[test]fn witness(){let m=dashmap::DashMap::new();assert_eq!(hit(&m,3),0);std::thread::scope(|s|{let jobs:Vec<_>=(0..8).map(|_|s.spawn(||hit(&m,3))).collect();let mut v:Vec<_>=jobs.into_iter().map(|t|t.join().unwrap()).collect();v.sort();assert_eq!(v,[1,2,3,4,5,6,7,8])});m.insert(9,u16::MAX);assert_eq!(hit(&m,9),u16::MAX);assert_eq!(*m.get(&9).unwrap(),u16::MAX)}"
+  },
+  "lease": {
+    "good": "use std::sync::Arc;\npub fn serve(data:Arc<[u8]>)->(Arc<[u8]>,impl Fn()->Arc<[u8]>){(data.clone(),move||data.clone())}",
+    "bad": "use std::sync::Arc;\npub fn serve(data:Arc<[u8]>)->(Arc<[u8]>,impl Fn()->Arc<[u8]>){(data,move||data)}",
+    "test": "#[test]fn witness(){let a:std::sync::Arc<[u8]>=vec![3,4].into();let(b,next)=serve(a.clone());let c=next();assert!(std::sync::Arc::ptr_eq(&b,&a));assert!(std::sync::Arc::ptr_eq(&b,&c));drop(b);assert!(std::sync::Arc::ptr_eq(&c,&next()))}"
+  },
+  "crop": {
+    "good": "pub fn crop(name:&str,limit:usize)->&str{let mut n=limit.min(name.len());while !name.is_char_boundary(n){n-=1}&name[..n]}",
+    "bad": "pub fn crop(name:&str,limit:usize)->&str{let mut n=limit.min(name.len());let _=&mut n;&name[..n]}",
+    "test": "#[test]fn witness(){let s=\"\ud83e\ude90e\u0301Z\";for i in 0..=s.len()+2{let want=(0..=i.min(s.len())).rev().find_map(|k|s.get(..k)).unwrap();assert_eq!(crop(s,i),want)}assert_eq!(crop(s,usize::MAX),s);assert_eq!(crop(\"\",2),\"\")}"
+  },
+  "swap": {
+    "good": "pub fn swap(slot:&mut Vec<u8>,frame:Vec<u8>)->Vec<u8>{std::mem::replace(slot,frame)}",
+    "bad": "pub fn swap(slot:&mut Vec<u8>,frame:Vec<u8>)->Vec<u8>{{drop(frame);std::mem::take(slot)}}",
+    "test": "#[test]fn witness(){let mut a=vec![1,3];let b=vec![4,5,6];let(p,q)=(a.as_ptr(),b.as_ptr());let old=swap(&mut a,b);assert_eq!(a,[4,5,6]);assert_eq!(old,[1,3]);assert_eq!(old.as_ptr(),p);assert_eq!(a.as_ptr(),q);assert_eq!(swap(&mut a,vec![]),[4,5,6]);assert!(a.is_empty())}"
+  },
+  "premultiply": {
+    "good": "use wasm_bindgen::prelude::*;\n#[wasm_bindgen]pub fn tint(rgba:&[u8])->Vec<u8>{let mut out=Vec::new();for p in rgba.chunks_exact(4){for c in &p[..3]{out.push(((u16::from(*c)*u16::from(p[3])+127)/255)as u8)}out.push(p[3])}out}",
+    "bad": "use wasm_bindgen::prelude::*;\n#[wasm_bindgen]pub fn tint(rgba:&[u8])->Vec<u8>{let mut out=Vec::new();for p in rgba.chunks_exact(4){for c in &p[..3]{out.push(((u16::from(*c)*u16::from(p[3]))/255)as u8)}out.push(p[3])}out}",
+    "test": "#[test]fn witness(){assert!(tint(&[1,2,3]).is_empty());for a in 0..=255{let c=|v:u8|(f64::from(v)*f64::from(a)/255.).round()as u8;assert_eq!(tint(&[243,1,255,a,2,1,0,0,7]),vec![c(243),c(1),a,a,0,0,0,0])}}"
+  },
+  "peaks": {
+    "good": "use wasm_bindgen::prelude::*;\n#[wasm_bindgen]pub fn peaks(data:&[i16],window:usize)->Vec<u16>{if window==0{return Vec::new()}data.chunks(window).map(|part|part.iter().map(|x|x.unsigned_abs()).max().unwrap_or(0)).collect()}",
+    "bad": "use wasm_bindgen::prelude::*;\n#[wasm_bindgen]pub fn peaks(data:&[i16],window:usize)->Vec<u16>{if window==0{return Vec::new()}data.chunks_exact(window).map(|part|part.iter().map(|x|x.unsigned_abs()).max().unwrap_or(0)).collect()}",
+    "test": "#[test]fn witness(){let x=[i16::MIN,5,-12,7,-6];assert_eq!(peaks(&x,2),[32768,12,6]);assert!(peaks(&x,0).is_empty());assert_eq!(peaks(&x,8),[32768]);assert!(peaks(&[],5).is_empty())}"
+  },
+  "pad": {
+    "source": "export const update=(a:{v:number}[],i:number,v:number)=>{a[i].v=v;return a}",
+    "test": "const a=[{v:3},{v:5}],b=m.update(a,1,9);return b!==a&&b[0]===a[0]&&b[1]!==a[1]&&b[1].v===9&&a[1].v===5&&[-1,3,0.5].every(i=>{const c=m.update(a,i,0);return c!==a&&c.length===2&&c.every((x,j)=>x===a[j])})",
+    "good": "export const update=(a:{v:number}[],i:number,v:number)=>a.map((x,j)=>i===j?{...x,v}:x)",
+    "bad": "export const update=(a:{v:number}[],i:number,v:number)=>{a[i].v=v;return a}",
+    "expected": null
+  },
+  "caption": {
+    "source": "export function trim(s:string,n:number){return s.length>n?s.slice(1,n)+\"\u2026\":s}",
+    "test": "return [\"\",\"\u2026\",\"\u661f\u2026\",\"\u661f\ud83d\udd35\u2026\",\"\u661f\ud83d\udd35\ud83c\udf31t\"].every((v,i)=>m.trim(\"\u661f\ud83d\udd35\ud83c\udf31t\",i)===v)&&m.trim(\"OK\",2)===\"OK\"&&m.trim(\"\",1)===\"\"",
+    "good": "export function trim(s:string,n:number){const a=[...s];return a.length<=n?s:n===0?\"\":a.slice(0,n-1).join(\"\")+\"\u2026\"}",
+    "bad": "export function trim(s:string,n:number){return s.length>n?s.slice(1,n)+\"\u2026\":s}",
+    "expected": null
+  },
+  "exposure": {
+    "source": "export const gain=(s:number)=>2**(s||0)",
+    "test": "return m.gain(0)===1&&m.gain(-2)===0.25&&m.gain(3)===8&&[Infinity,-Infinity,NaN].every(v=>m.gain(v)===1)",
+    "good": "export const gain=(s:number)=>Number.isFinite(s)?2**s:1",
+    "bad": "export const gain=(s:number)=>2**(s||0)",
+    "expected": "FAIL"
+  },
+  "clip": {
+    "source": "export const overlaps=(a:number,b:number,c:number,d:number)=>Math.max(a,c)<Math.min(b,d)",
+    "test": "return m.overlaps(0,5,3,6)&&!m.overlaps(0,1,1,3)&&!m.overlaps(0,5,2,2)&&!m.overlaps(4,5,1,3)",
+    "good": "export const overlaps=(a:number,b:number,c:number,d:number)=>Math.max(a,c)<Math.min(b,d)",
+    "bad": "export const overlaps=(a:number,b:number,c:number,d:number)=>a<=d&&c<=b",
+    "expected": "PASS"
+  },
+  "teardown": {
+    "source": "export function once(fn:()=>void){let done=false;return ()=>{if(done)return;fn();done=true}}",
+    "test": "let n=0;const f=m.once(()=>{if(++n<3)f()});f();f();let x=0;const g=m.once(()=>{x++;throw Error(\"x\")});for(let i=0;i<2;i++)try{g()}catch{}return n===1&&x===1",
+    "good": "export function once(fn:()=>void){let done=false;return ()=>{if(done)return;done=true;fn()}}",
+    "bad": "export function once(fn:()=>void){let done=false;return ()=>{if(done)return;fn();done=true}}",
+    "expected": "FAIL"
+  },
+  "anchor": {
+    "source": "export function last(a:number[]){return [...new Set([...a].reverse())].reverse()}",
+    "test": "const a=[4,7,4,2,7];return m.last(a).join()===\"4,2,7\"&&a.join()===\"4,7,4,2,7\"&&m.last([]).length===0",
+    "good": "export function last(a:number[]){return [...new Set([...a].reverse())].reverse()}",
+    "bad": "export function last(a:number[]){return [...new Set(a)]}",
+    "expected": "PASS"
+  },
+  "viewbox": {
+    "source": "export const fit=(w:number,h:number,x:number,y:number)=>Math.min(x/w,y/h)",
+    "test": "return m.fit(10,10,80,30)===1&&m.fit(20,60,10,60)===.5&&m.fit(5,15,10,3)===.2",
+    "good": "export const fit=(w:number,h:number,x:number,y:number)=>Math.min(1,x/w,y/h)",
+    "bad": "export const fit=(w:number,h:number,x:number,y:number)=>Math.min(x/w,y/h)",
+    "expected": "FAIL"
+  },
+  "range": {
+    "source": "export const inRange=(start:number,end:number,t:number)=>t>=start&&t<end",
+    "test": "return !m.inRange(3,3,3)&&!m.inRange(5,1,3)&&!m.inRange(1,3,3)&&m.inRange(1,3,1)&&m.inRange(-1,3,0)",
+    "good": "export const inRange=(start:number,end:number,t:number)=>t>=start&&t<end",
+    "bad": "export const inRange=(start:number,end:number,t:number)=>t>=start&&t<=end",
+    "expected": "PASS"
+  },
+  "read": {
+    "tool": "read_file",
+    "args": {
+      "file_path": "/workspace/folio/src/scene/Orbit.ts"
+    }
+  },
+  "change": {
+    "tool": "edit",
+    "args": {
+      "file_path": "/workspace/cinema/src/routes/Queue.svelte",
+      "old_string": "Requeue job",
+      "new_string": "Try again"
+    }
+  },
+  "chime": {
+    "title": "Copper Choir",
+    "button": "Spread",
+    "output": "Spread complete",
+    "kind": "toggle",
+    "component": false
+  },
+  "lens": {
+    "title": "Close Focus",
+    "button": "Extend",
+    "output": "Lens extended",
+    "kind": "toggle",
+    "component": false
+  },
+  "spine": {
+    "title": "The Reading Desk",
+    "button": "Reveal",
+    "output": "Cover lifted",
+    "kind": "toggle",
+    "component": false
+  },
+  "tide": {
+    "title": "Tidal Window",
+    "button": "Flood",
+    "output": "High water",
+    "kind": "toggle",
+    "component": false
+  },
+  "stamp": {
+    "title": "Counterform",
+    "button": "Print",
+    "output": "Proof ready",
+    "kind": "gsap",
+    "component": false
+  },
+  "grade": {
+    "title": "Night Ascent",
+    "button": "Show grades",
+    "output": "Grades visible",
+    "kind": "scroll",
+    "component": false
+  },
+  "press": {
+    "title": "Edition Fair",
+    "button": "Exhibitor",
+    "output": "Booth Seven",
+    "kind": "toggle",
+    "component": false
+  },
+  "house": {
+    "title": "Field House",
+    "button": "Floor plan",
+    "output": "Gallery West",
+    "kind": "toggle",
+    "component": false
+  },
+  "menu": {
+    "title": "Saffron Table",
+    "button": "Supper",
+    "output": "Third course",
+    "kind": "toggle",
+    "component": false
+  },
+  "cups": {
+    "title": "Cup Lab",
+    "button": "Double",
+    "output": "Portions 4",
+    "kind": "toggle",
+    "component": true
+  },
+  "audio": {
+    "title": "Soundwalk",
+    "button": "Mute",
+    "output": "Muted",
+    "kind": "toggle",
+    "component": true
+  },
+  "route": {
+    "title": "Plant Ledger",
+    "button": "Moss",
+    "output": "Moss 21",
+    "kind": "toggle",
+    "component": true
+  },
+  "steps": {
+    "title": "Shift Work",
+    "button": "Stagger",
+    "output": "Staircase",
+    "kind": "toggle",
+    "component": true
+  },
+  "switch": {
+    "title": "Track 02",
+    "button": "Transfer",
+    "output": "Transferred",
+    "kind": "toggle",
+    "component": true
+  },
+  "letters": {
+    "title": "Letters East",
+    "button": "Delivery",
+    "output": "Window C",
+    "kind": "toggle",
+    "component": true
+  },
+  "pin": {
+    "title": "Map Index",
+    "button": "Pin",
+    "output": "Pinned",
+    "kind": "toggle",
+    "component": true
+  },
+  "units": {
+    "source": "export const radians=(deg:number)=>deg*Math.PI/180",
+    "test": "return m.radians(0)===0&&m.radians(-180)===-Math.PI&&m.radians(720)===4*Math.PI",
+    "expected": "PASS",
+    "file": "src/lib/rad.ts"
+  },
+  "frames": {
+    "source": "export function rows(n:number,c:number){return Math.floor(n/c)}",
+    "test": "return [0,1,4,5,10].every((n,i)=>m.rows(n,4)===[0,1,1,2,3][i])",
+    "expected": "FAIL",
+    "file": "src/lib/sheet.ts"
+  }
+}

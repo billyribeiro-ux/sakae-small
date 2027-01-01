@@ -1,0 +1,166 @@
+{
+  "id": "hangar",
+  "answer": "6eef45774b8a415cfd15d2a8a90465c2c030fce9be0ae74bf5316c4ca1d0a848",
+  "grade": {
+    "passed": false,
+    "reason": "named modal; locator.evaluate: Timeout 2100ms exceeded.",
+    "warnings": [],
+    "runs": [
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "hangar-chromium-360-motion-initial.png",
+            "sha256": "100c5b55d179a672f9c1bf8c69e9192df661e66e40ada51d776728372c82aad1"
+          }
+        },
+        "violations": []
+      },
+      {
+        "name": "chromium",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "hangar-chromium-1280-motion-initial.png",
+            "sha256": "3efa6b6314802d4cd4158e38554f8cd6416f8550df9243e7b82b8871584458ad"
+          }
+        },
+        "violations": []
+      },
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "hangar-chromium-360-still-initial.png",
+            "sha256": "100c5b55d179a672f9c1bf8c69e9192df661e66e40ada51d776728372c82aad1"
+          }
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "hangar-firefox-360-motion-initial.png",
+            "sha256": "394c4310c757d143662e5a2596027126f2a83e7a97887bec3d9711b1aac71be4"
+          }
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "hangar-firefox-1280-motion-initial.png",
+            "sha256": "ad6c7fd06f9505c45dbdd833ea1ce80ec8c7431e0702430ebc68fd3f9e4a9450"
+          }
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "hangar-firefox-360-still-initial.png",
+            "sha256": "394c4310c757d143662e5a2596027126f2a83e7a97887bec3d9711b1aac71be4"
+          }
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "hangar-webkit-360-motion-initial.png",
+            "sha256": "8a1d1d20179921779865673f2b79242f1e2560ed40b0a7b487f4712d40398466"
+          }
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "hangar-webkit-1280-motion-initial.png",
+            "sha256": "783fda3b6785bcf4f7e5f8bf0e6dded24c45fa650e77d999076515392baf0194"
+          }
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "hangar-webkit-360-still-initial.png",
+            "sha256": "8a1d1d20179921779865673f2b79242f1e2560ed40b0a7b487f4712d40398466"
+          }
+        }
+      }
+    ]
+  }
+}

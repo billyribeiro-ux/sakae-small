@@ -1,0 +1,37 @@
+{
+  "schema": "sakae-mini-v3_4-super-elite-receipt-v2",
+  "train_rows": 3232,
+  "train_mod_16": 0,
+  "valid_rows": 537,
+  "train_valid_exact_overlap": 0,
+  "max_duplicate_reasoning_content_count": 3,
+  "auditor_thinks_grounded": 226,
+  "repeated_thinks_deduped": 195,
+  "v3_3_base_kept": 2415,
+  "v2_recovered_clean_rows": 826,
+  "v2_recovered_dropped_svelte_warn": 102,
+  "vlm_png_count": 142,
+  "mode_counts": {
+    "think": 1683,
+    "instruct": 1549
+  },
+  "think_pct": 52.07,
+  "domain_counts": {
+    "None": 1059,
+    "tools_acp": 210,
+    "core_stack": 853,
+    "svelte5_sk35_drizzle": 223,
+    "ui_motion_hygiene": 119,
+    "cdp_playwright": 85,
+    "rust_edition_2024": 342,
+    "shipping_containers": 24,
+    "audit_bugfix": 263,
+    "tool_use": 35,
+    "rust_wasm_fullstack": 19
+  },
+  "long_context_10k_plus_rows": 51,
+  "sha256": {
+    "sft_train.jsonl": "8aef7d906a4347ca29349b227fa91d2ccbc979662d3e0001fcfc83c83899e413",
+    "sft_valid.jsonl": "9e72813f3b8f996010d6cb7d3372fe63f03807bf7c713597b5fc34f55290f4a4"
+  }
+}

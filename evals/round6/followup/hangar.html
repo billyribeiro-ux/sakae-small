@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Air Mail</title>
+<style>
+*{box-sizing:border-box}
+body{background:var(--base);color:var(--ink);font:16px/1.55 system-ui;margin:0}
+main{max-width:1220px;margin:auto;padding:clamp(16px,4vw,56px)}
+header,footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header,output{font:700 .8rem/1.35 ui-monospace,monospace;letter-spacing:.06em}
+header{text-transform:uppercase;border-bottom:1px solid;padding-bottom:1em}
+h1{font:var(--weight,600) clamp(2.6rem,7.2vw,6.7rem)/1 var(--font,system-ui);letter-spacing:-.058em;margin:.26em 0}
+section{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr);gap:4vw;align-items:center;padding:22px 0}
+p{max-width:35ch;margin:1.1rem 0 1.7rem}
+button{background:var(--ink);color:var(--base);font:700 1rem system-ui;cursor:pointer;border:0;border-radius:var(--radius,0);padding:14px 22px}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:5px}
+svg,canvas{display:block;width:100%}
+canvas{height:clamp(290px,49vw,570px)}
+figure{margin:0}
+dialog{border:1px solid var(--ink);background:var(--base);color:var(--ink);padding:clamp(21px,4vw,42px);width:min(90vw,29rem)}
+dialog::backdrop{background:#111b22ba}
+h2{font:500 2.3rem/1.1 var(--font,system-ui);margin:10px 0}
+@media(prefers-reduced-motion:no-preference){dialog[open]{animation:arrive .18s ease-out}@keyframes arrive{from{opacity:0;transform:translateY(10px)}}}
+@media(max-width:740px){
+ section{grid-template-columns:minmax(0,1fr);gap:14px;padding-top:18px}
+ figure{grid-row:1}
+ canvas{height:min(85vw,43svh)}
+ svg{max-height:42svh}
+ p{margin:.55em 0 1em}
+ footer{gap:9px}
+}
+:root{--base:#edf1fb;--ink:#173683;--weight:800}
+section{grid-template-columns:1fr 1fr}figure{grid-column:1;grid-row:1}@media(max-width:740px){section{grid-template-columns:1fr}}
+</style></head>
+<body>
+<main>
+<header><strong>Northline</strong><span>Flight 87</span></header>
+<section>
+<article><h1>Air Mail</h1><p>Your parcel has cleared customs. Check the gate for the final connection.</p>
+<footer><button type="button" aria-haspopup="dialog">Track parcel</button><output></output></footer></article>
+<figure><svg viewBox="0 0 420 390" role="img" aria-label="Parcel plane passing through low cloud">
+<rect width="420" height="390" fill="#c7dcfb"/><path d="M-20 260Q0 124 92 185Q160 138 239 212Q363 98 437 183V400H-20Z" fill="#faf7ec"/>
+<g transform="rotate(-19 210 172)"><path d="M33 165L12 94H43L104 154H345Q382 154 404 179Q394 204 343 206H91Q52 195 33 165Z" fill="#1b3d83"/><path d="M168 170L89 42H134L279 170M179 193L81 327H129L288 193" fill="#f75825"/>
+<path d="M108 174H354" stroke="white" stroke-width="9" stroke-dasharray="10 9"/></g></svg></figure>
+</section>
+</main>
+<dialog aria-labelledby="record"><h2 id="record">Transfer complete</h2><p>Gate 12 · Reykjavik</p><form method="dialog"><button>Return</button></form></dialog>
+<script type="module">
+const control=document.querySelector('main button');
+const status=document.querySelector('output');
+const modal=document.querySelector('dialog');
+control.onclick=()=>modal.showModal();
+modal.addEventListener('close',()=>control.focus({preventScroll:true}));
+</script>
+</body></html>

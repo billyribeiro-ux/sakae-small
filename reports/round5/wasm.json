@@ -1,0 +1,28 @@
+{
+  "sources": {
+    "deltas": "f4e711f8f4187cf6423c4d1881e3c1cf223e804dddc907df823d156ca61f2a4c",
+    "mono": "41fc69e982fef41aee5b80686ae96cffeb03944a63b94d90edd553235547e017",
+    "xy": "a471098edd1ad052570de80e42643355b16587535cf1e311b6dafc968120eb0c",
+    "bounds_rgba": "f14e9f4ed6743cdaf777dd90f5c1bce40753ca71e2e96680fe8ed434af0b751c",
+    "quantize": "3385ac6ecf9fb738e06008287612aaaa381b841e19a582fa1d56ffa8ced7431f"
+  },
+  "cases": {
+    "mono": 257,
+    "deltas": 257,
+    "extent": 257,
+    "pcm8": 257,
+    "ink_box": 258
+  },
+  "tool": "wasm-bindgen 0.2.132",
+  "rust": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+  "node": "v26.15.1",
+  "test": "3fdd647ddfaf85ae52c94b40b4a438ce197170a0c182e1a8a65cec01c475283b",
+  "lock": "4286622653d12a9e34f5f4ac7ec5b01b8539425af5bd05fd16ab8972127b752c",
+  "raw": "1594cbf9937433a8f87e3c20b57b65eb479d60bdf544d6cea3367b6b1d7e9851",
+  "js": {
+    "check.d.ts": "54bf829b5b8249729b0c2242d3b5e32a2f4e23a0b89a498b6a7577f9b209dd77",
+    "check.js": "474590cd379bffc1926be43b18c60385695128f5d75eea7afbc3d650b3e15aa4",
+    "check_bg.wasm": "ce50cf926ab6ef9ca2584f91bc8159af08a3e8d12ab1b07e9a38780e177637b9",
+    "check_bg.wasm.d.ts": "a512d5041a90d2b1fae1214bd4e7c0735f4d2059eb30af32af850d87f1785f97"
+  }
+}

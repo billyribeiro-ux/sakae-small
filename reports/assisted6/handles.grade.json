@@ -1,0 +1,8 @@
+{
+  "id": "handles",
+  "answer": "7dc5ed0053d15f0c72e650d13d682397da4f59da894c1ecd4ccf305a7ba0661c",
+  "grade": {
+    "passed": true,
+    "reason": "cargo_test"
+  }
+}

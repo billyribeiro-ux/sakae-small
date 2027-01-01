@@ -1,0 +1,244 @@
+{
+  "chromium": "161.0.8219.4",
+  "results": [
+    {
+      "id": "Optic_0",
+      "chosen": {
+        "ok": true,
+        "depth": [
+          1.62,
+          2.007,
+          2.861,
+          3.713,
+          4.1,
+          2.861,
+          1.62
+        ]
+      },
+      "rejected": {
+        "ok": false,
+        "depth": [
+          0,
+          0.387,
+          1.628,
+          3.721,
+          6.201,
+          7.443,
+          7.443
+        ]
+      }
+    },
+    {
+      "id": "Optic_1",
+      "chosen": {
+        "ok": true,
+        "max": 0.9200000000000002
+      },
+      "rejected": {
+        "ok": false,
+        "max": 1.4057742265676678
+      }
+    },
+    {
+      "id": "Optic_2",
+      "chosen": {
+        "ok": true,
+        "before": 1,
+        "after": 0
+      },
+      "rejected": {
+        "ok": false,
+        "before": 1,
+        "after": 1,
+        "detachedResizeErrors": [
+          "Cannot destructure property 'clientWidth' of 'r' as it is null."
+        ]
+      }
+    },
+    {
+      "id": "Optic_3",
+      "chosen": {
+        "ok": true,
+        "vertical": 85,
+        "yaw": 0
+      },
+      "rejected": {
+        "ok": false,
+        "vertical": 0,
+        "yaw": 0
+      }
+    },
+    {
+      "id": "Optic_4",
+      "chosen": {
+        "ok": true,
+        "attempts": 0
+      },
+      "rejected": {
+        "ok": false,
+        "attempts": 1
+      }
+    },
+    {
+      "id": "Optic_5",
+      "chosen": {
+        "ok": true,
+        "ratio": 1.7492877492877492
+      },
+      "rejected": {
+        "ok": false,
+        "ratio": 6
+      }
+    },
+    {
+      "id": "Optic_6",
+      "chosen": {
+        "ok": true,
+        "requests": 1
+      },
+      "rejected": {
+        "ok": false,
+        "requests": 5
+      }
+    },
+    {
+      "id": "Pulse_0",
+      "chosen": {
+        "ok": true,
+        "frames": 1,
+        "error": 7.999999999697138e-05
+      },
+      "rejected": {
+        "ok": false,
+        "frames": 6,
+        "error": 0.00012464851087656825
+      }
+    },
+    {
+      "id": "Pulse_1",
+      "chosen": {
+        "ok": true,
+        "frames": 6,
+        "error": 0.00010358678034094737
+      },
+      "rejected": {
+        "ok": false,
+        "frames": 6,
+        "error": 96.62348644729238
+      }
+    },
+    {
+      "id": "Pulse_2",
+      "chosen": {
+        "ok": true,
+        "sums": [
+          13110,
+          12620,
+          11940
+        ],
+        "expected": [
+          13110,
+          12620,
+          11940
+        ]
+      },
+      "rejected": {
+        "ok": false,
+        "sums": [
+          13110,
+          13110,
+          13110
+        ],
+        "expected": [
+          13110,
+          12620,
+          11940
+        ]
+      }
+    },
+    {
+      "id": "Pulse_3",
+      "chosen": {
+        "ok": true,
+        "output": "Interval 24 \u00b7 960 requests"
+      },
+      "rejected": {
+        "ok": false,
+        "output": "Interval 19 \u00b7 680 requests"
+      }
+    },
+    {
+      "id": "Dispatch_0",
+      "chosen": {
+        "ok": true,
+        "other": "false"
+      },
+      "rejected": {
+        "ok": false,
+        "other": "true"
+      }
+    },
+    {
+      "id": "Dispatch_1",
+      "chosen": {
+        "ok": true,
+        "animations": 0
+      },
+      "rejected": {
+        "ok": false,
+        "animations": 1
+      }
+    },
+    {
+      "id": "Dispatch_2",
+      "chosen": {
+        "ok": true,
+        "width": 320
+      },
+      "rejected": {
+        "ok": false,
+        "width": 1280
+      }
+    },
+    {
+      "id": "Recovery_0",
+      "chosen": {
+        "ok": true,
+        "status": "Save failed. Your draft is still here.",
+        "draft": "Original"
+      },
+      "rejected": {
+        "ok": false,
+        "status": "Project saved",
+        "draft": "Original"
+      }
+    },
+    {
+      "id": "Recovery_1",
+      "chosen": {
+        "ok": true,
+        "aborted": true
+      },
+      "rejected": {
+        "ok": false,
+        "aborted": false
+      }
+    },
+    {
+      "id": "Recovery_2",
+      "chosen": {
+        "ok": true,
+        "calls": 1,
+        "disabled": true
+      },
+      "rejected": {
+        "ok": false,
+        "calls": 1,
+        "disabled": false
+      }
+    }
+  ],
+  "receipt": "05109a71dd39f1f7b51b270a55627c8d485a3b0d10325a2499a7f6aa5129557c",
+  "lock": "34dc4ac282da8a9a96c51551da7d645882590d17d712ce4a633a1727cd8865f8",
+  "passed": true
+}

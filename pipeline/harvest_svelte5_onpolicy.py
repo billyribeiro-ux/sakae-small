@@ -23,11 +23,9 @@ from collections import Counter
 from pathlib import Path
 from typing import Any
 
-PROJECT_ROOT = Path("/Users/billyribeiro/sakae-small")
-sys.path.insert(0, str(PROJECT_ROOT / "trainer"))
+PROJECT_ROOT = Path("/Users/billyribeiro/sakae-mini")
 sys.path.insert(0, str(PROJECT_ROOT / "evals"))
 
-import export_sakae_small_mlx6 as exp_smoke  # noqa: E402
 import run_svelte5_probe_3seed as probe3  # noqa: E402
 
 WEB_SANDBOX_DIR = Path("/tmp/sakae_clean_v1_toolchain/web_sk35")
@@ -98,7 +96,7 @@ def check_static_and_policy(raw_assistant: str, code: str, lang: str) -> list[st
     for pat, label in REACT_TSX_TAILWIND_RULES:
         if re.search(pat, visible):
             errs.append(label)
-    errs.extend(exp_smoke.verify_svelte5_snippet(code))
+    errs.extend(probe3.verify_svelte5_snippet(code))
     # Deduplicate preserving order
     seen: set[str] = set()
     out: list[str] = []

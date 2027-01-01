@@ -1,0 +1,17 @@
+[package]
+name = "sakae_wasm32_canon"
+version = "0.1.0"
+edition = "2024"
+description = "Sakae Mini V4 verification fixture"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+js-sys = "=0.3.109"
+serde = { version = "=1.0.230", features = ["derive"] }
+serde-wasm-bindgen = "=0.6.5"
+thiserror = "=2.0.29"
+wasm-bindgen = "=0.2.132"
+wasm-bindgen-futures = "=0.4.82"
+web-sys = { version = "=0.3.109", features = ["Window", "Document", "HtmlCanvasElement", "CanvasRenderingContext2d", "ImageData", "Performance", "console"] }

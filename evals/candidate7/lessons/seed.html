@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head>
+<title>Open orchard</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta charset="utf-8">
+<style>
+body{background:#fdfae9;color:#20372a;font:19px/1.4 Georgia;margin:0}
+article{padding:4vw;max-width:50rem;margin:auto}
+h1{border-block:2px solid;margin:0 0 1rem;font-size:clamp(2rem,8vw,5rem);letter-spacing:-.04em}
+figure{margin:0;background:#e0ebb9;display:flex;flex-wrap:wrap;align-items:center}
+svg{flex:1;min-width:150px;max-height:43vh}
+figcaption{flex:1;padding:1rem;min-width:min(13rem,74vw)}
+button{background:#163824;font:600 16px system-ui;color:#fff;padding:1rem;border:0}
+dialog{background:#fff8da;border:2px solid;color:inherit;max-width:min(21rem,75vw)}
+dialog::backdrop{background:#122613ad}summary{cursor:pointer}form{margin-top:1rem}
+</style></head><body>
+<article><h1>Open orchard</h1>
+<figure>
+<svg viewBox="0 0 320 360" role="img" aria-label="Orange halves and a sprig of leaves">
+<path fill="#376544" d="M162 130Q60 124 32 36Q152 22 162 130Q180 24 286 30Q270 128 162 130"/>
+<circle fill="#ea6125" cx="156" cy="216" r="119"/>
+<circle fill="#ffa63a" stroke="#fff8d8" stroke-width="10" cx="156" cy="216" r="99"/>
+<path d="M156 116V316M56 216H256M86 146L226 286M86 286L226 146" stroke="#fff8d8" stroke-width="6"/>
+</svg>
+<figcaption><h2>Bitter orange</h2><p>Pick a basket and press it at the farm.</p><button id="map">Get directions</button></figcaption>
+</figure></article>
+<dialog aria-labelledby="where"><h2 id="where">Mill crossing</h2>
+<p>Take Bus 7 to Bay B. Follow the green arrows.</p><form method="dialog"><button autofocus>Got it</button></form></dialog>
+<script>
+const map = document.getElementById('map'), directions = document.querySelector('dialog')
+map.onclick = function () { directions.showModal() }
+directions.onclose = () => map.focus()
+</script></body></html>

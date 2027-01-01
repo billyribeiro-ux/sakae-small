@@ -1,5 +1,5 @@
 {
-  "project": "Sakae Small (9B)",
+  "project": "Sakae Mini (9B)",
   "schema_version": "sakae-lock-2026-12-14-v1",
   "verified_at_utc": "2026-12-14T15:35:00+00:00",
   "source": "live npm registry + crates.io + local toolchains verified 2026-12-14",

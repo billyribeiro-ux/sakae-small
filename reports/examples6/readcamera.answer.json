@@ -1,0 +1,11 @@
+{
+  "id": "readcamera",
+  "request": "cb8bb388896ed3f10a784bedd937cb80a7f3caf96b78e4f642624e6cf4200656",
+  "prompt": "a269daa1753f6ea4ec10c569ea16cf1145517af430fb95c8cb912ad8695e7519",
+  "input_tokens": 907,
+  "response": "97b0ffb3ca43a1fd68a268637518896ec750f70a107b9b8c8ab8809170af42d1",
+  "tokens": 29,
+  "sequence": "8655dc5298e3df3583983587b724bb6ecd9b1c856894249e901f6fe4710e3c5a",
+  "finish": "stop",
+  "text": "<tool_call>\n<function=read_file>\n<parameter=file_path>\nsrc/lib/Bezier.ts\n</parameter>\n</function>\n</tool_call>"
+}

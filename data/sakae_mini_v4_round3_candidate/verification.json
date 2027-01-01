@@ -1,0 +1,296 @@
+{
+  "eligible_for_training": false,
+  "integrated": false,
+  "model_updated": false,
+  "checks": {
+    "watch": {
+      "sha256": "8417791d8f717cfadf424611cf7ccc6853c52d22094609ae6039ae2dfdfd781e",
+      "positive": {
+        "reason": "cargo_test",
+        "runs": 0,
+        "frames": 0
+      },
+      "negative": {
+        "reason": "test",
+        "runs": 0,
+        "frames": 0
+      },
+      "supervised_tokens": 220,
+      "sequence_length": 305
+    },
+    "signals": {
+      "sha256": "ae8821ee679eaa70779be845e8d0a03491d313a141c4809cb970bda08bb1e3d2",
+      "positive": {
+        "reason": "cargo_test",
+        "runs": 0,
+        "frames": 0
+      },
+      "negative": {
+        "reason": "test",
+        "runs": 0,
+        "frames": 0
+      },
+      "supervised_tokens": 259,
+      "sequence_length": 335
+    },
+    "quorum": {
+      "sha256": "fae1433ba73b3ffa2a5e1f8186d749e9adb4b9fc049d8766a8f9f7f438828604",
+      "positive": {
+        "reason": "cargo_test",
+        "runs": 0,
+        "frames": 0
+      },
+      "negative": {
+        "reason": "test",
+        "runs": 0,
+        "frames": 0
+      },
+      "supervised_tokens": 209,
+      "sequence_length": 305
+    },
+    "packets": {
+      "sha256": "e780d094f54a60e3e08e1f29233ebdeab0d45b52547cf6363289cd9052fd0651",
+      "positive": {
+        "reason": "cargo_test",
+        "runs": 0,
+        "frames": 0
+      },
+      "negative": {
+        "reason": "test",
+        "runs": 0,
+        "frames": 0
+      },
+      "supervised_tokens": 254,
+      "sequence_length": 356
+    },
+    "cull": {
+      "sha256": "d330cb8827d76b6f8e9d9a4aa6354b344d05c2246f1fde135d4bd06636de7d6d",
+      "positive": {
+        "reason": "cargo_test",
+        "runs": 0,
+        "frames": 0
+      },
+      "negative": {
+        "reason": "test",
+        "runs": 0,
+        "frames": 0
+      },
+      "supervised_tokens": 163,
+      "sequence_length": 286
+    },
+    "commit": {
+      "sha256": "e96071165bac4ace392d96bf9ef03893611d856b763969ea899c822e2f7a57a4",
+      "positive": {
+        "reason": "cargo_test",
+        "runs": 0,
+        "frames": 0
+      },
+      "negative": {
+        "reason": "compile",
+        "runs": 0,
+        "frames": 0
+      },
+      "supervised_tokens": 163,
+      "sequence_length": 286
+    },
+    "xy": {
+      "sha256": "6451b27cf553abb8af1f78640f192d4164112c5a121d85589211ffeed49af6a8",
+      "positive": {
+        "reason": "native_test_and_wasm_export",
+        "runs": 0,
+        "frames": 0
+      },
+      "negative": {
+        "reason": "test",
+        "runs": 0,
+        "frames": 0
+      },
+      "supervised_tokens": 274,
+      "sequence_length": 363
+    },
+    "merge": {
+      "sha256": "d01796e059e814c2f62ebf84c220f3e9ac0348531854a1428bf973b474769caa",
+      "positive": {
+        "reason": "behavior_verified",
+        "runs": 1,
+        "frames": 0
+      },
+      "negative": {
+        "reason": "behavior",
+        "runs": 1,
+        "frames": 0
+      },
+      "supervised_tokens": 86,
+      "sequence_length": 228
+    },
+    "blend": {
+      "sha256": "e0fca3b72a9c7a07ea8eb6d0256937a554e76c3fc14b126081e9d112ff918cd1",
+      "positive": {
+        "reason": "behavior_verified",
+        "runs": 1,
+        "frames": 0
+      },
+      "negative": {
+        "reason": "base; page.evaluate: TypeError: Cannot read properties of undefined (reading 'mix')",
+        "runs": 1,
+        "frames": 0
+      },
+      "supervised_tokens": 92,
+      "sequence_length": 224
+    },
+    "ease": {
+      "sha256": "2de415f2943225ade7f90991445e35f27b445e1c6ac664b76a0fc7de863b6a5e",
+      "positive": {
+        "reason": "behavior_verified",
+        "runs": 1,
+        "frames": 0
+      },
+      "negative": {
+        "reason": "behavior",
+        "runs": 1,
+        "frames": 0
+      },
+      "supervised_tokens": 50,
+      "sequence_length": 162
+    },
+    "pixels": {
+      "sha256": "a2b55166dabecbd5a6d34627092094cd5962f8b96c15de2ed8b4d1809fc3c0ff",
+      "positive": {
+        "reason": "behavior_verified",
+        "runs": 1,
+        "frames": 0
+      },
+      "negative": {
+        "reason": "clipped raster; page.evaluate: TypeError: Cannot read properties of undefined (reading 'area')",
+        "runs": 1,
+        "frames": 0
+      },
+      "supervised_tokens": 168,
+      "sequence_length": 301
+    },
+    "phase": {
+      "sha256": "e104c98856d6addfcfa38ea584431e982dcb1e794abfa68dd8d460fd8b80c318",
+      "positive": {
+        "reason": "behavior_verified",
+        "runs": 1,
+        "frames": 0
+      },
+      "negative": {
+        "reason": "duplicate endpoint; page.evaluate: TypeError: Cannot read properties of undefined (reading 'index')",
+        "runs": 1,
+        "frames": 0
+      },
+      "supervised_tokens": 145,
+      "sequence_length": 266
+    },
+    "aperture": {
+      "sha256": "59a8e05678307a44f825595f1babf6d686c55910416168ec22116252a717ecd4",
+      "positive": {
+        "reason": "behavior_verified",
+        "runs": 3,
+        "frames": 14
+      },
+      "negative": {
+        "reason": "activation; interruption state; reduced endpoint",
+        "runs": 3,
+        "frames": 14
+      },
+      "supervised_tokens": 1896,
+      "sequence_length": 2035
+    },
+    "spiral": {
+      "sha256": "f06c0b474504252ef5711557bc34d8b360ce3d3d3bbda53b42c722d41b8bf0f0",
+      "positive": {
+        "reason": "behavior_verified",
+        "runs": 3,
+        "frames": 14
+      },
+      "negative": {
+        "reason": "activation; interruption state; reduced endpoint",
+        "runs": 3,
+        "frames": 14
+      },
+      "supervised_tokens": 1415,
+      "sequence_length": 1537
+    },
+    "thread": {
+      "sha256": "2f357290f52a6dcbfd1039f524411df1f4ad839848ba298196b39d718353e668",
+      "positive": {
+        "reason": "behavior_verified",
+        "runs": 9,
+        "frames": 42
+      },
+      "negative": {
+        "reason": "live GSAP tween; activation; interruption state; reduced endpoint",
+        "runs": 9,
+        "frames": 42
+      },
+      "supervised_tokens": 1239,
+      "sequence_length": 1360
+    },
+    "chart": {
+      "sha256": "4dfd63c0dd2bf422b506b37d07a0bf82935ecfb2fe39dd725e660a81d05f34d7",
+      "positive": {
+        "reason": "behavior_verified",
+        "runs": 9,
+        "frames": 45
+      },
+      "negative": {
+        "reason": "labels",
+        "runs": 9,
+        "frames": 45
+      },
+      "supervised_tokens": 1366,
+      "sequence_length": 1488
+    },
+    "studio": {
+      "sha256": "28fa9810ca2e8eced6004319fc18b81894cad076c43590d0765b92d1ae66409a",
+      "positive": {
+        "reason": "behavior_verified",
+        "runs": 9,
+        "frames": 18
+      },
+      "negative": {
+        "reason": "named modal; locator.evaluate: Timeout 2100ms exceeded.",
+        "runs": 9,
+        "frames": 9
+      },
+      "supervised_tokens": 994,
+      "sequence_length": 1099
+    },
+    "tempo": {
+      "sha256": "6428d9da18b5ceea9df93c0bee2f44c7808d2d594ab599556f1a73fbafc81284",
+      "positive": {
+        "reason": "behavior_verified",
+        "runs": 9,
+        "frames": 42
+      },
+      "negative": {
+        "reason": "activation; interruption state; reduced endpoint",
+        "runs": 9,
+        "frames": 42
+      },
+      "supervised_tokens": 870,
+      "sequence_length": 994
+    }
+  },
+  "max_jaccard": {
+    "blind": 0.0759493670886076,
+    "stackprobe": 0.07246376811594203,
+    "round3": 0.07476635514018691,
+    "blind/fixes": 0.27726432532347506,
+    "round3/repairs": 0.2857142857142857,
+    "sibling": 0.5735294117647058,
+    "fresh": 0.03260869565217391,
+    "frozen": 0.03067484662576687,
+    "long": 0,
+    "open": 0,
+    "sft_train": 0.2838427947598253,
+    "sft_valid": 0.1843137254901961,
+    "dpo_v4_train": 0.2696629213483146,
+    "rlvr_v4_prompts": 0.0743198407431984
+  },
+  "builder": "d6a28b29607621429e012c981ee1e360ee88b5aa053c165e4818f809baba2b98",
+  "tokenizer": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "sha256": "32a3d5de86a82d017eaf07b1d424a14787dccd10ff3b3340f47efd5bf044bb87"
+}

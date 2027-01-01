@@ -1,0 +1,140 @@
+{
+  "binding": "36c169356539bbaa1a841a02b7670a1f21f52dfa16527d085bcd0f27ce0eca10",
+  "grade": {
+    "passed": false,
+    "reason": "perspective draw",
+    "warnings": [],
+    "runs": [
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "perspective draw"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_turntable-chromium-360-motion-initial.png",
+            "sha256": "57d862a611604313f8a669ab4864aab9470f24b5f48862a5c65180e4e0c75018"
+          },
+          "mid": {
+            "file": "pilot_turntable-chromium-360-motion-mid.png",
+            "sha256": "993a152a44b01fda297e959a85aca29dd93a7e0d7ad7bb2617035ac75df82c03"
+          },
+          "end": {
+            "file": "pilot_turntable-chromium-360-motion-end.png",
+            "sha256": "993a152a44b01fda297e959a85aca29dd93a7e0d7ad7bb2617035ac75df82c03"
+          },
+          "recovered": {
+            "file": "pilot_turntable-chromium-360-motion-recovered.png",
+            "sha256": "993a152a44b01fda297e959a85aca29dd93a7e0d7ad7bb2617035ac75df82c03"
+          },
+          "back": {
+            "file": "pilot_turntable-chromium-360-motion-back.png",
+            "sha256": "993a152a44b01fda297e959a85aca29dd93a7e0d7ad7bb2617035ac75df82c03"
+          }
+        },
+        "clip": {
+          "x": 7.203125,
+          "y": 68,
+          "width": 345.59375,
+          "height": 345.59375
+        },
+        "violations": [],
+        "gl": {
+          "draws": 190,
+          "instances": 0,
+          "matrices": 2,
+          "perspective": 1
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "perspective draw"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_turntable-chromium-1280-motion-initial.png",
+            "sha256": "3c7c10bdca282fac57d66c37fa2ff3a227ef9f9b096b2b2ab7706a3bd188d3a8"
+          },
+          "mid": {
+            "file": "pilot_turntable-chromium-1280-motion-mid.png",
+            "sha256": "3c7c10bdca282fac57d66c37fa2ff3a227ef9f9b096b2b2ab7706a3bd188d3a8"
+          },
+          "end": {
+            "file": "pilot_turntable-chromium-1280-motion-end.png",
+            "sha256": "3c7c10bdca282fac57d66c37fa2ff3a227ef9f9b096b2b2ab7706a3bd188d3a8"
+          },
+          "recovered": {
+            "file": "pilot_turntable-chromium-1280-motion-recovered.png",
+            "sha256": "3c7c10bdca282fac57d66c37fa2ff3a227ef9f9b096b2b2ab7706a3bd188d3a8"
+          },
+          "back": {
+            "file": "pilot_turntable-chromium-1280-motion-back.png",
+            "sha256": "3c7c10bdca282fac57d66c37fa2ff3a227ef9f9b096b2b2ab7706a3bd188d3a8"
+          }
+        },
+        "clip": {
+          "x": 460,
+          "y": 137,
+          "width": 360,
+          "height": 360
+        },
+        "violations": [],
+        "gl": {
+          "draws": 200,
+          "instances": 0,
+          "matrices": 2,
+          "perspective": 1
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "perspective draw"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_turntable-chromium-360-still-initial.png",
+            "sha256": "57d862a611604313f8a669ab4864aab9470f24b5f48862a5c65180e4e0c75018"
+          },
+          "early": {
+            "file": "pilot_turntable-chromium-360-still-early.png",
+            "sha256": "993a152a44b01fda297e959a85aca29dd93a7e0d7ad7bb2617035ac75df82c03"
+          },
+          "end": {
+            "file": "pilot_turntable-chromium-360-still-end.png",
+            "sha256": "993a152a44b01fda297e959a85aca29dd93a7e0d7ad7bb2617035ac75df82c03"
+          },
+          "back": {
+            "file": "pilot_turntable-chromium-360-still-back.png",
+            "sha256": "993a152a44b01fda297e959a85aca29dd93a7e0d7ad7bb2617035ac75df82c03"
+          }
+        },
+        "clip": {
+          "x": 7.203125,
+          "y": 68,
+          "width": 345.59375,
+          "height": 345.59375
+        },
+        "gl": {
+          "draws": 10,
+          "instances": 0,
+          "matrices": 2,
+          "perspective": 1
+        }
+      }
+    ]
+  }
+}

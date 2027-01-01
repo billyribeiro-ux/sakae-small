@@ -1,0 +1,9 @@
+{
+  "reward": -0.45,
+  "passed": false,
+  "reason": "incomplete_rust_contract",
+  "diagnostics": [
+    "Register the requested Axum route in production."
+  ],
+  "id": "a39d9cef9e5ecd3dba76d5c2202a47f38f338c5891f21336876ba992c1d1a04e"
+}

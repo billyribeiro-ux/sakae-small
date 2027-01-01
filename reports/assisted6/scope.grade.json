@@ -1,0 +1,50 @@
+{
+  "id": "scope",
+  "answer": "222e5ec496493abfb07946e90cc44e9cba831ae4afb0ad73f5a999d12a5ec6c5",
+  "grade": {
+    "passed": false,
+    "reason": "Failed to resolve module specifier \"gsap\". Relative references must start with either \"/\", \"./\", or \"../\".; locator.boundingBox: Timeout 2100ms exceeded.",
+    "warnings": [],
+    "runs": [
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "locator.boundingBox: Timeout 2100ms exceeded."
+        ],
+        "errors": [
+          "Failed to resolve module specifier \"gsap\". Relative references must start with either \"/\", \"./\", or \"../\"."
+        ],
+        "network": [],
+        "frames": {}
+      },
+      {
+        "name": "chromium",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "locator.boundingBox: Timeout 2100ms exceeded."
+        ],
+        "errors": [
+          "Failed to resolve module specifier \"gsap\". Relative references must start with either \"/\", \"./\", or \"../\"."
+        ],
+        "network": [],
+        "frames": {}
+      },
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "locator.boundingBox: Timeout 2100ms exceeded."
+        ],
+        "errors": [
+          "Failed to resolve module specifier \"gsap\". Relative references must start with either \"/\", \"./\", or \"../\"."
+        ],
+        "network": [],
+        "frames": {}
+      }
+    ]
+  }
+}

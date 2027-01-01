@@ -1,0 +1,20 @@
+{
+  "id": "repaint",
+  "answer": "69fa87bc0fa83f78c4433bca95b1ab93c0abac05cc47dea38b5e40e549f91e7e",
+  "grade": {
+    "passed": true,
+    "reason": "behavior_verified",
+    "warnings": [],
+    "runs": [
+      {
+        "name": "chromium",
+        "width": 1280,
+        "reduced": false,
+        "issues": [],
+        "errors": [],
+        "network": [],
+        "frames": {}
+      }
+    ]
+  }
+}

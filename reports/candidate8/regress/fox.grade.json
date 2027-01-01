@@ -1,0 +1,68 @@
+{
+  "binding": "9f94114598c5be0de79980ad0338cc62aab85bf2c4715607352f5a1fccb198b3",
+  "doc": {
+    "runs": [
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "open color-contrast"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "fox-chromium-360-motion-initial.png",
+            "sha256": "05c98b58ebf39228daadfb04a451c242b64d47a503198d6422339eecce40718e"
+          },
+          "end": {
+            "file": "fox-chromium-360-motion-end.png",
+            "sha256": "4482aa857c2ae828fbc54a5a3da684c40b88071c859f2b2cfc1ed6e2d9a1fb43"
+          }
+        },
+        "audits": {
+          "initial": [],
+          "open": [
+            {
+              "rule": "color-contrast",
+              "nodes": [
+                {
+                  "target": [
+                    "#note"
+                  ],
+                  "ratio": 1.07
+                },
+                {
+                  "target": [
+                    "p"
+                  ],
+                  "ratio": 1.07
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": true,
+        "issues": [],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "fox-chromium-360-still-initial.png",
+            "sha256": "05c98b58ebf39228daadfb04a451c242b64d47a503198d6422339eecce40718e"
+          },
+          "end": {
+            "file": "fox-chromium-360-still-end.png",
+            "sha256": "4482aa857c2ae828fbc54a5a3da684c40b88071c859f2b2cfc1ed6e2d9a1fb43"
+          }
+        }
+      }
+    ],
+    "warnings": []
+  }
+}

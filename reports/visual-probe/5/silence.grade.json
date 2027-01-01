@@ -1,0 +1,8 @@
+{
+  "id": "silence",
+  "answer": "64a394c72d639d69ffadc8eeaa60862fe055829307b32772fd45d45ac1debbe8",
+  "grade": {
+    "passed": false,
+    "reason": "compile: Cannot assign to constant\nhttps://svelte.dev/e/constant_assignment"
+  }
+}

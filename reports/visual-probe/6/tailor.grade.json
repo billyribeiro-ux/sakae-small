@@ -1,0 +1,186 @@
+{
+  "id": "tailor",
+  "answer": "4444a1bfec576b129d826a5a29a0b646e804e1f922abccd08bd895b5a9c785c6",
+  "grade": {
+    "passed": false,
+    "reason": "event_directive_deprecated; handleKeydown is not defined; heading; control missing; Can't find variable: handleKeydown",
+    "warnings": [
+      "event_directive_deprecated",
+      "event_directive_deprecated",
+      "event_directive_deprecated"
+    ],
+    "runs": [
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "heading",
+          "control missing"
+        ],
+        "errors": [
+          "handleKeydown is not defined"
+        ],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "tailor-chromium-360-motion-initial.png",
+            "sha256": "72e48b1b4fb85b55d6cfaaea42c3f6f68b7960be1f2942faeaf2717a1260c985"
+          }
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "heading",
+          "control missing"
+        ],
+        "errors": [
+          "handleKeydown is not defined"
+        ],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "tailor-chromium-1280-motion-initial.png",
+            "sha256": "03908bbda2b19ad239640e13d8886150114c07e0c878bf78206b4b5e3c22ac22"
+          }
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "heading",
+          "control missing"
+        ],
+        "errors": [
+          "handleKeydown is not defined"
+        ],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "tailor-chromium-360-still-initial.png",
+            "sha256": "72e48b1b4fb85b55d6cfaaea42c3f6f68b7960be1f2942faeaf2717a1260c985"
+          }
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "heading",
+          "control missing"
+        ],
+        "errors": [
+          "handleKeydown is not defined"
+        ],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "tailor-firefox-360-motion-initial.png",
+            "sha256": "29fb7b58fe3cde1b85409c75cc2aa2579cd14a5a4b4c5a121b6d59807291ac27"
+          }
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "heading",
+          "control missing"
+        ],
+        "errors": [
+          "handleKeydown is not defined"
+        ],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "tailor-firefox-1280-motion-initial.png",
+            "sha256": "0340c8b4858fe5ce1433b4b369b9cdb0af7663e18cd9a261179873181cac80e5"
+          }
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "heading",
+          "control missing"
+        ],
+        "errors": [
+          "handleKeydown is not defined"
+        ],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "tailor-firefox-360-still-initial.png",
+            "sha256": "29fb7b58fe3cde1b85409c75cc2aa2579cd14a5a4b4c5a121b6d59807291ac27"
+          }
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "heading",
+          "control missing"
+        ],
+        "errors": [
+          "Can't find variable: handleKeydown"
+        ],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "tailor-webkit-360-motion-initial.png",
+            "sha256": "1bb08d5646d90317212cbb71fb45568e76eccec182c33b484c5f6e8e8b38ca0e"
+          }
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "heading",
+          "control missing"
+        ],
+        "errors": [
+          "Can't find variable: handleKeydown"
+        ],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "tailor-webkit-1280-motion-initial.png",
+            "sha256": "664ceba06b2fea97228494e2f1a3e5ecd5912253c306338e95a08697f5f4269b"
+          }
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "heading",
+          "control missing"
+        ],
+        "errors": [
+          "Can't find variable: handleKeydown"
+        ],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "tailor-webkit-360-still-initial.png",
+            "sha256": "1bb08d5646d90317212cbb71fb45568e76eccec182c33b484c5f6e8e8b38ca0e"
+          }
+        }
+      }
+    ]
+  }
+}

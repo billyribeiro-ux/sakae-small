@@ -1,0 +1,73 @@
+{
+  "passed": true,
+  "receipt": "05109a71dd39f1f7b51b270a55627c8d485a3b0d10325a2499a7f6aa5129557c",
+  "lock": "34dc4ac282da8a9a96c51551da7d645882590d17d712ce4a633a1727cd8865f8",
+  "chromium": "161.0.8219.4",
+  "gallery": 10,
+  "results": [
+    {
+      "width": 320,
+      "reducedMotion": "no-preference",
+      "trace": 1,
+      "overflow": false,
+      "violations": [],
+      "errors": []
+    },
+    {
+      "width": 320,
+      "reducedMotion": "reduce",
+      "trace": 0,
+      "overflow": false,
+      "violations": [],
+      "errors": []
+    },
+    {
+      "width": 390,
+      "reducedMotion": "no-preference",
+      "trace": 1,
+      "overflow": false,
+      "violations": [],
+      "errors": []
+    },
+    {
+      "width": 390,
+      "reducedMotion": "reduce",
+      "trace": 0,
+      "overflow": false,
+      "violations": [],
+      "errors": []
+    },
+    {
+      "width": 768,
+      "reducedMotion": "no-preference",
+      "trace": 1,
+      "overflow": false,
+      "violations": [],
+      "errors": []
+    },
+    {
+      "width": 768,
+      "reducedMotion": "reduce",
+      "trace": 0,
+      "overflow": false,
+      "violations": [],
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "reducedMotion": "no-preference",
+      "trace": 1,
+      "overflow": false,
+      "violations": [],
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "reducedMotion": "reduce",
+      "trace": 0,
+      "overflow": false,
+      "violations": [],
+      "errors": []
+    }
+  ]
+}

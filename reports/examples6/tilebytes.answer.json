@@ -1,0 +1,11 @@
+{
+  "id": "tilebytes",
+  "request": "e1939870db1d70d3f2926ef0bcbf65f3a254c9d4c7156ec2a26074bac1d2f1e2",
+  "prompt": "7484d6a7edfc5f6c74812900d29a268a01cfbc1a92a67b0ad6af806e7d93e4cb",
+  "input_tokens": 598,
+  "response": "58efb1d76b82b7a9f041025074a1b1379b34afe88c9598a9a8e79ba640da8de2",
+  "tokens": 164,
+  "sequence": "d64f5bc1cc8e7f4c7f95630a5e7f11f794b35051e6bb510cf746a9d0fe98dd48",
+  "finish": "stop",
+  "text": "```rust\npub fn texture_bytes(w: u32, h: u32, align: u32) -> Option<u64> {\n    if w == 0 || h == 0 || align == 0 || (align & (align - 1)) != 0 {\n        return None;\n    }\n    let w_usize = w as usize;\n    let h_usize = h as usize;\n    let align_usize = align as usize;\n    \n    let row_len = (w_usize * 4 + align_usize - 1) & !(align_usize - 1);\n    let total_bytes = row_len.checked_mul(h_usize)?;\n    \n    total_bytes.try_into().ok()\n}\n```"
+}

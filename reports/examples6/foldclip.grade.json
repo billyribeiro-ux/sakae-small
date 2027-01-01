@@ -1,0 +1,8 @@
+{
+  "id": "foldclip",
+  "answer": "02e43650b32eff7a948316b7d1a0bab7111319049ec8bc334b01f0e573671342",
+  "grade": {
+    "passed": true,
+    "reason": "cargo_test"
+  }
+}

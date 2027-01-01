@@ -1,0 +1,55 @@
+{
+  "scan": {
+    "counts": {
+      "other_new": 8,
+      "sft_train": 5280,
+      "sft_train_targets": 5280,
+      "sft_valid": 547,
+      "sft_valid_targets": 547,
+      "dpo_v4_train": 1920,
+      "dpo_v4_train_targets": 1920,
+      "rejections": 1920,
+      "rlvr_v4_prompts": 192,
+      "frozen": 300,
+      "open": 12,
+      "long": 3
+    },
+    "highest": 0.037037037037037035,
+    "nearest": {
+      "sub": [
+        0.0,
+        null
+      ],
+      "lathe": [
+        0.0,
+        null
+      ],
+      "compass": [
+        0.037037037037037035,
+        "other_new#6"
+      ],
+      "jack": [
+        0.0,
+        null
+      ],
+      "snail": [
+        0.0,
+        null
+      ],
+      "windmill": [
+        0.037037037037037035,
+        "other_new#3"
+      ],
+      "trolley": [
+        0.0,
+        null
+      ],
+      "drawer": [
+        0.0,
+        null
+      ]
+    }
+  },
+  "history": 0.018518518518518517,
+  "briefs": "3d3bd8e008f449a31e75ea76d19405b2739cd1e4b69510d5c11d571af431354a"
+}

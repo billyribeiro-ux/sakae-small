@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head>
+<title>Split print</title><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{background:#fcf7ef;color:#301526;margin:auto;width:min(92vw,46rem);font-family:system-ui}
+h1{font:clamp(2.3rem,9vw,5.5rem) Georgia;margin:.25em 0}
+svg{display:block;width:100%;margin-bottom:1rem}
+button{background:#301526;color:#fff;font:inherit;padding:1em;border:none}
+output{font-weight:700;margin-left:.5em}
+</style></head><body>
+<h1>Split print</h1>
+<svg viewBox="0 0 640 320" role="img" aria-label="Two sliding panels framing a poster of a rising sun">
+<rect width="640" height="320" fill="#faaf72"/>
+<circle cx="320" cy="160" r="119" fill="#ffefae"/>
+<path d="M0 260L249 134L390 229L526 172L640 229V320H0Z" fill="#ab3355"/>
+<g id="west"><rect width="320" height="320" fill="#4c203c"/><circle cx="280" cy="160" r="19" fill="#ffe5a0"/></g>
+<g id="east"><rect x="320" width="320" height="320" fill="#732142"/><circle cx="360" cy="160" r="19" fill="#ffe5a0"/></g>
+</svg>
+<button aria-pressed="false">Slide apart</button><output>Closed</output>
+<script type="module">
+const panels=window.gsap.timeline({paused:true,defaults:{duration:.6,ease:'sine.inOut'}})
+panels.to('#west',{x:-278},0).to('#east',{x:278},0)
+const ctrl=document.querySelector('button')
+ctrl.onclick=()=>{
+  const opening=ctrl.getAttribute('aria-pressed')!=='true'
+  ctrl.setAttribute('aria-pressed',String(opening))
+  document.querySelector('output').value=opening?'Sunrise':'Closed'
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) panels.pause().progress(opening?1:0)
+  else if(opening) panels.play()
+  else panels.reverse()
+}
+</script></body></html>

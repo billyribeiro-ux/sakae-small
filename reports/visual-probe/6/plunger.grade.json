@@ -1,0 +1,388 @@
+{
+  "id": "plunger",
+  "answer": "2cb204bd8fa201192ea8c4fea9d8f966273c4db0eaa8f0f0742dbacc439fd50d",
+  "grade": {
+    "passed": false,
+    "reason": "Cannot read properties of null (reading 'play'); Cannot read properties of null (reading 'reverse'); horizontal overflow; live GSAP tween; can't access property \"play\", animation is null; can't access property \"reverse\", animation is null; null is not an object (evaluating 'animation.play'); null is not an object (evaluating 'animation.reverse')",
+    "warnings": [],
+    "runs": [
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "horizontal overflow",
+          "live GSAP tween",
+          "horizontal overflow",
+          "horizontal overflow"
+        ],
+        "errors": [
+          "Cannot read properties of null (reading 'play')",
+          "Cannot read properties of null (reading 'reverse')",
+          "Cannot read properties of null (reading 'play')",
+          "Cannot read properties of null (reading 'reverse')"
+        ],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "plunger-chromium-360-motion-initial.png",
+            "sha256": "3518f0c2fe4355d422c70e08aa313b6fcd67aa36ed5186d18791ae9546220b08"
+          },
+          "mid": {
+            "file": "plunger-chromium-360-motion-mid.png",
+            "sha256": "3518f0c2fe4355d422c70e08aa313b6fcd67aa36ed5186d18791ae9546220b08"
+          },
+          "end": {
+            "file": "plunger-chromium-360-motion-end.png",
+            "sha256": "3518f0c2fe4355d422c70e08aa313b6fcd67aa36ed5186d18791ae9546220b08"
+          },
+          "recovered": {
+            "file": "plunger-chromium-360-motion-recovered.png",
+            "sha256": "3518f0c2fe4355d422c70e08aa313b6fcd67aa36ed5186d18791ae9546220b08"
+          },
+          "back": {
+            "file": "plunger-chromium-360-motion-back.png",
+            "sha256": "3518f0c2fe4355d422c70e08aa313b6fcd67aa36ed5186d18791ae9546220b08"
+          }
+        },
+        "clip": {
+          "x": 0,
+          "y": 68,
+          "width": 360,
+          "height": 400
+        },
+        "violations": []
+      },
+      {
+        "name": "chromium",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "live GSAP tween"
+        ],
+        "errors": [
+          "Cannot read properties of null (reading 'play')",
+          "Cannot read properties of null (reading 'reverse')",
+          "Cannot read properties of null (reading 'play')",
+          "Cannot read properties of null (reading 'reverse')"
+        ],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "plunger-chromium-1280-motion-initial.png",
+            "sha256": "4048d7a364cb8a006663eb5ded551ad48f668f677be9bbf9f9733fcc059aad8c"
+          },
+          "mid": {
+            "file": "plunger-chromium-1280-motion-mid.png",
+            "sha256": "4048d7a364cb8a006663eb5ded551ad48f668f677be9bbf9f9733fcc059aad8c"
+          },
+          "end": {
+            "file": "plunger-chromium-1280-motion-end.png",
+            "sha256": "4048d7a364cb8a006663eb5ded551ad48f668f677be9bbf9f9733fcc059aad8c"
+          },
+          "recovered": {
+            "file": "plunger-chromium-1280-motion-recovered.png",
+            "sha256": "4048d7a364cb8a006663eb5ded551ad48f668f677be9bbf9f9733fcc059aad8c"
+          },
+          "back": {
+            "file": "plunger-chromium-1280-motion-back.png",
+            "sha256": "4048d7a364cb8a006663eb5ded551ad48f668f677be9bbf9f9733fcc059aad8c"
+          }
+        },
+        "clip": {
+          "x": 240,
+          "y": 87,
+          "width": 800,
+          "height": 400
+        },
+        "violations": []
+      },
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "horizontal overflow",
+          "horizontal overflow",
+          "horizontal overflow"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "plunger-chromium-360-still-initial.png",
+            "sha256": "3518f0c2fe4355d422c70e08aa313b6fcd67aa36ed5186d18791ae9546220b08"
+          },
+          "early": {
+            "file": "plunger-chromium-360-still-early.png",
+            "sha256": "f0b966c589175736cf282a61e919a7f55841a4e3049c731936b32c2116948f4d"
+          },
+          "end": {
+            "file": "plunger-chromium-360-still-end.png",
+            "sha256": "f0b966c589175736cf282a61e919a7f55841a4e3049c731936b32c2116948f4d"
+          },
+          "back": {
+            "file": "plunger-chromium-360-still-back.png",
+            "sha256": "3518f0c2fe4355d422c70e08aa313b6fcd67aa36ed5186d18791ae9546220b08"
+          }
+        },
+        "clip": {
+          "x": 0,
+          "y": 68,
+          "width": 360,
+          "height": 400
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "horizontal overflow",
+          "live GSAP tween",
+          "horizontal overflow",
+          "horizontal overflow"
+        ],
+        "errors": [
+          "can't access property \"play\", animation is null",
+          "can't access property \"reverse\", animation is null",
+          "can't access property \"play\", animation is null",
+          "can't access property \"reverse\", animation is null"
+        ],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "plunger-firefox-360-motion-initial.png",
+            "sha256": "04447b6ab8b820a2539524e55713f1ac26ad9edc179d9d80a12de36743f5d251"
+          },
+          "mid": {
+            "file": "plunger-firefox-360-motion-mid.png",
+            "sha256": "04447b6ab8b820a2539524e55713f1ac26ad9edc179d9d80a12de36743f5d251"
+          },
+          "end": {
+            "file": "plunger-firefox-360-motion-end.png",
+            "sha256": "04447b6ab8b820a2539524e55713f1ac26ad9edc179d9d80a12de36743f5d251"
+          },
+          "recovered": {
+            "file": "plunger-firefox-360-motion-recovered.png",
+            "sha256": "04447b6ab8b820a2539524e55713f1ac26ad9edc179d9d80a12de36743f5d251"
+          },
+          "back": {
+            "file": "plunger-firefox-360-motion-back.png",
+            "sha256": "04447b6ab8b820a2539524e55713f1ac26ad9edc179d9d80a12de36743f5d251"
+          }
+        },
+        "clip": {
+          "x": 0,
+          "y": 70,
+          "width": 360,
+          "height": 400
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "live GSAP tween"
+        ],
+        "errors": [
+          "can't access property \"play\", animation is null",
+          "can't access property \"reverse\", animation is null",
+          "can't access property \"play\", animation is null",
+          "can't access property \"reverse\", animation is null"
+        ],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "plunger-firefox-1280-motion-initial.png",
+            "sha256": "8614d73b73d83ad16fe14c3680e1089cb7b148d61311dcddd9c424ada73d62dd"
+          },
+          "mid": {
+            "file": "plunger-firefox-1280-motion-mid.png",
+            "sha256": "8614d73b73d83ad16fe14c3680e1089cb7b148d61311dcddd9c424ada73d62dd"
+          },
+          "end": {
+            "file": "plunger-firefox-1280-motion-end.png",
+            "sha256": "8614d73b73d83ad16fe14c3680e1089cb7b148d61311dcddd9c424ada73d62dd"
+          },
+          "recovered": {
+            "file": "plunger-firefox-1280-motion-recovered.png",
+            "sha256": "8614d73b73d83ad16fe14c3680e1089cb7b148d61311dcddd9c424ada73d62dd"
+          },
+          "back": {
+            "file": "plunger-firefox-1280-motion-back.png",
+            "sha256": "8614d73b73d83ad16fe14c3680e1089cb7b148d61311dcddd9c424ada73d62dd"
+          }
+        },
+        "clip": {
+          "x": 240,
+          "y": 88,
+          "width": 800,
+          "height": 400
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "horizontal overflow",
+          "horizontal overflow",
+          "horizontal overflow"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "plunger-firefox-360-still-initial.png",
+            "sha256": "04447b6ab8b820a2539524e55713f1ac26ad9edc179d9d80a12de36743f5d251"
+          },
+          "early": {
+            "file": "plunger-firefox-360-still-early.png",
+            "sha256": "af3bd3f59464334b6d632cbf4706243a165e386c7bbb03628b80173a6d2c0fe7"
+          },
+          "end": {
+            "file": "plunger-firefox-360-still-end.png",
+            "sha256": "af3bd3f59464334b6d632cbf4706243a165e386c7bbb03628b80173a6d2c0fe7"
+          },
+          "back": {
+            "file": "plunger-firefox-360-still-back.png",
+            "sha256": "04447b6ab8b820a2539524e55713f1ac26ad9edc179d9d80a12de36743f5d251"
+          }
+        },
+        "clip": {
+          "x": 0,
+          "y": 70,
+          "width": 360,
+          "height": 400
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "horizontal overflow",
+          "live GSAP tween",
+          "horizontal overflow",
+          "horizontal overflow"
+        ],
+        "errors": [
+          "null is not an object (evaluating 'animation.play')",
+          "null is not an object (evaluating 'animation.reverse')",
+          "null is not an object (evaluating 'animation.play')",
+          "null is not an object (evaluating 'animation.reverse')"
+        ],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "plunger-webkit-360-motion-initial.png",
+            "sha256": "888f5bad96ae7c7ce8313b711ccc99f539160c715acaaa0ef519e4b915c34ea4"
+          },
+          "mid": {
+            "file": "plunger-webkit-360-motion-mid.png",
+            "sha256": "888f5bad96ae7c7ce8313b711ccc99f539160c715acaaa0ef519e4b915c34ea4"
+          },
+          "end": {
+            "file": "plunger-webkit-360-motion-end.png",
+            "sha256": "888f5bad96ae7c7ce8313b711ccc99f539160c715acaaa0ef519e4b915c34ea4"
+          },
+          "recovered": {
+            "file": "plunger-webkit-360-motion-recovered.png",
+            "sha256": "888f5bad96ae7c7ce8313b711ccc99f539160c715acaaa0ef519e4b915c34ea4"
+          },
+          "back": {
+            "file": "plunger-webkit-360-motion-back.png",
+            "sha256": "888f5bad96ae7c7ce8313b711ccc99f539160c715acaaa0ef519e4b915c34ea4"
+          }
+        },
+        "clip": {
+          "x": 0,
+          "y": 68,
+          "width": 360,
+          "height": 400
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "live GSAP tween"
+        ],
+        "errors": [
+          "null is not an object (evaluating 'animation.play')",
+          "null is not an object (evaluating 'animation.reverse')",
+          "null is not an object (evaluating 'animation.play')",
+          "null is not an object (evaluating 'animation.reverse')"
+        ],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "plunger-webkit-1280-motion-initial.png",
+            "sha256": "ad0ce2a521fc73109009ae2823db8bac64d9663abc0c7d640daa8660255dab2f"
+          },
+          "mid": {
+            "file": "plunger-webkit-1280-motion-mid.png",
+            "sha256": "ad0ce2a521fc73109009ae2823db8bac64d9663abc0c7d640daa8660255dab2f"
+          },
+          "end": {
+            "file": "plunger-webkit-1280-motion-end.png",
+            "sha256": "ad0ce2a521fc73109009ae2823db8bac64d9663abc0c7d640daa8660255dab2f"
+          },
+          "recovered": {
+            "file": "plunger-webkit-1280-motion-recovered.png",
+            "sha256": "ad0ce2a521fc73109009ae2823db8bac64d9663abc0c7d640daa8660255dab2f"
+          },
+          "back": {
+            "file": "plunger-webkit-1280-motion-back.png",
+            "sha256": "ad0ce2a521fc73109009ae2823db8bac64d9663abc0c7d640daa8660255dab2f"
+          }
+        },
+        "clip": {
+          "x": 240,
+          "y": 87,
+          "width": 800,
+          "height": 400
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "horizontal overflow",
+          "horizontal overflow",
+          "horizontal overflow"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "plunger-webkit-360-still-initial.png",
+            "sha256": "888f5bad96ae7c7ce8313b711ccc99f539160c715acaaa0ef519e4b915c34ea4"
+          },
+          "early": {
+            "file": "plunger-webkit-360-still-early.png",
+            "sha256": "983145b5df1eef566c7131e69e23c22393a53c18e610dfe5b799ca098b62d28d"
+          },
+          "end": {
+            "file": "plunger-webkit-360-still-end.png",
+            "sha256": "983145b5df1eef566c7131e69e23c22393a53c18e610dfe5b799ca098b62d28d"
+          },
+          "back": {
+            "file": "plunger-webkit-360-still-back.png",
+            "sha256": "888f5bad96ae7c7ce8313b711ccc99f539160c715acaaa0ef519e4b915c34ea4"
+          }
+        },
+        "clip": {
+          "x": 0,
+          "y": 68,
+          "width": 360,
+          "height": 400
+        }
+      }
+    ]
+  }
+}

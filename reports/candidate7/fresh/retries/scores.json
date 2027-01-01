@@ -1,0 +1,140 @@
+{
+  "build-existing": {
+    "first": 7,
+    "after": 7,
+    "draws": [
+      {
+        "key": "build-existing-0",
+        "grade": "df2e4ce66afe1bfd5233e1a0bb0be0742dbe985a1cdb44fdc4bd33908a4ae3ca",
+        "passed": true
+      },
+      {
+        "key": "build-existing-1",
+        "grade": "454b817609033ee659bfcce284b6353e31989c5575c48f072f1144f62c4feaed",
+        "passed": true
+      },
+      {
+        "key": "build-existing-2",
+        "grade": "463c934a8e89e47cd629f59dc101d7e0c9fce00b2ded45ec2e4e153cc6ad214b",
+        "passed": true
+      },
+      {
+        "key": "build-existing-3",
+        "grade": "7ee376d8f61fcb45a99988d253980f6760609c74db9902c91fb55a3db854a42c",
+        "passed": false
+      },
+      {
+        "key": "build-existing-4",
+        "grade": "64b9f2f0d4a7f2371766673dedfb87f0d80e84fd8a610047297f2146173a220f",
+        "passed": true
+      },
+      {
+        "key": "build-existing-5",
+        "grade": "5a15775db29804abe9e9e89c9ed436f1a6a45458427306704d7b571a86792bfa",
+        "passed": true
+      },
+      {
+        "key": "build-existing-6",
+        "grade": "c621267eb933d9f2ed76f47407e95ec7b329b7f6773a168f30f93af76125aafd",
+        "passed": true
+      },
+      {
+        "key": "build-existing-7",
+        "grade": "7e2be47288abaa6da621b95ee722646250d02d054ed4cee0e1d964f304bd524f",
+        "passed": true
+      }
+    ]
+  },
+  "bug_fix-existing": {
+    "first": 7,
+    "after": 8,
+    "draws": [
+      {
+        "key": "bug_fix-existing-0",
+        "grade": "a945406e5a8967f4a9c126c73c2ea7a785cdcd1ed198f862d02b5ea582e215cd",
+        "passed": true
+      },
+      {
+        "key": "bug_fix-existing-1",
+        "grade": "cf19eae8c5b8fe8184d30412a81f75aedf2a8278e81cbef05c47b05421027130",
+        "passed": true
+      },
+      {
+        "key": "bug_fix-existing-2",
+        "grade": "7216dd4cff37a843d4633c2f64fed98fce2504e8fb0196dcadafe027e38be1b4",
+        "passed": true
+      },
+      {
+        "key": "bug_fix-existing-3",
+        "grade": "49804300bc1f6d65257c8ec75b9510abef70660ca55ae3c9fd5ce6dae3bb1361",
+        "passed": true
+      },
+      {
+        "key": "bug_fix-existing-4",
+        "grade": "50fd669cad36124e939bacee05100969563d538634906314a61dd997b19c78c3",
+        "passed": true
+      },
+      {
+        "key": "bug_fix-existing-5",
+        "grade": "f7e47caee4033b62dc522b51a803a115368e58279267d135b367cff09acda788",
+        "passed": true
+      },
+      {
+        "key": "bug_fix-existing-6",
+        "grade": "14eb82b95189b701651a6666da77a6a7589fa72d4c7d55bcdd5ae9396e345a9e",
+        "passed": true
+      },
+      {
+        "key": "bug_fix-existing-7",
+        "grade": "b1dd21d92abbd1e9d7c01272d2700995f88ce56f9ab40403ed2e16498550841b",
+        "passed": true
+      }
+    ]
+  },
+  "induced-E0271": {
+    "first": 0,
+    "after": 8,
+    "draws": [
+      {
+        "key": "induced-E0271-0",
+        "grade": "33639525e1b7a7d4f18a53976bdd523459d111d2fbecb8babdcf36f55f683b26",
+        "passed": true
+      },
+      {
+        "key": "induced-E0271-1",
+        "grade": "08ccd0997cb804b61f678959e458e70123bbc7bc289d7b0d0c35846678a5d60f",
+        "passed": true
+      },
+      {
+        "key": "induced-E0271-2",
+        "grade": "155814187d4f4793df5f915281af2cdc19ccbdbe7e2035de91a10cc64a9c8262",
+        "passed": true
+      },
+      {
+        "key": "induced-E0271-3",
+        "grade": "155814187d4f4793df5f915281af2cdc19ccbdbe7e2035de91a10cc64a9c8262",
+        "passed": true
+      },
+      {
+        "key": "induced-E0271-4",
+        "grade": "2c727b4658adae8f76fdb138e63a6a3c810fc6f8577f486ae13ac8f14af86e61",
+        "passed": true
+      },
+      {
+        "key": "induced-E0271-5",
+        "grade": "590faf8f7dbcd135b0b26dd5f096ba3e0fe13cd3832111bbba3d7861aa7f4583",
+        "passed": true
+      },
+      {
+        "key": "induced-E0271-6",
+        "grade": "5569544f50fad4b259b1bd70abfd51e34a3e4121d8afa56706fda5b17fb42bb2",
+        "passed": true
+      },
+      {
+        "key": "induced-E0271-7",
+        "grade": "155814187d4f4793df5f915281af2cdc19ccbdbe7e2035de91a10cc64a9c8262",
+        "passed": true
+      }
+    ]
+  }
+}

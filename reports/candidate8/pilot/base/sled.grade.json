@@ -1,0 +1,316 @@
+{
+  "binding": "816a6b586ce9d8dee2ba9cc63de96cc05445194a9cd0879ce7f58120cdd3bbdf",
+  "doc": {
+    "runs": [
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "locator.click: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "sled-chromium-360-motion-initial.png",
+            "sha256": "14baf63833b59b924088d844d7fb5fa470235230632f4aa6a59f101351241a53"
+          },
+          "mid": {
+            "file": "sled-chromium-360-motion-mid.png",
+            "sha256": "ce2b06df6df6d5363aabeddb524c8c8190171e18d97ea801f4682b3a7cdd42c7"
+          },
+          "end": {
+            "file": "sled-chromium-360-motion-end.png",
+            "sha256": "14baf63833b59b924088d844d7fb5fa470235230632f4aa6a59f101351241a53"
+          },
+          "returning": {
+            "file": "sled-chromium-360-motion-returning.png",
+            "sha256": "ce2b06df6df6d5363aabeddb524c8c8190171e18d97ea801f4682b3a7cdd42c7"
+          }
+        },
+        "clip": {
+          "x": 0,
+          "y": 70,
+          "width": 360,
+          "height": 540
+        },
+        "audits": {
+          "initial": [],
+          "end": []
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "locator.click: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "sled-chromium-1280-motion-initial.png",
+            "sha256": "8314ed8f1615f8edbec752498b648d92ede4d500960d0e3963869e934f44c2a4"
+          },
+          "mid": {
+            "file": "sled-chromium-1280-motion-mid.png",
+            "sha256": "1e43da261d8963ed659226c0161464cb3719976925a95019183821865ba18432"
+          },
+          "end": {
+            "file": "sled-chromium-1280-motion-end.png",
+            "sha256": "8314ed8f1615f8edbec752498b648d92ede4d500960d0e3963869e934f44c2a4"
+          },
+          "returning": {
+            "file": "sled-chromium-1280-motion-returning.png",
+            "sha256": "1e43da261d8963ed659226c0161464cb3719976925a95019183821865ba18432"
+          }
+        },
+        "clip": {
+          "x": 460,
+          "y": 88,
+          "width": 360,
+          "height": 540
+        },
+        "audits": {
+          "initial": [],
+          "end": []
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": true,
+        "issues": [],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "sled-chromium-360-still-initial.png",
+            "sha256": "14baf63833b59b924088d844d7fb5fa470235230632f4aa6a59f101351241a53"
+          },
+          "early": {
+            "file": "sled-chromium-360-still-early.png",
+            "sha256": "14baf63833b59b924088d844d7fb5fa470235230632f4aa6a59f101351241a53"
+          },
+          "end": {
+            "file": "sled-chromium-360-still-end.png",
+            "sha256": "14baf63833b59b924088d844d7fb5fa470235230632f4aa6a59f101351241a53"
+          },
+          "back": {
+            "file": "sled-chromium-360-still-back.png",
+            "sha256": "14baf63833b59b924088d844d7fb5fa470235230632f4aa6a59f101351241a53"
+          }
+        },
+        "clip": {
+          "x": 0,
+          "y": 70,
+          "width": 360,
+          "height": 540
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "locator.click: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "sled-firefox-360-motion-initial.png",
+            "sha256": "2d29f84107dd860b55e12997c73f77ae7d537c3b8599ab86f7eed1124dcbfb75"
+          },
+          "mid": {
+            "file": "sled-firefox-360-motion-mid.png",
+            "sha256": "e9a2bf662c363d6091a46c62e2fd7d55b7fc52014493ac1018939266d93c5874"
+          },
+          "end": {
+            "file": "sled-firefox-360-motion-end.png",
+            "sha256": "2d29f84107dd860b55e12997c73f77ae7d537c3b8599ab86f7eed1124dcbfb75"
+          },
+          "returning": {
+            "file": "sled-firefox-360-motion-returning.png",
+            "sha256": "e9a2bf662c363d6091a46c62e2fd7d55b7fc52014493ac1018939266d93c5874"
+          }
+        },
+        "clip": {
+          "x": 0,
+          "y": 70,
+          "width": 360,
+          "height": 540
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "locator.click: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "sled-firefox-1280-motion-initial.png",
+            "sha256": "2d29f84107dd860b55e12997c73f77ae7d537c3b8599ab86f7eed1124dcbfb75"
+          },
+          "mid": {
+            "file": "sled-firefox-1280-motion-mid.png",
+            "sha256": "e9a2bf662c363d6091a46c62e2fd7d55b7fc52014493ac1018939266d93c5874"
+          },
+          "end": {
+            "file": "sled-firefox-1280-motion-end.png",
+            "sha256": "2d29f84107dd860b55e12997c73f77ae7d537c3b8599ab86f7eed1124dcbfb75"
+          },
+          "returning": {
+            "file": "sled-firefox-1280-motion-returning.png",
+            "sha256": "e9a2bf662c363d6091a46c62e2fd7d55b7fc52014493ac1018939266d93c5874"
+          }
+        },
+        "clip": {
+          "x": 460,
+          "y": 90,
+          "width": 360,
+          "height": 540
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 360,
+        "reduced": true,
+        "issues": [],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "sled-firefox-360-still-initial.png",
+            "sha256": "2d29f84107dd860b55e12997c73f77ae7d537c3b8599ab86f7eed1124dcbfb75"
+          },
+          "early": {
+            "file": "sled-firefox-360-still-early.png",
+            "sha256": "2d29f84107dd860b55e12997c73f77ae7d537c3b8599ab86f7eed1124dcbfb75"
+          },
+          "end": {
+            "file": "sled-firefox-360-still-end.png",
+            "sha256": "2d29f84107dd860b55e12997c73f77ae7d537c3b8599ab86f7eed1124dcbfb75"
+          },
+          "back": {
+            "file": "sled-firefox-360-still-back.png",
+            "sha256": "2d29f84107dd860b55e12997c73f77ae7d537c3b8599ab86f7eed1124dcbfb75"
+          }
+        },
+        "clip": {
+          "x": 0,
+          "y": 70,
+          "width": 360,
+          "height": 540
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "locator.click: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "sled-webkit-360-motion-initial.png",
+            "sha256": "49d405c48ab7fa7ae3abab3d9c110b93b09b57ff06826e8cb9391b537202b3e9"
+          },
+          "mid": {
+            "file": "sled-webkit-360-motion-mid.png",
+            "sha256": "eeb37733d2a4cdfcdc82e7598181aeb2dda347ebf25a69eb197a8429f5c9c25c"
+          },
+          "end": {
+            "file": "sled-webkit-360-motion-end.png",
+            "sha256": "49d405c48ab7fa7ae3abab3d9c110b93b09b57ff06826e8cb9391b537202b3e9"
+          },
+          "returning": {
+            "file": "sled-webkit-360-motion-returning.png",
+            "sha256": "eeb37733d2a4cdfcdc82e7598181aeb2dda347ebf25a69eb197a8429f5c9c25c"
+          }
+        },
+        "clip": {
+          "x": 0,
+          "y": 70,
+          "width": 360,
+          "height": 540
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "locator.click: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "sled-webkit-1280-motion-initial.png",
+            "sha256": "49d405c48ab7fa7ae3abab3d9c110b93b09b57ff06826e8cb9391b537202b3e9"
+          },
+          "mid": {
+            "file": "sled-webkit-1280-motion-mid.png",
+            "sha256": "eeb37733d2a4cdfcdc82e7598181aeb2dda347ebf25a69eb197a8429f5c9c25c"
+          },
+          "end": {
+            "file": "sled-webkit-1280-motion-end.png",
+            "sha256": "49d405c48ab7fa7ae3abab3d9c110b93b09b57ff06826e8cb9391b537202b3e9"
+          },
+          "returning": {
+            "file": "sled-webkit-1280-motion-returning.png",
+            "sha256": "eeb37733d2a4cdfcdc82e7598181aeb2dda347ebf25a69eb197a8429f5c9c25c"
+          }
+        },
+        "clip": {
+          "x": 460,
+          "y": 88,
+          "width": 360,
+          "height": 540
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 360,
+        "reduced": true,
+        "issues": [],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "sled-webkit-360-still-initial.png",
+            "sha256": "49d405c48ab7fa7ae3abab3d9c110b93b09b57ff06826e8cb9391b537202b3e9"
+          },
+          "early": {
+            "file": "sled-webkit-360-still-early.png",
+            "sha256": "49d405c48ab7fa7ae3abab3d9c110b93b09b57ff06826e8cb9391b537202b3e9"
+          },
+          "end": {
+            "file": "sled-webkit-360-still-end.png",
+            "sha256": "49d405c48ab7fa7ae3abab3d9c110b93b09b57ff06826e8cb9391b537202b3e9"
+          },
+          "back": {
+            "file": "sled-webkit-360-still-back.png",
+            "sha256": "49d405c48ab7fa7ae3abab3d9c110b93b09b57ff06826e8cb9391b537202b3e9"
+          }
+        },
+        "clip": {
+          "x": 0,
+          "y": 70,
+          "width": 360,
+          "height": 540
+        }
+      }
+    ],
+    "warnings": []
+  }
+}

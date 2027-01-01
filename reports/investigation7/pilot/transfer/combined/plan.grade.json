@@ -1,0 +1,184 @@
+{
+  "binding": "bdec58834736bad229c57bd025589242f9880c330290a27d3a19600ba733af82",
+  "grade": {
+    "passed": false,
+    "reason": "a11y_role_has_required_aria_props; a11y_role_supports_aria_props; Cannot read properties of undefined (reading 'cost'); heading; control missing; can't access property \"cost\", options.find(...) is undefined; undefined is not an object (evaluating 'options.find((o) => o.label === get(selected)).cost')",
+    "warnings": [
+      "a11y_role_has_required_aria_props",
+      "a11y_role_supports_aria_props"
+    ],
+    "runs": [
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "heading",
+          "control missing"
+        ],
+        "errors": [
+          "Cannot read properties of undefined (reading 'cost')"
+        ],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_plan-chromium-360-motion-initial.png",
+            "sha256": "72e48b1b4fb85b55d6cfaaea42c3f6f68b7960be1f2942faeaf2717a1260c985"
+          }
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "heading",
+          "control missing"
+        ],
+        "errors": [
+          "Cannot read properties of undefined (reading 'cost')"
+        ],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_plan-chromium-1280-motion-initial.png",
+            "sha256": "03908bbda2b19ad239640e13d8886150114c07e0c878bf78206b4b5e3c22ac22"
+          }
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "heading",
+          "control missing"
+        ],
+        "errors": [
+          "Cannot read properties of undefined (reading 'cost')"
+        ],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_plan-chromium-360-still-initial.png",
+            "sha256": "72e48b1b4fb85b55d6cfaaea42c3f6f68b7960be1f2942faeaf2717a1260c985"
+          }
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "heading",
+          "control missing"
+        ],
+        "errors": [
+          "can't access property \"cost\", options.find(...) is undefined"
+        ],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_plan-firefox-360-motion-initial.png",
+            "sha256": "29fb7b58fe3cde1b85409c75cc2aa2579cd14a5a4b4c5a121b6d59807291ac27"
+          }
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "heading",
+          "control missing"
+        ],
+        "errors": [
+          "can't access property \"cost\", options.find(...) is undefined"
+        ],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_plan-firefox-1280-motion-initial.png",
+            "sha256": "0340c8b4858fe5ce1433b4b369b9cdb0af7663e18cd9a261179873181cac80e5"
+          }
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "heading",
+          "control missing"
+        ],
+        "errors": [
+          "can't access property \"cost\", options.find(...) is undefined"
+        ],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_plan-firefox-360-still-initial.png",
+            "sha256": "29fb7b58fe3cde1b85409c75cc2aa2579cd14a5a4b4c5a121b6d59807291ac27"
+          }
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "heading",
+          "control missing"
+        ],
+        "errors": [
+          "undefined is not an object (evaluating 'options.find((o) => o.label === get(selected)).cost')"
+        ],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_plan-webkit-360-motion-initial.png",
+            "sha256": "1bb08d5646d90317212cbb71fb45568e76eccec182c33b484c5f6e8e8b38ca0e"
+          }
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "heading",
+          "control missing"
+        ],
+        "errors": [
+          "undefined is not an object (evaluating 'options.find((o) => o.label === get(selected)).cost')"
+        ],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_plan-webkit-1280-motion-initial.png",
+            "sha256": "664ceba06b2fea97228494e2f1a3e5ecd5912253c306338e95a08697f5f4269b"
+          }
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "heading",
+          "control missing"
+        ],
+        "errors": [
+          "undefined is not an object (evaluating 'options.find((o) => o.label === get(selected)).cost')"
+        ],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_plan-webkit-360-still-initial.png",
+            "sha256": "1bb08d5646d90317212cbb71fb45568e76eccec182c33b484c5f6e8e8b38ca0e"
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+Combined V4 verified. 5,215 training rows, 547 validation rows, 1,881 preferences and 192 RL prompts.
+539 files checked. Base receipt 05109a71dd39f1f7b51b270a55627c8d485a3b0d10325a2499a7f6aa5129557c
+Training receipt d69c9c667b3681224baa4c69afab704db3a54bea27409e50e471b7eb44d8028c
+V4 Round 6 verified {'sft_train.jsonl': 5252, 'sft_valid.jsonl': 547, 'dpo_v4_train.jsonl': 1897, 'rlvr_v4_prompts.jsonl': 192} first-pass criterion met False
+Verified visual successor 5f6633469008ba98d155404e83c3412b85dd7b0693a84e44ac30cd12cadde3dc
+Verified SFT, DPO and RLVR schedules

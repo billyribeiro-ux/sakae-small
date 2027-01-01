@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; frame-src 'self' about:; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>V4 · Visual trials</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f8f5;color:#202724;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main,header,footer{width:min(1160px,93%);margin:auto}header,.line,.tabs,.modes,.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header{padding:22px 0 14px;border-bottom:1px solid #d6dbd5;justify-content:space-between}
+.eyebrow,.num,.tag,small{font:600 11.5px/1.4 ui-monospace,monospace;letter-spacing:.03em;text-transform:uppercase}
+.eyebrow{letter-spacing:.09em}.spot{background:#0e6d55;display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}
+h1{font:normal clamp(34px,5vw,52px)/1.03 Georgia,serif;letter-spacing:-.038em;margin:0}
+.intro{display:flex;justify-content:space-between;align-items:center;margin:24px 0;gap:24px}.intro p{max-width:480px;margin:0;color:#425148}
+button,select{font:inherit;color:inherit;background:transparent;border:0;cursor:pointer;padding:9px 13px;border-radius:7px}
+button:hover,select:hover{background:#e4eae6}button[aria-pressed=true]{background:#173e36;color:white}
+.tabs{border-bottom:1px solid #d6dbd5;padding-bottom:14px;margin:0 0 21px}.tabs button{font-size:14px;font-weight:600}
+.grid{display:grid;grid-template-columns:minmax(296px,34%) minmax(0,1fr);gap:30px}
+#meters{display:flex;gap:6px;margin:9px 0 14px}#meters button{border:1px solid #c3cdc6;text-align:left;flex:1;font-size:13px;white-space:nowrap;padding:8px 10px}
+#meters b{display:block;font:500 27px/1.2 Georgia,serif;letter-spacing:-.04em}
+#desc{font-size:14px;color:#45524b;margin:0 0 16px;min-height:41px}#cases{max-height:390px;overflow:auto;scrollbar-width:thin}
+.row{font-size:14px;width:100%;flex-wrap:nowrap;text-align:left;padding:10px 9px;gap:10px;border-bottom:1px solid #dee3dd;border-radius:0}
+.row[aria-pressed=true]{color:#173e36;background:#dfece4;box-shadow:inset 3px 0 #14664f}.row span:nth-child(2){flex:1;font-weight:550}
+.num{color:#616e65}.tag{color:#5d6860;font-size:10px}.yes{color:#056448}.no{color:#9f3e21}
+.status{font-size:12px;font-weight:650;min-width:28px}.line{justify-content:space-between;margin-bottom:11px}
+#detail{min-width:0}.modes{gap:1px}.modes button{padding:6px 10px;font-size:13px}
+#stage{border:1px solid #d5dbd6;border-radius:12px;overflow:hidden;background:white}
+iframe{width:100%;height:clamp(448px,44vw,568px);border:0;display:block}
+#still{display:flex;align-items:center;justify-content:center;min-height:300px;padding:18px;overflow:hidden}
+#still img{width:min(100%,520px);display:block;max-height:420px;object-fit:contain;border-radius:6px}
+pre{margin:0;background:#102920;color:#edf7f0;padding:18px;white-space:pre-wrap;overflow:auto;max-height:450px;font:13px/1.55 ui-monospace,monospace;overflow-wrap:anywhere}
+#note{background:#f5eadc;padding:12px 16px;border-radius:8px;color:#653413;margin:12px 0;font-size:14px}
+#note.ref{color:#134a3f;background:#dfede7}#brief{margin:9px 0 10px;font-size:14px}#meta,footer{color:#56615a;font-size:13px}
+footer{margin:34px auto;border-top:1px solid #d6dbd5;padding:15px 0}footer p{max-width:94ch;margin:6px 0}
+@media(max-width:800px){.grid{grid-template-columns:1fr;gap:16px}.intro{display:block;margin:14px 0}.intro p{margin-top:10px;font-size:14px}#cases{max-height:140px}iframe{height:calc(55vw + 205px)}.tabs{gap:2px;margin-bottom:14px;padding-bottom:10px}.tabs button{padding:8px}.modes button{padding:7px}.row{padding:6px 8px}#meters b{font-size:23px}#desc{min-height:0}#meters button{padding:6px}header{padding-top:14px}.eyebrow{font-size:10px}}
+</style></head><body>
+<header><span class="eyebrow"><i class="spot"></i>Sakae Mini &nbsp; / &nbsp; Qwen3.5-9B</span><span class="eyebrow">V4 · Candidate 08 &nbsp; / &nbsp; 01 Jan 2027</span></header>
+<main>
+<div class="intro"><h1>Visual trials</h1><p>The local adapter tied the base model on the latest eight briefs. All four of its automated passes still missed visible details. Full training is pending.</p></div>
+<nav class="tabs" id="tabs" aria-label="Experiment"></nav>
+<div class="grid"><section><div id="title" class="eyebrow"></div><div id="meters"></div><p id="desc"></p><div id="cases" aria-label="Cases"></div></section>
+<section id="detail"><div class="line"><small id="scope"></small><div class="modes" id="views"></div></div><div id="stage"></div><div id="note" role="status"></div><div class="eyebrow">Requested scene</div><p id="brief"></p><div id="meta"></div></section></div>
+</main>
+<footer><b>How to read this study</b><p>Each model received the same instructions within each test. Full pages used one project example. For player tests, Qwen supplied shapes and transforms. The player supplied rendering, timing and controls. Use the button in a live scene to play or reverse it. Frames are the recorded Chromium phone views.</p>
+<p>The local pilot trained only the last block on 16 new examples for eight updates. These tests cover 24 different briefs. The repair tab reuses the first player set. Scores measure automated checks, including browser behavior and sampled geometry for player scenes. Review notes and later checks for disconnected parts or retraced lines do not affect the scores. The separate trained 38-task evaluation is pending.</p></footer>
+<script>
+const {data,stats,gsap,three}=/*PAYLOAD*/;
+const $=id=>document.getElementById(id)
+const labels={confirm:'Latest eight',pilot:'Full pages',agent:'First player test',repair:'After feedback',lessons:'Training examples'}
+const names={base:'Base',prior:'Pilot 7',current:'Pilot 8'}
+let group='confirm',model='current',index=0,view='live'
+function make(tag,text,cls){let element=document.createElement(tag);if(text!=null)element.textContent=text;if(cls)element.className=cls;return element}
+function action(label,sel,fn){const b=make('button',label);b.setAttribute('aria-pressed',sel?'true':'false');b.onclick=fn;return b}
+function show(){
+ const ref=group==='lessons',items=data[group][model],r=items[index],score=stats[group][model]
+ $('tabs').replaceChildren(...Object.keys(labels).map(k=>action(labels[k],k===group,()=>{group=k;if(k==='lessons')model='current';index=0;view=k==='pilot'?'initial':'live';$('cases').scrollTop=0;show()})))
+ $('title').textContent=ref?'Verified positive controls':'Automated passes · compare models'
+ $('meters').replaceChildren(...Object.keys(data[group]).map(k=>{
+   const b=action(ref?'Accepted references':names[k],k===model,()=>{model=k;show()})
+   b.append(make('b',stats[group][k].accepted+' / '+items.length))
+   return b
+ }))
+ const text={confirm:'Fresh prompts with tighter size guidance. One attempt, no repairs.',agent:'Interaction checks alone passed '+score.interaction+'/8. The score above also requires geometry checks added after this run.',repair:'One model revision per failure on the first player set. Initial passes retained.',pilot:'Complete HTML from the model. Frames and source only. One attempt per brief.',lessons:'16 supervised examples and 15 preferred answers. All 31 defective variants were rejected.'}
+ $('desc').textContent=text[group]
+ $('cases').replaceChildren(...items.map((x,i)=>{
+   const b=action('',i===index,()=>{index=i;show()});b.className='row'
+   b.append(make('span',String(i+1).padStart(2,'0'),'num'),make('span',x.title),make('span',x.track==='3d'?'Three.js':'Motion','tag'),make('span',x.passed?'Pass':'Fail','status '+(x.passed?'yes':'no')))
+   return b
+ }))
+ $('scope').textContent=(ref?r.source.toUpperCase():names[model])+' / '+(r.track==='3d'?'Three.js':'SVG')+' / '+r.title
+ $('brief').textContent=r.description
+ $('meta').textContent=ref?'Reference authored for training':r.tokens+' tokens · '+({confirm:'Fresh guided scene',agent:'First attempt',repair:'One feedback turn',pilot:'Full page'})[r.source]
+ $('note').className=ref?'ref':''
+ $('note').textContent=ref?r.note:r.passed?'Visual review — '+r.note:'Failed checks — '+r.issues.join(' · ')
+ if(r.flags?.length)$('note').textContent+=' Later check — '+r.flags.join(' ')
+ const views=[...(r.live?['live']:[]),...Object.keys(r.frames),'source']
+ if(!views.includes(view))view=views[0]
+ $('views').replaceChildren(...views.map(v=>action(v[0].toUpperCase()+v.slice(1),v===view,()=>{view=v;show()})))
+ const stage=$('stage')
+ stage.replaceChildren()
+ if(view==='live'){
+   const frame=make('iframe')
+   frame.setAttribute('sandbox','allow-scripts')
+   frame.title=r.title
+   const inline=s=>'<scr'+'ipt>'+s.replace(/<\/script/gi,'<\\/script')+'\n</scr'+'ipt>'
+   let libs=inline(gsap)
+   if(r.track==='3d')libs+=inline(three)
+   frame.srcdoc=r.live.replace("import * as T from 'three'","const T=window.THREE").replace('</head>',()=>libs+'</head>')
+   stage.append(frame)
+ }else if(view==='source')stage.append(make('pre',r.answer))
+ else{
+   const wrap=make('div'),img=make('img');wrap.id='still'
+   img.src=r.frames[view];img.alt=r.title+' at '+view;wrap.append(img);stage.append(wrap)
+ }
+}
+show()
+</script></body></html>

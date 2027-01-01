@@ -1,0 +1,153 @@
+{
+  "batches": {
+    "losses": [
+      0.4049122631549835,
+      0.405255526304245,
+      0.4058433175086975,
+      0.40433308482170105,
+      0.40391817688941956,
+      0.40452492237091064,
+      0.40515366196632385,
+      0.40565261244773865,
+      0.4044395685195923,
+      0.40518268942832947,
+      0.4046356678009033,
+      0.40453851222991943
+    ],
+    "norm": 0.05274081230163574
+  },
+  "dpo": {
+    "craft7_courier": {
+      "lengths": [
+        79,
+        714,
+        713
+      ],
+      "loss": 1.1795127391815186
+    },
+    "craft7_gig": {
+      "lengths": [
+        74,
+        526,
+        530
+      ],
+      "loss": 1.1785426139831543
+    },
+    "craft7_pulse": {
+      "lengths": [
+        82,
+        417,
+        417
+      ],
+      "loss": 1.1799898147583008
+    },
+    "craft7_sundial": {
+      "lengths": [
+        83,
+        924,
+        923
+      ],
+      "loss": 1.1788740158081055
+    },
+    "interaction_fan": {
+      "lengths": [
+        142,
+        1712,
+        1712
+      ],
+      "loss": 1.1792418956756592
+    },
+    "interaction_plotter": {
+      "lengths": [
+        122,
+        1224,
+        1224
+      ],
+      "loss": 1.1787986755371094
+    },
+    "interaction_sail": {
+      "lengths": [
+        124,
+        1587,
+        1589
+      ],
+      "loss": 1.1797233819961548
+    },
+    "interaction_tides": {
+      "lengths": [
+        119,
+        1441,
+        1440
+      ],
+      "loss": 1.1789071559906006
+    }
+  },
+  "kind": "tiny CPU model with folded text vocabulary",
+  "norm": 0.059702202677726746,
+  "receipt": "5f6633469008ba98d155404e83c3412b85dd7b0693a84e44ac30cd12cadde3dc",
+  "reference_frozen": true,
+  "rows": {
+    "craft7_abacus": {
+      "images": 0,
+      "labels": 898,
+      "tokens": 988
+    },
+    "craft7_aperture": {
+      "images": 0,
+      "labels": 646,
+      "tokens": 727
+    },
+    "craft7_brew": {
+      "images": 0,
+      "labels": 345,
+      "tokens": 436
+    },
+    "craft7_eclipse": {
+      "images": 0,
+      "labels": 569,
+      "tokens": 649
+    },
+    "craft7_kiln": {
+      "images": 0,
+      "labels": 752,
+      "tokens": 837
+    },
+    "craft7_lens": {
+      "images": 0,
+      "labels": 391,
+      "tokens": 467
+    },
+    "craft7_lift": {
+      "images": 0,
+      "labels": 787,
+      "tokens": 876
+    },
+    "craft7_press": {
+      "images": 0,
+      "labels": 391,
+      "tokens": 466
+    },
+    "craft7_pressing": {
+      "images": 0,
+      "labels": 873,
+      "tokens": 961
+    },
+    "craft7_queue": {
+      "images": 0,
+      "labels": 315,
+      "tokens": 404
+    },
+    "craft7_seed": {
+      "images": 0,
+      "labels": 731,
+      "tokens": 804
+    },
+    "craft7_zip": {
+      "images": 0,
+      "labels": 645,
+      "tokens": 722
+    }
+  },
+  "saved_weights": false,
+  "script": "867f21e11977b1ebbca200340d4557ca3d0b78566f219ec288ec59ae695d1334"
+}

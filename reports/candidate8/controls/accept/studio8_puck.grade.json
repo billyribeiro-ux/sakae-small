@@ -1,0 +1,352 @@
+{
+  "binding": "9f5c1199cfcf38fefb719cc02815879a4db53620a99905814ef26a39a53c4370",
+  "doc": {
+    "runs": [
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": false,
+        "issues": [],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "studio8_puck-chromium-360-motion-initial.png",
+            "sha256": "6e50d870531b48bb69cc9ee8f34c29051db9d94e4a4f82d651899256bced8af7"
+          },
+          "mid": {
+            "file": "studio8_puck-chromium-360-motion-mid.png",
+            "sha256": "6a808c1fa14bb021f9a85768c0f3e7b38ccc517511be8cff2066fc008f615d2f"
+          },
+          "end": {
+            "file": "studio8_puck-chromium-360-motion-end.png",
+            "sha256": "c55fbf9550eb9a86b189c49a8f4377d7ee942e9579e29867618d7e9a35f8a56e"
+          },
+          "returning": {
+            "file": "studio8_puck-chromium-360-motion-returning.png",
+            "sha256": "7ac10b4f27989520e3fc27146aac36e1be8790011d81e9b7ed95f60e5297baa4"
+          },
+          "recovered": {
+            "file": "studio8_puck-chromium-360-motion-recovered.png",
+            "sha256": "c55fbf9550eb9a86b189c49a8f4377d7ee942e9579e29867618d7e9a35f8a56e"
+          },
+          "back": {
+            "file": "studio8_puck-chromium-360-motion-back.png",
+            "sha256": "6e50d870531b48bb69cc9ee8f34c29051db9d94e4a4f82d651899256bced8af7"
+          }
+        },
+        "clip": {
+          "x": 14.40625,
+          "y": 68.15625,
+          "width": 331.1875,
+          "height": 186.28125
+        },
+        "audits": {
+          "initial": [],
+          "end": []
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 1280,
+        "reduced": false,
+        "issues": [],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "studio8_puck-chromium-1280-motion-initial.png",
+            "sha256": "440d2c7f480bbfedd73b8a4e2eb287a58a5b4f84b2d3fdde9deaeafa24e40bed"
+          },
+          "mid": {
+            "file": "studio8_puck-chromium-1280-motion-mid.png",
+            "sha256": "61ba4c76d98dc1b4782efb4306a8a1ae16aa194346ed5d8b949ed28739983cea"
+          },
+          "end": {
+            "file": "studio8_puck-chromium-1280-motion-end.png",
+            "sha256": "b5d161f6306e56aea5882c3b2f894fb9760043e58339bbf9ea89bf1d7510f6e2"
+          },
+          "returning": {
+            "file": "studio8_puck-chromium-1280-motion-returning.png",
+            "sha256": "bff4058e2347a858b29c85746b6cfb98dee54d489bd9c86caee9d1108f7c2b05"
+          },
+          "recovered": {
+            "file": "studio8_puck-chromium-1280-motion-recovered.png",
+            "sha256": "be86cd81412430675ca35726c67686b1574ef7c6a32d8ff425217718a997fdb4"
+          },
+          "back": {
+            "file": "studio8_puck-chromium-1280-motion-back.png",
+            "sha256": "440d2c7f480bbfedd73b8a4e2eb287a58a5b4f84b2d3fdde9deaeafa24e40bed"
+          }
+        },
+        "clip": {
+          "x": 280,
+          "y": 125.1875,
+          "width": 720,
+          "height": 405
+        },
+        "audits": {
+          "initial": [],
+          "end": []
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": true,
+        "issues": [],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "studio8_puck-chromium-360-still-initial.png",
+            "sha256": "6e50d870531b48bb69cc9ee8f34c29051db9d94e4a4f82d651899256bced8af7"
+          },
+          "early": {
+            "file": "studio8_puck-chromium-360-still-early.png",
+            "sha256": "c55fbf9550eb9a86b189c49a8f4377d7ee942e9579e29867618d7e9a35f8a56e"
+          },
+          "end": {
+            "file": "studio8_puck-chromium-360-still-end.png",
+            "sha256": "c55fbf9550eb9a86b189c49a8f4377d7ee942e9579e29867618d7e9a35f8a56e"
+          },
+          "back": {
+            "file": "studio8_puck-chromium-360-still-back.png",
+            "sha256": "6e50d870531b48bb69cc9ee8f34c29051db9d94e4a4f82d651899256bced8af7"
+          }
+        },
+        "clip": {
+          "x": 14.40625,
+          "y": 68.15625,
+          "width": 331.1875,
+          "height": 186.28125
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 360,
+        "reduced": false,
+        "issues": [],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "studio8_puck-firefox-360-motion-initial.png",
+            "sha256": "4680fbc23fbb0b4641cdbdcc03b0a0e79c284f2cf0732a3ebfeb30b2d74727e2"
+          },
+          "mid": {
+            "file": "studio8_puck-firefox-360-motion-mid.png",
+            "sha256": "65b63dac2df304fd4d44c181aa228e271292cc777751e9053acc0f6827ada988"
+          },
+          "end": {
+            "file": "studio8_puck-firefox-360-motion-end.png",
+            "sha256": "36ccf98a4f92732ce2d3d68b3e7d88736768a1f8f6320f62c1c73d75933511a2"
+          },
+          "returning": {
+            "file": "studio8_puck-firefox-360-motion-returning.png",
+            "sha256": "9665f45d2caea7bdd98db6143eead134a9590d349c3c60914e08cc3ae7ba91c4"
+          },
+          "recovered": {
+            "file": "studio8_puck-firefox-360-motion-recovered.png",
+            "sha256": "36ccf98a4f92732ce2d3d68b3e7d88736768a1f8f6320f62c1c73d75933511a2"
+          },
+          "back": {
+            "file": "studio8_puck-firefox-360-motion-back.png",
+            "sha256": "4680fbc23fbb0b4641cdbdcc03b0a0e79c284f2cf0732a3ebfeb30b2d74727e2"
+          }
+        },
+        "clip": {
+          "x": 14.399999618530273,
+          "y": 64.16666412353516,
+          "width": 331.20000648498535,
+          "height": 186.30001068115234
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 1280,
+        "reduced": false,
+        "issues": [],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "studio8_puck-firefox-1280-motion-initial.png",
+            "sha256": "2ff18a2abd391411e3fdda335126317725afa3ef9f873243124150ce44495139"
+          },
+          "mid": {
+            "file": "studio8_puck-firefox-1280-motion-mid.png",
+            "sha256": "4c09775a1d683229eea847be4bdb9007bb188db9f910f963a6acc5975279a460"
+          },
+          "end": {
+            "file": "studio8_puck-firefox-1280-motion-end.png",
+            "sha256": "89f75a87e309ba34aae277f498023de76c0a0e91226faa7e304f962ee0586eda"
+          },
+          "returning": {
+            "file": "studio8_puck-firefox-1280-motion-returning.png",
+            "sha256": "71c5c3701e6deb0f4af1354271d12384e0a8cbaa384154ad32c1e32d8daa32c5"
+          },
+          "recovered": {
+            "file": "studio8_puck-firefox-1280-motion-recovered.png",
+            "sha256": "89f75a87e309ba34aae277f498023de76c0a0e91226faa7e304f962ee0586eda"
+          },
+          "back": {
+            "file": "studio8_puck-firefox-1280-motion-back.png",
+            "sha256": "2ff18a2abd391411e3fdda335126317725afa3ef9f873243124150ce44495139"
+          }
+        },
+        "clip": {
+          "x": 280,
+          "y": 128,
+          "width": 720,
+          "height": 405
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 360,
+        "reduced": true,
+        "issues": [],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "studio8_puck-firefox-360-still-initial.png",
+            "sha256": "4680fbc23fbb0b4641cdbdcc03b0a0e79c284f2cf0732a3ebfeb30b2d74727e2"
+          },
+          "early": {
+            "file": "studio8_puck-firefox-360-still-early.png",
+            "sha256": "36ccf98a4f92732ce2d3d68b3e7d88736768a1f8f6320f62c1c73d75933511a2"
+          },
+          "end": {
+            "file": "studio8_puck-firefox-360-still-end.png",
+            "sha256": "36ccf98a4f92732ce2d3d68b3e7d88736768a1f8f6320f62c1c73d75933511a2"
+          },
+          "back": {
+            "file": "studio8_puck-firefox-360-still-back.png",
+            "sha256": "4680fbc23fbb0b4641cdbdcc03b0a0e79c284f2cf0732a3ebfeb30b2d74727e2"
+          }
+        },
+        "clip": {
+          "x": 14.399999618530273,
+          "y": 64.16666412353516,
+          "width": 331.20000648498535,
+          "height": 186.30001068115234
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 360,
+        "reduced": false,
+        "issues": [],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "studio8_puck-webkit-360-motion-initial.png",
+            "sha256": "ffbeef96b9b68598eddb5dfc6d24b4020a27c8a3deb34cfaa0f3576ea239daee"
+          },
+          "mid": {
+            "file": "studio8_puck-webkit-360-motion-mid.png",
+            "sha256": "cebac11be390060623f08bd2b74f3a6d3e3602c21273f2b5b7a6ae4be7db9aa9"
+          },
+          "end": {
+            "file": "studio8_puck-webkit-360-motion-end.png",
+            "sha256": "f94c1443f1c352f1ff824b8aa5ea49618b55e463ca58b8b6f0b2d3ceadc55bfd"
+          },
+          "returning": {
+            "file": "studio8_puck-webkit-360-motion-returning.png",
+            "sha256": "52a4bfb1b05d9eb5a7d9db78da9df28958deeb699ef3d8887ba9b1dfc42410ac"
+          },
+          "recovered": {
+            "file": "studio8_puck-webkit-360-motion-recovered.png",
+            "sha256": "f94c1443f1c352f1ff824b8aa5ea49618b55e463ca58b8b6f0b2d3ceadc55bfd"
+          },
+          "back": {
+            "file": "studio8_puck-webkit-360-motion-back.png",
+            "sha256": "ffbeef96b9b68598eddb5dfc6d24b4020a27c8a3deb34cfaa0f3576ea239daee"
+          }
+        },
+        "clip": {
+          "x": 14.40625,
+          "y": 69.15625,
+          "width": 331.1875,
+          "height": 186.28125
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 1280,
+        "reduced": false,
+        "issues": [],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "studio8_puck-webkit-1280-motion-initial.png",
+            "sha256": "8a218abe1f0ee3a64327f6ab3f37cfa69e14f0f4814e259e964267c57ae3ad30"
+          },
+          "mid": {
+            "file": "studio8_puck-webkit-1280-motion-mid.png",
+            "sha256": "467208f48a9d4bfbbdfb59d6c29b3490024f0d14f692dee454a990bb62600658"
+          },
+          "end": {
+            "file": "studio8_puck-webkit-1280-motion-end.png",
+            "sha256": "916f7a60fdba847a4acbe2efabbfaea77dddf3491b91c6c3e4147c4b3ee2e013"
+          },
+          "returning": {
+            "file": "studio8_puck-webkit-1280-motion-returning.png",
+            "sha256": "8f1a2a163e7d7a06062e4ec1b28e45c0b2c34f4c7a9215c6acdfdce3f13609ff"
+          },
+          "recovered": {
+            "file": "studio8_puck-webkit-1280-motion-recovered.png",
+            "sha256": "916f7a60fdba847a4acbe2efabbfaea77dddf3491b91c6c3e4147c4b3ee2e013"
+          },
+          "back": {
+            "file": "studio8_puck-webkit-1280-motion-back.png",
+            "sha256": "8a218abe1f0ee3a64327f6ab3f37cfa69e14f0f4814e259e964267c57ae3ad30"
+          }
+        },
+        "clip": {
+          "x": 280,
+          "y": 127.1875,
+          "width": 720,
+          "height": 405
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 360,
+        "reduced": true,
+        "issues": [],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "studio8_puck-webkit-360-still-initial.png",
+            "sha256": "ffbeef96b9b68598eddb5dfc6d24b4020a27c8a3deb34cfaa0f3576ea239daee"
+          },
+          "early": {
+            "file": "studio8_puck-webkit-360-still-early.png",
+            "sha256": "f94c1443f1c352f1ff824b8aa5ea49618b55e463ca58b8b6f0b2d3ceadc55bfd"
+          },
+          "end": {
+            "file": "studio8_puck-webkit-360-still-end.png",
+            "sha256": "f94c1443f1c352f1ff824b8aa5ea49618b55e463ca58b8b6f0b2d3ceadc55bfd"
+          },
+          "back": {
+            "file": "studio8_puck-webkit-360-still-back.png",
+            "sha256": "ffbeef96b9b68598eddb5dfc6d24b4020a27c8a3deb34cfaa0f3576ea239daee"
+          }
+        },
+        "clip": {
+          "x": 14.40625,
+          "y": 69.15625,
+          "width": 331.1875,
+          "height": 186.28125
+        }
+      }
+    ],
+    "warnings": []
+  }
+}

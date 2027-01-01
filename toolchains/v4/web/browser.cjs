@@ -1,0 +1,81 @@
+const { chromium } = require('playwright')
+const assert = require('node:assert/strict')
+const [url, out, raw] = process.argv.slice(2)
+const examples = JSON.parse(raw)
+async function run() {
+  const browser = await chromium.launch()
+  const results = []
+  try {
+    for (const width of [320,390,768,1440]) for (const reducedMotion of ['no-preference','reduce']) {
+      const page = await browser.newPage({viewport:{width,height:900},reducedMotion})
+      page.setDefaultTimeout(5000)
+      const errors=[]
+      page.on('pageerror',e=>errors.push(String(e)))
+      page.on('response',r=>{if (r.status()>=400) errors.push(r.url())})
+      page.on('console',m=>{if(m.type()==='error') errors.push(m.text())})
+      await page.goto(url,{waitUntil:'networkidle'})
+      const routes = page.locator('.routes button')
+      const save = page.locator('.save')
+      await page.keyboard.press('Tab')
+      assert(await routes.first().evaluate(el=>el.matches(':focus-visible')))
+      await save.click()
+      assert.equal(await save.getAttribute('aria-pressed'),'true')
+      await routes.nth(1).focus()
+      await page.keyboard.press('Enter')
+      const trace=await page.locator('.rail').evaluate(el=>el.getAnimations().length)
+      assert.equal(trace, reducedMotion==='reduce'?0:1)
+      assert.equal(await save.getAttribute('aria-pressed'),'false')
+      assert.equal(await page.locator('.detail h3').innerText(),'Interlaken')
+      await routes.first().click()
+      assert.equal(await save.getAttribute('aria-pressed'),'true')
+      await page.locator('.rail').evaluate(el=>Promise.all(el.getAnimations().map(a=>a.finished)))
+      const overflow = await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth)
+      assert(!overflow,'Overflow at '+width)
+      if(reducedMotion==='no-preference') await page.locator('.dispatch').screenshot({path:out+'/rail-'+width+'.png'})
+      await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')})
+      const violations=await page.evaluate(async()=> (await axe.run(document)).violations.map(v=>[v.id,v.impact,v.nodes.map(n=>n.target)]))
+      assert.deepEqual(violations,[])
+      const form=page.locator('form:not(.editor)')
+      const name=form.locator('input')
+      await name.fill('Draft 01')
+      await form.evaluate(el=>{el.requestSubmit();el.requestSubmit()})
+      assert(await form.locator('button').isDisabled())
+      await form.getByText('Try again').waitFor()
+      assert.equal(await name.inputValue(),'Draft 01')
+      const remove=page.locator('#remove')
+      assert.equal(await remove.getAttribute('data-count'),'1')
+      await form.locator('button').click()
+      await form.getByText('Project saved').waitFor()
+      await name.fill('Draft 02')
+      await form.locator('button').click()
+      await remove.click()
+      await page.locator('#remove[data-aborted=true]').waitFor()
+      await page.locator('.editor input').fill('Updated V4 Title')
+      assert.equal(await page.locator('.editor output').innerText(),'Unsaved changes')
+      await page.locator('.flip-stage button').click()
+      assert.equal(await page.locator('.items').getAttribute('data-grid'),'false')
+      if(reducedMotion==='reduce') assert(await page.locator('.tile').first().evaluate(el=>!el.style.transform))
+      await page.locator('.stage button').click()
+      assert.equal(await page.locator('.stage button').getAttribute('aria-pressed'),'false')
+      if (width===320 && reducedMotion==='reduce') {
+        await page.goto(url+'gallery',{waitUntil:'networkidle'})
+        const failures=await page.evaluate(async ids=>{
+          const failed=[]
+          for(const id of ids) {
+            await new Promise(resolve=>requestAnimationFrame(resolve))
+            const root=document.querySelector('[data-id]')
+            if (!root || root.dataset.id!==id || !root.children.length || document.documentElement.scrollWidth>innerWidth) failed.push(id)
+            document.getElementById('next').click()
+          }
+          return failed
+        },examples)
+        assert.deepEqual(failures,[])
+      }
+      assert.deepEqual(errors,[])
+      results.push({width,reducedMotion,trace,overflow,violations,errors})
+      await page.close()
+    }
+    console.log(JSON.stringify({chromium:browser.version(),gallery:examples.length,results}))
+  } finally { await browser.close() }
+}
+run().catch(err=>{console.error(err);process.exitCode=1})

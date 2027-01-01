@@ -1,0 +1,288 @@
+{
+  "scope": "Maintainer corrections only. Excluded from SFT and model grades.",
+  "reproduced": 27,
+  "repaired": 27,
+  "tracks": {
+    "rust_build": 4,
+    "rust_repair": 4,
+    "wasm32": 2,
+    "ts_repair": 1,
+    "shipping": 4,
+    "3d": 3,
+    "motion": 3,
+    "layout": 3,
+    "svelte": 3
+  },
+  "rows": [
+    {
+      "id": "kiln",
+      "track": "rust_build",
+      "original": "7c5994f121d5643c0c7f367de0a55b61c6607da4dd30326e4af86ea15dcadb6b",
+      "fix": "reports/blind/fixes/kiln.rs",
+      "sha256": "5a4c96a3cc94171b54e0bf954b59edbecb3eaee05ed578cda57824be6c333066",
+      "reproduced": true,
+      "reason": "compile",
+      "repaired": true
+    },
+    {
+      "id": "spools",
+      "track": "rust_build",
+      "original": "449414c347819024fd3e89fb17180c216dc3fb07ac446087c389c50b8314cf3c",
+      "fix": "reports/blind/fixes/spools.rs",
+      "sha256": "a84500fbc172081724c81bc5578dd7f80ce1abbe9b784a1d1c49a9798878849f",
+      "reproduced": true,
+      "reason": "compile",
+      "repaired": true
+    },
+    {
+      "id": "ferry",
+      "track": "rust_build",
+      "original": "febc040df64916641c2f72f91e0cbd94e3c490a259cf19a7ed55cd07de482105",
+      "fix": "reports/blind/fixes/ferry.rs",
+      "sha256": "1c1f2986dff632ba28cacf5fdb5d1f5758e04078665aa351ac3ddec41b31a7dc",
+      "reproduced": true,
+      "reason": "compile",
+      "repaired": true
+    },
+    {
+      "id": "glass",
+      "track": "rust_build",
+      "original": "ebbacf276afc6b813eff50c2ddaaa571a45d65693ef6e77fadea2beebafe387f",
+      "fix": "reports/blind/fixes/glass.rs",
+      "sha256": "b0fb79d199afecfd873c20ecd780f2a5c58732f2a605315abd666411bdd45e9f",
+      "reproduced": true,
+      "reason": "compile",
+      "repaired": true
+    },
+    {
+      "id": "platen",
+      "track": "rust_repair",
+      "original": "cb5edbe53e0eba1d9c80548de72dc7d5c6a469229b8de0c8a6e7caff9a452638",
+      "fix": "reports/blind/fixes/platen.rs",
+      "sha256": "01d51878f786bc7195f3bc5ade6466fb92ecd1284938602bf594e723d8fcf1be",
+      "reproduced": true,
+      "reason": "compile",
+      "repaired": true
+    },
+    {
+      "id": "relay",
+      "track": "rust_repair",
+      "original": "8b463763407eb684bcbb2b1e301e67a44ddf3d84058dacb2c618c11603e13dfa",
+      "fix": "reports/blind/fixes/relay.rs",
+      "sha256": "e996b553acfcdad7785a733166210aaaf6e7b758df726ceeaade77e26babbf79",
+      "reproduced": true,
+      "reason": "compile",
+      "repaired": true
+    },
+    {
+      "id": "rings",
+      "track": "rust_repair",
+      "original": "a5c61d5db796011059a30e41a5ddd8ff727fe90f74e2538237c55cf16f73b47e",
+      "fix": "reports/blind/fixes/rings.rs",
+      "sha256": "8d1b192f72f1c608d208b2c246fb6d454f29ea62230ebd17707d875fb52ab46f",
+      "reproduced": true,
+      "reason": "compiler_warning",
+      "repaired": true
+    },
+    {
+      "id": "editions",
+      "track": "rust_repair",
+      "original": "4a0b0d3516d1f4f300ec1940bc48bfbdafb6736aa731d84e84fe17ab64e44674",
+      "fix": "reports/blind/fixes/editions.rs",
+      "sha256": "5d02e4b16ee02c86665679e5b30e98bf989174fb19df629fa42c4094b23855e2",
+      "reproduced": true,
+      "reason": "compile",
+      "repaired": true
+    },
+    {
+      "id": "halftone",
+      "track": "wasm32",
+      "original": "f837b3d328ad60f8889adea244a06534b0ff45b174f971d394761b7dce71e72d",
+      "fix": "reports/blind/fixes/halftone.rs",
+      "sha256": "be74348736a3180de4e4a1526c9b453fb528b194aa3ae83a7b795ff7b09ff2fe",
+      "reproduced": true,
+      "reason": "test",
+      "repaired": true
+    },
+    {
+      "id": "contours",
+      "track": "wasm32",
+      "original": "b0e43e7f42a1b15e8b69c2f74bb2ea0139d76eea386052712f05a3015d77bc14",
+      "fix": "reports/blind/fixes/contours.rs",
+      "sha256": "ef1f0075f56e970667aae4378040e8a57dfe17366fc2fcdc87db452965bed21b",
+      "reproduced": true,
+      "reason": "test",
+      "repaired": true
+    },
+    {
+      "id": "overprint",
+      "track": "ts_repair",
+      "original": "86dd0d35fd45b5d0a3fabb2e101de8ddcd4f7056cca8772fe6f19d526f7a4bee",
+      "fix": "reports/blind/fixes/overprint.ts",
+      "sha256": "a89efc8eea630a87f84b457a2664b2b462f2175274d2d5a6e7bc970d6cdf1cd6",
+      "reproduced": true,
+      "reason": "expected one file",
+      "repaired": true
+    },
+    {
+      "id": "cursor",
+      "track": "shipping",
+      "original": "48aaa08031bdce373540f5270407d90cdd03d6ff03b607de2e648be6480813f6",
+      "fix": "reports/blind/fixes/cursor.json",
+      "sha256": "75210123a9cf03c079d9e18f7b3f90f3e2450d088caac6e1f4efd6d589a9fcb6",
+      "reproduced": true,
+      "reason": "behavior",
+      "repaired": true
+    },
+    {
+      "id": "folio",
+      "track": "shipping",
+      "original": "4fc442be3389dcd6ce0f3abac4529a0e7961a89ab2376bf6c7c1976b780db6fa",
+      "fix": "reports/blind/fixes/folio.json",
+      "sha256": "d1a47f447b0e5468c37794c1c3854ccf3be916a00f56098b1d929a6f42a8ea1f",
+      "reproduced": true,
+      "reason": "wrong release decision or missing replacement",
+      "repaired": true
+    },
+    {
+      "id": "tilebank",
+      "track": "shipping",
+      "original": "262eb9f18f00d947b3f355c1e6577d9d6546ee84a071ade5806de16d11cb2fba",
+      "fix": "reports/blind/fixes/tilebank.json",
+      "sha256": "d1a47f447b0e5468c37794c1c3854ccf3be916a00f56098b1d929a6f42a8ea1f",
+      "reproduced": true,
+      "reason": "wrong release decision or missing replacement",
+      "repaired": true
+    },
+    {
+      "id": "dispatch",
+      "track": "shipping",
+      "original": "5ce6ede2e7aca3bee5f9523b2dfc7871bb1d87d423dc672e41826d2406f87a51",
+      "fix": "reports/blind/fixes/dispatch.json",
+      "sha256": "ea4ad3b18a6c9f47321fcfeb3bf135935223faa4e2faeb70eb8688b4af67f511",
+      "reproduced": true,
+      "reason": "typecheck: ../../../../../../../var/folders/b0/k9sbqwc90zzb2xvvksttwvc00000gn/T/tmp4jp19muj/index.ts(1,137): error TS1005: ',' expected.\n../../../../../../../var/folders/b0/k9sbqwc90zzb2xvvksttwvc00000gn/T/tmp4jp19muj/index.ts(1,13",
+      "repaired": true
+    },
+    {
+      "id": "clasp",
+      "track": "3d",
+      "original": "87a1a495e62f60ca13a47ac289740a7a6a0bb3f079cc63c6f6830b6ce2ced3bd",
+      "fix": "reports/blind/fixes/clasp.html",
+      "sha256": "6a4c4bd43a1a31dc35ebb26d761c01e4f29e7e39357e85a61506eee09e364a67",
+      "reproduced": true,
+      "reason": "endpoint visible initially; visible artwork; perspective draw; return state; blocked operation",
+      "repaired": true
+    },
+    {
+      "id": "observatory",
+      "track": "3d",
+      "original": "f9a283660cd4553cb910a7c3f74ee92f1b0f9aec2f7732fca302d0de7ab3412b",
+      "fix": "reports/blind/fixes/observatory.html",
+      "sha256": "d49e439090ca088c93fc44fd05993fe08b084f7d553ca4c1e30a83fa357996f7",
+      "reproduced": true,
+      "reason": "endpoint visible initially; visible artwork; perspective draw; return state; blocked operation",
+      "repaired": true
+    },
+    {
+      "id": "loom",
+      "track": "3d",
+      "original": "3b8170502f377a7fd37d5946ee06ca59ebd9c0a244cffeae3042e72f4bfbd271",
+      "fix": "reports/blind/fixes/loom.html",
+      "sha256": "5a7e76d6badb0ccd04aaa3e88f33fae895742aac453431d37505512591601272",
+      "reproduced": true,
+      "reason": "endpoint visible initially; visible artwork; perspective draw; return state; blocked operation",
+      "repaired": true
+    },
+    {
+      "id": "register",
+      "track": "motion",
+      "original": "c3d6ac334a2615e8ec49deffd9f86349deee7fe4fac34c68593667e82a6526a9",
+      "fix": "reports/blind/fixes/register.html",
+      "sha256": "64e0b352758cf43b7f03d6c5faea2cacd0f33b86eef82a92f73d6c0e0e9da28a",
+      "reproduced": true,
+      "reason": "horizontal overflow; endpoint visible initially; return state; blocked operation",
+      "repaired": true
+    },
+    {
+      "id": "reel",
+      "track": "motion",
+      "original": "7435967460623c7cee151f7f610ffdf7d2cad05b140805d29f05149a0f036285",
+      "fix": "reports/blind/fixes/reel.html",
+      "sha256": "eb6df7c1e62a284e78588cfb47510112a0c6802caafdc121c8d171b6d614e477",
+      "reproduced": true,
+      "reason": "expected one file",
+      "repaired": true
+    },
+    {
+      "id": "strata",
+      "track": "motion",
+      "original": "e04a6e51b47052447293602f810e3da1f97b67f32ddc06c56c4ef52a143f3b1b",
+      "fix": "reports/blind/fixes/strata.html",
+      "sha256": "e6209539c82963b6a2c194bda738c4ffc16c74e336deea63e95bdd70f2923790",
+      "reproduced": true,
+      "reason": "control missing",
+      "repaired": true
+    },
+    {
+      "id": "linen",
+      "track": "layout",
+      "original": "dcc466460470d3a3794e669a1fd6342ab307d5726312903c7cfa18440c39fab2",
+      "fix": "reports/blind/fixes/linen.html",
+      "sha256": "f81af0e3632074ae922686506dfff6fbfafa5e88fd68618f405af8938fc58657",
+      "reproduced": true,
+      "reason": "endpoint visible initially; accessibility; named modal; locator.evaluate: Timeout 2100ms exceeded.",
+      "repaired": true
+    },
+    {
+      "id": "timetable",
+      "track": "layout",
+      "original": "485ba76c1a306dbca45289728e997923a7fc995950a3313ee58bab1f8c2c72f1",
+      "fix": "reports/blind/fixes/timetable.html",
+      "sha256": "6590cb8c318f4cf4ef96cd5fb9a7d3d37f458494eafda7c4c1396817c732ca5e",
+      "reproduced": true,
+      "reason": "named modal; dialog focus; dismiss; blocked operation",
+      "repaired": true
+    },
+    {
+      "id": "agenda",
+      "track": "layout",
+      "original": "6acf47a84455504bf8cb6b9b2c05f3c811555d54a83ef9fa9131281a5b9946f0",
+      "fix": "reports/blind/fixes/agenda.html",
+      "sha256": "f591d220f3d35f0961337810f8b82771c6e9e7826d8e311454149feed328c460",
+      "reproduced": true,
+      "reason": "named modal; locator.evaluate: Timeout 2100ms exceeded.",
+      "repaired": true
+    },
+    {
+      "id": "copies",
+      "track": "svelte",
+      "original": "cbb24b0b3929d2b5d47a35e275d7dfd01742f1e0069aef411fe4545b6dc0413b",
+      "fix": "reports/blind/fixes/copies.svelte",
+      "sha256": "b728f0b5e41d5bf82dc1dd48fadaff62d53685557b1deba6c3803d6ee8227670",
+      "reproduced": true,
+      "reason": "event_directive_deprecated; legacy_mode_deprecated; accessibility; locator.innerText: Timeout 2100ms exceeded.",
+      "repaired": true
+    },
+    {
+      "id": "seats",
+      "track": "svelte",
+      "original": "3c1d4c56d3c0693adba2b3248147d1083a9232032aa49e62349158529b3e2910",
+      "fix": "reports/blind/fixes/seats.svelte",
+      "sha256": "2413ee3ad22fd8245b3e4a847a9abdde57987c4d77702ba69241d2d42fc28825",
+      "reproduced": true,
+      "reason": "event_directive_deprecated; legacy_mode_deprecated",
+      "repaired": true
+    },
+    {
+      "id": "flora",
+      "track": "svelte",
+      "original": "08c340f30e7143fc7d6965eb15e56c492a153700441dd0005bedaffc0a5d0c85",
+      "fix": "reports/blind/fixes/flora.svelte",
+      "sha256": "eb758f72481947aef0d363220ff50c36fe586958694940bb4ffc71ca05916f48",
+      "reproduced": true,
+      "reason": "a11y_role_supports_aria_props; event_directive_deprecated; legacy_mode_deprecated; Cannot read properties of undefined (reading 'count'); heading; control missing; can't access property \"count\", items[get(...)] is undefined; undefined is not an object (evaluating 'items[get(selectedId)].count')",
+      "repaired": true
+    }
+  ]
+}

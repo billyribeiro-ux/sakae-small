@@ -1,0 +1,183 @@
+{
+  "binding": "0b8882305d999269ceb887eb2b09de84133008245cf8abf72182cebb738c871b",
+  "grade": {
+    "passed": false,
+    "reason": "Cannot read properties of null (reading 'querySelector'); named modal; locator.evaluate: Timeout 2100ms exceeded.; can't access property \"querySelector\", modal is null; null is not an object (evaluating 'modal.querySelector')",
+    "warnings": [],
+    "runs": [
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "errors": [
+          "Cannot read properties of null (reading 'querySelector')"
+        ],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_florist-chromium-360-motion-initial.png",
+            "sha256": "6ac31707ebf19fd2cf742b56737bb0c8c3483a27160f92cc62d8e7b2c4851d88"
+          }
+        },
+        "violations": []
+      },
+      {
+        "name": "chromium",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "errors": [
+          "Cannot read properties of null (reading 'querySelector')"
+        ],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_florist-chromium-1280-motion-initial.png",
+            "sha256": "2eacaf921a49e86df2eddbd15b1df953fcebdae620b90d30e02c5feda3156be8"
+          }
+        },
+        "violations": []
+      },
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "errors": [
+          "Cannot read properties of null (reading 'querySelector')"
+        ],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_florist-chromium-360-still-initial.png",
+            "sha256": "6ac31707ebf19fd2cf742b56737bb0c8c3483a27160f92cc62d8e7b2c4851d88"
+          }
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "errors": [
+          "can't access property \"querySelector\", modal is null"
+        ],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_florist-firefox-360-motion-initial.png",
+            "sha256": "7a03b981adba9d0d7fe0470b726e8d85de2f2e0aef0ca6467917c1fd44b04ea4"
+          }
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "errors": [
+          "can't access property \"querySelector\", modal is null"
+        ],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_florist-firefox-1280-motion-initial.png",
+            "sha256": "890d6d83d61ba5ea0d1b85b912f95e940d1d3c86060d5b8bef3d3faac64935c3"
+          }
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "errors": [
+          "can't access property \"querySelector\", modal is null"
+        ],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_florist-firefox-360-still-initial.png",
+            "sha256": "7a03b981adba9d0d7fe0470b726e8d85de2f2e0aef0ca6467917c1fd44b04ea4"
+          }
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "errors": [
+          "null is not an object (evaluating 'modal.querySelector')"
+        ],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_florist-webkit-360-motion-initial.png",
+            "sha256": "ac8f4ab46049724bd4f2ba6f1bbcd2391f6873bf1d96ce0ec566dcc409ed639a"
+          }
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "errors": [
+          "null is not an object (evaluating 'modal.querySelector')"
+        ],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_florist-webkit-1280-motion-initial.png",
+            "sha256": "83309598ce2e3c9bc2d6ddc8a367305a159f90e2e84dfa28b0de5a3d1a6c975f"
+          }
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "errors": [
+          "null is not an object (evaluating 'modal.querySelector')"
+        ],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_florist-webkit-360-still-initial.png",
+            "sha256": "ac8f4ab46049724bd4f2ba6f1bbcd2391f6873bf1d96ce0ec566dcc409ed639a"
+          }
+        }
+      }
+    ]
+  }
+}

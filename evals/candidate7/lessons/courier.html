@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Parcel run</title>
+<style>
+body{margin:0;background:#e4e6d9;color:#172d25}
+main{width:min(94%,50rem);margin:4vh auto}
+h1{font:bold clamp(2.3rem,9vw,5rem) system-ui;margin:.25em 0}
+svg{width:100%;display:block;background:#c6d8b4}
+button{padding:.8em 1.5em;border:0;background:#152c23;color:white;font:600 1rem system-ui}
+footer{display:flex;gap:1em;align-items:center;margin-top:1rem;font:1.1rem Georgia}
+</style></head><body>
+<main><h1>Parcel run</h1>
+<svg viewBox="0 0 640 300" role="img" aria-label="A parcel moving over a road bridge">
+<path fill="#587f8d" d="M0 210Q230 165 640 211V300H0Z"/>
+<path id="road" d="M65 198C214 198 170 82 311 82S426 198 574 198" stroke="#214538" stroke-width="20" fill="none"/>
+<path d="M311 90V279" stroke="#214538" stroke-width="21"/>
+<g id="box" transform="translate(65 198)">
+<rect y="-59" x="-30" width="60" height="51" fill="#db4925" stroke="#43211b" stroke-width="3"/>
+<path d="M0 -58V-10" stroke="#ffcf7b" stroke-width="12"/></g></svg>
+<footer><button>Send parcel</button><output>Depot</output></footer></main>
+<script>
+const line=document.querySelector('#road'), parcel=document.querySelector('#box')
+const courier={distance:0}
+const motion=window.gsap.to(courier,{paused:true,distance:line.getTotalLength(),duration:.68,ease:'sine.inOut',
+  onUpdate(){
+    const point=line.getPointAtLength(courier.distance)
+    parcel.setAttribute('transform','translate('+point.x+' '+point.y+')')
+  }})
+let sent=false
+document.querySelector('button').onclick=e=>{
+  sent=!sent
+  e.currentTarget.setAttribute('aria-pressed',String(sent))
+  document.querySelector('output').textContent=sent?'Delivered':'Depot'
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) motion.progress(Number(sent)).pause()
+  else motion.reversed(!sent).resume()
+}
+</script></body></html>

@@ -1,0 +1,11 @@
+{
+  "reward": -0.45,
+  "passed": false,
+  "reason": "cargo_test_failed",
+  "diagnostics": [
+    "error[E0599] L84:23: no method named `status` found for enum `Result<T, E>` in the current scope — method not found in `Result<Response<Body>, !>`",
+    "error[E0599] L85:23: no method named `status` found for enum `Result<T, E>` in the current scope — method not found in `Result<Response<Body>, !>`",
+    "error[E0369] L94:9: binary operation `==` cannot be applied to type `dashmap::mapref::one::Ref<'_, String, u64>`"
+  ],
+  "id": "9a99981aff3fb52ef4eb99f8da87f01191c21057f8ea4024c033c305ce81ca52"
+}

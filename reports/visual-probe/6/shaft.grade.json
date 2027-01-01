@@ -1,0 +1,364 @@
+{
+  "id": "shaft",
+  "answer": "28d933ed29424a180d35307e802e07c5c877bd47aabcfd8639f30e63986357dc",
+  "grade": {
+    "passed": false,
+    "reason": "labels; pinned art",
+    "warnings": [],
+    "runs": [
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "labels",
+          "pinned art"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "shaft-chromium-360-motion-initial.png",
+            "sha256": "7acc0fefa3d479e37240ee7b3782a2a4193947d5df2969262998a946d87e8c63"
+          },
+          "start": {
+            "file": "shaft-chromium-360-motion-start.png",
+            "sha256": "902edf6ce8a50ddc7aba5160b3df5b986dfa4e8aa45d4b55d6027e24d04067ca"
+          },
+          "half": {
+            "file": "shaft-chromium-360-motion-half.png",
+            "sha256": "69d9751b351c98f9997ace2884c0dea36b02bf4a9b6a31267f8d22f707f43960"
+          },
+          "end": {
+            "file": "shaft-chromium-360-motion-end.png",
+            "sha256": "a3c2527b565f0c0151cfbc6ddefcf66fb909da5e16fae58f2408915a7c657068"
+          },
+          "back": {
+            "file": "shaft-chromium-360-motion-back.png",
+            "sha256": "902edf6ce8a50ddc7aba5160b3df5b986dfa4e8aa45d4b55d6027e24d04067ca"
+          }
+        },
+        "clip": {
+          "x": 0,
+          "y": 161,
+          "width": 360,
+          "height": 820
+        },
+        "violations": []
+      },
+      {
+        "name": "chromium",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "labels",
+          "pinned art"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "shaft-chromium-1280-motion-initial.png",
+            "sha256": "81f9233bb8729bd1169aea0c4818f076db90472663d69aea9fda707df871a05a"
+          },
+          "start": {
+            "file": "shaft-chromium-1280-motion-start.png",
+            "sha256": "5174333492789f96e5b2c4932b6441dd80010f8b004da9a88c74ec3377d0e53b"
+          },
+          "half": {
+            "file": "shaft-chromium-1280-motion-half.png",
+            "sha256": "20cdd615db0d9faacc36500cf5d6aa1d8c1591875badc98532825ac94f893235"
+          },
+          "end": {
+            "file": "shaft-chromium-1280-motion-end.png",
+            "sha256": "c0f7c4a6fed1b132c072f2625e454d00e548465cb11d620f9cccafa6e4fb3a3d"
+          },
+          "back": {
+            "file": "shaft-chromium-1280-motion-back.png",
+            "sha256": "82a6bcbe7a616c5fdd1288805d96b46e4bc17fb4f20aff6ae2a3df3bff3b3be7"
+          }
+        },
+        "clip": {
+          "x": 340,
+          "y": 161,
+          "width": 600,
+          "height": 820
+        },
+        "violations": []
+      },
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "labels",
+          "pinned art"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "shaft-chromium-360-still-initial.png",
+            "sha256": "7acc0fefa3d479e37240ee7b3782a2a4193947d5df2969262998a946d87e8c63"
+          },
+          "start": {
+            "file": "shaft-chromium-360-still-start.png",
+            "sha256": "902edf6ce8a50ddc7aba5160b3df5b986dfa4e8aa45d4b55d6027e24d04067ca"
+          },
+          "half": {
+            "file": "shaft-chromium-360-still-half.png",
+            "sha256": "69d9751b351c98f9997ace2884c0dea36b02bf4a9b6a31267f8d22f707f43960"
+          },
+          "end": {
+            "file": "shaft-chromium-360-still-end.png",
+            "sha256": "a3c2527b565f0c0151cfbc6ddefcf66fb909da5e16fae58f2408915a7c657068"
+          },
+          "back": {
+            "file": "shaft-chromium-360-still-back.png",
+            "sha256": "902edf6ce8a50ddc7aba5160b3df5b986dfa4e8aa45d4b55d6027e24d04067ca"
+          }
+        },
+        "clip": {
+          "x": 0,
+          "y": 161,
+          "width": 360,
+          "height": 820
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "labels",
+          "pinned art"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "shaft-firefox-360-motion-initial.png",
+            "sha256": "1504c693f857a373e6df74ea6c63207448b6a0a5ca05cf1eb9a9ce999c1a1677"
+          },
+          "start": {
+            "file": "shaft-firefox-360-motion-start.png",
+            "sha256": "b82ae858cc0d61502f41bee37bbf20adde4eb2002c992ae029c99c1aa3dada27"
+          },
+          "half": {
+            "file": "shaft-firefox-360-motion-half.png",
+            "sha256": "7fe6247f0106cebe42b5bde5331f26031d1a126dd8e339350f9ce53efdd3a258"
+          },
+          "end": {
+            "file": "shaft-firefox-360-motion-end.png",
+            "sha256": "e91b6e240212d2480bd781d1422dd5defb55f4cbcda2c8d51afcb127c5378045"
+          },
+          "back": {
+            "file": "shaft-firefox-360-motion-back.png",
+            "sha256": "b82ae858cc0d61502f41bee37bbf20adde4eb2002c992ae029c99c1aa3dada27"
+          }
+        },
+        "clip": {
+          "x": 0,
+          "y": 163,
+          "width": 360,
+          "height": 820
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "labels",
+          "pinned art"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "shaft-firefox-1280-motion-initial.png",
+            "sha256": "6eea2487c7de849f367cfe76b57137291b841b2c182a1b4047e5948a0347e17b"
+          },
+          "start": {
+            "file": "shaft-firefox-1280-motion-start.png",
+            "sha256": "8bc4de8ed373370e419caf7c5e8310bb4cfa9dc4aa1958d2b49af3d0d7cec97c"
+          },
+          "half": {
+            "file": "shaft-firefox-1280-motion-half.png",
+            "sha256": "59e68e3fd6e0436286b23e1ed610db98c27a6cc020f9e579a6e6aff40c2a6e0b"
+          },
+          "end": {
+            "file": "shaft-firefox-1280-motion-end.png",
+            "sha256": "15c7672d8bd9438eee7e3b331b11d9c160a779e340d697e2b09c59dbe5749c94"
+          },
+          "back": {
+            "file": "shaft-firefox-1280-motion-back.png",
+            "sha256": "8bc4de8ed373370e419caf7c5e8310bb4cfa9dc4aa1958d2b49af3d0d7cec97c"
+          }
+        },
+        "clip": {
+          "x": 340,
+          "y": 163,
+          "width": 600,
+          "height": 820
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "labels",
+          "pinned art"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "shaft-firefox-360-still-initial.png",
+            "sha256": "39454189f2b326c8564951c445fe68a7d8c0cbbb26550d75125d37ae8e7f89f8"
+          },
+          "start": {
+            "file": "shaft-firefox-360-still-start.png",
+            "sha256": "b82ae858cc0d61502f41bee37bbf20adde4eb2002c992ae029c99c1aa3dada27"
+          },
+          "half": {
+            "file": "shaft-firefox-360-still-half.png",
+            "sha256": "7fe6247f0106cebe42b5bde5331f26031d1a126dd8e339350f9ce53efdd3a258"
+          },
+          "end": {
+            "file": "shaft-firefox-360-still-end.png",
+            "sha256": "e91b6e240212d2480bd781d1422dd5defb55f4cbcda2c8d51afcb127c5378045"
+          },
+          "back": {
+            "file": "shaft-firefox-360-still-back.png",
+            "sha256": "b82ae858cc0d61502f41bee37bbf20adde4eb2002c992ae029c99c1aa3dada27"
+          }
+        },
+        "clip": {
+          "x": 0,
+          "y": 163,
+          "width": 360,
+          "height": 820
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "labels",
+          "pinned art"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "shaft-webkit-360-motion-initial.png",
+            "sha256": "38decb1df83688f1054ecb95e46bd35c2a956f2ba1b56ae4433fbce5637bb9fc"
+          },
+          "start": {
+            "file": "shaft-webkit-360-motion-start.png",
+            "sha256": "fefa91e521ef746272478de3cd5fa24cbf8725800808e3c70822205c4330c6ec"
+          },
+          "half": {
+            "file": "shaft-webkit-360-motion-half.png",
+            "sha256": "ecec0014c76d559b8e58590127846af48a88858d4792aebea0f28fd3b3fdf37f"
+          },
+          "end": {
+            "file": "shaft-webkit-360-motion-end.png",
+            "sha256": "cf0ea2eb7b0a1679b5409dc4c6b805838ee9d37d46d3c40b292102bea6e86cdb"
+          },
+          "back": {
+            "file": "shaft-webkit-360-motion-back.png",
+            "sha256": "fefa91e521ef746272478de3cd5fa24cbf8725800808e3c70822205c4330c6ec"
+          }
+        },
+        "clip": {
+          "x": 0,
+          "y": 161,
+          "width": 360,
+          "height": 820
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "labels",
+          "pinned art"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "shaft-webkit-1280-motion-initial.png",
+            "sha256": "201dd6e23759e322dfd761c18f3a0cb38fd059bd7a6314a5d25c10992e401409"
+          },
+          "start": {
+            "file": "shaft-webkit-1280-motion-start.png",
+            "sha256": "de48d44ff954bd37cf11210d1b3065f4d0763d9bcbfdd800be1f563f0e5a6102"
+          },
+          "half": {
+            "file": "shaft-webkit-1280-motion-half.png",
+            "sha256": "11649a02671cb3fbe4f03885bfec04dea05cdab74f6c77f100859c939bf3816e"
+          },
+          "end": {
+            "file": "shaft-webkit-1280-motion-end.png",
+            "sha256": "c46cddeb3353cdef81ab8939338b6d287df5476bcea8ce06b6779a1cb519f926"
+          },
+          "back": {
+            "file": "shaft-webkit-1280-motion-back.png",
+            "sha256": "de48d44ff954bd37cf11210d1b3065f4d0763d9bcbfdd800be1f563f0e5a6102"
+          }
+        },
+        "clip": {
+          "x": 340,
+          "y": 161,
+          "width": 600,
+          "height": 820
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "labels",
+          "pinned art"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "shaft-webkit-360-still-initial.png",
+            "sha256": "05e27c184c89273fa8f7b504fe633856c7bd13a24b97f334387f68e7210c9e91"
+          },
+          "start": {
+            "file": "shaft-webkit-360-still-start.png",
+            "sha256": "fefa91e521ef746272478de3cd5fa24cbf8725800808e3c70822205c4330c6ec"
+          },
+          "half": {
+            "file": "shaft-webkit-360-still-half.png",
+            "sha256": "ecec0014c76d559b8e58590127846af48a88858d4792aebea0f28fd3b3fdf37f"
+          },
+          "end": {
+            "file": "shaft-webkit-360-still-end.png",
+            "sha256": "cf0ea2eb7b0a1679b5409dc4c6b805838ee9d37d46d3c40b292102bea6e86cdb"
+          },
+          "back": {
+            "file": "shaft-webkit-360-still-back.png",
+            "sha256": "fefa91e521ef746272478de3cd5fa24cbf8725800808e3c70822205c4330c6ec"
+          }
+        },
+        "clip": {
+          "x": 0,
+          "y": 161,
+          "width": 360,
+          "height": 820
+        }
+      }
+    ]
+  }
+}

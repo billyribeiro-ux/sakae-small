@@ -1,0 +1,16 @@
+{
+  "model": "Qwen/Qwen3.5-9B",
+  "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "controls": 12,
+  "total": 6,
+  "passed": 0,
+  "results": "524486d8db04c89b83d631514177f65c897a071602c1f968607c631a4ec5fe73",
+  "outcomes": {
+    "fan": "event_directive_deprecated; legacy_mode_deprecated; visible artwork; activation; perspective draw; interruption state; gsapWithCSS.globalTimeScale is not a function; reduced endpoint",
+    "liftgate": "event_directive_deprecated; legacy_mode_deprecated; handleKeyDown is not defined; heading; control missing; Can't find variable: handleKeyDown",
+    "tasting": "event_directive_deprecated; a11y_click_events_have_key_events; a11y_no_static_element_interactions; legacy_mode_deprecated; css_unused_selector; store.set is not a function; heading; control missing; store.set is not a function. (In 'store.set(value)', 'store.set' is undefined)",
+    "hold": "event_directive_deprecated; legacy_mode_deprecated; accessibility",
+    "borders": "invalid JSON",
+    "dwell": "verdict or review protocol"
+  }
+}

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Descent</title>
+<style>
+*{box-sizing:border-box}
+body{background:var(--base);color:var(--ink);font:16px/1.55 system-ui;margin:0}
+main{max-width:1220px;margin:auto;padding:clamp(16px,4vw,56px)}
+header,footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header,output{font:700 .8rem/1.35 ui-monospace,monospace;letter-spacing:.06em}
+header{text-transform:uppercase;border-bottom:1px solid;padding-bottom:1em}
+h1{font:var(--weight,600) clamp(2.6rem,7.2vw,6.7rem)/1 var(--font,system-ui);letter-spacing:-.058em;margin:.26em 0}
+section{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr);gap:4vw;align-items:center;padding:22px 0}
+p{max-width:35ch;margin:1.1rem 0 1.7rem}
+button{background:var(--ink);color:var(--base);font:700 1rem system-ui;cursor:pointer;border:0;border-radius:var(--radius,0);padding:14px 22px}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:5px}
+svg,canvas{display:block;width:100%}
+canvas{height:clamp(290px,49vw,570px)}
+figure{margin:0}
+dialog{border:1px solid var(--ink);background:var(--base);color:var(--ink);padding:clamp(21px,4vw,42px);width:min(90vw,29rem)}
+dialog::backdrop{background:#111b22ba}
+h2{font:500 2.3rem/1.1 var(--font,system-ui);margin:10px 0}
+@media(prefers-reduced-motion:no-preference){dialog[open]{animation:arrive .18s ease-out}@keyframes arrive{from{opacity:0;transform:translateY(10px)}}}
+@media(max-width:740px){
+ section{grid-template-columns:minmax(0,1fr);gap:14px;padding-top:18px}
+ figure{grid-row:1}
+ canvas{height:min(85vw,43svh)}
+ svg{max-height:42svh}
+ p{margin:.55em 0 1em}
+ footer{gap:9px}
+}
+:root{--base:#251f20;--ink:#ffcc8d;--weight:500;--font:Georgia}
+body{min-height:360vh}main{position:sticky;top:0}svg{max-height:52vh}@media(max-width:740px){svg{max-height:33vh}}
+</style></head>
+<body>
+<main>
+<header><strong>Geology archive</strong><span>Survey 04</span></header>
+<section>
+<article><h1>Descent</h1><p>Scroll through the rock layers. Switch on the survey markers to read depths.</p>
+<footer><button type="button" aria-pressed="false">Show markers</button><output></output></footer></article>
+<figure><svg viewBox="0 0 420 440" role="img" aria-label="Mine lift and depth marks in layered rock">
+<rect width="420" height="440" fill="#663937"/><path d="M0 54L420 120V216L0 140Z" fill="#ad5440"/>
+<path d="M0 284L420 180V254L0 350Z" fill="#ec844b"/><path d="M0 360L420 288V440H0Z" fill="#392e31"/>
+<path d="M210 0V440" stroke="#180f10" stroke-width="122"/><path id="rope" d="M210 0V26" stroke="#f5d99d" stroke-width="4"/>
+<g id="lift"><rect x="163" y="24" width="94" height="68" fill="#ffce46"/><path d="M173 34H246V59H173Z" fill="#643734"/><rect x="174" y="72" width="72" height="5" fill="#201920"/></g>
+<g id="levels" visibility="hidden" font-family="monospace" font-size="24" fill="white"><text x="24" y="54">0 m</text><text x="24" y="223">40 m</text><text x="24" y="398">80 m</text></g></svg></figure>
+</section>
+</main>
+
+<script type="module">
+const control=document.querySelector('main button');
+const status=document.querySelector('output');
+const lift=document.querySelector('#lift'),rope=document.querySelector('#rope');
+let frame=0;
+function draw(){
+ frame=0;
+ const p=Math.min(1,Math.max(0,scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)));
+ const y=324*p;
+ rope.setAttribute('d','M210 0V'+(25+y));
+ lift.setAttribute('transform','translate(0 '+y+')');
+}
+function requestDraw(){if(!frame)frame=requestAnimationFrame(draw)}
+addEventListener('scroll',requestDraw,{passive:true});addEventListener('resize',requestDraw);
+draw();
+control.onclick=()=>{
+ const show=control.getAttribute('aria-pressed')==='false';
+ control.setAttribute('aria-pressed',String(show));
+ document.querySelector('#levels').setAttribute('visibility',show?'visible':'hidden');
+ status.value=show?'Markers visible':'';
+};
+</script>
+</body></html>

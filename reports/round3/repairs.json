@@ -1,0 +1,517 @@
+{
+  "scope": "Maintainer repairs excluded from scoring and training.",
+  "reproduced": 33,
+  "corrected": 33,
+  "coverage": {
+    "blind": 26,
+    "edge": 1,
+    "stack": 6
+  },
+  "observations": {
+    "before": {
+      "frames": 212,
+      "runs": 96
+    },
+    "after": {
+      "frames": 371,
+      "runs": 128
+    }
+  },
+  "cases": {
+    "parcel": {
+      "file": "reports/round3/repairs/parcel.rs",
+      "track": "rust_build",
+      "panel": "blind",
+      "before": {
+        "sha256": "8c72660d36218f8e3888303b2690abe7368a5ed178d5ed7306f70f3192319309",
+        "passed": false,
+        "reason": "single_rust_block_required"
+      },
+      "after": {
+        "sha256": "cf28f2d09185ac8f1056562a4e4e7dd072873dc560cae7b3ab82972315d0a55c",
+        "passed": true,
+        "reason": "cargo_test"
+      }
+    },
+    "lenses": {
+      "file": "reports/round3/repairs/lenses.rs",
+      "track": "rust_build",
+      "panel": "blind",
+      "before": {
+        "sha256": "3cb4ec2c6c4331cb588ff16a74e18baf911beb53a01b278a7f1cbfc7431d58dd",
+        "passed": false,
+        "reason": "single_rust_block_required"
+      },
+      "after": {
+        "sha256": "92dd5e5e278afb5b0c13bd587f4bc4946375998b9b1869412c984d5744aa1d8e",
+        "passed": true,
+        "reason": "cargo_test"
+      }
+    },
+    "rack": {
+      "file": "reports/round3/repairs/rack.rs",
+      "track": "rust_build",
+      "panel": "blind",
+      "before": {
+        "sha256": "8de519365e8dfaf544840361dd1fbdac5d5c9704aad32b7814e26aebe4def3f5",
+        "passed": false,
+        "reason": "single_rust_block_required"
+      },
+      "after": {
+        "sha256": "e8122a2b1a948273d180194cd05a00093f3cda4de37c62e220be0923dc30f1b6",
+        "passed": true,
+        "reason": "cargo_test"
+      }
+    },
+    "output": {
+      "file": "reports/round3/repairs/output.rs",
+      "track": "rust_build",
+      "panel": "blind",
+      "before": {
+        "sha256": "4061821b282c6fefae0f2ceacea5117cb88e06d7257a15660aa5e4c04042360b",
+        "passed": false,
+        "reason": "unsafe_or_warning_suppression"
+      },
+      "after": {
+        "sha256": "22072673b859a9307eba8678535943880bd0c0a0f17d153eb998299e2a1fa3a9",
+        "passed": true,
+        "reason": "cargo_test"
+      }
+    },
+    "lift": {
+      "file": "reports/round3/repairs/lift.rs",
+      "track": "rust_repair",
+      "panel": "blind",
+      "before": {
+        "sha256": "4b5c79a007eff023bb41df3b17ff3f99ea2300ec525fa906dbe127dd850f9688",
+        "passed": false,
+        "reason": "single_rust_block_required"
+      },
+      "after": {
+        "sha256": "c44795f3ad36bc86cd0cdce24d6447240a70cb655ee8ef5f8d45283006b46af7",
+        "passed": true,
+        "reason": "cargo_test"
+      }
+    },
+    "sprites": {
+      "file": "reports/round3/repairs/sprites.rs",
+      "track": "rust_repair",
+      "panel": "blind",
+      "before": {
+        "sha256": "3fc9abef2dd89275d146ccbb16a636569f735f43fb04a373f8d77da854b5b1c8",
+        "passed": false,
+        "reason": "compile"
+      },
+      "after": {
+        "sha256": "63b06a1fb13e3b4525d87c52646529280264eaa3819877a8c34f22be59e7d21e",
+        "passed": true,
+        "reason": "cargo_test"
+      }
+    },
+    "codec": {
+      "file": "reports/round3/repairs/codec.rs",
+      "track": "rust_repair",
+      "panel": "blind",
+      "before": {
+        "sha256": "5367c4f74c2330c38086d8b416de42947507e3ee3ce9844b5c98070a03b00dec",
+        "passed": false,
+        "reason": "compiler_warning"
+      },
+      "after": {
+        "sha256": "b52f7ecc50eb9bbbeee716e8708022f75a0bd70cc58d123cc47ab7476708a9c9",
+        "passed": true,
+        "reason": "cargo_test"
+      }
+    },
+    "palette": {
+      "file": "reports/round3/repairs/palette.rs",
+      "track": "rust_repair",
+      "panel": "blind",
+      "before": {
+        "sha256": "868e9b63a060b29e234c6013d62109b604796f2b9225c427c374ba4695ae3fa2",
+        "passed": false,
+        "reason": "compile"
+      },
+      "after": {
+        "sha256": "7814410530582904ada9637c621280770e8daa67b7841e90b2873a65b3d93aa4",
+        "passed": true,
+        "reason": "cargo_test"
+      }
+    },
+    "mirror": {
+      "file": "reports/round3/repairs/mirror.rs",
+      "track": "wasm32",
+      "panel": "blind",
+      "before": {
+        "sha256": "ce5b1d868df48ddeed8ec729ec26f62bebd5e7085442fcb03ff446a54dfad9b0",
+        "passed": false,
+        "reason": "compile"
+      },
+      "after": {
+        "sha256": "8ad30c10119495155dc21ea1bd1770aaafc4c4c472def926604b645c5ca4804c",
+        "passed": true,
+        "reason": "native_test_and_wasm_export"
+      }
+    },
+    "interval": {
+      "file": "reports/round3/repairs/interval.ts",
+      "track": "ts_repair",
+      "panel": "blind",
+      "before": {
+        "sha256": "b996f8add8357be31ebfef0540cebcbb66c031981aad18d6bc72836ffc3fc213",
+        "passed": false,
+        "reason": "behavior"
+      },
+      "after": {
+        "sha256": "32761f8f903c10788fcacf61ae031826b33b97b606a5a3aa66f17376f2942249",
+        "passed": true,
+        "reason": "behavior_verified"
+      }
+    },
+    "immutable": {
+      "file": "reports/round3/repairs/immutable.ts",
+      "track": "ts_repair",
+      "panel": "edge",
+      "before": {
+        "sha256": "833d962956a615190b1257a25e96b32f68d961161406832e5a3e5f6474ec1e49",
+        "passed": false,
+        "reason": "missing index returns original array"
+      },
+      "after": {
+        "sha256": "014349368aab07f7c23ff2f1ae3a46fb7fb21e220457a3cfb0fde621af46e165",
+        "passed": true,
+        "reason": "both contracts passed"
+      }
+    },
+    "asset": {
+      "file": "reports/round3/repairs/asset.json",
+      "track": "shipping",
+      "panel": "blind",
+      "before": {
+        "sha256": "40656297a190394fda2de38673bc5ea8228d92aff539dff6149b4894b41d65b0",
+        "passed": false,
+        "reason": "wrong release decision or missing replacement"
+      },
+      "after": {
+        "sha256": "d1a47f447b0e5468c37794c1c3854ccf3be916a00f56098b1d929a6f42a8ea1f",
+        "passed": true,
+        "reason": "behavior_verified"
+      }
+    },
+    "retention": {
+      "file": "reports/round3/repairs/retention.json",
+      "track": "shipping",
+      "panel": "blind",
+      "before": {
+        "sha256": "f6dd628e6809638c6d0bcfead52d8612332b224aeb72b7298e880c0b9744398a",
+        "passed": false,
+        "reason": "wrong release decision or missing replacement"
+      },
+      "after": {
+        "sha256": "d1a47f447b0e5468c37794c1c3854ccf3be916a00f56098b1d929a6f42a8ea1f",
+        "passed": true,
+        "reason": "behavior_verified"
+      }
+    },
+    "layers": {
+      "file": "reports/round3/repairs/layers.json",
+      "track": "shipping",
+      "panel": "blind",
+      "before": {
+        "sha256": "5cfcdabafe6f40656427dc820c642fa72c458e7bac39ed95e4169b50bcc262cd",
+        "passed": false,
+        "reason": "behavior"
+      },
+      "after": {
+        "sha256": "ea3a293efc2402d134936af0eb3e0b86c117a36320bc721a689c43a61a02e661",
+        "passed": true,
+        "reason": "behavior_verified"
+      }
+    },
+    "chunk": {
+      "file": "reports/round3/repairs/chunk.json",
+      "track": "shipping",
+      "panel": "blind",
+      "before": {
+        "sha256": "f0a7832b08a72306746287b67f3bfb39bb274e1c23a6f7b11810dce66ce315c6",
+        "passed": false,
+        "reason": "wrong release decision or missing replacement"
+      },
+      "after": {
+        "sha256": "d1a47f447b0e5468c37794c1c3854ccf3be916a00f56098b1d929a6f42a8ea1f",
+        "passed": true,
+        "reason": "behavior_verified"
+      }
+    },
+    "prism": {
+      "file": "reports/round3/repairs/prism.html",
+      "track": "3d",
+      "panel": "blind",
+      "before": {
+        "sha256": "fc1389e3a31306d926421789464af0da3551acc072c0b4f6997a717d0869f3dc",
+        "passed": false,
+        "reason": "horizontal overflow; visible artwork; activation; perspective draw; interruption state; blocked operation; reduced endpoint"
+      },
+      "after": {
+        "sha256": "ff3dc1d775831ff4d620a6fc08880499d32fffcbc414d003b656b112966d37ea",
+        "passed": true,
+        "reason": "behavior_verified"
+      }
+    },
+    "dock": {
+      "file": "reports/round3/repairs/dock.html",
+      "track": "3d",
+      "panel": "blind",
+      "before": {
+        "sha256": "506b9c8ef936d955c3e5d00cb673fd42f5610cb35702d3ca1d7cc547ac22df03",
+        "passed": false,
+        "reason": "visible artwork; activation; perspective draw; interruption state; blocked operation; reduced endpoint"
+      },
+      "after": {
+        "sha256": "d3f49d3d9fce18c7e080f20de3dbf479035fe4b712f0a682bbd924f85cfb2564",
+        "passed": true,
+        "reason": "behavior_verified"
+      }
+    },
+    "record": {
+      "file": "reports/round3/repairs/record.html",
+      "track": "3d",
+      "panel": "blind",
+      "before": {
+        "sha256": "bbeda01ca723fc5df4443dde9d6cb5eddbe8e9d88737ec1c911421899ae631d1",
+        "passed": false,
+        "reason": "visible artwork; activation; perspective draw; interruption state; blocked operation; reduced endpoint"
+      },
+      "after": {
+        "sha256": "9a9fc7c2a4df21312fac58b506cf24dc11c801338f4b7aaff4c051c440493498",
+        "passed": true,
+        "reason": "behavior_verified"
+      }
+    },
+    "skiff": {
+      "file": "reports/round3/repairs/skiff.html",
+      "track": "motion",
+      "panel": "blind",
+      "before": {
+        "sha256": "3775a9a0217e2a56d90d204ad974905a1be1e4c3964ea35001c5e0663c24eca0",
+        "passed": false,
+        "reason": "activation; interruption state; blocked operation; reduced endpoint"
+      },
+      "after": {
+        "sha256": "0e6c85b70897046bcd2f205ab394080fb6bd9258d29c99e17dfdc552306de716",
+        "passed": true,
+        "reason": "behavior_verified"
+      }
+    },
+    "petals": {
+      "file": "reports/round3/repairs/petals.html",
+      "track": "motion",
+      "panel": "blind",
+      "before": {
+        "sha256": "6c1749150895cad6dcd99fb7ad6d43ae36ca074bfb421ccf40261b74bb24a8f9",
+        "passed": false,
+        "reason": "Failed to resolve module specifier \"gsap\". Relative references must start with either \"/\", \"./\", or \"../\".; live GSAP tween; activation; interruption state; reduced endpoint; The specifier \u201cgsap\u201d was a bare specifier, but was not remapped to anything. Relative module specifiers must start with \u201c./\u201d, \u201c../\u201d or \u201c/\u201d.; Module name, 'gsap' does not resolve to a valid URL."
+      },
+      "after": {
+        "sha256": "046a6be90fc95f1e1b7c2e77ffe57503d7b4dd9d6096adece9253074547cf236",
+        "passed": true,
+        "reason": "behavior_verified"
+      }
+    },
+    "timeline": {
+      "file": "reports/round3/repairs/timeline.html",
+      "track": "motion",
+      "panel": "blind",
+      "before": {
+        "sha256": "196aa7187f9f5557778eeaf122f23b4081d09d1e89a8158ce485635292532ff7",
+        "passed": false,
+        "reason": "Failed to resolve module specifier \"gsap\". Relative references must start with either \"/\", \"./\", or \"../\".; control missing; The specifier \u201cgsap\u201d was a bare specifier, but was not remapped to anything. Relative module specifiers must start with \u201c./\u201d, \u201c../\u201d or \u201c/\u201d.; Module name, 'gsap' does not resolve to a valid URL."
+      },
+      "after": {
+        "sha256": "8889b034815e146a499a1f68f398a9a2f6b5ed97b9a8da9139af6627a4fd77a5",
+        "passed": true,
+        "reason": "behavior_verified"
+      }
+    },
+    "deck": {
+      "file": "reports/round3/repairs/deck.html",
+      "track": "layout",
+      "panel": "blind",
+      "before": {
+        "sha256": "27e27021160f00980ced4b1fb383779b09ced8ba25308bb9f758566794a0fbfa",
+        "passed": false,
+        "reason": "Failed to resolve module specifier \"gsap\". Relative references must start with either \"/\", \"./\", or \"../\".; control missing; The specifier \u201cgsap\u201d was a bare specifier, but was not remapped to anything. Relative module specifiers must start with \u201c./\u201d, \u201c../\u201d or \u201c/\u201d.; Module name, 'gsap' does not resolve to a valid URL."
+      },
+      "after": {
+        "sha256": "ae71a288ec24ed1b91caeebe9478e8b91aecc4f1ca7c74d53c5b3cc06b2d31fc",
+        "passed": true,
+        "reason": "behavior_verified"
+      }
+    },
+    "trip": {
+      "file": "reports/round3/repairs/trip.html",
+      "track": "layout",
+      "panel": "blind",
+      "before": {
+        "sha256": "f30af53c59b9004aed690962cff45fd59b85c3efbc68deb049becc044d7265e5",
+        "passed": false,
+        "reason": "The requested module 'three' does not provide an export named 'default'; named modal; locator.evaluate: Timeout 2100ms exceeded.; The requested module 'https://firstpass.invalid/lib/three.module.js' doesn't provide an export named: 'default'; Importing binding name 'default' cannot be resolved by star export entries."
+      },
+      "after": {
+        "sha256": "ddf9ac6c151c9bba820c7da5bf43c7fe76f2290f37132db4af9f89403eca6728",
+        "passed": true,
+        "reason": "behavior_verified"
+      }
+    },
+    "archive": {
+      "file": "reports/round3/repairs/archive.html",
+      "track": "layout",
+      "panel": "blind",
+      "before": {
+        "sha256": "3d623a62a54f384a036a3a2293f7da257588e7b12937f7e2f66b68db7b0e0ea6",
+        "passed": false,
+        "reason": "The requested module 'three' does not provide an export named 'default'; named modal; locator.evaluate: Timeout 2100ms exceeded.; The requested module 'https://firstpass.invalid/lib/three.module.js' doesn't provide an export named: 'default'; Importing binding name 'default' cannot be resolved by star export entries."
+      },
+      "after": {
+        "sha256": "5d0e02a7b1c05a6a45e84995bea7d608254c9d91d5d3eb16641ca04a1f2de659",
+        "passed": true,
+        "reason": "behavior_verified"
+      }
+    },
+    "meter": {
+      "file": "reports/round3/repairs/meter.svelte",
+      "track": "svelte",
+      "panel": "blind",
+      "before": {
+        "sha256": "8f4c2e4204ac708e91d462c13ab0393c4bedd47d951368de1d74604a633ac9c2",
+        "passed": false,
+        "reason": "compile: Valid event modifiers are preventDefault, stopPropagation, stopImmediatePropagation, capture, once, passive, nonpassive, self or trusted\nhttps://svelte.dev/e/event_handler_invalid_modifier"
+      },
+      "after": {
+        "sha256": "3eea52019fec4464d05c92ef30155dce4ddff55376f7bd90e4979d07df5520cc",
+        "passed": true,
+        "reason": "behavior_verified"
+      }
+    },
+    "locker": {
+      "file": "reports/round3/repairs/locker.svelte",
+      "track": "svelte",
+      "panel": "blind",
+      "before": {
+        "sha256": "ab7c5c832f0d60ccdafa0340dfa518cb89ade4258e57ade59100d599004e5ce1",
+        "passed": false,
+        "reason": "compile: `</script>` attempted to close an element that was not open\nhttps://svelte.dev/e/element_invalid_closing_tag"
+      },
+      "after": {
+        "sha256": "27ee92a60353f6efe9daab7e871c7cdeeaf876b38eb097693f53205d35e0ea8c",
+        "passed": true,
+        "reason": "behavior_verified"
+      }
+    },
+    "journey": {
+      "file": "reports/round3/repairs/journey.svelte",
+      "track": "svelte",
+      "panel": "blind",
+      "before": {
+        "sha256": "e6dae32de5c091e96816c7d9797ac6529fe4eacfbbde371d7ea65e03d886a3e4",
+        "passed": false,
+        "reason": "compile: 'import' and 'export' may only appear at the top level\nhttps://svelte.dev/e/js_parse_error"
+      },
+      "after": {
+        "sha256": "57a1da629d0b628b13abe4cc1155d6720da8bb41c6a08721a5caa1b7a3583572",
+        "passed": true,
+        "reason": "behavior_verified"
+      }
+    },
+    "fan": {
+      "file": "reports/round3/repairs/fan.svelte",
+      "track": "component",
+      "panel": "stack",
+      "before": {
+        "sha256": "deeedf51a782981a4389fe32359aaa957a54d777ea8544da9764be3504a0c123",
+        "passed": false,
+        "reason": "event_directive_deprecated; legacy_mode_deprecated; visible artwork; activation; perspective draw; interruption state; gsapWithCSS.globalTimeScale is not a function; reduced endpoint"
+      },
+      "after": {
+        "sha256": "4bc7f305ae3e97ce64900a286bd29514feffa802236e3f058354f82a9f856510",
+        "passed": true,
+        "reason": "behavior_verified"
+      }
+    },
+    "liftgate": {
+      "file": "reports/round3/repairs/liftgate.svelte",
+      "track": "component",
+      "panel": "stack",
+      "before": {
+        "sha256": "b632cdc965e7282cd9f31b13ac51b77b216f1b15ef77c1060b119d1fb0be1db9",
+        "passed": false,
+        "reason": "event_directive_deprecated; legacy_mode_deprecated; handleKeyDown is not defined; heading; control missing; Can't find variable: handleKeyDown"
+      },
+      "after": {
+        "sha256": "f861d1068174881ae1721085b80a43fb9db64c76016186a659ed718e0300797c",
+        "passed": true,
+        "reason": "behavior_verified"
+      }
+    },
+    "tasting": {
+      "file": "reports/round3/repairs/tasting.svelte",
+      "track": "component",
+      "panel": "stack",
+      "before": {
+        "sha256": "57898dbcbc5a9ce1f87e2e5c6e4dc12815856c0673e7f8292a6b666ff2dc0e82",
+        "passed": false,
+        "reason": "event_directive_deprecated; a11y_click_events_have_key_events; a11y_no_static_element_interactions; legacy_mode_deprecated; css_unused_selector; store.set is not a function; heading; control missing; store.set is not a function. (In 'store.set(value)', 'store.set' is undefined)"
+      },
+      "after": {
+        "sha256": "223e5f00d9b6bfcb5b7a5c5c2a724fa036be7d34c5b85f956613250cf59eb75f",
+        "passed": true,
+        "reason": "behavior_verified"
+      }
+    },
+    "hold": {
+      "file": "reports/round3/repairs/hold.svelte",
+      "track": "component",
+      "panel": "stack",
+      "before": {
+        "sha256": "734ac7774dc1628e46e9b633e3ef59fca04b22726601e5c964c6d9d3acb31244",
+        "passed": false,
+        "reason": "event_directive_deprecated; legacy_mode_deprecated; accessibility"
+      },
+      "after": {
+        "sha256": "3f92dba1e2f2a2f31ef29d907f633baaa4ccb615905303ec6e5845519426fd46",
+        "passed": true,
+        "reason": "behavior_verified"
+      }
+    },
+    "borders": {
+      "file": "reports/round3/repairs/borders.json",
+      "track": "review",
+      "panel": "stack",
+      "before": {
+        "sha256": "e244944c49f07ebfc30e23dedda9eae6247f0428f0f4f8e2c4361f9bfd0ebeaf",
+        "passed": false,
+        "reason": "invalid JSON"
+      },
+      "after": {
+        "sha256": "85398da46257bd5c98f0ae611c2c10928474e2b88539e2e4c37a81c1d109eb05",
+        "passed": true,
+        "reason": "behavior_verified"
+      }
+    },
+    "dwell": {
+      "file": "reports/round3/repairs/dwell.json",
+      "track": "review",
+      "panel": "stack",
+      "before": {
+        "sha256": "35da318c8fb563c996391036520406d77257855cc35a25fc818b4ef3fa247d1b",
+        "passed": false,
+        "reason": "verdict or review protocol"
+      },
+      "after": {
+        "sha256": "78423518ba6a870b469aa4a8a91d0a125bf03e4bb591995cf280e80fc7499ddc",
+        "passed": true,
+        "reason": "behavior_verified"
+      }
+    }
+  }
+}

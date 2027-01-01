@@ -1,0 +1,196 @@
+{
+  "active": false,
+  "prospective": {
+    "schema": "sakae-v4-dpo-dry-run",
+    "dry_run_ok": true,
+    "num_pairs": 1901,
+    "bad_pairs": 0,
+    "categories": {
+      "xml_tool_hygiene": 262,
+      "ship_auditor_contrastive": 586,
+      "rust_2024_canon": 144,
+      "component_edit": 17,
+      "svelte5_sk37_canon": 471,
+      "webgpu_motion": 175,
+      "drizzle_write": 18,
+      "axum_http": 224,
+      "visual_interaction": 4
+    },
+    "sha256": "2ccee5baebfd7f2332839b3eadc0add7dfbf796ac3219926fe69f6a0ca1c85f7"
+  },
+  "scroll": "3d204f805233f8173e93d6088769bb121cb90555d25e5b8a72991c6baef31d92",
+  "receipt": "ddaa42176efc4a6553918b2a4da88e710d298cc8923142f470602603a4829ca0",
+  "sha256": "02fe01c541e09e51448f4d79b9c8ea15cc44fe1ae7b3f214c0e408f296d15815",
+  "checks": {
+    "fan": {
+      "hash": "a4339f491925c1db7c8c444dc0bb9f0266bf25f2a91031953b5bea1653ff9045",
+      "checks": {
+        "True": {
+          "frames": 14,
+          "runs": 3,
+          "browser": true,
+          "reason": "behavior_verified",
+          "subject_motion": null,
+          "accepted": true
+        },
+        "False": {
+          "frames": 14,
+          "runs": 3,
+          "browser": false,
+          "reason": "insufficient change; insufficient progress; insufficient remaining",
+          "subject_motion": null,
+          "accepted": false
+        }
+      }
+    },
+    "plotter": {
+      "hash": "8c66249c1daa4176404653bedf0c5a4899ba683641bdfc3915e7b7ebb70102c9",
+      "checks": {
+        "True": {
+          "frames": 42,
+          "runs": 9,
+          "browser": true,
+          "reason": "behavior_verified",
+          "subject_motion": null,
+          "accepted": true
+        },
+        "False": {
+          "frames": 42,
+          "runs": 9,
+          "browser": false,
+          "reason": "live GSAP tween",
+          "subject_motion": null,
+          "accepted": false
+        }
+      }
+    },
+    "sail": {
+      "hash": "8a09fb63d38ef03030f94f9bd4c28658b52f1825b61f6479d1eaaec05591f112",
+      "checks": {
+        "True": {
+          "frames": 45,
+          "runs": 9,
+          "browser": true,
+          "reason": "behavior_verified",
+          "subject_motion": true,
+          "accepted": true
+        },
+        "False": {
+          "frames": 45,
+          "runs": 9,
+          "browser": true,
+          "reason": "behavior_verified",
+          "subject_motion": false,
+          "accepted": false
+        }
+      }
+    },
+    "tides": {
+      "hash": "ebcd52d896016c2172dc553aee19c70e159faa67099638d08a860c3127a8f081",
+      "checks": {
+        "True": {
+          "frames": 18,
+          "runs": 9,
+          "browser": true,
+          "reason": "behavior_verified",
+          "subject_motion": null,
+          "accepted": true
+        },
+        "False": {
+          "frames": 18,
+          "runs": 9,
+          "browser": false,
+          "reason": "dismiss; focus restoration; reopen",
+          "subject_motion": null,
+          "accepted": false
+        }
+      }
+    }
+  },
+  "encoding": {
+    "interaction_fan": {
+      "prompt": 142,
+      "chosen": 1712,
+      "rejected": 1712,
+      "row": "25df061f4259c0621ffd7355adab7bbc516b69ead5b3f6086525b3b77158df38",
+      "tokens": "ed6804f0b69973c50adfd053b8bb65a72b1734e09bc08bd8a326fa095b6df6f9"
+    },
+    "interaction_plotter": {
+      "prompt": 122,
+      "chosen": 1224,
+      "rejected": 1224,
+      "row": "574e07c02aebb7ff14e36fc0ee2ebab8a23b43334a3c3f1014e742cb817e9d49",
+      "tokens": "f0acdfbedcb1b0a5764a0d500c9156dc0f1e0c033fdeeaf1c6cbdcd51febcd98"
+    },
+    "interaction_sail": {
+      "prompt": 124,
+      "chosen": 1587,
+      "rejected": 1589,
+      "row": "74e33a8854c8bfc42035ad0396f71045800d84e38a499105a5619cb0842f289f",
+      "tokens": "85d1eff0f11c6c028a8bcce4f9e9bf06de605e6895dfe19f4e55b2fc53957af4"
+    },
+    "interaction_tides": {
+      "prompt": 119,
+      "chosen": 1441,
+      "rejected": 1440,
+      "row": "8841261b2469d4b92c5dd6dfb05c896f626b15e64ebd01f06d0ee2e16c0c8e29",
+      "tokens": "427d4482a87ab38b14487cb7d53d319c403140d610c7d98da2ac2cfb9326d45d"
+    }
+  },
+  "screen": {
+    "corpus": {
+      "counts": {
+        "other_new": 8,
+        "sft_train": 5252,
+        "sft_train_targets": 5252,
+        "sft_valid": 547,
+        "sft_valid_targets": 547,
+        "dpo_v4_train": 1897,
+        "dpo_v4_train_targets": 1897,
+        "rejections": 1897,
+        "rlvr_v4_prompts": 192,
+        "frozen": 300,
+        "open": 12,
+        "long": 3
+      },
+      "highest": 0.24593023255813953,
+      "nearest": {
+        "interaction_fan_brief": [
+          0.19672131147540983,
+          "other_new#3"
+        ],
+        "interaction_fan_source": [
+          0.199,
+          "sft_train_targets#5247"
+        ],
+        "interaction_plotter_brief": [
+          0.20833333333333334,
+          "sft_train#5250"
+        ],
+        "interaction_plotter_source": [
+          0.22130299896587383,
+          "sft_train_targets#5249"
+        ],
+        "interaction_sail_brief": [
+          0.20348837209302326,
+          "other_new#3"
+        ],
+        "interaction_sail_source": [
+          0.217234262125903,
+          "sft_train_targets#5250"
+        ],
+        "interaction_tides_brief": [
+          0.12429378531073447,
+          "sft_train#5252"
+        ],
+        "interaction_tides_source": [
+          0.24593023255813953,
+          "sft_train_targets#5251"
+        ]
+      }
+    },
+    "additional_max": 0.27404718693284935,
+    "compared": 297
+  },
+  "script": "861560f044858cda289b67c764332fe248916e27ce5679a7e5e9e7dceb4fa2a2"
+}

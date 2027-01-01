@@ -1,0 +1,15 @@
+{
+  "schema": "sakae-v4-exhaustive-e2e-audit-v1",
+  "passed": true,
+  "receipt": "05109a71dd39f1f7b51b270a55627c8d485a3b0d10325a2499a7f6aa5129557c",
+  "v4_sft_rust_live_cargo_tests": "307/307 (307 unit tests passed)",
+  "v4_sft_wasm32_live_checks": "64/64",
+  "ts71_ast_blocks_verified": "1782/1782 (0 errors)",
+  "ui_repair_preferences": 17,
+  "dpo_pairs_verified": "1829/1829",
+  "dpo_chosen_svelte564_0warn": "488/488",
+  "dpo_rejected_svelte564_compiled": "281/281",
+  "dpo_chosen_rust_live_cargo_tests": "144/144 (170 unit tests passed)",
+  "ship_auditor_contract_verified": "516/516",
+  "elapsed_sec": 40.3
+}

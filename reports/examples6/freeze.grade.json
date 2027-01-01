@@ -1,0 +1,251 @@
+{
+  "id": "freeze",
+  "answer": "66f57625653f4af3dbe3fc50ccaf0dde3244b9ff8277ff882aca6806180de8b7",
+  "grade": {
+    "passed": false,
+    "reason": "event_directive_deprecated; legacy_mode_deprecated; Cannot set properties of undefined (setting 'domElement'); Cannot read properties of undefined (reading 'stop'); Cannot read properties of undefined (reading 'appendChild'); initial value; live status; locator.click: Timeout 2100ms exceeded.; can't access property \"domElement\", get(...) is undefined; can't access property \"sto",
+    "warnings": [
+      "event_directive_deprecated",
+      "event_directive_deprecated",
+      "legacy_mode_deprecated"
+    ],
+    "runs": [
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "initial value",
+          "live status",
+          "locator.click: Timeout 2100ms exceeded."
+        ],
+        "errors": [
+          "Cannot set properties of undefined (setting 'domElement')",
+          "Cannot read properties of undefined (reading 'stop')",
+          "Cannot read properties of undefined (reading 'appendChild')"
+        ],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "freeze-chromium-360-motion-initial.png",
+            "sha256": "942cf49d66b69c926e0cb28b0296bdef81656026007b794833ff85d6b19fa557"
+          },
+          "end": {
+            "file": "freeze-chromium-360-motion-end.png",
+            "sha256": "955e81259afd135f33dc8aa100a7a2bea27904cc4214977f5436c93c9d513c8b"
+          }
+        },
+        "violations": []
+      },
+      {
+        "name": "chromium",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "initial value",
+          "live status",
+          "locator.click: Timeout 2100ms exceeded."
+        ],
+        "errors": [
+          "Cannot set properties of undefined (setting 'domElement')",
+          "Cannot read properties of undefined (reading 'stop')",
+          "Cannot read properties of undefined (reading 'appendChild')"
+        ],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "freeze-chromium-1280-motion-initial.png",
+            "sha256": "2ae337968c1aef5da6665d550bca0747067cb79e498cc0cf2bae0e4f15203088"
+          },
+          "end": {
+            "file": "freeze-chromium-1280-motion-end.png",
+            "sha256": "16db29d0d1a01c539f7ab6ae82fab7122db4e6ac80b2d66fd7cc948f94182c19"
+          }
+        },
+        "violations": []
+      },
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "initial value",
+          "live status",
+          "locator.click: Timeout 2100ms exceeded."
+        ],
+        "errors": [
+          "Cannot set properties of undefined (setting 'domElement')",
+          "Cannot read properties of undefined (reading 'stop')",
+          "Cannot read properties of undefined (reading 'appendChild')"
+        ],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "freeze-chromium-360-still-initial.png",
+            "sha256": "942cf49d66b69c926e0cb28b0296bdef81656026007b794833ff85d6b19fa557"
+          },
+          "end": {
+            "file": "freeze-chromium-360-still-end.png",
+            "sha256": "955e81259afd135f33dc8aa100a7a2bea27904cc4214977f5436c93c9d513c8b"
+          }
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "initial value",
+          "live status",
+          "locator.click: Timeout 2100ms exceeded."
+        ],
+        "errors": [
+          "can't access property \"domElement\", get(...) is undefined",
+          "can't access property \"stop\", clock is undefined",
+          "can't access property \"appendChild\", container is undefined"
+        ],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "freeze-firefox-360-motion-initial.png",
+            "sha256": "a3f89a2b02c452618a6d286138b932b3b5302f4e378320f2b3f7d5a50e0b4db6"
+          },
+          "end": {
+            "file": "freeze-firefox-360-motion-end.png",
+            "sha256": "73c1b28ff64c65096076bbac043fd61039d2cc7b688d17c14ace04b974bfaa52"
+          }
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "initial value",
+          "live status",
+          "locator.click: Timeout 2100ms exceeded."
+        ],
+        "errors": [
+          "can't access property \"domElement\", get(...) is undefined",
+          "can't access property \"stop\", clock is undefined",
+          "can't access property \"appendChild\", container is undefined"
+        ],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "freeze-firefox-1280-motion-initial.png",
+            "sha256": "ca483f9de08c500f4a15fa83991167252fae1a7baabbc32441d678f45d8a4672"
+          },
+          "end": {
+            "file": "freeze-firefox-1280-motion-end.png",
+            "sha256": "fc20e812e27ca7d216fc732faf1ea6303651ee67a5916b0497b1a1cf3f43d29a"
+          }
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "initial value",
+          "live status",
+          "locator.click: Timeout 2100ms exceeded."
+        ],
+        "errors": [
+          "can't access property \"domElement\", get(...) is undefined",
+          "can't access property \"stop\", clock is undefined",
+          "can't access property \"appendChild\", container is undefined"
+        ],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "freeze-firefox-360-still-initial.png",
+            "sha256": "a3f89a2b02c452618a6d286138b932b3b5302f4e378320f2b3f7d5a50e0b4db6"
+          },
+          "end": {
+            "file": "freeze-firefox-360-still-end.png",
+            "sha256": "73c1b28ff64c65096076bbac043fd61039d2cc7b688d17c14ace04b974bfaa52"
+          }
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "initial value",
+          "live status",
+          "locator.click: Timeout 2100ms exceeded."
+        ],
+        "errors": [
+          "undefined is not an object (evaluating 'get(renderer).domElement = $$value')",
+          "undefined is not an object (evaluating 'container.appendChild')",
+          "undefined is not an object (evaluating 'clock.stop')"
+        ],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "freeze-webkit-360-motion-initial.png",
+            "sha256": "98fc5e247ebc095387c3fc2211aaf1aaf1a0a3b739e5dafc1a3485c560952313"
+          },
+          "end": {
+            "file": "freeze-webkit-360-motion-end.png",
+            "sha256": "3483527d7c0d0addd7fb214eae36c4277c3755e3ecc3bbe717be06dbe13addd4"
+          }
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "initial value",
+          "live status",
+          "locator.click: Timeout 2100ms exceeded."
+        ],
+        "errors": [
+          "undefined is not an object (evaluating 'get(renderer).domElement = $$value')",
+          "undefined is not an object (evaluating 'container.appendChild')",
+          "undefined is not an object (evaluating 'clock.stop')"
+        ],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "freeze-webkit-1280-motion-initial.png",
+            "sha256": "08b92f9a4af3f164df49e50b509d59112cfa8ae40909720aadb3124787e07330"
+          },
+          "end": {
+            "file": "freeze-webkit-1280-motion-end.png",
+            "sha256": "7966a125652022ee0f76f0c27004e2dbe2420cfed6e94660d57d99a496274de5"
+          }
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "initial value",
+          "live status",
+          "locator.click: Timeout 2100ms exceeded."
+        ],
+        "errors": [
+          "undefined is not an object (evaluating 'get(renderer).domElement = $$value')",
+          "undefined is not an object (evaluating 'container.appendChild')",
+          "undefined is not an object (evaluating 'clock.stop')"
+        ],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "freeze-webkit-360-still-initial.png",
+            "sha256": "98fc5e247ebc095387c3fc2211aaf1aaf1a0a3b739e5dafc1a3485c560952313"
+          },
+          "end": {
+            "file": "freeze-webkit-360-still-end.png",
+            "sha256": "3483527d7c0d0addd7fb214eae36c4277c3755e3ecc3bbe717be06dbe13addd4"
+          }
+        }
+      }
+    ]
+  }
+}

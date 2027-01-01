@@ -1,0 +1,206 @@
+{
+  "eligible_for_training": false,
+  "integrated": false,
+  "model_updated": false,
+  "checks": {
+    "shared_progress": {
+      "good": {
+        "status": "tests_passed",
+        "diagnostics": [],
+        "tests": 1,
+        "tail": ""
+      },
+      "bad": {
+        "status": "compile_failed",
+        "diagnostics": [
+          {
+            "level": "error",
+            "code": "E0382",
+            "message": "the type `Arc` does not implement `Copy`"
+          }
+        ],
+        "tests": 0,
+        "tail": ""
+      },
+      "src": "fe393f8ef184d8fc2edb633ad44cc9e2041dd89dc829c842fe9c415a874971d9",
+      "mutant": "df1c7547b9afad7fc2e4a5b4ce63ec24313c0b473dddda232c1b63088cd09117",
+      "supervised_tokens": 306
+    },
+    "first_revision": {
+      "good": {
+        "status": "tests_passed",
+        "diagnostics": [],
+        "tests": 1,
+        "tail": ""
+      },
+      "bad": {
+        "status": "failed",
+        "diagnostics": [],
+        "tests": 0,
+        "tail": "(s) in 0.18s\n     Running unittests src/answer_9956dc55868e14ded092264929a2df290b22f67e6e0e15b644e80f0c9db57fa7.rs (target/debug/build/sakae_rust_2024_canon/9a700b75e74e1569/out/sakae_rust_2024_canon-9a700b75e74e1569)\nerror: test failed, to rerun pass `--lib`\n"
+      },
+      "src": "3df60217fe06110e3a8d392417f4ac70984facfb5f49b37402216f3c21050d61",
+      "mutant": "9956dc55868e14ded092264929a2df290b22f67e6e0e15b644e80f0c9db57fa7",
+      "supervised_tokens": 284
+    },
+    "cancel_safe_exclusion": {
+      "good": {
+        "status": "tests_passed",
+        "diagnostics": [],
+        "tests": 1,
+        "tail": ""
+      },
+      "bad": {
+        "status": "failed",
+        "diagnostics": [],
+        "tests": 0,
+        "tail": "(s) in 0.31s\n     Running unittests src/answer_4e1614c068d71f442366a0b12b8b3d0d05957c8e77a683e1f80f6845516652a9.rs (target/debug/build/sakae_rust_2024_canon/9a700b75e74e1569/out/sakae_rust_2024_canon-9a700b75e74e1569)\nerror: test failed, to rerun pass `--lib`\n"
+      },
+      "src": "8593b41d56be8889af3a867b6ce8bfa3c4a090c6d98368af9b1427c4d6aa3f22",
+      "mutant": "4e1614c068d71f442366a0b12b8b3d0d05957c8e77a683e1f80f6845516652a9",
+      "supervised_tokens": 341
+    },
+    "async_flush": {
+      "good": {
+        "status": "tests_passed",
+        "diagnostics": [],
+        "tests": 2,
+        "tail": ""
+      },
+      "bad": {
+        "status": "compile_failed",
+        "diagnostics": [
+          {
+            "level": "error",
+            "code": "E0308",
+            "message": "mismatched types"
+          }
+        ],
+        "tests": 0,
+        "tail": ""
+      },
+      "src": "07bc82be7a19e2f76939ead6ec6f0b822671aa1c871543ce8242360509ecc695",
+      "mutant": "d2f64c5dcc0b0bc58ab805fbe4fcc22497924472846b9951c5bc7122afbfe825",
+      "supervised_tokens": 336
+    },
+    "typed_boundary": {
+      "good": {
+        "status": "tests_passed",
+        "diagnostics": [],
+        "tests": 1,
+        "tail": ""
+      },
+      "bad": {
+        "status": "compile_failed",
+        "diagnostics": [
+          {
+            "level": "error",
+            "code": "E0277",
+            "message": "the trait bound `jiff::Timestamp: serde::Serialize` is not satisfied"
+          },
+          {
+            "level": "error",
+            "code": "E0277",
+            "message": "the trait bound `jiff::Timestamp: TS` is not satisfied"
+          },
+          {
+            "level": "error",
+            "code": "E0308",
+            "message": "mismatched types"
+          }
+        ],
+        "tests": 0,
+        "tail": ""
+      },
+      "src": "8e4b4aa7d3a681eeb97385516f5dc4e81e47795d649a525e8eda6e07790c9c55",
+      "mutant": "e6a19b61302acce0a0dfdf8fbfb581e76717877f3bff91bfa67cc217f06b7a64",
+      "supervised_tokens": 428
+    },
+    "secret_config": {
+      "good": {
+        "status": "tests_passed",
+        "diagnostics": [],
+        "tests": 1,
+        "tail": ""
+      },
+      "bad": {
+        "status": "compile_failed",
+        "diagnostics": [
+          {
+            "level": "error",
+            "code": "E0432",
+            "message": "unresolved import `secrecy::Secret`"
+          },
+          {
+            "level": "error",
+            "code": "E0425",
+            "message": "cannot find type `SecretString` in this scope"
+          },
+          {
+            "level": "error",
+            "code": "E0433",
+            "message": "cannot find type `SecretString` in this scope"
+          }
+        ],
+        "tests": 0,
+        "tail": ""
+      },
+      "src": "6603b9a0300eb40987d8d4e23165f965141f53cbca4148b9b62ce3cb8dd81377",
+      "mutant": "d70eaff5152d22fe808f1d6c76e22d34c93f8e6c8473c7e31fd67abb34c798e5",
+      "supervised_tokens": 312
+    },
+    "bounded_fan_in": {
+      "good": {
+        "status": "tests_passed",
+        "diagnostics": [],
+        "tests": 1,
+        "tail": ""
+      },
+      "bad": {
+        "status": "failed",
+        "diagnostics": [],
+        "tests": 0,
+        "tail": "(s) in 0.26s\n     Running unittests src/answer_7a4bf52aec7ef64b6cf45db9acbbd0b1f839e1377df1d59e6b2234c7b3a19977.rs (target/debug/build/sakae_rust_2024_canon/9a700b75e74e1569/out/sakae_rust_2024_canon-9a700b75e74e1569)\nerror: test failed, to rerun pass `--lib`\n"
+      },
+      "src": "42997c8391cb04cbc83321f784df83323be5aa34cc55fe0835448dabf37e55fc",
+      "mutant": "7a4bf52aec7ef64b6cf45db9acbbd0b1f839e1377df1d59e6b2234c7b3a19977",
+      "supervised_tokens": 467
+    },
+    "one_conversion": {
+      "good": {
+        "status": "tests_passed",
+        "diagnostics": [],
+        "tests": 1,
+        "tail": ""
+      },
+      "bad": {
+        "status": "compile_failed",
+        "diagnostics": [
+          {
+            "level": "error",
+            "code": "E0277",
+            "message": "`?` couldn't convert the error to `ImportError`"
+          }
+        ],
+        "tests": 0,
+        "tail": ""
+      },
+      "src": "99832f0f5dba581d29c8542f1ba069b05eb5c009f7cadce0e6fd632bbffad29d",
+      "mutant": "47a3c09119587d68548016054ffdadb880ae8541e56c302122eda57d86081c6d",
+      "supervised_tokens": 260
+    }
+  },
+  "max_jaccard": {
+    "sibling": 0.04891304347826087,
+    "fresh": 0.026442307692307692,
+    "frozen": 0.03814713896457766,
+    "long": 0,
+    "open": 0,
+    "sft_train": 0.0683453237410072,
+    "sft_valid": 0.04740406320541761,
+    "dpo_v4_train": 0.03582718651211802,
+    "rlvr_v4_prompts": 0.024444444444444446
+  },
+  "builder": "d2e310661e5c2b0a96bf5877f36ad8091054c36d2709cf4b7f54f61e60c8912d",
+  "sha256": "55b03c0547524e3ee9eef23ce8e9b0fe53c4c59c01c0cbb80de130d8b30611d9"
+}

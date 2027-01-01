@@ -1,0 +1,8 @@
+prior koi False ['format primitive']
+prior carriage False ['format color']
+prior rocket False ['Duplicate moving geometry. Remove coincident parts and give each part a distinct position or size.']
+prior barrier False ['format part count']
+prior wheel False ['static artwork']
+prior liftkite False ['Moving subject crosses the frame. Reduce travel or part dimensions and keep the full path in the central image area.']
+prior delivery False ['Moving subject crosses the frame. Reduce travel or part dimensions and keep the full path in the central image area.']
+prior ['oven']

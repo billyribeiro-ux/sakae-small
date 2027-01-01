@@ -4,7 +4,7 @@
 ZERO benchmark contamination: NEVER opens, reads, imports, or paraphrases
 `evals/benchmarks/ship_auditor_bench_v2_2026.jsonl` or `forge_acp_93187_2`.
 
-Produces under `/Users/billyribeiro/sakae-small/data/sakae_clean_v7/`:
+Produces under `/Users/billyribeiro/sakae-mini/data/sakae_clean_v7/`:
   - `sft_train.jsonl` (~2,825 rows)
   - `sft_valid.jsonl` (~415 disjoint rows across all 4 buckets)
   - `divpo_train.jsonl` (~649 shortcut-free high-signal pairs across 8 pools, all 4 domains)

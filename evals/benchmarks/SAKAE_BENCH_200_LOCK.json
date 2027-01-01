@@ -1,0 +1,21 @@
+{
+  "schema": "sakae-bench-200-lock-v1",
+  "generated_at_utc": "2026-12-29T15:12:03Z",
+  "benchmark_file": "evals/benchmarks/sakae_bench_200_v1.jsonl",
+  "sha256": "6b693b18801cf9adb10935ad36aaf43815c84b8fcb0249998b0ebe4fe4ba99e1",
+  "total_tasks": 200,
+  "track_counts": {
+    "rust_2024": 40,
+    "wasm32": 10,
+    "svelte5": 35,
+    "sk35_ts": 15,
+    "agentic_grounding": 50,
+    "ship_auditor": 50
+  },
+  "self_verification": {
+    "gold_reference_passed": 200,
+    "negative_control_failed": 200,
+    "zero_shingle_leaks_vs_v2_v23_sab70": true
+  },
+  "elapsed_sec": 57.33
+}

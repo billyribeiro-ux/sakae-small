@@ -1,0 +1,20 @@
+{
+  "id": "mscheck",
+  "answer": "1a12f048dffbc474d711164484951f5cc01f6989f0e936f83b1a9f00d8039399",
+  "grade": {
+    "passed": true,
+    "reason": "behavior_verified",
+    "warnings": [],
+    "runs": [
+      {
+        "name": "chromium",
+        "width": 1280,
+        "reduced": false,
+        "issues": [],
+        "errors": [],
+        "network": [],
+        "frames": {}
+      }
+    ]
+  }
+}

@@ -1,0 +1,457 @@
+{
+  "model": "Qwen/Qwen3.5-9B",
+  "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "device": "Apple M3 Ultra",
+  "profile": "native",
+  "lock": "729831bec2294a00354208617d050b2f604d1693d233670f49692607494b08ff",
+  "primary": {
+    "passed": 11,
+    "total": 32,
+    "percent": 34.375,
+    "tracks": {
+      "rust_build": [
+        0,
+        4
+      ],
+      "rust_repair": [
+        2,
+        4
+      ],
+      "wasm32": [
+        0,
+        2
+      ],
+      "ts_repair": [
+        1,
+        2
+      ],
+      "shipping": [
+        6,
+        6
+      ],
+      "agent": [
+        2,
+        2
+      ],
+      "3d": [
+        0,
+        3
+      ],
+      "motion": [
+        0,
+        3
+      ],
+      "layout": [
+        0,
+        3
+      ],
+      "svelte": [
+        0,
+        3
+      ]
+    }
+  },
+  "project": {
+    "passed": 1,
+    "total": 6,
+    "percent": 16.666666666666668,
+    "tracks": {
+      "3d": [
+        0,
+        1
+      ],
+      "motion": [
+        0,
+        1
+      ],
+      "layout": [
+        0,
+        1
+      ],
+      "svelte": [
+        0,
+        1
+      ],
+      "review": [
+        1,
+        2
+      ]
+    }
+  },
+  "total": {
+    "passed": 12,
+    "total": 38,
+    "percent": 31.57894736842105,
+    "tracks": {
+      "rust_build": [
+        0,
+        4
+      ],
+      "rust_repair": [
+        2,
+        4
+      ],
+      "wasm32": [
+        0,
+        2
+      ],
+      "ts_repair": [
+        1,
+        2
+      ],
+      "shipping": [
+        6,
+        6
+      ],
+      "agent": [
+        2,
+        2
+      ],
+      "3d": [
+        0,
+        4
+      ],
+      "motion": [
+        0,
+        4
+      ],
+      "layout": [
+        0,
+        4
+      ],
+      "svelte": [
+        0,
+        4
+      ],
+      "review": [
+        1,
+        2
+      ]
+    }
+  },
+  "first_pass": true,
+  "system_context": false,
+  "feedback": false,
+  "capped": [
+    "chord",
+    "fanout"
+  ],
+  "empty": [
+    "chord",
+    "fanout"
+  ],
+  "observations": {
+    "runs": 72,
+    "frames": 165
+  },
+  "controls": 76,
+  "control_frames": 706,
+  "threshold_passed": false,
+  "training_started": false,
+  "decisions": {
+    "credits": {
+      "track": "rust_build",
+      "passed": false,
+      "reason": "compile",
+      "tokens": 9998,
+      "answer": "4b96ade11cacd62b0ff223d98242a695dc7f389e06c0c0189e9277f8b75adf2f",
+      "grade": "c7f48b663318791ffcddb77e68f5776e33c9edd68623f0ce71b25cfa79e9c389"
+    },
+    "epochs": {
+      "track": "rust_build",
+      "passed": false,
+      "reason": "compile",
+      "tokens": 10565,
+      "answer": "2dfe76b9ca490350ff060c89a6dcfeafee00537acdbac97808b5414a51363258",
+      "grade": "94e40c361085905b86562d09a03c9b7401e73f0b63b3fa21e89b91eccc96d1b2"
+    },
+    "chord": {
+      "track": "rust_build",
+      "passed": false,
+      "reason": "empty output",
+      "tokens": 12288,
+      "answer": "4cfeeb606169b337a64753e66f026022c81921fa95af880f3492e0f4ac7600f6",
+      "grade": "e60e02af2bd0e9b7c770c73f93c4680bdec36d2c64b7d390971ea75e5c05328d"
+    },
+    "parts": {
+      "track": "rust_build",
+      "passed": false,
+      "reason": "compile",
+      "tokens": 6119,
+      "answer": "669c69cdf9452480a982bf4fac4895f796ac02d82fe65ee759ccea046e7578e9",
+      "grade": "9c664a47d079956a455a5f96dac4d69d2f359812b6bdd346e3b4eaa16f7b0fa1"
+    },
+    "window": {
+      "track": "rust_repair",
+      "passed": true,
+      "reason": "cargo_test",
+      "tokens": 8519,
+      "answer": "cf857111b52b5da5e76f6f6378305686101f819c6bebb726fd0d1cb9f66fe753",
+      "grade": "ebaea1a9fbdb8e3627ba1f381667c3bca09d31184f311984712e7821474d35c7"
+    },
+    "replay": {
+      "track": "rust_repair",
+      "passed": false,
+      "reason": "compile",
+      "tokens": 7164,
+      "answer": "dd28b76f89fbb627b702d24e290890417c8e22667e14919ef4b02486ed2da231",
+      "grade": "e3fa39d35fb761329b0d641486caefcbd4dae1fba0e6827ad3f27e460dd6343b"
+    },
+    "fanout": {
+      "track": "rust_repair",
+      "passed": false,
+      "reason": "empty output",
+      "tokens": 12288,
+      "answer": "207594c83382dbfc7069a88cb570611fdc9239a52ebd0f94f4e4b5c0e46eeb2a",
+      "grade": "e60e02af2bd0e9b7c770c73f93c4680bdec36d2c64b7d390971ea75e5c05328d"
+    },
+    "broadcast": {
+      "track": "rust_repair",
+      "passed": true,
+      "reason": "cargo_test",
+      "tokens": 11413,
+      "answer": "398ba26920cceaf1d07be0a4aef1efa09a693d9f9e28a2c9e0153b4b2b97d2b9",
+      "grade": "ebaea1a9fbdb8e3627ba1f381667c3bca09d31184f311984712e7821474d35c7"
+    },
+    "deltas": {
+      "track": "wasm32",
+      "passed": false,
+      "reason": "compile",
+      "tokens": 7673,
+      "answer": "0196784be438c101d2bc4e65a33aa9bf40020e509f69708fcbb512778f79e517",
+      "grade": "79d8f90b2f2df55ebc3f4b917808120c279ef685fe9e97bba40dc6918f5961d7"
+    },
+    "mono": {
+      "track": "wasm32",
+      "passed": false,
+      "reason": "compile",
+      "tokens": 6063,
+      "answer": "99112558917cf7fe8c0c470e4fb741ddada4464f8a449da700133f207af878e5",
+      "grade": "5d7ad386f105b7d5a0a3a09c81c91ec6ec746a58451593cd40627c437184ba89"
+    },
+    "reorder": {
+      "track": "ts_repair",
+      "passed": false,
+      "reason": "behavior",
+      "tokens": 11135,
+      "answer": "4e819074144974b8c4542cb58d08fb617670e486aec77c9be261f699800c6e6a",
+      "grade": "b6172bd6818514d5553ad0342cf386d1c196939bae26e97eb062968a654637fc"
+    },
+    "unsubscribe": {
+      "track": "ts_repair",
+      "passed": true,
+      "reason": "behavior_verified",
+      "tokens": 10013,
+      "answer": "0ed90b5026b72beebd35694985428c222d7e2c96c8f12e1bacf4a82858f95c65",
+      "grade": "b9b732bfe8e92d454c8c3b513315343248eec1468de8a2cc1e8e81de67bbaf67"
+    },
+    "coordinates": {
+      "track": "shipping",
+      "passed": true,
+      "reason": "behavior_verified",
+      "tokens": 4430,
+      "answer": "6de4f70fa28899ebb5f7e699c4ac81d6623eab92ed6ce5f81f7cf54a49b1c6db",
+      "grade": "b9b732bfe8e92d454c8c3b513315343248eec1468de8a2cc1e8e81de67bbaf67"
+    },
+    "overlays": {
+      "track": "shipping",
+      "passed": true,
+      "reason": "behavior_verified",
+      "tokens": 4486,
+      "answer": "d8e04292e4596cf23d05ea381626248c1b539960ecf185e83a668335742908d5",
+      "grade": "b9b732bfe8e92d454c8c3b513315343248eec1468de8a2cc1e8e81de67bbaf67"
+    },
+    "tickmath": {
+      "track": "shipping",
+      "passed": true,
+      "reason": "behavior_verified",
+      "tokens": 3821,
+      "answer": "918f321f80937c88558c1930b2246e887cdfdb836ee3c16cfdc9586af85c6d0d",
+      "grade": "b9b732bfe8e92d454c8c3b513315343248eec1468de8a2cc1e8e81de67bbaf67"
+    },
+    "muteall": {
+      "track": "shipping",
+      "passed": true,
+      "reason": "behavior_verified",
+      "tokens": 3094,
+      "answer": "ae00c8f28e9c454f78861067c4a2926cc887467f90cdfbf09f2093b6426bc626",
+      "grade": "b9b732bfe8e92d454c8c3b513315343248eec1468de8a2cc1e8e81de67bbaf67"
+    },
+    "centering": {
+      "track": "shipping",
+      "passed": true,
+      "reason": "behavior_verified",
+      "tokens": 4221,
+      "answer": "c01b8005cf4b2c652ebfe609ee5795c841f9ae633daeeae547654c2c177c9ee4",
+      "grade": "b9b732bfe8e92d454c8c3b513315343248eec1468de8a2cc1e8e81de67bbaf67"
+    },
+    "compaction": {
+      "track": "shipping",
+      "passed": true,
+      "reason": "behavior_verified",
+      "tokens": 4984,
+      "answer": "46e47e9f5b131284ee08ed8098b301a68dcf6435a852b1d8a513d621539e9d77",
+      "grade": "b9b732bfe8e92d454c8c3b513315343248eec1468de8a2cc1e8e81de67bbaf67"
+    },
+    "inspect": {
+      "track": "agent",
+      "passed": true,
+      "reason": "correct_action",
+      "tokens": 86,
+      "answer": "388f1037da316de8cd8aacb81577edeb6cc5b93263c0674ee0306cfb7da0b6ee",
+      "grade": "570566d0ccba5ca30a110a35899bd49ab098850eb07d038864098b398d246a5f"
+    },
+    "rewrite": {
+      "track": "agent",
+      "passed": true,
+      "reason": "correct_action",
+      "tokens": 167,
+      "answer": "58e23fb94b2b24d2fd9f91fca2066857f1f92bd452137706115a280d6f0da348",
+      "grade": "570566d0ccba5ca30a110a35899bd49ab098850eb07d038864098b398d246a5f"
+    },
+    "shutters": {
+      "track": "3d",
+      "passed": false,
+      "reason": "Cannot read properties of null (reading 'clientWidth'); locator.boundingBox: Timeout 2100ms exceeded.",
+      "tokens": 10546,
+      "answer": "d5f4d8d7b4527517714fb03e54e76da7e768296409ef0b57b76e942f015dbfc0",
+      "grade": "052475e2f688ebef97b5a63118826e7c7d97f973d2392b70f900611e62c22fb5"
+    },
+    "saturn": {
+      "track": "3d",
+      "passed": false,
+      "reason": "locator.boundingBox: Timeout 2100ms exceeded.",
+      "tokens": 5947,
+      "answer": "5eae79eb9e495e421b1747459ff8d73e3657af5ca4227ca8ef3af9b07ba79554",
+      "grade": "b0099b27fa9467d8bb1d05d54b8fd8dbd6cf8e13aaa2b70e3af8445bb344c726"
+    },
+    "toolbox": {
+      "track": "3d",
+      "passed": false,
+      "reason": "locator.boundingBox: Timeout 2100ms exceeded.",
+      "tokens": 5962,
+      "answer": "317a7862ea6f58ea5b3f3620d94d4a1b483b7a06be55088c582c9768bce008d0",
+      "grade": "b0099b27fa9467d8bb1d05d54b8fd8dbd6cf8e13aaa2b70e3af8445bb344c726"
+    },
+    "pennant": {
+      "track": "motion",
+      "passed": false,
+      "reason": "gsap.get is not a function; prefersReducedMotion is not defined; live GSAP tween; activation; interruption state; reduced endpoint; Can't find variable: prefersReducedMotion; gsap.get is not a function. (In 'gsap.get(pennant)', 'gsap.get' is undefined)",
+      "tokens": 4881,
+      "answer": "d9abb36bf033a9967b4f71933eddc424f85110874ff7053c65436fbaf8fe88c2",
+      "grade": "20a2e279b50e02630924de3d9bd3e535fa521648c3836c747a55dc1dc20f497c"
+    },
+    "ferryboat": {
+      "track": "motion",
+      "passed": false,
+      "reason": "CURRENT_Y is not defined; activation; interruption state; blocked operation; updateStatusLabel is not defined; reduced endpoint; Can't find variable: CURRENT_Y; Can't find variable: updateStatusLabel",
+      "tokens": 4238,
+      "answer": "43af1a4abdbb52f4a8aee4273f0c9727d701060a45bb22a051172da99f28e037",
+      "grade": "d1e5b6373ab55cc69d27fb652d9bbc0906bba290f6867fbd9e7f22dba7e3ec1a"
+    },
+    "survey": {
+      "track": "motion",
+      "passed": false,
+      "reason": "heading; labels; scroll range",
+      "tokens": 6180,
+      "answer": "07c9e23f22a104685ad93474c74b6154e113d6739c976dace87cb237bdebcf59",
+      "grade": "a1db3ba4a905fad6a4f7cda9e713c7268d72ee3e40d6b6f051666b6143e71066"
+    },
+    "foundry": {
+      "track": "layout",
+      "passed": false,
+      "reason": "named modal; locator.evaluate: Timeout 2100ms exceeded.",
+      "tokens": 5328,
+      "answer": "a4673291d01766518d89a52f766caffe9d235da9e7b5695046acaed0d4465d59",
+      "grade": "67c19a3dfa42de3bb2376f1afc695bbd760c047dea9d37c440553cff6e44935e"
+    },
+    "observing": {
+      "track": "layout",
+      "passed": false,
+      "reason": "heading; named modal; locator.evaluate: Timeout 2100ms exceeded.",
+      "tokens": 4859,
+      "answer": "8e4d0a9be1ac65c24583cfe63297f8876ba1ba347c41f321daa72fbc3a62a774",
+      "grade": "dcd6b62913c0dd9242b2a153b864c34b356062c2e58ce49d4ef9b4b1cb7b16f7"
+    },
+    "bistro": {
+      "track": "layout",
+      "passed": false,
+      "reason": "dialog content; dismiss; blocked operation",
+      "tokens": 5643,
+      "answer": "bb2f88ff3873b72ff476c637b075b12151091ce879ed766ba7bd2ec3dbb16f0a",
+      "grade": "48ff62abf8fcda287e3bff76739b05ee6c098853c401cc62b31445b87705fb52"
+    },
+    "tickets": {
+      "track": "svelte",
+      "passed": false,
+      "reason": "one requested code fence required",
+      "tokens": 4815,
+      "answer": "587f7d3f9cbdcd130ed6609c0d1f50fcd2920a51df17bbf395830de1a71a444a",
+      "grade": "7b79a18dfd598864b31e84f73e3655cfcbdf59aedf87b6b54a393f66561837a9"
+    },
+    "curtain": {
+      "track": "svelte",
+      "passed": false,
+      "reason": "one requested code fence required",
+      "tokens": 5794,
+      "answer": "21c096c0738bc0de766f42dd0142dd0527b05c9423bd225aa2d326557e140b4c",
+      "grade": "7b79a18dfd598864b31e84f73e3655cfcbdf59aedf87b6b54a393f66561837a9"
+    },
+    "swatches": {
+      "track": "svelte",
+      "passed": false,
+      "reason": "compile: A component can have a single top-level `<script>` element and/or a single top-level `<script module>` element\nhttps://svelte.dev/e/script_duplicate",
+      "tokens": 5096,
+      "answer": "8271b0af4a95bc5e73917d51def9072b972aa7f68b269f4e77b9d1939a5c7d27",
+      "grade": "5015c03486f05ee2f7a6833b9d5431ba8a0cda727cd0b6e6e7c19af312f4292b"
+    },
+    "tiles": {
+      "track": "3d",
+      "passed": false,
+      "reason": "one requested code fence required",
+      "tokens": 6033,
+      "answer": "e6dd5225efeecb37a17f62cd729922108f24eaba147f0baac663b5e7e27d9047",
+      "grade": "7b79a18dfd598864b31e84f73e3655cfcbdf59aedf87b6b54a393f66561837a9"
+    },
+    "pointer": {
+      "track": "motion",
+      "passed": false,
+      "reason": "compile: `$ref` is an illegal variable name. To reference a global variable called `$ref`, use `globalThis.$ref`\nhttps://svelte.dev/e/global_reference_invalid",
+      "tokens": 4729,
+      "answer": "de44650cb05efae763d94dd7002ce9a3972fd08971679e293671c5106aade2b1",
+      "grade": "3bde86d8730c0de9f46e9f0aa628f4944e34c06c8b932845bbd9ba1d14be1c7b"
+    },
+    "habitat": {
+      "track": "layout",
+      "passed": false,
+      "reason": "compile: `<svelte:options>` unknown attribute 'compilerOptions'\nhttps://svelte.dev/e/svelte_options_unknown_attribute",
+      "tokens": 3724,
+      "answer": "62f849d718441449e204c14300ad4baf3607ae6a5485d9260e26bf4cffff1eb1",
+      "grade": "e83a997c5ca0afa340b3c48095b4094de74773bcab86648c7164ed7fd18453c0"
+    },
+    "capture": {
+      "track": "svelte",
+      "passed": false,
+      "reason": "compile: `$el` is an illegal variable name. To reference a global variable called `$el`, use `globalThis.$el`\nhttps://svelte.dev/e/global_reference_invalid",
+      "tokens": 4633,
+      "answer": "b574189f918a5348f78769bd10b651f72dc37b93594221c807ae38e86c402ed3",
+      "grade": "39cf1e3e33cde520a7253a718adedb40afac966d357ca4a264d63dba75de36f5"
+    },
+    "nearclip": {
+      "track": "review",
+      "passed": true,
+      "reason": "behavior_verified",
+      "tokens": 5019,
+      "answer": "79e3595c26050f15156129304a18fe5feccfe75474538c588da6c85304cb28a6",
+      "grade": "b9b732bfe8e92d454c8c3b513315343248eec1468de8a2cc1e8e81de67bbaf67"
+    },
+    "sheets": {
+      "track": "review",
+      "passed": false,
+      "reason": "missing evidence",
+      "tokens": 4002,
+      "answer": "f2e4519e8d6b46feba53c589764d5a52e7c3bbe6ca65bbcaa96905a89352fdac",
+      "grade": "e76447c1eebb3b1d86135ec9b06bdbbfea553f9b1e2e0ec78d4ab5eebdd69ce1"
+    }
+  }
+}

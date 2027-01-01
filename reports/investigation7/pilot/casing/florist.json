@@ -1,0 +1,202 @@
+{
+  "hash": "7c9f90da9cd5b0c700a31de4515d7d6d1c77a27001d472d10c682ff1cc1c6fab",
+  "label": "Pickup Details",
+  "grade": {
+    "passed": false,
+    "reason": "dialog focus; dismiss",
+    "warnings": [],
+    "runs": [
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "dialog focus",
+          "dismiss"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_florist-chromium-360-motion-initial.png",
+            "sha256": "cbb843e34c85003be0f1bddd71088817f5dc38780d7e85641c493ea9599951c1"
+          },
+          "end": {
+            "file": "pilot_florist-chromium-360-motion-end.png",
+            "sha256": "c5b3823e7039e4caad9a7b1c68124bb498292e4d73950a5664121329f3ac4f2b"
+          }
+        },
+        "violations": []
+      },
+      {
+        "name": "chromium",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "dialog focus",
+          "dismiss"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_florist-chromium-1280-motion-initial.png",
+            "sha256": "78937b61b3c7acb2845cea1dea4944e166d161e1ad0e453a531261213482ba23"
+          },
+          "end": {
+            "file": "pilot_florist-chromium-1280-motion-end.png",
+            "sha256": "a6a6afc7c436c649047079f51079a7d5a2c73328662908b2ae4d92a9a73fdadc"
+          }
+        },
+        "violations": []
+      },
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "dialog focus",
+          "dismiss"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_florist-chromium-360-still-initial.png",
+            "sha256": "cbb843e34c85003be0f1bddd71088817f5dc38780d7e85641c493ea9599951c1"
+          },
+          "end": {
+            "file": "pilot_florist-chromium-360-still-end.png",
+            "sha256": "c34780b59b18c358969f7da72676ef8dcda80ca7153a896cd201a9bb8766e897"
+          }
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "dialog focus",
+          "dismiss"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_florist-firefox-360-motion-initial.png",
+            "sha256": "b64ea71073ab6f628a7b3a819e469a81c95a5e7a9cb8158b1d829c101276febc"
+          },
+          "end": {
+            "file": "pilot_florist-firefox-360-motion-end.png",
+            "sha256": "03d1c320d16af28d58137e012c2128bc1ddb891c00bfbda1787fd31b4ca2fd85"
+          }
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "dialog focus",
+          "dismiss"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_florist-firefox-1280-motion-initial.png",
+            "sha256": "99773eea35e171c7a405f1dde4ccf8f4b93d6490586673d2906791a067629d68"
+          },
+          "end": {
+            "file": "pilot_florist-firefox-1280-motion-end.png",
+            "sha256": "7f23f194a6fad6f2d5359f73e43c02771a324c315fc83b297d2dbe86a71fd561"
+          }
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "dialog focus",
+          "dismiss"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_florist-firefox-360-still-initial.png",
+            "sha256": "b64ea71073ab6f628a7b3a819e469a81c95a5e7a9cb8158b1d829c101276febc"
+          },
+          "end": {
+            "file": "pilot_florist-firefox-360-still-end.png",
+            "sha256": "03d1c320d16af28d58137e012c2128bc1ddb891c00bfbda1787fd31b4ca2fd85"
+          }
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "dialog focus",
+          "dismiss"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_florist-webkit-360-motion-initial.png",
+            "sha256": "08e294dab602853e0304927d6e6e48b37d887717e685bc8c4b246a6e1960702c"
+          },
+          "end": {
+            "file": "pilot_florist-webkit-360-motion-end.png",
+            "sha256": "7c9d3b01bab4e0787f89f61382c88d92b2f9313e63fd63563dfa2c469b23e9ac"
+          }
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "dialog focus",
+          "dismiss"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_florist-webkit-1280-motion-initial.png",
+            "sha256": "bd13a6936a8249f5fd7cd96e002d1ed46a5a13835c8eded79669f6758552b3b1"
+          },
+          "end": {
+            "file": "pilot_florist-webkit-1280-motion-end.png",
+            "sha256": "2898a4e7d02c9745c419d9f6d6c3cea229a519b1bc7c9a413a391f5ad6234075"
+          }
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "dialog focus",
+          "dismiss"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_florist-webkit-360-still-initial.png",
+            "sha256": "08e294dab602853e0304927d6e6e48b37d887717e685bc8c4b246a6e1960702c"
+          },
+          "end": {
+            "file": "pilot_florist-webkit-360-still-end.png",
+            "sha256": "a35962b9dea5343464ddb64dfb8d1c966f3af266cd65114a7b407db571145d97"
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Channel Post</title>
+<style>
+*{box-sizing:border-box}
+body,h1,p,figure{margin:0}
+button{font:inherit;color:inherit;cursor:pointer;min-height:48px;padding:.7rem 1.6rem;border:0}
+button:focus-visible{outline:2px solid currentColor;outline-offset:-5px}
+body{background:#f5ebca;color:#0c5055;font:14px/1.4 system-ui}
+main{margin:auto;padding:5vmin;max-width:1220px;height:100svh;min-height:450px;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:2vh}
+header,footer{display:flex;align-items:center;justify-content:space-between;border-block:2px solid;padding:12px 0;font:bold 13px monospace;letter-spacing:.07em}
+h1{font:900 clamp(2.85rem,min(13vw,14vh),10rem)/1.1 Georgia,serif;letter-spacing:-.06em;text-align:center}
+svg{width:100%;height:100%;min-height:0}
+button{background:#0c5055;color:#f5ebca;font:700 16px system-ui;border-radius:88px}
+</style>
+</head>
+<body>
+<main>
+<header>HEBRIDES &nbsp; · &nbsp; WEST ROUTE <span>07 / 08</span></header>
+<h1>Channel Post</h1>
+<svg role="img" aria-label="A two-ink ferry crossing between a headland and a lighthouse" viewBox="0 0 880 450">
+ <defs>
+  <pattern id="water" width="64" height="20" patternUnits="userSpaceOnUse">
+   <path d="M0 10Q16 -2 32 10T64 10" stroke="#0c5055" fill="none" stroke-width="2"/>
+  </pattern>
+ </defs>
+ <circle cx="630" cy="126" r="94" fill="#c5391a"/>
+ <path fill="#0c5055" d="M0 180L66 112 110 118 143 89 249 172 344 190H0ZM534 190L706 128 751 147 803 120 880 155V190Z"/>
+ <path d="M0 190H880V450H0Z" fill="url(#water)"/>
+ <path d="M0 210H78V328H0ZM800 194H880V332H800Z" fill="#0c5055"/>
+ <path d="M814 134L822 27H844L856 134Z" fill="#c5391a"/>
+ <path d="M814 31H852L833 9ZM808 61H857V70H808Z" fill="#0c5055"/>
+ <path id="wake" d="M135 256C330 283 398 420 565 332S692 263 745 253" fill="none" stroke="#c5391a" stroke-width="7"/>
+ <g id="boat" fill="#c5391a" stroke="#f5ebca" stroke-width="3">
+  <path d="M-64 -18H68L46 14H-42Z"/>
+  <path fill="#f5ebca" stroke="#0c5055" d="M-39 -20L-26 -52H23L38 -20Z"/>
+  <path d="M-22 -52V-78H-6V-52Z"/>
+  <path fill="#0c5055" d="M-21 -43H-4V-28H-23ZM2 -43H19L24 -28H2Z"/>
+ </g>
+</svg>
+<footer><output>At quay</output><button data-start="At quay" data-end="Moored" aria-pressed="false">Cross</button></footer>
+</main>
+<script>
+const wake=document.querySelector('#wake');
+const boat=document.querySelector('#boat');
+const length=wake.getTotalLength();
+wake.style.strokeDasharray=String(length);
+const DURATION=650;
+function draw(n){
+  const distance=length*n;
+  wake.style.strokeDashoffset=String(length-distance);
+  const p=wake.getPointAtLength(distance);
+  const a=wake.getPointAtLength(Math.max(0,distance-1)), b=wake.getPointAtLength(Math.min(length,distance+1));
+  const yaw=Math.atan2(b.y-a.y,b.x-a.x)*28;
+  boat.setAttribute('transform','translate('+p.x+' '+p.y+') rotate('+yaw+')');
+}
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+const button = document.querySelector('button'), status = document.querySelector('output');
+let value = 0, target = 0, raf = 0;
+function settle() {
+  cancelAnimationFrame(raf);
+  value = target;
+  draw(value);
+  status.textContent = target ? button.dataset.end : button.dataset.start;
+}
+function reverse() {
+  target = 1 - target;
+  button.setAttribute('aria-pressed', String(Boolean(target)));
+  cancelAnimationFrame(raf);
+  if (reduce.matches) return settle();
+  const from = value, start = performance.now();
+  const span = DURATION * Math.abs(target - from);
+  status.textContent = '…';
+  function tick(now) {
+    if (!span || now >= start + span) return settle();
+    const t = Math.max(0, (now - start) / span);
+    value = from + (target - from) * (1 - (1-t)**3);
+    draw(value);
+    raf = requestAnimationFrame(tick);
+  }
+  raf = requestAnimationFrame(tick);
+}
+button.addEventListener('click', reverse);
+reduce.addEventListener('change', settle);
+settle();
+</script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+{
+  "scan": {
+    "counts": {
+      "other_new": 8,
+      "sft_train": 5280,
+      "sft_train_targets": 5280,
+      "sft_valid": 547,
+      "sft_valid_targets": 547,
+      "dpo_v4_train": 1920,
+      "dpo_v4_train_targets": 1920,
+      "rejections": 1920,
+      "rlvr_v4_prompts": 192,
+      "frozen": 300,
+      "open": 12,
+      "long": 3
+    },
+    "highest": 0.008771929824561403,
+    "nearest": {
+      "koi": [
+        0.008771929824561403,
+        "sft_train#5279"
+      ],
+      "rocket": [
+        0.0,
+        null
+      ],
+      "delivery": [
+        0.0,
+        null
+      ],
+      "oven": [
+        0.0,
+        null
+      ],
+      "wheel": [
+        0.00819672131147541,
+        "sft_train#631"
+      ],
+      "carriage": [
+        0.0,
+        null
+      ],
+      "liftkite": [
+        0.0,
+        null
+      ],
+      "barrier": [
+        0.0,
+        null
+      ]
+    }
+  },
+  "history": 0.0,
+  "briefs": "d2a39e324138fa720783d5c80860b5320d96dd6172f8da9bdf3927994e2d8144"
+}

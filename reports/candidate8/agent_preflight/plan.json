@@ -1,0 +1,23 @@
+{
+  "training": "4e4cad6bbf6664b2e8324411adb2679d584d7ee59354482ca3086025063028ef",
+  "fit": "07f26e10bc0ff9576e153f7c7f083a257d2dc40d4f9db8b5539905e142e9eb2c",
+  "seed": 80217,
+  "cap": 1320,
+  "arms": [
+    "base",
+    "prior",
+    "current"
+  ],
+  "panel": "8c9cc8e4ccaffb7581f55d0b472dda7f41924b75da275ecd159a136dfc917d3d",
+  "inputs": "b32a8c4ba97c7927574283e95dc434de85cc91200abc157e4a170edf18411a94",
+  "overlap": "6c8019f9218e55dbca1f814c272e48e7f7689c9d8899082c645980aedb35d871",
+  "settings": "greedy, nonthinking, single answer, no repair, identical project player",
+  "files": {
+    "transfer8.json": "72e4dadb96bd3a6254766acbc0b4ed28897cb7f6d61e494c8d9c772a5d981003",
+    "agent8.py": "d1ac41e50a56e8055f6f29cddc8f30e0719a43f7289a969cce5a8cd14b0532d6",
+    "skill8.py": "a1b567627ca60df8d686c5d74fdbcd9cccd19426f554432937a3e408537877ca",
+    "skill_grade.py": "80b4378cb64d872f4501c3c68422b89be85b219f0e52f9ac4992b37be0e855a5",
+    "web.cjs": "1625654af8aa601dc1136f238572a6675bb878268095d6034e49c94802e0701b",
+    "browser.py": "39e6d1bcf4f6fd3034c09b6583ffb93866b550b5f28f9fe2e5679d05f05f4108"
+  }
+}

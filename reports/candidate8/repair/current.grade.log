@@ -1,0 +1,8 @@
+current oven True []
+current rocket False ['requested direction or angle']
+current carriage False ['Duplicate moving geometry. Remove coincident parts and give each part a distinct position or size.']
+current wheel False ['Duplicate moving geometry. Remove coincident parts and give each part a distinct position or size.']
+current koi False ['Moving subject crosses the frame. Reduce travel or part dimensions and keep the full path in the central image area.']
+current barrier False ['Pivot should stay fixed during rotation.']
+current liftkite False ['Duplicate moving geometry. Remove coincident parts and give each part a distinct position or size.']
+current ['delivery', 'oven']

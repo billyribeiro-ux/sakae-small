@@ -1,0 +1,8 @@
+{
+  "id": "buckets",
+  "answer": "df48f7dd91f9fc42686befec93d29598ce09fc98c414ed7aa368d7fc46b52d3d",
+  "grade": {
+    "passed": false,
+    "reason": "wrong release decision or missing replacement"
+  }
+}

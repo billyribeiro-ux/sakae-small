@@ -1,0 +1,11 @@
+{
+  "id": "equalrgb",
+  "request": "d00022da4b8d4bae1eb7d08ecc1143774e5c20e7606cb64ab152688bbdc9b693",
+  "prompt": "323d7148b4e57ec83ba6c274533e84006b0ca0e2b4b0b138fcecdfb00db4f41c",
+  "input_tokens": 395,
+  "response": "804014a0674b783454651c93f8cd444090b28e2a2058793707e175fd0a288047",
+  "tokens": 37,
+  "sequence": "83b3506d566bbe77103effba3cd2d30facabffd1c19ff94960abd8086695792a",
+  "finish": "stop",
+  "text": "{\"verdict\":\"FAIL\",\"replacement\":\"export const same=(a:number[],b:number[])=>a.slice(0,3).every((x,i)=>x===b[i])\"}"
+}

@@ -1,0 +1,59 @@
+{
+  "corpus": "sakae_mini_v3_google_clean",
+  "source_base": "/Users/billyribeiro/sakae-mini/data/sakae_mini_v2_unified",
+  "train_clean_summary": {
+    "source": "/Users/billyribeiro/sakae-mini/data/sakae_mini_v2_unified/sft_train.jsonl",
+    "input_rows": 3984,
+    "repaired_stagea_masked": 64,
+    "repaired_mode_instruct": 0,
+    "dropped_critical_high": 71,
+    "dropped_exact_duplicates": 419,
+    "dropped_svelte_warnings": 164,
+    "dropped_other_med": 0,
+    "kept_rows": 3330
+  },
+  "valid_clean_summary": {
+    "source": "/Users/billyribeiro/sakae-mini/data/sakae_mini_v2_unified/sft_valid.jsonl",
+    "input_rows": 537,
+    "repaired_stagea_masked": 0,
+    "repaired_mode_instruct": 0,
+    "dropped_critical_high": 39,
+    "dropped_exact_duplicates": 0,
+    "dropped_svelte_warnings": 2,
+    "dropped_other_med": 0,
+    "kept_rows": 496
+  },
+  "synthesized_v3_agentic_rows": 112,
+  "final_train_rows": 3442,
+  "final_valid_rows": 496,
+  "train_sha256": "7ded880e05d98b212f8737b3efeba3f438d5339b071c5e15396c2dd000af2838",
+  "valid_sha256": "e39e30254444cf9d990b6ed5977c7e4fa8627a9f0d58b577224d9fc07296fc54",
+  "post_audit_train": {
+    "dataset": "/Users/billyribeiro/sakae-mini/data/sakae_mini_v3_google_clean/sft_train.jsonl",
+    "total_rows": 3442,
+    "svelte_blocks_tested": 1213,
+    "svelte_compile_ok": 1213,
+    "svelte_compile_err": 0,
+    "svelte_compile_warn": 0,
+    "critical_row_count": 0,
+    "high_row_count": 0,
+    "medium_only_row_count": 0,
+    "clean_row_count": 3442,
+    "defect_counts_by_code": {},
+    "critical_high_by_prefix": {}
+  },
+  "post_audit_valid": {
+    "dataset": "/Users/billyribeiro/sakae-mini/data/sakae_mini_v3_google_clean/sft_valid.jsonl",
+    "total_rows": 496,
+    "svelte_blocks_tested": 186,
+    "svelte_compile_ok": 186,
+    "svelte_compile_err": 0,
+    "svelte_compile_warn": 0,
+    "critical_row_count": 0,
+    "high_row_count": 0,
+    "medium_only_row_count": 0,
+    "clean_row_count": 496,
+    "defect_counts_by_code": {},
+    "critical_high_by_prefix": {}
+  }
+}

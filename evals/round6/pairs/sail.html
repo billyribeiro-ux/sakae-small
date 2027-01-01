@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blue Strait</title>
+<style>
+*{box-sizing:border-box}body{min-height:380vh;margin:0;background:#e7f0db;color:#102f3b;font:16px/1.5 system-ui}
+main{position:sticky;top:0;min-height:100svh;display:grid;align-content:center;max-width:1200px;margin:auto;padding:clamp(16px,3.5vw,46px)}
+header,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+h1{font:normal clamp(48px,8vw,105px)/1 Georgia;letter-spacing:-.05em;margin:0}
+header span{font:700 .8rem monospace;letter-spacing:.1em;text-transform:uppercase}
+svg{display:block;width:100%;max-height:53svh;background:#afe1cf;margin:4vh 0}
+button{background:#102f3b;color:#fff;border:0;padding:15px 22px;font:600 16px system-ui;cursor:pointer;border-radius:30px}
+button:focus-visible{outline:3px solid #a64115;outline-offset:3px}
+p{margin:0;font-weight:550}
+@media(max-width:600px){footer p{flex-basis:100%;order:3}svg{height:40svh;margin:24px 0}}
+@media(max-height:520px){main{padding:8px 16px}svg{height:34vh;margin:10px 0}h1{font-size:38px}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Blue Strait</h1><span>Coast log / 14</span></header>
+<svg viewBox="0 0 900 400" role="img" aria-label="A small sailboat crossing in front of an island and limestone headlands">
+<rect width="900" height="400" fill="#afe1cf"/>
+<circle cx="631" cy="127" r="93" fill="#ffe8ae"/>
+<g id="distance">
+<path d="M-80 200L105 122L247 181L350 99L531 187L636 158L862 209L980 100V302H-80Z" fill="#57958b"/>
+<path d="M-110 226L160 176L260 230L465 180L679 243L985 136V271H-110Z" fill="#25646a"/>
+</g>
+<path d="M0 246H900V400H0Z" fill="#14788d"/>
+<path d="M26 277H380M504 302H865M210 349H595M7 383H189M645 379H880" stroke="#70c7c1" stroke-width="8"/>
+<path d="M0 79L83 164L75 219L174 248L186 268H0Z" fill="#144046"/>
+<path d="M900 98L820 156L804 256L752 270H900Z" fill="#ece1be"/>
+<g id="boat">
+<path d="M-114 -12H115L74 25H-54Z" fill="#153345"/>
+<path d="M-72 -29L0 -184V-29Z" fill="#fff0bf"/>
+<path d="M14 -29V-163L102 -29Z" fill="#fb6731"/>
+<path d="M7 -193V-11" stroke="#163848" stroke-width="7"/>
+<path d="M7 -200L-38 -184L7 -171Z" fill="#fa6022"/>
+</g>
+<g id="buoys" visibility="hidden">
+<path d="M308 269V318M607 294V349" stroke="white" stroke-width="5"/>
+<path d="M308 269L346 281L308 297ZM607 294L645 309L607 321Z" fill="#ffd345"/>
+</g>
+</svg>
+<footer><button aria-pressed="false">Mark course</button><output></output><p>Scroll to cross the strait and back.</p></footer>
+</main>
+<script>
+const boat=document.getElementById('boat');
+const ridges=document.getElementById('distance');
+const calm=matchMedia('(prefers-reduced-motion: reduce)');
+let pending=0;
+function place(){
+  pending=0;
+  const p=Math.min(1,Math.max(0,scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)));
+  const x=136+619*p;
+  const y=295+36*p;
+  const angle=calm.matches?0:Math.sin(9*p)*4;
+  boat.setAttribute('transform','translate('+x+' '+y+') rotate('+angle+')');
+  ridges.setAttribute('transform','translate('+(calm.matches?0:-74*p)+' 0)');
+}
+function invalidate(){if(!pending)pending=requestAnimationFrame(place)}
+addEventListener('scroll',invalidate,{passive:true});
+addEventListener('resize',invalidate);
+addEventListener('pageshow',invalidate);
+calm.addEventListener('change',invalidate);
+place();
+const mark=document.querySelector('button');
+mark.addEventListener('click',()=>{
+  const visible=mark.getAttribute('aria-pressed')!=='true';
+  mark.setAttribute('aria-pressed',String(visible));
+  document.getElementById('buoys').setAttribute('visibility',visible?'visible':'hidden');
+  document.querySelector('output').value=visible?'Course marked':'';
+});
+</script></body></html>

@@ -39,7 +39,7 @@ from build_sakae_small_v1 import (  # noqa: E402
 
 import os
 
-RELEASE_DIR = Path(os.environ.get("SAKAE_RELEASE_DIR", "/Users/billyribeiro/sakae-small/data/release_v1"))
+RELEASE_DIR = Path(os.environ.get("SAKAE_RELEASE_DIR", "/Users/billyribeiro/sakae-mini/data/release_v1"))
 
 
 def test_required_deliverables_exist() -> None:

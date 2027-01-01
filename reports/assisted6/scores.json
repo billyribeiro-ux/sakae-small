@@ -1,0 +1,436 @@
+{
+  "training": false,
+  "first_pass": false,
+  "post_hoc": true,
+  "protocol": "9722d0fea9fc87e9184a80847142bdbfe8da48970e525f05c944184e4d8ead64",
+  "release": "f226fd2eeb87c65cb8c60fc8966aea1562df46590272efcac4cb764bd6a59996",
+  "run": {
+    "count": 26,
+    "plan": "9722d0fea9fc87e9184a80847142bdbfe8da48970e525f05c944184e4d8ead64",
+    "seconds": 297.08473916699586,
+    "peak": 22644720194,
+    "device": "Apple M3 Ultra"
+  },
+  "total": {
+    "total": 38,
+    "before": 12,
+    "edits": 26,
+    "after": 18,
+    "regressions": 0,
+    "restricted_to_original_alerts": 15
+  },
+  "primary": {
+    "total": 32,
+    "before": 12,
+    "edits": 20,
+    "after": 17,
+    "regressions": 0,
+    "restricted_to_original_alerts": 15
+  },
+  "project": {
+    "total": 6,
+    "before": 0,
+    "edits": 6,
+    "after": 1,
+    "regressions": 0,
+    "restricted_to_original_alerts": 0
+  },
+  "tracks": {
+    "3d": {
+      "total": 4,
+      "before": 0,
+      "edits": 4,
+      "after": 0,
+      "regressions": 0,
+      "restricted_to_original_alerts": 0
+    },
+    "agent": {
+      "total": 2,
+      "before": 2,
+      "edits": 0,
+      "after": 2,
+      "regressions": 0,
+      "restricted_to_original_alerts": 2
+    },
+    "layout": {
+      "total": 4,
+      "before": 0,
+      "edits": 4,
+      "after": 0,
+      "regressions": 0,
+      "restricted_to_original_alerts": 0
+    },
+    "motion": {
+      "total": 4,
+      "before": 0,
+      "edits": 4,
+      "after": 0,
+      "regressions": 0,
+      "restricted_to_original_alerts": 0
+    },
+    "review": {
+      "total": 2,
+      "before": 0,
+      "edits": 2,
+      "after": 1,
+      "regressions": 0,
+      "restricted_to_original_alerts": 0
+    },
+    "rust_build": {
+      "total": 4,
+      "before": 2,
+      "edits": 2,
+      "after": 3,
+      "regressions": 0,
+      "restricted_to_original_alerts": 3
+    },
+    "rust_repair": {
+      "total": 4,
+      "before": 1,
+      "edits": 3,
+      "after": 4,
+      "regressions": 0,
+      "restricted_to_original_alerts": 3
+    },
+    "shipping": {
+      "total": 6,
+      "before": 4,
+      "edits": 2,
+      "after": 5,
+      "regressions": 0,
+      "restricted_to_original_alerts": 4
+    },
+    "svelte": {
+      "total": 4,
+      "before": 0,
+      "edits": 4,
+      "after": 0,
+      "regressions": 0,
+      "restricted_to_original_alerts": 0
+    },
+    "ts_repair": {
+      "total": 2,
+      "before": 2,
+      "edits": 0,
+      "after": 2,
+      "regressions": 0,
+      "restricted_to_original_alerts": 2
+    },
+    "wasm32": {
+      "total": 2,
+      "before": 1,
+      "edits": 1,
+      "after": 1,
+      "regressions": 0,
+      "restricted_to_original_alerts": 1
+    }
+  },
+  "decisions": {
+    "tilebytes": {
+      "revised": false,
+      "passed": true,
+      "reason": "cargo_test",
+      "answer": "433840d184703200a1f5904db4f5b3709f7a621f036bddcfff7c623caad0b139"
+    },
+    "queueframes": {
+      "revised": false,
+      "passed": true,
+      "reason": "cargo_test",
+      "answer": "6bd0248921c4089fad1baa5a54b9391b3cc3e5acab23d9f1a8401c747f492232"
+    },
+    "flight": {
+      "revised": true,
+      "initial_alert": true,
+      "passed": false,
+      "reason": "single_rust_block_required",
+      "answer": "d1aad4c5c270109292920dc82b701527c7a803e246bf12a0e05ed1cf224a047a",
+      "grade": "e9c103ea0fe489d22982e9642edf128ea7210abfcbadfeab5d4859afd8d0c3b8",
+      "frames": 0
+    },
+    "foldclip": {
+      "revised": true,
+      "initial_alert": true,
+      "passed": true,
+      "reason": "cargo_test",
+      "answer": "1c435788cef7d525daf93e1d7af36c39c69d9756a2cdc9572872b35a18e7ff30",
+      "grade": "ebaea1a9fbdb8e3627ba1f381667c3bca09d31184f311984712e7821474d35c7",
+      "frames": 0
+    },
+    "thumbs": {
+      "revised": false,
+      "passed": true,
+      "reason": "cargo_test",
+      "answer": "f4d134a3234575454ce784ed9c987118d7695ddfc37b66288c22b36931b1e3b1"
+    },
+    "readchunk": {
+      "revised": true,
+      "initial_alert": false,
+      "passed": true,
+      "reason": "cargo_test",
+      "answer": "f747a0306a115536f612eda83e6a7ebf30d47e6eb178c151b48bbef7a5a1ca7c",
+      "grade": "ebaea1a9fbdb8e3627ba1f381667c3bca09d31184f311984712e7821474d35c7",
+      "frames": 0
+    },
+    "lane": {
+      "revised": true,
+      "initial_alert": true,
+      "passed": true,
+      "reason": "cargo_test",
+      "answer": "dbe34c33f0aef68e1f76266ce11999dacc8ab64ea01815261b2df9c88fc06657",
+      "grade": "ebaea1a9fbdb8e3627ba1f381667c3bca09d31184f311984712e7821474d35c7",
+      "frames": 0
+    },
+    "handles": {
+      "revised": true,
+      "initial_alert": true,
+      "passed": true,
+      "reason": "cargo_test",
+      "answer": "7dc5ed0053d15f0c72e650d13d682397da4f59da894c1ecd4ccf305a7ba0661c",
+      "grade": "ebaea1a9fbdb8e3627ba1f381667c3bca09d31184f311984712e7821474d35c7",
+      "frames": 0
+    },
+    "unpackmask": {
+      "revised": false,
+      "passed": true,
+      "reason": "native_test_and_wasm_export",
+      "answer": "469c6aca9c954473813844753872638288f9400595701b1248acfde8a537de51"
+    },
+    "polarity": {
+      "revised": true,
+      "initial_alert": true,
+      "passed": false,
+      "reason": "compile",
+      "answer": "43e69616a816934f700ea845031e16e726884823c46e8ea80522c889b36db900",
+      "grade": "36594ec2eeada0801afb51e06dbbc687cd30714d34a9a85a114fc3ce9d1e1d71",
+      "frames": 0
+    },
+    "dragid": {
+      "revised": false,
+      "passed": true,
+      "reason": "behavior_verified",
+      "answer": "6936d387bc3fd91a525df7ef0ea451002f5f99c14faf677fb99086004dc2c67c"
+    },
+    "pinvalue": {
+      "revised": false,
+      "passed": true,
+      "reason": "behavior_verified",
+      "answer": "44ba3e58dc3c92801144ad21c31f33be4abf5ec202d4ad0f27c4735aed9bbc0e"
+    },
+    "ratiobox": {
+      "revised": false,
+      "passed": true,
+      "reason": "behavior_verified",
+      "answer": "777f47009c9dc8bca6f83ddce2bed8285ff734656c79156f89e1a9cab44f212e"
+    },
+    "buckets": {
+      "revised": true,
+      "initial_alert": false,
+      "passed": false,
+      "reason": "wrong release decision or missing replacement",
+      "answer": "df48f7dd91f9fc42686befec93d29598ce09fc98c414ed7aa368d7fc46b52d3d",
+      "grade": "8e75cde3aaebea73c4d0ac7e17d49982136548d93ad8490de9fcc874899e2168",
+      "frames": 0
+    },
+    "equalrgb": {
+      "revised": false,
+      "passed": true,
+      "reason": "behavior_verified",
+      "answer": "9257637ced84239dc4ae3add06f75bd33fbe184c06565c921c960aa96aa77928"
+    },
+    "repaint": {
+      "revised": false,
+      "passed": true,
+      "reason": "behavior_verified",
+      "answer": "90f01b7cbcea88443226c3d42f003d481240ba74b59a49144e8409636c7044ae"
+    },
+    "baseline": {
+      "revised": true,
+      "initial_alert": false,
+      "passed": true,
+      "reason": "behavior_verified",
+      "answer": "460c8e216c183c81277395da58321f37d0dd6f4ec4536ce09691ba3d98dd4d97",
+      "grade": "b9b732bfe8e92d454c8c3b513315343248eec1468de8a2cc1e8e81de67bbaf67",
+      "frames": 0
+    },
+    "solo": {
+      "revised": false,
+      "passed": true,
+      "reason": "behavior_verified",
+      "answer": "97dc8eb760f3a1808faa6e2ecab43885deae84eaf0fb6ec06aa8e1933853fc5d"
+    },
+    "readcamera": {
+      "revised": false,
+      "passed": true,
+      "reason": "correct_action",
+      "answer": "47784d3859951684ee6dde966a0f107b896e38ed07895bfdfee30328488d1499"
+    },
+    "edittooltip": {
+      "revised": false,
+      "passed": true,
+      "reason": "correct_action",
+      "answer": "b63b0bbb0031518278e29282ec2a81e5144f9ab3592fce18d09333ce23ace2a5"
+    },
+    "cargo": {
+      "revised": true,
+      "initial_alert": true,
+      "passed": false,
+      "reason": "locator.boundingBox: Timeout 2100ms exceeded.",
+      "answer": "cba618d8554299523938a25a31cc82efc0220f05bef2e7d8882cb1f57690dacb",
+      "grade": "b0099b27fa9467d8bb1d05d54b8fd8dbd6cf8e13aaa2b70e3af8445bb344c726",
+      "frames": 0
+    },
+    "scope": {
+      "revised": true,
+      "initial_alert": true,
+      "passed": false,
+      "reason": "Failed to resolve module specifier \"gsap\". Relative references must start with either \"/\", \"./\", or \"../\".; locator.boundingBox: Timeout 2100ms exceeded.",
+      "answer": "222e5ec496493abfb07946e90cc44e9cba831ae4afb0ad73f5a999d12a5ec6c5",
+      "grade": "e06af6d84bf9b19883946d596ddb48da56cb61deb21f7890af5516267009cd3e",
+      "frames": 0
+    },
+    "pages": {
+      "revised": true,
+      "initial_alert": true,
+      "passed": false,
+      "reason": "locator.boundingBox: Timeout 2100ms exceeded.",
+      "answer": "106267660e3006e13fbe09fbb26ff5fbfe1c6dcbf3539e31f082181d4a3fb6f8",
+      "grade": "b0099b27fa9467d8bb1d05d54b8fd8dbd6cf8e13aaa2b70e3af8445bb344c726",
+      "frames": 0
+    },
+    "plunger": {
+      "revised": true,
+      "initial_alert": true,
+      "passed": false,
+      "reason": "live GSAP tween; activation; interruption state; blocked operation; reduced endpoint",
+      "answer": "9cb2b8da682ae3c401d1b755f682b14d16bd10c95fefde3b1d3dc328c6e4afd3",
+      "grade": "2e03b0a53c1cf744ed6a9adb99f5b8d31fc9db48959736d698c35a43fb194a69",
+      "frames": 42
+    },
+    "radar": {
+      "revised": true,
+      "initial_alert": true,
+      "passed": false,
+      "reason": "activation; interruption state; blocked operation; reduced endpoint",
+      "answer": "920671ea48b44e08d4a184364318d635049cfcb91c0bd4cdedef0fff52e03e5a",
+      "grade": "66d4d33b1008e3690d84da454503bb95f79eafa78dcff7d8b17a40b7b09e848e",
+      "frames": 42
+    },
+    "shaft": {
+      "revised": true,
+      "initial_alert": true,
+      "passed": false,
+      "reason": "ScrollTrigger is not defined; page.screenshot: Clipped area is either empty or outside the resulting image; Can't find variable: ScrollTrigger",
+      "answer": "8c36037d94f086fe1b820bd49d33b9c91d2486d10c168f361d678cda6a4e7833",
+      "grade": "6b49ce13212b60dfdad7282b6a73197c23d0e35cb0fdb45efc42cfd1c1d0f935",
+      "frames": 0
+    },
+    "clayroom": {
+      "revised": true,
+      "initial_alert": true,
+      "passed": false,
+      "reason": "external request; named modal; locator.evaluate: Timeout 2100ms exceeded.",
+      "answer": "8821716e6d0313f73bc1b3b3c4665a9c6e23d19c767f97a5f2ea92ffd9b8e95c",
+      "grade": "1d336aac6f02c7ac35eafd2d0617a5ddd162cf6113569faa00372c3a163ce2c3",
+      "frames": 9
+    },
+    "hangar": {
+      "revised": true,
+      "initial_alert": true,
+      "passed": false,
+      "reason": "named modal; locator.evaluate: Timeout 2100ms exceeded.",
+      "answer": "feaaced27d8c76f7dfbf9a4272b2f7c5f4004612613f41c0092c364f8ac88607",
+      "grade": "12eda0778cf728b8bb0f735c821e0d0c7cde4cfae6d8f0853fe803946bec9a97",
+      "frames": 9
+    },
+    "plum": {
+      "revised": true,
+      "initial_alert": true,
+      "passed": false,
+      "reason": "accessibility; named modal; locator.evaluate: Timeout 2100ms exceeded.; endpoint visible initially",
+      "answer": "bd35a42947270cb81e5839edad85e73bd5614155285404f3d3a2a2218b95325c",
+      "grade": "86645b15e0c04d180bceeac4f639ff97e3a1856a5ec98cadac8a01e6f9b46ca7",
+      "frames": 9
+    },
+    "onion": {
+      "revised": true,
+      "initial_alert": true,
+      "passed": false,
+      "reason": "compile: Attribute shorthand cannot be empty\nhttps://svelte.dev/e/attribute_empty_shorthand",
+      "answer": "d28e11a8c4c9e82c6f28642f4ac14f9257eeedfeb702357fbc60818bfdae0ebe",
+      "grade": "bfeac614a558409f078e1fb475048a7660e082c6d6dfadd5dddcaa84eb1df348",
+      "frames": 0
+    },
+    "freeze": {
+      "revised": true,
+      "initial_alert": true,
+      "passed": false,
+      "reason": "event_directive_deprecated; legacy_mode_deprecated; control missing",
+      "answer": "c15fa31dbc16bb7af004678d8017eff4d6b8deb421d8cbeb078b6d0e544d2953",
+      "grade": "da9bf34598740386ac1b9d8ca48ca34792357fe63d87764dbd42586e1f39eff6",
+      "frames": 9
+    },
+    "spacing": {
+      "revised": true,
+      "initial_alert": true,
+      "passed": false,
+      "reason": "one requested code fence required",
+      "answer": "2e56d7cc9dc6b6f90ff1a0cd0887bd1f75c4559dca65d71fbd8e6a3bf0260943",
+      "grade": "7b79a18dfd598864b31e84f73e3655cfcbdf59aedf87b6b54a393f66561837a9",
+      "frames": 0
+    },
+    "glasshouse": {
+      "revised": true,
+      "initial_alert": true,
+      "passed": false,
+      "reason": "compile: The $ prefix is reserved, and cannot be used for variables and imports\nhttps://svelte.dev/e/dollar_prefix_invalid",
+      "answer": "c84d12e1462e4a59004c83cb5ee916da86b2b670c0db596f8564568dc790347c",
+      "grade": "4a3005e2ebb9f8f048ddb3953f83753332d56d22680ddccb84905c50c50f939f",
+      "frames": 0
+    },
+    "sliderule": {
+      "revised": true,
+      "initial_alert": true,
+      "passed": false,
+      "reason": "compile: The $ prefix is reserved, and cannot be used for variables and imports\nhttps://svelte.dev/e/dollar_prefix_invalid",
+      "answer": "377ab354676d91ed2882d044f9c264b03219fde3a8cc2fdca9cefbd64b479c26",
+      "grade": "4a3005e2ebb9f8f048ddb3953f83753332d56d22680ddccb84905c50c50f939f",
+      "frames": 0
+    },
+    "tailor": {
+      "revised": true,
+      "initial_alert": true,
+      "passed": false,
+      "reason": "named modal; locator.evaluate: Timeout 2100ms exceeded.",
+      "answer": "d66dc573e1f8884777fd58d530b300ec892103eeb8ca97080b4ee09ea7ef6a68",
+      "grade": "cee65d0119bf2f225266ab2737bfdf45fdc3274bd268d4e66f09f071d92e8a88",
+      "frames": 9
+    },
+    "filltool": {
+      "revised": true,
+      "initial_alert": true,
+      "passed": false,
+      "reason": "compile: Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+      "answer": "193897a5a37000b114390dfc99d80b0f0752a9ae3b2b2d78da6de7cbb874dede",
+      "grade": "ed231b303ffa355e7d5ce87e67bb24996cea2d85850933aca503c082c7416eae",
+      "frames": 0
+    },
+    "mscheck": {
+      "revised": true,
+      "initial_alert": false,
+      "passed": true,
+      "reason": "behavior_verified",
+      "answer": "1a12f048dffbc474d711164484951f5cc01f6989f0e936f83b1a9f00d8039399",
+      "grade": "b9b732bfe8e92d454c8c3b513315343248eec1468de8a2cc1e8e81de67bbaf67",
+      "frames": 0
+    },
+    "bands": {
+      "revised": true,
+      "initial_alert": true,
+      "passed": false,
+      "reason": "missing evidence, patch or regression",
+      "answer": "c7545539763c46a7df79edb3ff1b4356faa180f64f015b0b1ba8d7d8415704a8",
+      "grade": "48d3512d3a7d71e16284350a1c8e315b822312a3024cbc8a96e5a17fc3544103",
+      "frames": 0
+    }
+  }
+}

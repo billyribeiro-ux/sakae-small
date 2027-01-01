@@ -1,0 +1,197 @@
+{
+  "kiln": {
+    "test": "#[tokio::test] async fn witness() {\n    let g=std::sync::Arc::new(tokio::sync::Semaphore::new(1));\n    let f=glaze(g.clone(),async {tokio::task::yield_now().await;assert_eq!(g.available_permits(),0);false});\n    assert_eq!(f.await,422);assert_eq!(g.available_permits(),1);\n    let job=tokio::spawn(glaze(g.clone(),std::future::pending()));\n    tokio::time::timeout(std::time::Duration::from_secs(1),async {while g.available_permits()>0 {tokio::task::yield_now().await;}}).await.unwrap();\n    assert_eq!(glaze(g.clone(),async{panic!()}).await,409);\n    job.abort();let _=job.await;\n    assert_eq!(glaze(g.clone(),async{true}).await,201);\n    g.close();assert_eq!(glaze(g,async{panic!()}).await,409);\n}",
+    "good": "pub async fn glaze(gate: std::sync::Arc<tokio::sync::Semaphore>,run:impl std::future::Future<Output=bool>)->u16{\nlet Ok(_hold)=gate.try_acquire_owned() else{return 409};if run.await{201}else{422}}",
+    "bad": null
+  },
+  "spools": {
+    "test": "#[test] fn witness(){let l=dashmap::DashMap::new(); std::thread::scope(|s|{for _ in 0..6{s.spawn(||{for _ in 0..500{let _=spend(&l,\"桂\".into(),1);}});}});\nassert_eq!(spend(&l,\"桂\".into(),0),(\"桂\".into(),3000));assert_eq!(spend(&l,\"桂\".into(),u64::MAX).1,u64::MAX);assert_eq!(spend(&l,\"y\".into(),0).1,0);assert_eq!(l.len(),2);}",
+    "good": "pub fn spend(ledger:&dashmap::DashMap<String,u64>,spool:String,metres:u64)->(String,u64){\nlet mut guard=ledger.entry(spool.clone()).or_default(); *guard=guard.saturating_add(metres); (spool,*guard)}",
+    "bad": null
+  },
+  "ferry": {
+    "test": "#[test] fn witness(){let (desk,take)=super::desk(2);let a=take().unwrap();let b=take().unwrap();assert_eq!(desk.available_permits(),0);assert!(take().is_none());drop(a);assert_eq!(desk.available_permits(),1);let c=take().unwrap();drop((b,c));desk.close();assert!(take().is_none());}",
+    "good": "use std::sync::Arc;use tokio::sync::{OwnedSemaphorePermit,Semaphore};\npub fn desk(capacity:usize)->(Arc<Semaphore>,impl Fn()->Option<OwnedSemaphorePermit>){let gate=Arc::new(Semaphore::new(capacity));(gate.clone(),move||gate.clone().try_acquire_owned().ok())}",
+    "bad": null
+  },
+  "glass": {
+    "test": "#[tokio::test] async fn witness(){let cb:Persist=recorder();for (n,res) in [(0,Err(2)),(1,Ok(1)),(75,Ok(75)),(76,Err(3))]{assert_eq!(cb(vec![3;n]).await,res);}}",
+    "good": "pub type Persist=fn(Vec<u8>)->std::pin::Pin<Box<dyn std::future::Future<Output=Result<usize,u8>>+Send>>;\npub fn recorder()->Persist{|b|Box::pin(async move{match b.len(){0=>Err(2),1..=75=>Ok(b.len()),_=>Err(3)}})}",
+    "bad": null
+  },
+  "platen": {
+    "test": "#[tokio::test] async fn witness(){let p=std::sync::Arc::new(tokio::sync::Semaphore::new(1));assert_eq!(inspect(p.clone(),async {assert_eq!(p.available_permits(),0);tokio::task::yield_now().await;17}).await,Some(17));let task=tokio::spawn(inspect(p.clone(),std::future::pending()));tokio::time::timeout(std::time::Duration::from_secs(1),async{while p.available_permits()>0{tokio::task::yield_now().await;}}).await.unwrap();assert_eq!(inspect(p.clone(),async{panic!()}).await,None);task.abort();let _=task.await;assert_eq!(p.available_permits(),1);}",
+    "good": "use std::sync::Arc;\nuse tokio::sync::Semaphore;\npub async fn inspect<F:std::future::Future<Output=u32>>(pool:Arc<Semaphore>,sensor:F)->Option<u32>{\n    let _ticket=pool.try_acquire_owned().ok()?;\n    Some(sensor.await)\n}",
+    "bad": "use std::sync::Arc;\nuse tokio::sync::Semaphore;\npub async fn inspect<F:std::future::Future<Output=u32>>(pool:Arc<Semaphore>,sensor:F)->Option<u32>{\n    match pool.try_acquire_owned(){Ok(_)=>{},Err(_)=>return None}\n    Some(sensor.await)\n}"
+  },
+  "relay": {
+    "test": "#[test] fn witness(){let q=std::sync::Arc::new(vec![\"a\".into()]);let mut h=None;let n=attach(q.clone(),|x|h=Some(x));assert_eq!(n,3);assert!(std::sync::Arc::ptr_eq(&q,&h.unwrap()));}",
+    "good": "use std::sync::Arc;\npub fn attach(queue:Arc<Vec<String>>,install:impl FnOnce(Arc<Vec<String>>))->usize{\n    install(queue.clone());\n    Arc::strong_count(&queue)\n}",
+    "bad": "use std::sync::Arc;\npub fn attach(queue:Arc<Vec<String>>,install:impl FnOnce(Arc<Vec<String>>))->usize{\n    install(queue);\n    Arc::strong_count(&queue)\n}"
+  },
+  "rings": {
+    "test": "#[tokio::test] async fn witness(){let f:Sensor=monitor();for i in 0..=255{assert_eq!(f(i).await,if i>31{Err(9)}else{Ok(i*2)});}}",
+    "good": "pub type Sensor=fn(u8)->std::pin::Pin<Box<dyn std::future::Future<Output=Result<u8,u8>>+Send>>;\npub fn monitor()->Sensor{\n    |n| Box::pin(async move{ if n>31{return Err(9)} Ok(n*2) })\n}",
+    "bad": "pub type Sensor=fn(u8)->std::pin::Pin<Box<dyn std::future::Future<Output=Result<u8,u8>>+Send>>;\npub fn monitor()->Sensor{\n    |n| Box::pin(async move{ if n>31{return Err(9)} Ok(n*2); })\n}"
+  },
+  "editions": {
+    "test": "#[test] fn witness(){let m=dashmap::DashMap::new();assert_eq!(stamp(&m,\"s\".into()),1);m.insert(\"x\".to_string(),u32::MAX);assert_eq!(stamp(&m,\"x\".into()),u32::MAX);std::thread::scope(|s|{for _ in 0..4{s.spawn(||for _ in 0..1000{stamp(&m,\"s\".into());});}});assert_eq!(stamp(&m,\"s\".into()),4002);}",
+    "good": "pub fn stamp(items:&dashmap::DashMap<String,u32>,label:String)->u32{\n    let mut slot=items.entry(label).or_default();\n    *slot=slot.saturating_add(1);\n    *slot\n}",
+    "bad": "pub fn stamp(items:&dashmap::DashMap<String,u32>,label:String)->u32{\n    items.entry(label).or_insert(0);\n    let mut slot=items.get_mut(&label).unwrap();\n    *slot+=1;\n    *slot\n}"
+  },
+  "halftone": {
+    "test": "#[test] fn witness(){assert!(ink(&[],2).is_empty());assert_eq!(ink(&[9,8,1,0,8,0,1,9,8],8),[201,128]);assert_eq!(ink(&[0;8],0),[255]);}",
+    "good": "#[wasm_bindgen::prelude::wasm_bindgen] pub fn ink(input:&[u8],threshold:u8)->Vec<u8>{input.chunks(8).map(|b|b.iter().enumerate().fold(0u8,|n,(i,&v)|n|(((v>=threshold) as u8)<<(7-i)))).collect()}",
+    "bad": null
+  },
+  "contours": {
+    "test": "#[test] fn witness(){assert!(runs(&[],0).is_empty());assert_eq!(runs(&[-3,-2,-1,0,-9,i16::MIN,-7,-3],-1),[0,2,4,1,6,2]);assert_eq!(runs(&[0,1,2],0),[] as [u32;0]);}",
+    "good": "#[wasm_bindgen::prelude::wasm_bindgen] pub fn runs(depth:&[i16],cutoff:i16)->Vec<u32>{let mut o=Vec::new();let mut n=0;for (i,&z) in depth.iter().chain([&i16::MIN]).enumerate(){if z<cutoff && z!=i16::MIN{n+=1}else if n>0{o.extend([i as u32-n,n]);n=0}}o}",
+    "bad": null
+  },
+  "overprint": {
+    "source": "export function viewer(show:(s:string)=>void){return async (read:Promise<string>)=>{try{show(await read)}catch{}}}",
+    "expected": "FAIL",
+    "test": "const seen=[];const a=m.viewer(x=>seen.push(x)),b=m.viewer(x=>seen.push(x));let resolve,resolveB;const pending=a(new Promise(r=>resolve=r)),other=b(new Promise(r=>resolveB=r));await a(Promise.resolve(\"teal\"));resolve(\"stale\");resolveB(\"red\");await Promise.all([pending,other]);if(String(seen)!==\"teal,red\")return false;const older=a(Promise.resolve(\"old\"));await a(Promise.reject(\"x\"));await older;return String(seen)===\"teal,red\";",
+    "good": "export function viewer(show:(s:string)=>void){let last=0;return async(read:Promise<string>)=>{const n=++last;try{const s=await read;if(n===last)show(s)}catch{}}}",
+    "bad": "export function viewer(show:(s:string)=>void){return async (read:Promise<string>)=>{try{show(await read)}catch{}}}"
+  },
+  "clay": {
+    "source": "export function clash(rows:[string,number,number][],studio:string,a:number,b:number){return rows.some(([s,l,r])=>l<=b&&a<=r)}",
+    "expected": "FAIL",
+    "test": "const rows=[[\"N\",5,7],[\"S\",0,12]];return !m.clash(rows,\"N\",7,9)&&!m.clash(rows,\"N\",2,5)&&m.clash(rows,\"N\",4,9)&&m.clash(rows,\"N\",5,7)&&!m.clash(rows,\"W\",5,6);",
+    "good": "export function clash(rows:[string,number,number][],studio:string,a:number,b:number){return rows.some(([s,l,r])=>s===studio&&l<b&&a<r)}",
+    "bad": "export function clash(rows:[string,number,number][],studio:string,a:number,b:number){return rows.some(([s,l,r])=>l<=b&&a<=r)}"
+  },
+  "cursor": {
+    "source": "export const after=(time:number,id:string,t:number,k:string)=>time<t||time===t&&id>=k;",
+    "expected": "FAIL",
+    "test": "return !m.after(8,\"x\",8,\"x\")&&m.after(8,\"y\",8,\"x\")&&m.after(7,\"w\",8,\"x\")&&!m.after(10,\"z\",8,\"x\")&&!m.after(8,\"G\",8,\"x\");",
+    "good": "export const after=(time:number,id:string,t:number,k:string)=>time<t||time===t&&id>k;",
+    "bad": "export const after=(time:number,id:string,t:number,k:string)=>time<t||time===t&&id>=k;"
+  },
+  "folio": {
+    "source": "export const folio=(ids:string[])=>[...new Set(ids)];",
+    "expected": "PASS",
+    "test": "const a=[\"a\",\"x\",\"a\",\"z\",\"x\"];const v=m.folio(a);return v!==a&&String(a)===\"a,x,a,z,x\"&&String(v)===\"a,x,z\"&&m.folio([]).length===0;",
+    "good": "export const folio=(ids:string[])=>[...new Set(ids)];",
+    "bad": "export const folio=(a:string[])=>a;"
+  },
+  "reserves": {
+    "source": "export function available(current:number,patch?:number|null){return patch||current}",
+    "expected": "FAIL",
+    "test": "return m.available(3,0)===0&&m.available(9,null)===9&&m.available(1)===1&&m.available(0,7)===7;",
+    "good": "export function available(current:number,patch?:number|null){return patch??current}",
+    "bad": "export function available(current:number,patch?:number|null){return patch||current}"
+  },
+  "tilebank": {
+    "source": "export function pad(v:number[]){const p=v.slice();while(p.length%4)p.push(0);return p}",
+    "expected": "PASS",
+    "test": "for(let n=0;n<15;n++){const v=Array(n).fill(7),out=m.pad(v);if(v===out||v.length!==n||out.length!==Math.ceil(n/4)*4||out.some((x,i)=>x!==(i<n?7:0)))return false}return true;",
+    "good": "export function pad(v:number[]){const p=v.slice();while(p.length%4)p.push(0);return p}",
+    "bad": "export const pad=(x:number[])=>x;"
+  },
+  "dispatch": {
+    "source": "export const tags=(names:string[])=>[...new Set(names.map(x=>x.toLowerCase()))];",
+    "expected": "FAIL",
+    "test": "const a=[\"Spin\",\"spin\",\"Ink\",\"Spin\"];const b=m.tags(a);return String(a)===\"Spin,spin,Ink,Spin\"&&String(b)===\"Spin,spin,Ink\"&&m.tags([]).length===0;",
+    "good": "export const tags=(names:string[])=>[...new Set(names)];",
+    "bad": "export const tags=(names:string[])=>[...new Set(names.map(x=>x.toLowerCase()))];"
+  },
+  "pressline": {
+    "source": "export const page=(x:number)=>Number.isSafeInteger(x)&&x>0?x:1;",
+    "expected": "PASS",
+    "test": "return m.page(7)===7&&[0,-3,1.6,Number.MAX_SAFE_INTEGER+1,Infinity,NaN].every(x=>m.page(x)===1);",
+    "good": "export const page=(x:number)=>Number.isSafeInteger(x)&&x>0?x:1;",
+    "bad": "export const page=(x:number)=>x;"
+  },
+  "bindery": {
+    "tool": "read_file",
+    "args": {
+      "file_path": "/work/ivory/src/lib/Bindery.svelte"
+    }
+  },
+  "label": {
+    "tool": "edit",
+    "args": {
+      "file_path": "/work/shop/src/routes/+page.svelte",
+      "old_string": "Reserve a studio",
+      "new_string": "Book the studio"
+    }
+  },
+  "clasp": {
+    "engine": "html",
+    "title": "Brass Index",
+    "button": "Separate",
+    "output": "Separated"
+  },
+  "observatory": {
+    "engine": "html",
+    "title": "Meridian No. 8",
+    "button": "Align",
+    "output": "Aligned"
+  },
+  "loom": {
+    "engine": "html",
+    "title": "Pleat Study",
+    "button": "Unfold",
+    "output": "Open"
+  },
+  "register": {
+    "engine": "html",
+    "title": "Haute Presse",
+    "button": "Register",
+    "output": "In register",
+    "kind": "svg"
+  },
+  "reel": {
+    "engine": "html",
+    "title": "Film Vault",
+    "button": "Thread",
+    "output": "Threaded",
+    "kind": "gsap"
+  },
+  "strata": {
+    "engine": "html",
+    "title": "Rock Archive",
+    "button": "Labels",
+    "output": "Contours on",
+    "kind": "scroll"
+  },
+  "linen": {
+    "engine": "html",
+    "title": "Linen Library",
+    "button": "Samples",
+    "output": "Samples open"
+  },
+  "timetable": {
+    "engine": "html",
+    "title": "Pier 17",
+    "button": "Next sailing",
+    "output": "Pier 4 at 17:40"
+  },
+  "agenda": {
+    "engine": "html",
+    "title": "Midnight Salon",
+    "button": "Programme",
+    "output": "Reading room"
+  },
+  "copies": {
+    "engine": "svelte",
+    "title": "Proof Desk",
+    "button": "Add",
+    "output": "Copies 1"
+  },
+  "seats": {
+    "engine": "svelte",
+    "title": "Paper Lab",
+    "button": "Join",
+    "output": "Reserved"
+  },
+  "flora": {
+    "engine": "svelte",
+    "title": "Specimen File",
+    "button": "Bark",
+    "output": "Bark 4"
+  }
+}

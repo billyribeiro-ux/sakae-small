@@ -1,0 +1,165 @@
+{
+  "binding": "b03c50529203b75458aadd506d7a9119406016f815ecd9e27beed4962d350460",
+  "grade": {
+    "passed": false,
+    "reason": "named modal; locator.evaluate: Timeout 2100ms exceeded.",
+    "warnings": [],
+    "runs": [
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_florist-chromium-360-motion-initial.png",
+            "sha256": "92650368181ed5f064b1e99a21e04e25059aa326109be33d1e5d80f8c469980e"
+          }
+        },
+        "violations": []
+      },
+      {
+        "name": "chromium",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_florist-chromium-1280-motion-initial.png",
+            "sha256": "dafc5b3fab0b21fa614d590117e4f0d63ecdf8d01574f5daf8136180ff504328"
+          }
+        },
+        "violations": []
+      },
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_florist-chromium-360-still-initial.png",
+            "sha256": "92650368181ed5f064b1e99a21e04e25059aa326109be33d1e5d80f8c469980e"
+          }
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_florist-firefox-360-motion-initial.png",
+            "sha256": "eaee275fdf71af13b6823d8bad71d5b2b03677ce03883771b391952800af441b"
+          }
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_florist-firefox-1280-motion-initial.png",
+            "sha256": "502903de0fb3d702bc398f32acdb4ff0e069efc68c55d8935bd8d657df61cb67"
+          }
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_florist-firefox-360-still-initial.png",
+            "sha256": "eaee275fdf71af13b6823d8bad71d5b2b03677ce03883771b391952800af441b"
+          }
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_florist-webkit-360-motion-initial.png",
+            "sha256": "88f6eef3f1cbc6cf31c29f14a813e10812fed08370b0d69e7eb3dfc25cef060f"
+          }
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_florist-webkit-1280-motion-initial.png",
+            "sha256": "1af5593ad75244df06dfbdac873a8f0b14b7b5fd02fa8355a42151854f5dab59"
+          }
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_florist-webkit-360-still-initial.png",
+            "sha256": "88f6eef3f1cbc6cf31c29f14a813e10812fed08370b0d69e7eb3dfc25cef060f"
+          }
+        }
+      }
+    ]
+  }
+}

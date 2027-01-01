@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Night Ferry</title>
+<style>
+*{box-sizing:border-box}
+body,h1,p,figure{margin:0}
+button{font:inherit;color:inherit;cursor:pointer;min-height:48px;padding:.7rem 1.6rem;border:0}
+button:focus-visible{outline:2px solid currentColor;outline-offset:-5px}
+main{max-width:1260px;margin:auto;min-height:100svh;padding:clamp(24px,5vw,72px);display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:1.5rem}
+.mark{font:13px/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.11em}
+dialog{width:min(32rem,94vw);max-height:94svh;color:inherit;border:none;padding:clamp(20px,4vw,42px)}
+dialog::backdrop{background:#0b110fc4}
+dialog h2{font:inherit;font-size:clamp(1.65rem,5vw,2.6rem);margin:0 0 1em}
+dialog form{margin-top:2rem}
+button{font-weight:bold}
+@media(prefers-reduced-motion:no-preference){
+  dialog[open]{animation:reveal .18s ease-out}
+  @keyframes reveal{from{opacity:0;transform:translateY(1rem)}}
+}
+body,dialog{font:17px/1.45 system-ui;background:#071d32;color:#eef6ff}
+h1{font:600 clamp(3rem,11vw,15vh)/1 system-ui;letter-spacing:-.065em}
+main{max-width:960px}
+section,.fare{width:100%}
+section p{display:grid;grid-template-columns:5ch 1fr auto;align-items:center;gap:clamp(12px,4vw,38px);padding:1.1em 0;border-top:1px solid #43556a;font-size:clamp(16px,3.5vw,25px)}
+time{font-family:monospace;color:#97eced}
+small{font-size:14px}
+section b{border-left:3px solid #97eced;padding-left:12px}
+section p:nth-child(n+3) b{border-color:#ffb856}
+.fare{display:flex;justify-content:space-between;color:#97eced}
+button{background:#ffb856;color:#092039;border-radius:7px;width:100%}
+dialog{border:1px solid #97eced;border-radius:12px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:1rem;border-block:1px solid #43556a;padding:1.6rem 0}
+dt{color:#97eced}dd{margin:0}
+</style>
+</head>
+<body>
+<main>
+  <div class="mark">Harbour routes / 04 &nbsp; · &nbsp; Friday</div>
+  <h1>Night Ferry</h1>
+  <section>
+    <p><time>21:18</time><b>Quayside</b><small>F7</small></p>
+    <p><time>21:34</time><b>Granary</b><small>Change</small></p>
+    <p><time>21:41</time><b>Granary</b><small>T2</small></p>
+    <p><time>22:04</time><b>West Park</b><small>Arrive</small></p>
+  </section>
+  <p class="fare">46 min &nbsp; · &nbsp; 1 transfer <b>€4.80</b></p>
+  <button id="reveal" aria-haspopup="dialog" aria-controls="detail">Connection</button>
+</main>
+<dialog id="detail" aria-labelledby="heading">
+  <h2 id="heading">Transfer details</h2>
+  <strong>Granary → West Park</strong>
+  <dl><dt>21:34</dt><dd>Leave ferry F7 at berth 6.</dd><dt>4 min</dt><dd>Walk via the covered ramp.</dd><dt>21:41</dt><dd>Tram T2 from platform 3.</dd></dl>
+  <p>€4.80 total &nbsp; · &nbsp; Transfer included</p>
+  <form method="dialog"><button autofocus>Close</button></form>
+</dialog>
+<script>
+const panel = document.getElementById('detail');
+const launch = document.getElementById('reveal');
+launch.addEventListener('click', () => panel.showModal());
+panel.addEventListener('close', () => launch.focus({preventScroll:true}));
+</script>
+</body>
+</html>

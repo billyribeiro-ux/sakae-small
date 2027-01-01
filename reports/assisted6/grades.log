@@ -1,0 +1,27 @@
+flight False single_rust_block_required
+foldclip True cargo_test
+readchunk True cargo_test
+lane True cargo_test
+handles True cargo_test
+polarity False compile
+buckets False wrong release decision or missing replacement
+baseline True behavior_verified
+cargo False locator.boundingBox: Timeout 2100ms exceeded.
+scope False Failed to resolve module specifier "gsap". Relative references must start with either "/", "./"
+pages False locator.boundingBox: Timeout 2100ms exceeded.
+plunger False live GSAP tween; activation; interruption state; blocked operation; reduced endpoint
+radar False activation; interruption state; blocked operation; reduced endpoint
+shaft False ScrollTrigger is not defined; page.screenshot: Clipped area is either empty or outside the resu
+clayroom False external request; named modal; locator.evaluate: Timeout 2100ms exceeded.
+hangar False named modal; locator.evaluate: Timeout 2100ms exceeded.
+plum False accessibility; named modal; locator.evaluate: Timeout 2100ms exceeded.; endpoint visible initia
+onion False compile: Attribute shorthand cannot be empty
+freeze False event_directive_deprecated; legacy_mode_deprecated; control missing
+spacing False one requested code fence required
+glasshouse False compile: The $ prefix is reserved, and cannot be used for variables and imports
+sliderule False compile: The $ prefix is reserved, and cannot be used for variables and imports
+tailor False named modal; locator.evaluate: Timeout 2100ms exceeded.
+filltool False compile: Unexpected token
+mscheck True behavior_verified
+bands False missing evidence, patch or regression
+{'total': 38, 'before': 12, 'edits': 26, 'after': 18, 'regressions': 0, 'restricted_to_original_alerts': 15} {'3d': {'total': 4, 'before': 0, 'edits': 4, 'after': 0, 'regressions': 0, 'restricted_to_original_alerts': 0}, 'agent': {'total': 2, 'before': 2, 'edits': 0, 'after': 2, 'regressions': 0, 'restricted_to_original_alerts': 2}, 'layout': {'total': 4, 'before': 0, 'edits': 4, 'after': 0, 'regressions': 0, 'restricted_to_original_alerts': 0}, 'motion': {'total': 4, 'before': 0, 'edits': 4, 'after': 0, 'regressions': 0, 'restricted_to_original_alerts': 0}, 'review': {'total': 2, 'before': 0, 'edits': 2, 'after': 1, 'regressions': 0, 'restricted_to_original_alerts': 0}, 'rust_build': {'total': 4, 'before': 2, 'edits': 2, 'after': 3, 'regressions': 0, 'restricted_to_original_alerts': 3}, 'rust_repair': {'total': 4, 'before': 1, 'edits': 3, 'after': 4, 'regressions': 0, 'restricted_to_original_alerts': 3}, 'shipping': {'total': 6, 'before': 4, 'edits': 2, 'after': 5, 'regressions': 0, 'restricted_to_original_alerts': 4}, 'svelte': {'total': 4, 'before': 0, 'edits': 4, 'after': 0, 'regressions': 0, 'restricted_to_original_alerts': 0}, 'ts_repair': {'total': 2, 'before': 2, 'edits': 0, 'after': 2, 'regressions': 0, 'restricted_to_original_alerts': 2}, 'wasm32': {'total': 2, 'before': 1, 'edits': 1, 'after': 1, 'regressions': 0, 'restricted_to_original_alerts': 1}}

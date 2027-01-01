@@ -1,0 +1,211 @@
+{
+  "rescored": false,
+  "cases": {
+    "change": {
+      "previous": "a69a30f929343dc2202e19c47f72eebec611018682ed05caf1906d16f1bdfe0f",
+      "revised": {
+        "id": "change",
+        "track": "agent",
+        "prompt": "In /workspace/cinema/src/routes/Queue.svelte replace the unique text \"Requeue job\" with \"Try again\". Issue a single edit.",
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "read_file",
+              "description": "Read a file with offset/limit.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "file_path": {
+                    "type": "string"
+                  },
+                  "offset": {
+                    "type": "integer"
+                  },
+                  "limit": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "file_path"
+                ]
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "write_file",
+              "description": "Write a file.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "file_path": {
+                    "type": "string"
+                  },
+                  "content": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "file_path",
+                  "content"
+                ]
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "edit",
+              "description": "Edit exact string in file.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "file_path": {
+                    "type": "string"
+                  },
+                  "old_string": {
+                    "type": "string"
+                  },
+                  "new_string": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "file_path",
+                  "old_string",
+                  "new_string"
+                ]
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "glob",
+              "description": "Find files by pattern.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "path": {
+                    "type": "string"
+                  },
+                  "pattern": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "pattern"
+                ]
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "run_shell_command",
+              "description": "Run shell command.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "command": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "command"
+                ]
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "ask_user_question",
+              "description": "Ask user 1-4 questions with 2-4 options each.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "questions": {
+                    "type": "array",
+                    "items": {
+                      "type": "object"
+                    }
+                  }
+                },
+                "required": [
+                  "questions"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "oracle": {
+        "tool": "edit",
+        "args": {
+          "file_path": "/workspace/cinema/src/routes/Queue.svelte",
+          "old_string": "Requeue job",
+          "new_string": "Try again"
+        }
+      },
+      "positive": {
+        "passed": true,
+        "reason": "correct_action"
+      },
+      "negative": {
+        "passed": false,
+        "reason": "action_mismatch"
+      }
+    },
+    "units": {
+      "previous": "0ddee016cfad241aaae89c8c512e2f9e6b03a7efe419879837dbc970fdb97f0e",
+      "revised": {
+        "id": "units",
+        "track": "review",
+        "prompt": "Review src/lib/rad.ts for release. Convert degrees to radians with no clamping or normalization. All inputs are finite.\n```ts\nexport const radians=(deg:number)=>deg*(Math.PI/180)\n```\nReturn one JSON object. Keys are verdict (PASS or FAIL), escalation_reason (null for both), findings (array), patches (array of file, search and replace objects) and regression_test_patch (string or null). Passing files require empty arrays and null test. For a blocker include evidence, an applicable patch and a standalone TypeScript assertion that throws on failure with the module functions in scope. No test framework."
+      },
+      "oracle": {
+        "source": "export const radians=(deg:number)=>deg*(Math.PI/180)",
+        "test": "return [0,90,-180,720,1e308,-1e308,Number.MAX_VALUE].every(d=>{\n   const value=m.radians(d),want=d*(Math.PI/180)\n   return Number.isFinite(value)&&Math.abs(value-want)<=Math.abs(want)*1e-15\n })",
+        "expected": "PASS",
+        "file": "src/lib/rad.ts"
+      },
+      "positive": {
+        "passed": true,
+        "reason": "behavior_verified",
+        "warnings": [],
+        "runs": [
+          {
+            "name": "chromium",
+            "width": 1280,
+            "reduced": false,
+            "issues": [],
+            "errors": [],
+            "network": [],
+            "frames": {}
+          }
+        ]
+      },
+      "negative": {
+        "passed": false,
+        "reason": "behavior",
+        "warnings": [],
+        "runs": [
+          {
+            "name": "chromium",
+            "width": 1280,
+            "reduced": false,
+            "issues": [
+              "behavior"
+            ],
+            "errors": [],
+            "network": [],
+            "frames": {}
+          }
+        ]
+      }
+    }
+  }
+}

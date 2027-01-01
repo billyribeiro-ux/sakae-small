@@ -1,0 +1,124 @@
+{
+  "binding": "e1647c184ce87385cd77e0a949872184289e737fa908670f6087a3d2cdd6337c",
+  "doc": {
+    "runs": [
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "perspective draw",
+          "live GSAP tween",
+          "activation",
+          "no redraw",
+          "reverse tween",
+          "interruption state"
+        ],
+        "errors": [
+          "Failed to resolve module specifier \"gsap\". Relative references must start with either \"/\", \"./\", or \"../\"."
+        ],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "studio8_lid-chromium-360-motion-initial.png",
+            "sha256": "7a73c8e8fe4bf583ff769e67d1d37c08ee0350c89c77516a3590067126b5edce"
+          },
+          "mid": {
+            "file": "studio8_lid-chromium-360-motion-mid.png",
+            "sha256": "7a73c8e8fe4bf583ff769e67d1d37c08ee0350c89c77516a3590067126b5edce"
+          },
+          "end": {
+            "file": "studio8_lid-chromium-360-motion-end.png",
+            "sha256": "7a73c8e8fe4bf583ff769e67d1d37c08ee0350c89c77516a3590067126b5edce"
+          },
+          "returning": {
+            "file": "studio8_lid-chromium-360-motion-returning.png",
+            "sha256": "7a73c8e8fe4bf583ff769e67d1d37c08ee0350c89c77516a3590067126b5edce"
+          },
+          "recovered": {
+            "file": "studio8_lid-chromium-360-motion-recovered.png",
+            "sha256": "7a73c8e8fe4bf583ff769e67d1d37c08ee0350c89c77516a3590067126b5edce"
+          },
+          "back": {
+            "file": "studio8_lid-chromium-360-motion-back.png",
+            "sha256": "7a73c8e8fe4bf583ff769e67d1d37c08ee0350c89c77516a3590067126b5edce"
+          }
+        },
+        "clip": {
+          "x": 14.40625,
+          "y": 68.15625,
+          "width": 331.1875,
+          "height": 186.28125
+        },
+        "audits": {
+          "initial": [],
+          "end": []
+        },
+        "start": {
+          "draws": 0,
+          "instances": 0,
+          "matrices": 0,
+          "perspective": 0
+        },
+        "end": {
+          "draws": 0,
+          "instances": 0,
+          "matrices": 0,
+          "perspective": 0
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "perspective draw",
+          "reduced endpoint",
+          "activation",
+          "no redraw"
+        ],
+        "errors": [
+          "Failed to resolve module specifier \"gsap\". Relative references must start with either \"/\", \"./\", or \"../\"."
+        ],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "studio8_lid-chromium-360-still-initial.png",
+            "sha256": "7a73c8e8fe4bf583ff769e67d1d37c08ee0350c89c77516a3590067126b5edce"
+          },
+          "early": {
+            "file": "studio8_lid-chromium-360-still-early.png",
+            "sha256": "7a73c8e8fe4bf583ff769e67d1d37c08ee0350c89c77516a3590067126b5edce"
+          },
+          "end": {
+            "file": "studio8_lid-chromium-360-still-end.png",
+            "sha256": "7a73c8e8fe4bf583ff769e67d1d37c08ee0350c89c77516a3590067126b5edce"
+          },
+          "back": {
+            "file": "studio8_lid-chromium-360-still-back.png",
+            "sha256": "7a73c8e8fe4bf583ff769e67d1d37c08ee0350c89c77516a3590067126b5edce"
+          }
+        },
+        "clip": {
+          "x": 14.40625,
+          "y": 68.15625,
+          "width": 331.1875,
+          "height": 186.28125
+        },
+        "start": {
+          "draws": 0,
+          "instances": 0,
+          "matrices": 0,
+          "perspective": 0
+        },
+        "end": {
+          "draws": 0,
+          "instances": 0,
+          "matrices": 0,
+          "perspective": 0
+        }
+      }
+    ],
+    "warnings": []
+  }
+}

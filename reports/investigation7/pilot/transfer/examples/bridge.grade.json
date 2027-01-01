@@ -1,0 +1,148 @@
+{
+  "binding": "afaae82a1bb38012b07f3f0e53303cd599cabb2c00857a5badbb73ed38a5d8ec",
+  "grade": {
+    "passed": false,
+    "reason": "accessibility; activation; interruption state; Cannot set properties of undefined (setting 'y'); reduced endpoint; locator.click: Timeout 2100ms exceeded.",
+    "warnings": [],
+    "runs": [
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "accessibility",
+          "activation",
+          "interruption state"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_bridge-chromium-360-motion-initial.png",
+            "sha256": "cba9175685575de5730f8fc1a353e58baf03f196699f212d98844311c08723db"
+          },
+          "mid": {
+            "file": "pilot_bridge-chromium-360-motion-mid.png",
+            "sha256": "cba9175685575de5730f8fc1a353e58baf03f196699f212d98844311c08723db"
+          },
+          "end": {
+            "file": "pilot_bridge-chromium-360-motion-end.png",
+            "sha256": "cba9175685575de5730f8fc1a353e58baf03f196699f212d98844311c08723db"
+          },
+          "recovered": {
+            "file": "pilot_bridge-chromium-360-motion-recovered.png",
+            "sha256": "cba9175685575de5730f8fc1a353e58baf03f196699f212d98844311c08723db"
+          },
+          "back": {
+            "file": "pilot_bridge-chromium-360-motion-back.png",
+            "sha256": "cba9175685575de5730f8fc1a353e58baf03f196699f212d98844311c08723db"
+          }
+        },
+        "clip": {
+          "x": 0,
+          "y": 60,
+          "width": 360,
+          "height": 492
+        },
+        "violations": [
+          "color-contrast"
+        ],
+        "gl": {
+          "draws": 368,
+          "instances": 0,
+          "matrices": 4,
+          "perspective": 2
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "accessibility",
+          "activation",
+          "interruption state"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_bridge-chromium-1280-motion-initial.png",
+            "sha256": "4fc009afc7637b4ed83321b320dca8873e91788ec59ee46f052e61173122e69f"
+          },
+          "mid": {
+            "file": "pilot_bridge-chromium-1280-motion-mid.png",
+            "sha256": "4fc009afc7637b4ed83321b320dca8873e91788ec59ee46f052e61173122e69f"
+          },
+          "end": {
+            "file": "pilot_bridge-chromium-1280-motion-end.png",
+            "sha256": "4fc009afc7637b4ed83321b320dca8873e91788ec59ee46f052e61173122e69f"
+          },
+          "recovered": {
+            "file": "pilot_bridge-chromium-1280-motion-recovered.png",
+            "sha256": "4fc009afc7637b4ed83321b320dca8873e91788ec59ee46f052e61173122e69f"
+          },
+          "back": {
+            "file": "pilot_bridge-chromium-1280-motion-back.png",
+            "sha256": "4fc009afc7637b4ed83321b320dca8873e91788ec59ee46f052e61173122e69f"
+          }
+        },
+        "clip": {
+          "x": 0,
+          "y": 79,
+          "width": 1280,
+          "height": 492
+        },
+        "violations": [
+          "color-contrast"
+        ],
+        "gl": {
+          "draws": 368,
+          "instances": 0,
+          "matrices": 4,
+          "perspective": 2
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "reduced endpoint",
+          "activation",
+          "locator.click: Timeout 2100ms exceeded."
+        ],
+        "errors": [
+          "Cannot set properties of undefined (setting 'y')"
+        ],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_bridge-chromium-360-still-initial.png",
+            "sha256": "cba9175685575de5730f8fc1a353e58baf03f196699f212d98844311c08723db"
+          },
+          "early": {
+            "file": "pilot_bridge-chromium-360-still-early.png",
+            "sha256": "cba9175685575de5730f8fc1a353e58baf03f196699f212d98844311c08723db"
+          },
+          "end": {
+            "file": "pilot_bridge-chromium-360-still-end.png",
+            "sha256": "cba9175685575de5730f8fc1a353e58baf03f196699f212d98844311c08723db"
+          }
+        },
+        "clip": {
+          "x": 0,
+          "y": 60,
+          "width": 360,
+          "height": 492
+        },
+        "gl": {
+          "draws": 268,
+          "instances": 0,
+          "matrices": 4,
+          "perspective": 2
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,404 @@
+{
+  "id": "turbine",
+  "answer": "69f0c5ecbaa76b684f22a641ad3a7999f86ad55edcbf74b43b826da679508060",
+  "grade": {
+    "passed": false,
+    "reason": "Cannot set properties of undefined (setting 'onComplete'); horizontal overflow; endpoint visible initially; return state; activation; interruption state; reduced endpoint; can't access property \"onComplete\", tween.events is undefined; undefined is not an object (evaluating 'tween.events.onComplete = () => {\n                    isRotated = false;\n                    currentRotat",
+    "warnings": [],
+    "runs": [
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "horizontal overflow",
+          "endpoint visible initially",
+          "horizontal overflow",
+          "return state",
+          "horizontal overflow"
+        ],
+        "errors": [
+          "Cannot set properties of undefined (setting 'onComplete')",
+          "Cannot set properties of undefined (setting 'onComplete')",
+          "Cannot set properties of undefined (setting 'onComplete')",
+          "Cannot set properties of undefined (setting 'onComplete')"
+        ],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "turbine-chromium-360-motion-initial.png",
+            "sha256": "01a949cda7cdb343cac7836d3a1a1ca8c26137c119ba96efa92aaa408f17fc40"
+          },
+          "mid": {
+            "file": "turbine-chromium-360-motion-mid.png",
+            "sha256": "da1411a859611bddf12cdfd9cbf89531447325f2c2ced188121ee55ae5b8eaf6"
+          },
+          "end": {
+            "file": "turbine-chromium-360-motion-end.png",
+            "sha256": "72b6b20a3714956c8d35d59290c254bc1790bec1c1724ee43addd99f73fbfed0"
+          },
+          "recovered": {
+            "file": "turbine-chromium-360-motion-recovered.png",
+            "sha256": "f95ac3449f7b501e94582cbab53a1c3ad591c0af19523c0c9e13130c19660032"
+          },
+          "back": {
+            "file": "turbine-chromium-360-motion-back.png",
+            "sha256": "f95ac3449f7b501e94582cbab53a1c3ad591c0af19523c0c9e13130c19660032"
+          }
+        },
+        "clip": {
+          "x": 0,
+          "y": 194.640625,
+          "width": 360,
+          "height": 360
+        },
+        "violations": []
+      },
+      {
+        "name": "chromium",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "horizontal overflow",
+          "activation",
+          "horizontal overflow",
+          "interruption state",
+          "horizontal overflow"
+        ],
+        "errors": [
+          "Cannot set properties of undefined (setting 'onComplete')",
+          "Cannot set properties of undefined (setting 'onComplete')",
+          "Cannot set properties of undefined (setting 'onComplete')"
+        ],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "turbine-chromium-1280-motion-initial.png",
+            "sha256": "3f2e13097f474f04a6b1c12ebf32fce11be208079561083e180bb03759af914c"
+          },
+          "mid": {
+            "file": "turbine-chromium-1280-motion-mid.png",
+            "sha256": "549de90af1a7765c320dd418a99d5810981c5287291627af4dad94eeb5b19dcd"
+          },
+          "end": {
+            "file": "turbine-chromium-1280-motion-end.png",
+            "sha256": "0bc52315b30b992afd4c54be4584ee2d6c1b43f8b18dd00800e8917525ad3af6"
+          },
+          "recovered": {
+            "file": "turbine-chromium-1280-motion-recovered.png",
+            "sha256": "0088dafccd244a84137f9d6f9c63a47367405d84be0363a4a0f6a001dbba1439"
+          },
+          "back": {
+            "file": "turbine-chromium-1280-motion-back.png",
+            "sha256": "0088dafccd244a84137f9d6f9c63a47367405d84be0363a4a0f6a001dbba1439"
+          }
+        },
+        "clip": {
+          "x": 340,
+          "y": 215.15625,
+          "width": 600,
+          "height": 410
+        },
+        "violations": []
+      },
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "horizontal overflow",
+          "reduced endpoint",
+          "horizontal overflow",
+          "return state",
+          "horizontal overflow"
+        ],
+        "errors": [
+          "Cannot set properties of undefined (setting 'onComplete')"
+        ],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "turbine-chromium-360-still-initial.png",
+            "sha256": "c546d59f2aab6b6eaf6e2e669505866961885c696de9df71525788f0b68d216f"
+          },
+          "early": {
+            "file": "turbine-chromium-360-still-early.png",
+            "sha256": "580945d3fad59a5960cb824937d74a913f85e6d07b9951956f7acfb29a3f09fa"
+          },
+          "end": {
+            "file": "turbine-chromium-360-still-end.png",
+            "sha256": "a436060b27f54cd1ed2727d3aa93461644fd976e37dad3cc1287ab437565d8d7"
+          },
+          "back": {
+            "file": "turbine-chromium-360-still-back.png",
+            "sha256": "84dee48c8e8be28bba3cc888da22dc16e1ff784a830a98fb4b842803066854cf"
+          }
+        },
+        "clip": {
+          "x": 0,
+          "y": 194.640625,
+          "width": 360,
+          "height": 360
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "horizontal overflow",
+          "horizontal overflow",
+          "return state",
+          "horizontal overflow"
+        ],
+        "errors": [
+          "can't access property \"onComplete\", tween.events is undefined",
+          "can't access property \"onComplete\", tween.events is undefined",
+          "can't access property \"onComplete\", tween.events is undefined"
+        ],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "turbine-firefox-360-motion-initial.png",
+            "sha256": "1c8284a8fa77f6bd3234a771d45b73278c3f43865dfbf9afb58c4888cfcd2ec5"
+          },
+          "mid": {
+            "file": "turbine-firefox-360-motion-mid.png",
+            "sha256": "9b2e9b922eb05dc42dbea65969aee0dfb271d352885714f5c98606f35108b998"
+          },
+          "end": {
+            "file": "turbine-firefox-360-motion-end.png",
+            "sha256": "3eafd0b0825e7f91ec5cbb91ea1f1d4ca33731ab21551d3aed9383b1f058c076"
+          },
+          "recovered": {
+            "file": "turbine-firefox-360-motion-recovered.png",
+            "sha256": "491f358a9bb5751723c61fb56a9f38cbcde953cfd8fc86febdfa9a95e8a49ad9"
+          },
+          "back": {
+            "file": "turbine-firefox-360-motion-back.png",
+            "sha256": "491f358a9bb5751723c61fb56a9f38cbcde953cfd8fc86febdfa9a95e8a49ad9"
+          }
+        },
+        "clip": {
+          "x": 0,
+          "y": 194.63333129882812,
+          "width": 360,
+          "height": 359.9999694824219
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "horizontal overflow",
+          "activation",
+          "horizontal overflow",
+          "interruption state",
+          "horizontal overflow"
+        ],
+        "errors": [
+          "can't access property \"onComplete\", tween.events is undefined",
+          "can't access property \"onComplete\", tween.events is undefined",
+          "can't access property \"onComplete\", tween.events is undefined"
+        ],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "turbine-firefox-1280-motion-initial.png",
+            "sha256": "c71ce17c24ce05b580f397f8daa07d78443c5c54602bbe0698aad8c209cb0a77"
+          },
+          "mid": {
+            "file": "turbine-firefox-1280-motion-mid.png",
+            "sha256": "440aa10fb10caf8f4afee4e794b627ca353528ec1e7366aa7a65e8204fe1922f"
+          },
+          "end": {
+            "file": "turbine-firefox-1280-motion-end.png",
+            "sha256": "0430812187bf786a8886331b6c637724e687f7b97134c1efc4ce94bbdb0680fd"
+          },
+          "recovered": {
+            "file": "turbine-firefox-1280-motion-recovered.png",
+            "sha256": "5bfd0fc2f4d88b25a2ab92784cb9c2103a56d0ef5adef4231f31f2b972821f90"
+          },
+          "back": {
+            "file": "turbine-firefox-1280-motion-back.png",
+            "sha256": "5bfd0fc2f4d88b25a2ab92784cb9c2103a56d0ef5adef4231f31f2b972821f90"
+          }
+        },
+        "clip": {
+          "x": 340,
+          "y": 217.1666717529297,
+          "width": 600,
+          "height": 410.00001525878906
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "horizontal overflow",
+          "reduced endpoint",
+          "horizontal overflow",
+          "return state",
+          "horizontal overflow"
+        ],
+        "errors": [
+          "can't access property \"onComplete\", tween.events is undefined"
+        ],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "turbine-firefox-360-still-initial.png",
+            "sha256": "97b32564fd2dbda1bb808d3b35a40f43d9d861a36cf3a2aeda8d4b7b47534b88"
+          },
+          "early": {
+            "file": "turbine-firefox-360-still-early.png",
+            "sha256": "b98cbeb8aa6c13c61e2dddef7a0aeea3119d9fc532862de7544bff9e43ad48fe"
+          },
+          "end": {
+            "file": "turbine-firefox-360-still-end.png",
+            "sha256": "3eafd0b0825e7f91ec5cbb91ea1f1d4ca33731ab21551d3aed9383b1f058c076"
+          },
+          "back": {
+            "file": "turbine-firefox-360-still-back.png",
+            "sha256": "990bfa3c2ac7ddab5a3e62ada9527deb3e0dd6df2c589533f339dcad7a83866a"
+          }
+        },
+        "clip": {
+          "x": 0,
+          "y": 194.63333129882812,
+          "width": 360,
+          "height": 359.9999694824219
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "horizontal overflow",
+          "horizontal overflow",
+          "return state",
+          "horizontal overflow"
+        ],
+        "errors": [
+          "undefined is not an object (evaluating 'tween.events.onComplete = () => {\n                    isRotated = false;\n                    currentRotation = 0;\n      "
+        ],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "turbine-webkit-360-motion-initial.png",
+            "sha256": "b57d770ec4b4f325daab3eefcd8422ef14d7fe05e88ba9e6fb770f06bd2a7f87"
+          },
+          "mid": {
+            "file": "turbine-webkit-360-motion-mid.png",
+            "sha256": "a02eef3d0e97ef26e56f6aacb3ba7cad824c31238085b3ca3c314ea1c704ad67"
+          },
+          "end": {
+            "file": "turbine-webkit-360-motion-end.png",
+            "sha256": "c0f92c000be93fa94b95509125a93ff41c9ba3f95e3242ff2f02d738597b7af8"
+          },
+          "recovered": {
+            "file": "turbine-webkit-360-motion-recovered.png",
+            "sha256": "c9cc9efdb097fda9f5cb2247e162ee7119d77e919d56455883d09b238fbf183c"
+          },
+          "back": {
+            "file": "turbine-webkit-360-motion-back.png",
+            "sha256": "c9cc9efdb097fda9f5cb2247e162ee7119d77e919d56455883d09b238fbf183c"
+          }
+        },
+        "clip": {
+          "x": 0,
+          "y": 194.640625,
+          "width": 360,
+          "height": 360
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "horizontal overflow",
+          "activation",
+          "horizontal overflow",
+          "interruption state",
+          "horizontal overflow"
+        ],
+        "errors": [
+          "undefined is not an object (evaluating 'tween.events.onComplete = () => {\n                    isRotated = false;\n                    currentRotation = 0;\n      "
+        ],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "turbine-webkit-1280-motion-initial.png",
+            "sha256": "84bae654171ab460ae129ac07d7e150f5840606b14a8f4a6e06261ed52f5200f"
+          },
+          "mid": {
+            "file": "turbine-webkit-1280-motion-mid.png",
+            "sha256": "c75a4cfee2d4905420cf9c2d0f4db4d24336bfc70b651a0fba9c71783b46458b"
+          },
+          "end": {
+            "file": "turbine-webkit-1280-motion-end.png",
+            "sha256": "d7be1d93f3182364d3e221c63340dc4eac3e7dd1e53da4eb4a307d25374d8a3a"
+          },
+          "recovered": {
+            "file": "turbine-webkit-1280-motion-recovered.png",
+            "sha256": "b90ac2218b49192d211b3fdf967db3e080d3e6a410b2da7a33550a5155750814"
+          },
+          "back": {
+            "file": "turbine-webkit-1280-motion-back.png",
+            "sha256": "b90ac2218b49192d211b3fdf967db3e080d3e6a410b2da7a33550a5155750814"
+          }
+        },
+        "clip": {
+          "x": 340,
+          "y": 215.15625,
+          "width": 600,
+          "height": 410
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "horizontal overflow",
+          "reduced endpoint",
+          "horizontal overflow",
+          "return state",
+          "horizontal overflow"
+        ],
+        "errors": [
+          "undefined is not an object (evaluating 'tween.events.onComplete = () => {\n                    isRotated = false;\n                    currentRotation = 0;\n      "
+        ],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "turbine-webkit-360-still-initial.png",
+            "sha256": "c15ef72d5dd1402c2c163e3d77c9c6608d205def990cf6da4eaac282f58ad646"
+          },
+          "early": {
+            "file": "turbine-webkit-360-still-early.png",
+            "sha256": "633f2173868b8411c3ea0cbec23c8681175f0cf8026476cf24a7941f03d3bb01"
+          },
+          "end": {
+            "file": "turbine-webkit-360-still-end.png",
+            "sha256": "c0f92c000be93fa94b95509125a93ff41c9ba3f95e3242ff2f02d738597b7af8"
+          },
+          "back": {
+            "file": "turbine-webkit-360-still-back.png",
+            "sha256": "a4b99e247989b133fe725dd613b113ca7621c7ee836798a46ef4a0b615755473"
+          }
+        },
+        "clip": {
+          "x": 0,
+          "y": 194.640625,
+          "width": 360,
+          "height": 360
+        }
+      }
+    ]
+  }
+}

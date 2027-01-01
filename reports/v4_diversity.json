@@ -1,0 +1,213 @@
+{
+  "receipt": "05109a71dd39f1f7b51b270a55627c8d485a3b0d10325a2499a7f6aa5129557c",
+  "passed": true,
+  "before": {
+    "sft_rows": 4869,
+    "sft_answer_forms": 2842,
+    "clean_audit_responses": 527,
+    "sft_prompt_forms": 3306,
+    "valid_rows": 499,
+    "valid_prompt_forms": 467,
+    "dpo": {
+      "pairs": 1200,
+      "chosen_forms": 27,
+      "visible_forms": 14,
+      "token_shapes": 14,
+      "top_frequency": 300,
+      "pair_forms": 30,
+      "effective_forms": 9.6
+    },
+    "clean_preferences": 60,
+    "dpo_noncanonical": {
+      "pairs": 1140,
+      "chosen_forms": 26,
+      "visible_forms": 13,
+      "token_shapes": 13,
+      "top_frequency": 300,
+      "pair_forms": 27,
+      "effective_forms": 8.8
+    },
+    "dpo_categories": {
+      "rust_2024_canon": {
+        "pairs": 300,
+        "chosen_forms": 3,
+        "visible_forms": 3,
+        "token_shapes": 3,
+        "top_frequency": 100,
+        "pair_forms": 3,
+        "effective_forms": 3.0
+      },
+      "ship_auditor_contrastive": {
+        "pairs": 300,
+        "chosen_forms": 4,
+        "visible_forms": 4,
+        "token_shapes": 4,
+        "top_frequency": 80,
+        "pair_forms": 6,
+        "effective_forms": 4.0
+      },
+      "svelte5_sk37_canon": {
+        "pairs": 300,
+        "chosen_forms": 19,
+        "visible_forms": 6,
+        "token_shapes": 6,
+        "top_frequency": 150,
+        "pair_forms": 19,
+        "effective_forms": 2.8
+      },
+      "xml_tool_hygiene": {
+        "pairs": 300,
+        "chosen_forms": 1,
+        "visible_forms": 1,
+        "token_shapes": 1,
+        "top_frequency": 300,
+        "pair_forms": 2,
+        "effective_forms": 1.0
+      }
+    },
+    "dpo_prompt_forms": 29,
+    "rlvr_prompt_forms": 28,
+    "rlvr_count": 192,
+    "rlvr_by_track": {
+      "agentic_grounding": 4,
+      "rust_2024": 4,
+      "ship_auditor": 8,
+      "sk35_ts": 4,
+      "svelte5": 4,
+      "wasm32": 4
+    },
+    "train_image_files": 71,
+    "sft_to_valid": 0,
+    "dpo_to_valid": 0,
+    "rlvr_to_valid": 0
+  },
+  "after": {
+    "sft_rows": 5091,
+    "sft_answer_forms": 4226,
+    "clean_audit_responses": 565,
+    "sft_prompt_forms": 4906,
+    "valid_rows": 547,
+    "valid_prompt_forms": 515,
+    "dpo": {
+      "pairs": 1829,
+      "chosen_forms": 1770,
+      "visible_forms": 1770,
+      "token_shapes": 1512,
+      "top_frequency": 60,
+      "pair_forms": 1829,
+      "effective_forms": 1599.1
+    },
+    "clean_preferences": 60,
+    "dpo_noncanonical": {
+      "pairs": 1769,
+      "chosen_forms": 1769,
+      "visible_forms": 1769,
+      "token_shapes": 1511,
+      "top_frequency": 1,
+      "pair_forms": 1769,
+      "effective_forms": 1769.0
+    },
+    "dpo_categories": {
+      "axum_http": {
+        "pairs": 224,
+        "chosen_forms": 224,
+        "visible_forms": 224,
+        "token_shapes": 187,
+        "top_frequency": 1,
+        "pair_forms": 224,
+        "effective_forms": 224.0
+      },
+      "component_edit": {
+        "pairs": 17,
+        "chosen_forms": 17,
+        "visible_forms": 17,
+        "token_shapes": 17,
+        "top_frequency": 1,
+        "pair_forms": 17,
+        "effective_forms": 17.0
+      },
+      "drizzle_write": {
+        "pairs": 18,
+        "chosen_forms": 18,
+        "visible_forms": 18,
+        "token_shapes": 11,
+        "top_frequency": 1,
+        "pair_forms": 18,
+        "effective_forms": 18.0
+      },
+      "rust_2024_canon": {
+        "pairs": 144,
+        "chosen_forms": 144,
+        "visible_forms": 144,
+        "token_shapes": 109,
+        "top_frequency": 1,
+        "pair_forms": 144,
+        "effective_forms": 144.0
+      },
+      "ship_auditor_contrastive": {
+        "pairs": 518,
+        "chosen_forms": 459,
+        "visible_forms": 459,
+        "token_shapes": 316,
+        "top_frequency": 60,
+        "pair_forms": 518,
+        "effective_forms": 322.4
+      },
+      "svelte5_sk37_canon": {
+        "pairs": 471,
+        "chosen_forms": 471,
+        "visible_forms": 471,
+        "token_shapes": 435,
+        "top_frequency": 1,
+        "pair_forms": 471,
+        "effective_forms": 471.0
+      },
+      "webgpu_motion": {
+        "pairs": 175,
+        "chosen_forms": 175,
+        "visible_forms": 175,
+        "token_shapes": 175,
+        "top_frequency": 1,
+        "pair_forms": 175,
+        "effective_forms": 175.0
+      },
+      "xml_tool_hygiene": {
+        "pairs": 262,
+        "chosen_forms": 262,
+        "visible_forms": 262,
+        "token_shapes": 262,
+        "top_frequency": 1,
+        "pair_forms": 262,
+        "effective_forms": 262.0
+      }
+    },
+    "dpo_prompt_forms": 1829,
+    "rlvr_prompt_forms": 192,
+    "rlvr_count": 192,
+    "rlvr_by_track": {
+      "agentic_grounding": 32,
+      "rust_2024": 32,
+      "ship_auditor": 32,
+      "sk35_ts": 32,
+      "svelte5": 32,
+      "wasm32": 32
+    },
+    "train_image_files": 171,
+    "sft_to_valid": 0,
+    "dpo_to_valid": 0,
+    "rlvr_to_valid": 0,
+    "distinct_long_edits": 160,
+    "frozen_exact_prompt_hits": 0,
+    "referenced_image_payloads": 176,
+    "sft_shared_code_blocks": 0,
+    "dpo_code_seen_in_sft": 294,
+    "dpo_code_in_validation": 0
+  },
+  "method": {
+    "chosen_forms": "Replace decimal runs with # in the complete preferred answer, same as the initial audit.",
+    "visible_forms": "Exclude the rationale, canonicalize auditor JSON, then replace digits.",
+    "token_shapes": "Approximate punctuation patterns after removing paths, comments, quoted strings and words. A conservative syntactic diagnostic, not a count of independent problems.",
+    "effective_forms": "Exponential Shannon entropy of normalized preferred answers.",
+    "prompt_forms": "User text with whitespace collapsed, digits replaced and case folded. Excludes tool results and system context."
+  }
+}

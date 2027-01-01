@@ -1,0 +1,12 @@
+{
+  "reward": -0.6,
+  "passed": false,
+  "reason": "cargo_test_failed",
+  "diagnostics": [
+    "error[E0599] L24:37: no method named `path_segments` found for reference `&Uri` in the current scope — method not found in `&Uri`",
+    "error[E0599] L37:30: no method named `to_bytes` found for struct `axum::body::Bytes` in the current scope",
+    "error[E0277] L23:14: the trait bound `{closure@answer_96883407ba675e39870a969501fe697217304f72ca90644eced5f553b66c9a69.rs:23:14}: Handler<_, _>` is not satisfied — unsatisfied trait bound",
+    "error[E0599] L79:20: no method named `status` found for struct `Router<S>` in the current scope — method not found in `Router`"
+  ],
+  "id": "b91d504693a70a6c0c7486a61a0b3a4ea55b3b990f836a3596b092b209b16a85"
+}

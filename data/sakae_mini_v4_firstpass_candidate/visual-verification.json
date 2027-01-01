@@ -1,0 +1,580 @@
+{
+  "sha256": "4c3746c4630bc32509bcf572881ead142f6630da7dab54e5172400b1b67c1c17",
+  "checks": {
+    "Volute": {
+      "source": "7924f67d2681b968f3334b212b3387adcae523224d8b594fc9e1aa6b7114902a",
+      "tests": [
+        {
+          "kind": "Volute",
+          "name": "chromium",
+          "w": 360,
+          "still": false,
+          "noGPU": false,
+          "errors": [],
+          "frames": {
+            "initial": {
+              "file": "Volute-chromium-360-motion-normal-initial.png",
+              "sha256": "83393b7da5f0bcceb32875d30443e8f3f3d499086f0690bcc3e0fc6d2a72daf5"
+            },
+            "glaze": {
+              "file": "Volute-chromium-360-motion-normal-glaze.png",
+              "sha256": "d9d7407f77d8281576360bfdd899907b38e5682442d054d321a9287ef457a3de"
+            },
+            "view": {
+              "file": "Volute-chromium-360-motion-normal-view.png",
+              "sha256": "3674f9025e8213113b50bd8f247fa80162a5d9f3cca46ae9f3e21e001e01a713"
+            }
+          },
+          "axe": [],
+          "draws": 10,
+          "change": 0.166409,
+          "turn": 0.100799
+        },
+        {
+          "kind": "Volute",
+          "name": "chromium",
+          "w": 1280,
+          "still": false,
+          "noGPU": false,
+          "errors": [],
+          "frames": {
+            "initial": {
+              "file": "Volute-chromium-1280-motion-normal-initial.png",
+              "sha256": "7f255d841bb13d18ac01ad932b0f8090a008511b633c757de32f8e5426a23975"
+            },
+            "glaze": {
+              "file": "Volute-chromium-1280-motion-normal-glaze.png",
+              "sha256": "492b3b61e4f9c278625bee5435bfb27687e2208544c5d0a91b037c9b1dc4487e"
+            },
+            "view": {
+              "file": "Volute-chromium-1280-motion-normal-view.png",
+              "sha256": "4eb73d91ea6030ebed8b42d7fff987ccc8a0e4cf6217ce9bdb60a875aa3316a7"
+            }
+          },
+          "axe": [],
+          "draws": 13,
+          "change": 0.155705,
+          "turn": 0.090933
+        },
+        {
+          "kind": "Volute",
+          "name": "chromium",
+          "w": 360,
+          "still": true,
+          "noGPU": false,
+          "errors": [],
+          "frames": {
+            "initial": {
+              "file": "Volute-chromium-360-reduced-normal-initial.png",
+              "sha256": "83393b7da5f0bcceb32875d30443e8f3f3d499086f0690bcc3e0fc6d2a72daf5"
+            },
+            "glaze": {
+              "file": "Volute-chromium-360-reduced-normal-glaze.png",
+              "sha256": "d9d7407f77d8281576360bfdd899907b38e5682442d054d321a9287ef457a3de"
+            },
+            "view": {
+              "file": "Volute-chromium-360-reduced-normal-view.png",
+              "sha256": "3674f9025e8213113b50bd8f247fa80162a5d9f3cca46ae9f3e21e001e01a713"
+            }
+          },
+          "axe": [],
+          "draws": 6,
+          "change": 0.166409,
+          "turn": 0.100799
+        },
+        {
+          "kind": "Volute",
+          "name": "chromium",
+          "w": 360,
+          "still": false,
+          "noGPU": true,
+          "errors": [],
+          "frames": {
+            "initial": {
+              "file": "Volute-chromium-360-motion-fallback-initial.png",
+              "sha256": "413a228d43a723fe645b70e411f6f0f78483dba0a59019d40af927eed5a25678"
+            },
+            "glaze": {
+              "file": "Volute-chromium-360-motion-fallback-glaze.png",
+              "sha256": "4490e705e2f60635b719942461629af5622183c9582bb91f27f03c80ee7bbfdf"
+            }
+          },
+          "axe": [],
+          "change": 0.165017
+        }
+      ],
+      "compiled": true,
+      "warnings": [],
+      "bundled": true,
+      "supervised_tokens": 2784
+    },
+    "NightRun": {
+      "source": "6c30e0f01fc208032b2c0652de4f0fd2c08c9d6ad2863b378f18a74ed8c538a2",
+      "tests": [
+        {
+          "kind": "NightRun",
+          "name": "chromium",
+          "w": 360,
+          "still": false,
+          "noGPU": false,
+          "errors": [],
+          "frames": {
+            "initial": {
+              "file": "NightRun-chromium-360-motion-normal-initial.png",
+              "sha256": "8d1280a2bf556ad892f238f167b1d3c9e6e80fbbaac09e10c5169f46e9940947"
+            },
+            "mid": {
+              "file": "NightRun-chromium-360-motion-normal-mid.png",
+              "sha256": "6fce06bcd6c74ac7b68cf4b760bd6f6e6235801579fb4007949a9e20c0b81c3d"
+            },
+            "end": {
+              "file": "NightRun-chromium-360-motion-normal-end.png",
+              "sha256": "54debfb57da874ef4f540f0bd69fd3d5e0cc300f1a4311aef493e292ccb9295d"
+            }
+          },
+          "axe": [],
+          "positions": [
+            {
+              "top": 97.4375,
+              "trace": 1,
+              "distance": 248.31633051412467,
+              "count": 5
+            },
+            {
+              "top": 97.4375,
+              "trace": 0.499629,
+              "distance": 0.26305993825341933,
+              "count": 5
+            },
+            {
+              "top": 97.4375,
+              "trace": 0.000154124,
+              "distance": 248.21817273033457,
+              "count": 5
+            },
+            {
+              "top": 97.4375,
+              "trace": 1,
+              "distance": 248.31633051412467,
+              "count": 5
+            }
+          ],
+          "change": 0.034861
+        },
+        {
+          "kind": "NightRun",
+          "name": "chromium",
+          "w": 1280,
+          "still": false,
+          "noGPU": false,
+          "errors": [],
+          "frames": {
+            "initial": {
+              "file": "NightRun-chromium-1280-motion-normal-initial.png",
+              "sha256": "a567b9f9870f501b232e188d6426b9257d2501570461dd4eb243334127ecd7b9"
+            },
+            "mid": {
+              "file": "NightRun-chromium-1280-motion-normal-mid.png",
+              "sha256": "03279a9f18a41b18bcdb865a7a12e05b3c07ab58431f46479b35b557cf531d66"
+            },
+            "end": {
+              "file": "NightRun-chromium-1280-motion-normal-end.png",
+              "sha256": "c48e08c4c50b03b8e9b4dc05beb0394175c35fa39538dd75ec91b1bc1d765ea0"
+            }
+          },
+          "axe": [],
+          "positions": [
+            {
+              "top": 209.96875,
+              "trace": 1,
+              "distance": 248.31633051412467,
+              "count": 5
+            },
+            {
+              "top": 209.96875,
+              "trace": 0.5,
+              "distance": 3.411968959808029e-05,
+              "count": 5
+            },
+            {
+              "top": 209.96875,
+              "trace": 0,
+              "distance": 248.31633051412467,
+              "count": 5
+            },
+            {
+              "top": 209.96875,
+              "trace": 1,
+              "distance": 248.31633051412467,
+              "count": 5
+            }
+          ],
+          "change": 0.028977
+        },
+        {
+          "kind": "NightRun",
+          "name": "chromium",
+          "w": 360,
+          "still": true,
+          "noGPU": false,
+          "errors": [],
+          "frames": {
+            "initial": {
+              "file": "NightRun-chromium-360-reduced-normal-initial.png",
+              "sha256": "c31be27865e60969ea9d0a12765faa55ca01f4f4f136805278a9bc80e09d60c7"
+            },
+            "mid": {
+              "file": "NightRun-chromium-360-reduced-normal-mid.png",
+              "sha256": "3274bd140c32ffebfb6b297d17eb10ac34e12a8e591c90834b08c84f0bca99c8"
+            },
+            "end": {
+              "file": "NightRun-chromium-360-reduced-normal-end.png",
+              "sha256": "7c5258727a991ef5715bfe0880788bf9363360675f7827e449ef7586e80c36f9"
+            }
+          },
+          "axe": [],
+          "positions": [
+            {
+              "top": 97.4375,
+              "trace": 0,
+              "distance": null,
+              "count": 3
+            },
+            {
+              "top": 97.4375,
+              "trace": 0,
+              "distance": null,
+              "count": 3
+            },
+            {
+              "top": 97.4375,
+              "trace": 0,
+              "distance": null,
+              "count": 3
+            },
+            {
+              "top": 97.4375,
+              "trace": 0,
+              "distance": null,
+              "count": 3
+            }
+          ],
+          "change": 0.023875
+        },
+        {
+          "kind": "NightRun",
+          "name": "firefox",
+          "w": 360,
+          "still": false,
+          "noGPU": false,
+          "errors": [],
+          "frames": {
+            "initial": {
+              "file": "NightRun-firefox-360-motion-normal-initial.png",
+              "sha256": "2358a9b9b96fe139b520b55d0daa1ddba270bff98e8a392f09e18bb6a33027ce"
+            },
+            "mid": {
+              "file": "NightRun-firefox-360-motion-normal-mid.png",
+              "sha256": "2dfcddab917dac28541f81d167760bd8ccbf648135ed0922c4a941bafc7d8244"
+            },
+            "end": {
+              "file": "NightRun-firefox-360-motion-normal-end.png",
+              "sha256": "8a9236a73a0e31c58bd5aeac7192ce9d9e24d9d512420cb9a6dabfdcca51ab84"
+            }
+          },
+          "positions": [
+            {
+              "top": 97.5,
+              "trace": 1,
+              "distance": 248.31633051412467,
+              "count": 5
+            },
+            {
+              "top": 97.5,
+              "trace": 0.50009,
+              "distance": 0.06351632010219138,
+              "count": 5
+            },
+            {
+              "top": 97.5,
+              "trace": 0.000179296,
+              "distance": 248.20211056679128,
+              "count": 5
+            },
+            {
+              "top": 97.5,
+              "trace": 1,
+              "distance": 248.31633051412467,
+              "count": 5
+            }
+          ],
+          "change": 0.03498
+        },
+        {
+          "kind": "NightRun",
+          "name": "firefox",
+          "w": 1280,
+          "still": false,
+          "noGPU": false,
+          "errors": [],
+          "frames": {
+            "initial": {
+              "file": "NightRun-firefox-1280-motion-normal-initial.png",
+              "sha256": "5e3b4f5f5a53b93dc7e15d3dfc8bfb43a7c674bbf52789844fd4d6e826f46cfc"
+            },
+            "mid": {
+              "file": "NightRun-firefox-1280-motion-normal-mid.png",
+              "sha256": "30110e9ad1482d88f3df30ed9ae567bd247a7e30c040c7eef99e37194aef2eec"
+            },
+            "end": {
+              "file": "NightRun-firefox-1280-motion-normal-end.png",
+              "sha256": "569ae6ddb739fa5423e4d9a852fbbe2b37a04a82e0ea2373fb2ca4a4b1bde658"
+            }
+          },
+          "positions": [
+            {
+              "top": 210.01666259765625,
+              "trace": 1,
+              "distance": 248.31633051412467,
+              "count": 5
+            },
+            {
+              "top": 210.01666259765625,
+              "trace": 0.5,
+              "distance": 1.52587890625e-05,
+              "count": 5
+            },
+            {
+              "top": 210.01666259765625,
+              "trace": 0,
+              "distance": 248.31633051412467,
+              "count": 5
+            },
+            {
+              "top": 210.01666259765625,
+              "trace": 1,
+              "distance": 248.31633051412467,
+              "count": 5
+            }
+          ],
+          "change": 0.029222
+        },
+        {
+          "kind": "NightRun",
+          "name": "firefox",
+          "w": 360,
+          "still": true,
+          "noGPU": false,
+          "errors": [],
+          "frames": {
+            "initial": {
+              "file": "NightRun-firefox-360-reduced-normal-initial.png",
+              "sha256": "d3d38e3a4ff353ec7bc2da0b92aa9ba241c6a4e4090bfdc4a27f938cb13863b3"
+            },
+            "mid": {
+              "file": "NightRun-firefox-360-reduced-normal-mid.png",
+              "sha256": "2dff096bae391d52dbf6bedde5eddf963af7e5bea0697a75e63a1b4d5f04e289"
+            },
+            "end": {
+              "file": "NightRun-firefox-360-reduced-normal-end.png",
+              "sha256": "ee5cf32ed45fd1f747a8d75b82854f87d48383a85a2ff42b10d1717f27706b34"
+            }
+          },
+          "positions": [
+            {
+              "top": 97.5,
+              "trace": 0,
+              "distance": null,
+              "count": 3
+            },
+            {
+              "top": 97.5,
+              "trace": 0,
+              "distance": null,
+              "count": 3
+            },
+            {
+              "top": 97.5,
+              "trace": 0,
+              "distance": null,
+              "count": 3
+            },
+            {
+              "top": 97.5,
+              "trace": 0,
+              "distance": null,
+              "count": 3
+            }
+          ],
+          "change": 0.023821
+        },
+        {
+          "kind": "NightRun",
+          "name": "webkit",
+          "w": 360,
+          "still": false,
+          "noGPU": false,
+          "errors": [],
+          "frames": {
+            "initial": {
+              "file": "NightRun-webkit-360-motion-normal-initial.png",
+              "sha256": "e33043c608bda09c288da35c7e60e0761b2d9290d6abac4e73541172239360f1"
+            },
+            "mid": {
+              "file": "NightRun-webkit-360-motion-normal-mid.png",
+              "sha256": "40b34ad866b46879ef05b7f12ba974d2df867a9489ddf5172156cbbcbb529f34"
+            },
+            "end": {
+              "file": "NightRun-webkit-360-motion-normal-end.png",
+              "sha256": "7d8e8d920cad3f8dd15f196f82cc407e4b38da54eef740822168e7fe7797dc68"
+            }
+          },
+          "positions": [
+            {
+              "top": 97.4375,
+              "trace": 1,
+              "distance": 248.31633051412467,
+              "count": 5
+            },
+            {
+              "top": 97.4375,
+              "trace": 0.500525,
+              "distance": 0.37231111274846695,
+              "count": 5
+            },
+            {
+              "top": 97.4375,
+              "trace": 0.000154,
+              "distance": 248.21817273033457,
+              "count": 5
+            },
+            {
+              "top": 97.4375,
+              "trace": 1,
+              "distance": 248.31633051412467,
+              "count": 5
+            }
+          ],
+          "change": 0.036704
+        },
+        {
+          "kind": "NightRun",
+          "name": "webkit",
+          "w": 1280,
+          "still": false,
+          "noGPU": false,
+          "errors": [],
+          "frames": {
+            "initial": {
+              "file": "NightRun-webkit-1280-motion-normal-initial.png",
+              "sha256": "585bc47ce347c075a7e8e1f81772da911b0736fa2b9f610eaeed46706b193aac"
+            },
+            "mid": {
+              "file": "NightRun-webkit-1280-motion-normal-mid.png",
+              "sha256": "a2cf663259acaecab7cb98a6187c42cb3d83502f2a32eadabe4ec4bda74f2c39"
+            },
+            "end": {
+              "file": "NightRun-webkit-1280-motion-normal-end.png",
+              "sha256": "e052d763276f2cf040b27d2deddd0951a93682e9bc29ad36833bacac4921aad4"
+            }
+          },
+          "positions": [
+            {
+              "top": 209.96875,
+              "trace": 1,
+              "distance": 248.31633051412467,
+              "count": 5
+            },
+            {
+              "top": 209.96875,
+              "trace": 0.5,
+              "distance": 0,
+              "count": 5
+            },
+            {
+              "top": 209.96875,
+              "trace": 0,
+              "distance": 248.31633051412467,
+              "count": 5
+            },
+            {
+              "top": 209.96875,
+              "trace": 1,
+              "distance": 248.31633051412467,
+              "count": 5
+            }
+          ],
+          "change": 0.030793
+        },
+        {
+          "kind": "NightRun",
+          "name": "webkit",
+          "w": 360,
+          "still": true,
+          "noGPU": false,
+          "errors": [],
+          "frames": {
+            "initial": {
+              "file": "NightRun-webkit-360-reduced-normal-initial.png",
+              "sha256": "cf30ce599362082d51d26bf7e065135a5b91a88eb6731a6223bc2c38f7d44c5e"
+            },
+            "mid": {
+              "file": "NightRun-webkit-360-reduced-normal-mid.png",
+              "sha256": "fa38872f4680578bccf462290cbdfd287b1af10a44ffcf89ded3f396c66e6424"
+            },
+            "end": {
+              "file": "NightRun-webkit-360-reduced-normal-end.png",
+              "sha256": "590af30550c679b6b1145679a7c33425ff8ec145fd70df3370903936596cb222"
+            }
+          },
+          "positions": [
+            {
+              "top": 97.4375,
+              "trace": 0,
+              "distance": null,
+              "count": 3
+            },
+            {
+              "top": 97.4375,
+              "trace": 0,
+              "distance": null,
+              "count": 3
+            },
+            {
+              "top": 97.4375,
+              "trace": 0,
+              "distance": null,
+              "count": 3
+            },
+            {
+              "top": 97.4375,
+              "trace": 0,
+              "distance": null,
+              "count": 3
+            }
+          ],
+          "change": 0.025545
+        }
+      ],
+      "compiled": true,
+      "warnings": [],
+      "bundled": true,
+      "supervised_tokens": 2200
+    }
+  },
+  "integrated": false,
+  "model_updated": false,
+  "eligible_for_training": false,
+  "max_jaccard": {
+    "sibling": 0.07169169736469255,
+    "fresh": 0.026442307692307692,
+    "frozen": 0.03814713896457766,
+    "long": 0,
+    "open": 0,
+    "sft_train": 0.1182762836185819,
+    "sft_valid": 0.0960735171261487,
+    "dpo_v4_train": 0.09227467811158799,
+    "rlvr_v4_prompts": 0.07507380851961198
+  },
+  "builder": "26342c9dac69714c1116ba3544f0f69039ce9e84f3e3247bbe88cd26c9381edd"
+}

@@ -1,0 +1,2436 @@
+{
+  "stats": {
+    "runs": 245,
+    "frames": 1286
+  },
+  "controls": {
+    "studio8_balloon": [
+      {
+        "source": "eebb18b79ca85107266a1b721646fe1543c5d48f7d1c5bbd6a0b8e9f3c0a4dcb",
+        "valid": true,
+        "passed": true,
+        "issues": [],
+        "frames": 48,
+        "runs": 9,
+        "metrics": [
+          {
+            "travel": 0.09125166487996622,
+            "drift": 1.6242731377708475e-05,
+            "mid": 0.07635708020660754,
+            "returning": 0.0852905824643472,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.09020919067215363,
+            "drift": 0.0,
+            "mid": 0.06971193415637861,
+            "returning": 0.0836488340192044,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.09123542214858851,
+            "drift": 1.6242731377708475e-05,
+            "snap": 1.6242731377708475e-05
+          },
+          {
+            "travel": 0.09091056752103434,
+            "drift": 0.0,
+            "mid": 0.0644024299126141,
+            "returning": 0.0827892018321801,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.0901474622770919,
+            "drift": 0.0,
+            "mid": 0.06403635116598079,
+            "returning": 0.08123799725651577,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.09091056752103434,
+            "drift": 0.0,
+            "snap": 0.0
+          },
+          {
+            "travel": 0.09099178117792288,
+            "drift": 0.0,
+            "mid": 0.062388331221778254,
+            "returning": 0.08274047363804697,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.0901474622770919,
+            "drift": 0.0,
+            "mid": 0.061803840877914955,
+            "returning": 0.08074759945130315,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.09099178117792288,
+            "drift": 0.0,
+            "snap": 0.0
+          }
+        ],
+        "grade_hash": "0ecc0e8deb9350afbffa75d8fb7c3735a1a1b0f7f824a9e4429d7b7c8e78e32c"
+      },
+      {
+        "source": "d95d7b506d3eb5791288f17e79d881b04b929339225197348fee2fe0cd2e2e21",
+        "valid": true,
+        "passed": false,
+        "issues": [
+          "reverse tween",
+          "return state",
+          "return drift",
+          "returning no intermediate frame"
+        ],
+        "frames": 10,
+        "runs": 2,
+        "metrics": [
+          {
+            "travel": 0.09125166487996622,
+            "drift": 0.09125166487996622,
+            "mid": 0.07606471104180879,
+            "returning": 0.0,
+            "recovery": 6.49709255108339e-05
+          },
+          {
+            "travel": 0.09123542214858851,
+            "drift": 0.0,
+            "snap": 0.0
+          }
+        ],
+        "grade_hash": "942f72fb5caf113cc576c45a4c6395f8285a3e61daf7b73603a524c1d1d99ef8"
+      }
+    ],
+    "studio8_pod": [
+      {
+        "source": "3febf569744f8cfb67fb73ae897a63e8b7d20ba09420a29ce53ed863463c8a1b",
+        "valid": true,
+        "passed": true,
+        "issues": [],
+        "frames": 48,
+        "runs": 9,
+        "metrics": [
+          {
+            "travel": 0.18346165091121722,
+            "drift": 0.0,
+            "mid": 0.08688237013936263,
+            "returning": 0.11049930156255076,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.18152263374485597,
+            "drift": 0.0,
+            "mid": 0.07610768175582991,
+            "returning": 0.10834019204389575,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.18346165091121722,
+            "drift": 0.0,
+            "snap": 0.0
+          },
+          {
+            "travel": 0.1832180099405516,
+            "drift": 0.0,
+            "mid": 0.06557190657180911,
+            "returning": 0.09800864113309295,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.18141289437585734,
+            "drift": 0.0,
+            "mid": 0.06402606310013717,
+            "returning": 0.08426611796982167,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.1832180099405516,
+            "drift": 0.0,
+            "snap": 0.0
+          },
+          {
+            "travel": 0.18338043725432868,
+            "drift": 0.0,
+            "mid": 0.06646525679758308,
+            "returning": 0.09651430984634377,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.18142661179698216,
+            "drift": 0.0,
+            "mid": 0.06425240054869684,
+            "returning": 0.09518518518518519,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.18338043725432868,
+            "drift": 0.0,
+            "snap": 0.0
+          }
+        ],
+        "grade_hash": "93444f87599299df255d3c75befa94c940b19917aa7319815e3cf5ab752bf78a"
+      },
+      {
+        "source": "6ec0788aefa1a5a961ce794886aea4dddb83b61fe0393f493366b6827e0e1efb",
+        "valid": true,
+        "passed": false,
+        "issues": [
+          "reverse tween",
+          "return state",
+          "return drift",
+          "returning no intermediate frame"
+        ],
+        "frames": 10,
+        "runs": 2,
+        "metrics": [
+          {
+            "travel": 0.18346165091121722,
+            "drift": 0.18346165091121722,
+            "mid": 0.08688237013936263,
+            "returning": 0.0,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.18346165091121722,
+            "drift": 0.0,
+            "snap": 0.0
+          }
+        ],
+        "grade_hash": "ced2a0095beeb7da784099ed75a920564ad652ac5913651445b50982ea40893f"
+      }
+    ],
+    "studio8_hand": [
+      {
+        "source": "57fda2e10e0eb9f73f454679f4b16eb1c25cbae818aab3cf73489962c37b280e",
+        "valid": true,
+        "passed": true,
+        "issues": [],
+        "frames": 48,
+        "runs": 9,
+        "metrics": [
+          {
+            "travel": 0.018922782055030375,
+            "drift": 0.0,
+            "mid": 0.014683429165448462,
+            "returning": 0.015852905824643472,
+            "recovery": 3.248546275541695e-05
+          },
+          {
+            "travel": 0.01776406035665295,
+            "drift": 0.0,
+            "mid": 0.013257887517146776,
+            "returning": 0.01492798353909465,
+            "recovery": 6.858710562414266e-06
+          },
+          {
+            "travel": 0.018922782055030375,
+            "drift": 0.0,
+            "snap": 1.6242731377708475e-05
+          },
+          {
+            "travel": 0.01874411200987558,
+            "drift": 0.0,
+            "mid": 0.013384010655231784,
+            "returning": 0.015268167495045967,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.017815500685871056,
+            "drift": 0.0,
+            "mid": 0.012541152263374485,
+            "returning": 0.01443758573388203,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.01874411200987558,
+            "drift": 0.0,
+            "snap": 0.0
+          },
+          {
+            "travel": 0.0189715102491635,
+            "drift": 0.0,
+            "mid": 0.012961699639411364,
+            "returning": 0.015316895689179093,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.017791495198902607,
+            "drift": 0.0,
+            "mid": 0.012472565157750344,
+            "returning": 0.014602194787379973,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.0189715102491635,
+            "drift": 0.0,
+            "snap": 0.0
+          }
+        ],
+        "grade_hash": "670a3b1990989b388f10a4b2443f3cfe1b5da3d858d6cb5b5ee9022af335c6af"
+      },
+      {
+        "source": "614100c3c654e70a5c28aababfda94e0c84eb28d6f37acab66e44d27ffa1c127",
+        "valid": true,
+        "passed": false,
+        "issues": [
+          "reverse tween",
+          "return state",
+          "return drift",
+          "returning no intermediate frame"
+        ],
+        "frames": 10,
+        "runs": 2,
+        "metrics": [
+          {
+            "travel": 0.018922782055030375,
+            "drift": 0.018922782055030375,
+            "mid": 0.015593022122600136,
+            "returning": 0.0,
+            "recovery": 3.248546275541695e-05
+          },
+          {
+            "travel": 0.018922782055030375,
+            "drift": 0.0,
+            "snap": 0.0
+          }
+        ],
+        "grade_hash": "cab2c0f354fc232d96a9267f07ef5df3cc917ecdd299bf25998f615bfa3f9528"
+      }
+    ],
+    "studio8_whale": [
+      {
+        "source": "0a91bb500e02f776655c59a3c2488c815bf5868aa355800f0d806adf2ae31bc9",
+        "valid": true,
+        "passed": true,
+        "issues": [],
+        "frames": 48,
+        "runs": 9,
+        "metrics": [
+          {
+            "travel": 0.1567586005262645,
+            "drift": 0.0,
+            "mid": 0.0952473767988825,
+            "returning": 0.11964395932820063,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.15434499314128944,
+            "drift": 0.0,
+            "mid": 0.093940329218107,
+            "returning": 0.11724622770919067,
+            "recovery": 2.7434842249657064e-05
+          },
+          {
+            "travel": 0.1567586005262645,
+            "drift": 0.0,
+            "snap": 0.0
+          },
+          {
+            "travel": 0.15646623136146576,
+            "drift": 0.0,
+            "mid": 0.07664944937140629,
+            "returning": 0.11157132183347952,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.15430727023319615,
+            "drift": 0.0,
+            "mid": 0.07530178326474622,
+            "returning": 0.10130658436213992,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.15646623136146576,
+            "drift": 0.0,
+            "snap": 0.0
+          },
+          {
+            "travel": 0.15664490140662055,
+            "drift": 0.0,
+            "mid": 0.08113244323165383,
+            "returning": 0.11053178702530618,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.15446159122085049,
+            "drift": 0.0,
+            "mid": 0.08006172839506173,
+            "returning": 0.1071159122085048,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.15664490140662055,
+            "drift": 0.0,
+            "snap": 0.0
+          }
+        ],
+        "grade_hash": "4dacb705a320daa25a7bc19f1e845054e9bb12c9e6fd8411ac3a18918d7cabb7"
+      },
+      {
+        "source": "5cbacccc885640182af41feebcb94335738ce3aa05a349b1807dbc23e5e650e2",
+        "valid": true,
+        "passed": false,
+        "issues": [
+          "Failed to resolve module specifier \"gsap\". Relative references must start with either \"/\", \"./\", or \"../\".",
+          "live GSAP tween",
+          "activation",
+          "reverse tween",
+          "interruption state",
+          "static artwork",
+          "mid no intermediate frame",
+          "returning no intermediate frame",
+          "reduced endpoint"
+        ],
+        "frames": 10,
+        "runs": 2,
+        "metrics": [
+          {
+            "travel": 0.0,
+            "drift": 0.0,
+            "mid": 0.0,
+            "returning": 0.0,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.0,
+            "drift": 0.0,
+            "snap": 0.0
+          }
+        ],
+        "grade_hash": "7922a169bb4c60be27e9b3d355c769286eaab4f85164d61bbcc73dc608305fa1"
+      }
+    ],
+    "studio8_blade": [
+      {
+        "source": "bb50787bd878c9ee8a9662f819dc8ed6ed385658058475cff3b0404a375d28b7",
+        "valid": true,
+        "passed": true,
+        "issues": [],
+        "frames": 48,
+        "runs": 9,
+        "metrics": [
+          {
+            "travel": 0.07955689828801611,
+            "drift": 8.121365688854238e-05,
+            "mid": 0.07861481986810902,
+            "returning": 0.056719617970957995,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.0768244170096022,
+            "drift": 0.0,
+            "mid": 0.07651234567901234,
+            "returning": 0.05411179698216735,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.0795406555566384,
+            "drift": 8.121365688854238e-05,
+            "snap": 0.0
+          },
+          {
+            "travel": 0.0791508300035734,
+            "drift": 0.0,
+            "mid": 0.0777864405678459,
+            "returning": 0.0695676184907254,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.07684842249657065,
+            "drift": 0.0,
+            "mid": 0.07420096021947874,
+            "returning": 0.06690329218106995,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.0791508300035734,
+            "drift": 0.0,
+            "snap": 0.0
+          },
+          {
+            "travel": 0.07939447097423903,
+            "drift": 0.0,
+            "mid": 0.07718545950687068,
+            "returning": 0.07268622291524543,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.07688271604938271,
+            "drift": 0.0,
+            "mid": 0.07574759945130316,
+            "returning": 0.06987654320987655,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.07939447097423903,
+            "drift": 0.0,
+            "snap": 0.0
+          }
+        ],
+        "grade_hash": "5e05758fdb4f1705682a329f033262a2ca9ccc2008aeeefb2f5fc0aa74ffb827"
+      },
+      {
+        "source": "01b07b26037e67c2bab7e3be02aad32c1d54e93dcb5a26ca49223a470ad9a57f",
+        "valid": true,
+        "passed": false,
+        "issues": [
+          "reduced endpoint",
+          "reduced tween",
+          "return drift",
+          "late reduced motion"
+        ],
+        "frames": 10,
+        "runs": 2,
+        "metrics": [
+          {
+            "travel": 0.07955689828801611,
+            "drift": 8.121365688854238e-05,
+            "mid": 0.07861481986810902,
+            "returning": 0.056719617970957995,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.07955689828801611,
+            "drift": 0.07905337361530715,
+            "snap": 0.0791670727349511
+          }
+        ],
+        "grade_hash": "9bbf3bbe418433cf1f1dbde9752b38bdb3dab21c7a96da6204e7ad719fec35ef"
+      }
+    ],
+    "studio8_skip": [
+      {
+        "source": "1221b4245004e917fbb4050014aed090e55b1712577b4897835576d37912dde3",
+        "valid": true,
+        "passed": true,
+        "issues": [],
+        "frames": 48,
+        "runs": 9,
+        "metrics": [
+          {
+            "travel": 0.019994802325959134,
+            "drift": 0.0,
+            "mid": 0.020011045057336842,
+            "returning": 0.019962316863203718,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.019310699588477365,
+            "drift": 0.0,
+            "mid": 0.019344993141289436,
+            "returning": 0.01935528120713306,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.019994802325959134,
+            "drift": 0.0,
+            "snap": 0.0
+          },
+          {
+            "travel": 0.020043530520092258,
+            "drift": 0.0,
+            "mid": 0.019881103206315174,
+            "returning": 0.019864860474937466,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.019290123456790122,
+            "drift": 0.0,
+            "mid": 0.01933127572016461,
+            "returning": 0.019310699588477365,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.020043530520092258,
+            "drift": 0.0,
+            "snap": 0.0
+          },
+          {
+            "travel": 0.019864860474937466,
+            "drift": 0.0,
+            "mid": 0.019864860474937466,
+            "returning": 0.019848617743559758,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.019266117969821674,
+            "drift": 0.0,
+            "mid": 0.019324417009602194,
+            "returning": 0.019314128943758575,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.019864860474937466,
+            "drift": 0.0,
+            "snap": 0.0
+          }
+        ],
+        "grade_hash": "2a0fbe27c8637f5ec9005504bcf751050447f1dafdf9cc8b09fac342d522764a"
+      },
+      {
+        "source": "28ddeaf000e15d9f4a7fb29c7a46e7276254e10cb61e24cdc44ef563dd792358",
+        "valid": true,
+        "passed": false,
+        "issues": [
+          "reduced endpoint",
+          "reduced tween",
+          "return drift",
+          "late reduced motion"
+        ],
+        "frames": 10,
+        "runs": 2,
+        "metrics": [
+          {
+            "travel": 0.019994802325959134,
+            "drift": 0.0,
+            "mid": 0.020076015982847677,
+            "returning": 0.019962316863203718,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.019994802325959134,
+            "drift": 0.019929831400448298,
+            "snap": 0.02002728778871455
+          }
+        ],
+        "grade_hash": "7138f1f3f41ee4a7761a3e03f62a3e882d12a5326d3e3ea31abbed772b705386"
+      }
+    ],
+    "studio8_sunrise": [
+      {
+        "source": "95affa069c5f65944ddf81220fb93235273f775c3175db0e10c10fbec8d7545f",
+        "valid": true,
+        "passed": true,
+        "issues": [],
+        "frames": 48,
+        "runs": 9,
+        "metrics": [
+          {
+            "travel": 0.06969756034174707,
+            "drift": 0.0,
+            "mid": 0.009128415034272164,
+            "returning": 0.06622161582691745,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.0687928669410151,
+            "drift": 0.0,
+            "mid": 0.010339506172839507,
+            "returning": 0.06546639231824417,
+            "recovery": 2.400548696844993e-05
+          },
+          {
+            "travel": 0.06969756034174707,
+            "drift": 0.0,
+            "snap": 0.0
+          },
+          {
+            "travel": 0.06951889029659228,
+            "drift": 0.0,
+            "mid": 0.006464607088327973,
+            "returning": 0.06562063476594224,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.06877572016460905,
+            "drift": 0.0,
+            "mid": 0.0043895747599451305,
+            "returning": 0.06406378600823046,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.06951889029659228,
+            "drift": 0.0,
+            "snap": 0.0
+          },
+          {
+            "travel": 0.06953513302796999,
+            "drift": 0.0,
+            "mid": 0.005684955982197966,
+            "returning": 0.06758600526264497,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.0687517146776406,
+            "drift": 0.0,
+            "mid": 0.006032235939643347,
+            "returning": 0.06325788751714678,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.06953513302796999,
+            "drift": 0.0,
+            "snap": 0.0
+          }
+        ],
+        "grade_hash": "d6457be80cab0f02d1a1207068bb7e353b04fbb184c3928133d0d33d6cbac1d1"
+      },
+      {
+        "source": "1c24ae311b455a44317f5b97b9e3c2cea0e92929d4bd9f4803ecc3a92fe893e1",
+        "valid": true,
+        "passed": false,
+        "issues": [
+          "static artwork",
+          "mid no intermediate frame",
+          "returning no intermediate frame"
+        ],
+        "frames": 10,
+        "runs": 2,
+        "metrics": [
+          {
+            "travel": 3.248546275541695e-05,
+            "drift": 3.248546275541695e-05,
+            "mid": 0.0,
+            "returning": 0.0,
+            "recovery": 3.248546275541695e-05
+          },
+          {
+            "travel": 0.0,
+            "drift": 3.248546275541695e-05,
+            "snap": 0.0
+          }
+        ],
+        "grade_hash": "b8f90cecd6b7dc1a325bc1e8185487add978c789fd280a5b3d3e0cbd4fc18d7c"
+      }
+    ],
+    "studio8_fork": [
+      {
+        "source": "1238e83b6a73bf1aadc10d824fc1b8d9c1e6ed177536b0d0488bbc7b70bc6bf7",
+        "valid": true,
+        "passed": true,
+        "issues": [],
+        "frames": 48,
+        "runs": 9,
+        "metrics": [
+          {
+            "travel": 0.1987298184062632,
+            "drift": 0.0,
+            "mid": 0.06794334535295456,
+            "returning": 0.09125166487996622,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.1948662551440329,
+            "drift": 0.0,
+            "mid": 0.06855624142661179,
+            "returning": 0.08870713305898491,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.1987298184062632,
+            "drift": 0.0,
+            "snap": 0.0
+          },
+          {
+            "travel": 0.19871357567488548,
+            "drift": 0.0,
+            "mid": 0.05017379722574148,
+            "returning": 0.07681187668518338,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.19491426611796983,
+            "drift": 0.0,
+            "mid": 0.05447873799725651,
+            "returning": 0.07947530864197531,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.19871357567488548,
+            "drift": 0.0,
+            "snap": 0.0
+          },
+          {
+            "travel": 0.19871357567488548,
+            "drift": 0.0,
+            "mid": 0.05491667478803235,
+            "returning": 0.0850956696878147,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.1948936899862826,
+            "drift": 0.0,
+            "mid": 0.056045953360768175,
+            "returning": 0.07821673525377229,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.19871357567488548,
+            "drift": 0.0,
+            "snap": 0.0
+          }
+        ],
+        "grade_hash": "bdc0fdbc2e136839315c83af0dd565147056b3cafc8c297b504605747c8a97a8"
+      },
+      {
+        "source": "5c2f3682fb43a376b974c1d1e6ed89f8e49a22ee16bee214a584dff842265017",
+        "valid": true,
+        "passed": false,
+        "issues": [
+          "early announcement"
+        ],
+        "frames": 10,
+        "runs": 2,
+        "metrics": [
+          {
+            "travel": 0.1987298184062632,
+            "drift": 0.0,
+            "mid": 0.06794334535295456,
+            "returning": 0.09167397589578663,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.1987298184062632,
+            "drift": 0.0,
+            "snap": 0.0
+          }
+        ],
+        "grade_hash": "e9c61f9b7f1afbfd18a060bec3cbb5bd26f6ba2fa0345d71bb0de42735133b32"
+      }
+    ],
+    "studio8_tide": [
+      {
+        "source": "0397b15d5bca0737a9f10cf4247dbfd1a36bab9eb063b16c5614f51364788ec7",
+        "valid": true,
+        "passed": true,
+        "issues": [],
+        "frames": 48,
+        "runs": 9,
+        "metrics": [
+          {
+            "travel": 0.4622518922782055,
+            "drift": 6.49709255108339e-05,
+            "mid": 0.12061852321086314,
+            "returning": 0.16601695741155834,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.46032235939643346,
+            "drift": 0.0,
+            "mid": 0.11878257887517146,
+            "returning": 0.16435185185185186,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.4622518922782055,
+            "drift": 6.49709255108339e-05,
+            "snap": 0.0
+          },
+          {
+            "travel": 0.462950329727447,
+            "drift": 0.0,
+            "mid": 0.09443524022999708,
+            "returning": 0.15281161680148134,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.4604561042524005,
+            "drift": 0.0,
+            "mid": 0.10208504801097394,
+            "returning": 0.14792524005486968,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.462950329727447,
+            "drift": 0.0,
+            "snap": 0.0
+          },
+          {
+            "travel": 0.46290160153331383,
+            "drift": 0.0,
+            "mid": 0.109037455738557,
+            "returning": 0.1479875255823019,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.4603429355281207,
+            "drift": 0.0,
+            "mid": 0.0975480109739369,
+            "returning": 0.14584362139917695,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.46290160153331383,
+            "drift": 0.0,
+            "snap": 0.0
+          }
+        ],
+        "grade_hash": "006ddf28adc84cfb253b5818f723ea4af20a0a657147b5f51c6b763a68ebaeea"
+      },
+      {
+        "source": "1ea816f5de4f1c9a808f87a039d6e9b815e2451aac4810a1fa5d579a5ed8b7fb",
+        "valid": true,
+        "passed": false,
+        "issues": [
+          "early announcement"
+        ],
+        "frames": 10,
+        "runs": 2,
+        "metrics": [
+          {
+            "travel": 0.4622518922782055,
+            "drift": 0.0,
+            "mid": 0.1331903972972095,
+            "returning": 0.16699152129422085,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.4622518922782055,
+            "drift": 0.0,
+            "snap": 0.0
+          }
+        ],
+        "grade_hash": "f26f6651b871e91c8a194824a3318dcca8a2e3aeef507534feb749761982fb75"
+      }
+    ],
+    "studio8_disc": [
+      {
+        "source": "ea6b6b795eb908f2e89fdb91664e8f94f889a3e0360b53a59450fdf7841f3e8e",
+        "valid": true,
+        "passed": true,
+        "issues": [],
+        "frames": 48,
+        "runs": 9,
+        "metrics": [
+          {
+            "travel": 0.19652080693889484,
+            "drift": 0.0,
+            "mid": 0.013708865282785953,
+            "returning": 0.13132248318877301,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.19502743484224966,
+            "drift": 0.0,
+            "mid": 0.01355281207133059,
+            "returning": 0.12902263374485598,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.19652080693889484,
+            "drift": 0.0,
+            "snap": 0.0
+          },
+          {
+            "travel": 0.19652080693889484,
+            "drift": 0.0,
+            "mid": 0.005067732189845044,
+            "returning": 0.1389240814735406,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.1949588477366255,
+            "drift": 0.0,
+            "mid": 0.008902606310013718,
+            "returning": 0.1387551440329218,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.19652080693889484,
+            "drift": 0.0,
+            "snap": 0.0
+          },
+          {
+            "travel": 0.1964071078192509,
+            "drift": 0.0,
+            "mid": 0.009843095214891337,
+            "returning": 0.13999610174446936,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.19497942386831277,
+            "drift": 0.0,
+            "mid": 0.009187242798353909,
+            "returning": 0.1411934156378601,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.1964071078192509,
+            "drift": 0.0,
+            "snap": 0.0
+          }
+        ],
+        "grade_hash": "a6fe4019c6737b77eb10dd6ca12d2ccf16f69bec25446bebf5dd99ae2df09a16"
+      },
+      {
+        "source": "55f854d832256f872e04bacedaea45886cc7ed03d571993432961e9f640699f4",
+        "valid": true,
+        "passed": false,
+        "issues": [
+          "reverse tween",
+          "return state",
+          "return drift",
+          "returning no intermediate frame"
+        ],
+        "frames": 10,
+        "runs": 2,
+        "metrics": [
+          {
+            "travel": 0.19652080693889484,
+            "drift": 0.19652080693889484,
+            "mid": 0.013708865282785953,
+            "returning": 0.0,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.19652080693889484,
+            "drift": 0.0,
+            "snap": 0.0
+          }
+        ],
+        "grade_hash": "6b28cd7dc27bb0148d27260eb9c40b3b98f145142095577d88ee0399b0da4e3a"
+      }
+    ],
+    "studio8_arrow": [
+      {
+        "source": "b2f164a7ac485d64b52d1d5b1c2525490353ecfd00510e0435a90724af585225",
+        "valid": true,
+        "passed": true,
+        "issues": [],
+        "frames": 48,
+        "runs": 9,
+        "metrics": [
+          {
+            "travel": 0.03724458304908553,
+            "drift": 0.0,
+            "mid": 0.04050937205600494,
+            "returning": 0.04967027255303252,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.03628600823045267,
+            "drift": 0.0,
+            "mid": 0.037403978052126204,
+            "returning": 0.047623456790123454,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.03724458304908553,
+            "drift": 0.0,
+            "snap": 0.0
+          },
+          {
+            "travel": 0.038284117857258874,
+            "drift": 0.0,
+            "mid": 0.036692330182243445,
+            "returning": 0.04551213332033915,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.03635116598079561,
+            "drift": 0.0,
+            "mid": 0.028988340192043896,
+            "returning": 0.04733882030178326,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.038284117857258874,
+            "drift": 0.0,
+            "snap": 0.0
+          },
+          {
+            "travel": 0.038202904200370334,
+            "drift": 0.0,
+            "mid": 0.03482441607380697,
+            "returning": 0.04861449501348147,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.03635802469135802,
+            "drift": 0.0,
+            "mid": 0.03193758573388203,
+            "returning": 0.04666666666666667,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.038202904200370334,
+            "drift": 0.0,
+            "snap": 0.0
+          }
+        ],
+        "grade_hash": "4758d17f367edf9b3083242e50ce609f0ea2f52832b764a8a99e352c113be372"
+      },
+      {
+        "source": "289dac0e8fcc41cba65cd21dd7877ac9531ac7221ba00a7192aa460d70e33379",
+        "valid": true,
+        "passed": false,
+        "issues": [
+          "reverse tween",
+          "return state",
+          "return drift",
+          "returning no intermediate frame"
+        ],
+        "frames": 10,
+        "runs": 2,
+        "metrics": [
+          {
+            "travel": 0.03724458304908553,
+            "drift": 0.03724458304908553,
+            "mid": 0.04050937205600494,
+            "returning": 0.0,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.03724458304908553,
+            "drift": 0.0,
+            "snap": 0.0
+          }
+        ],
+        "grade_hash": "773a6f561437d4206db5b20745b83555a97dd93c8bbde4b12f86afba9092574f"
+      }
+    ],
+    "studio8_needle": [
+      {
+        "source": "0e75ed0e66842d20426d8b34a991416894931e5982d8b20467c24a0102d5720e",
+        "valid": true,
+        "passed": true,
+        "issues": [],
+        "frames": 48,
+        "runs": 9,
+        "metrics": [
+          {
+            "travel": 0.014196147224117208,
+            "drift": 0.00030861189617646103,
+            "mid": 0.006529578013838807,
+            "returning": 0.007812753792677776,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.013076131687242799,
+            "drift": 0.0,
+            "mid": 0.005243484224965706,
+            "returning": 0.0062791495198902605,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.014196147224117208,
+            "drift": 0.00030861189617646103,
+            "snap": 0.0
+          },
+          {
+            "travel": 0.013838807133807621,
+            "drift": 0.0,
+            "mid": 0.005051489458467336,
+            "returning": 0.006692005327615892,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.013096707818930041,
+            "drift": 0.0,
+            "mid": 0.0043895747599451305,
+            "returning": 0.005823045267489712,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.013838807133807621,
+            "drift": 0.0,
+            "snap": 0.0
+          },
+          {
+            "travel": 0.013855049865185329,
+            "drift": 0.0,
+            "mid": 0.005278887697755255,
+            "returning": 0.006464607088327973,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.013048696844993142,
+            "drift": 0.0,
+            "mid": 0.004396433470507544,
+            "returning": 0.00558641975308642,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.013855049865185329,
+            "drift": 0.0,
+            "snap": 0.0
+          }
+        ],
+        "grade_hash": "fd45f0598937e0f7b9adf6a3efef7027a60096c9c15741ebbf0777550cfca567"
+      },
+      {
+        "source": "136c1c31998e1defe93b2e0164a3f9683435f83ded5a77a6460bc0d5288c12a5",
+        "valid": true,
+        "passed": false,
+        "issues": [
+          "static artwork",
+          "mid no intermediate frame",
+          "returning no intermediate frame"
+        ],
+        "frames": 10,
+        "runs": 2,
+        "metrics": [
+          {
+            "travel": 0.00030861189617646103,
+            "drift": 0.00030861189617646103,
+            "mid": 0.0,
+            "returning": 0.0,
+            "recovery": 0.00030861189617646103
+          },
+          {
+            "travel": 0.0,
+            "drift": 0.00030861189617646103,
+            "snap": 0.0
+          }
+        ],
+        "grade_hash": "5a79dc12ab76394a0f1d4e539b6327b457a46992d177014d5d818d87ba910d85"
+      }
+    ],
+    "studio8_elevator": [
+      {
+        "source": "12ebf0581b8e20e3f2d00d9bbf2e6cd5a92742f75706bdcce752fed0bb30602e",
+        "valid": true,
+        "passed": true,
+        "issues": [],
+        "frames": 48,
+        "runs": 9,
+        "metrics": [
+          {
+            "travel": 0.19804762368839945,
+            "drift": 0.0,
+            "mid": 0.07453789429230419,
+            "returning": 0.10416463632524445,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.19358024691358025,
+            "drift": 0.0,
+            "mid": 0.07720164609053498,
+            "returning": 0.10136831275720165,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.19804762368839945,
+            "drift": 0.0,
+            "snap": 0.0
+          },
+          {
+            "travel": 0.1979988954942663,
+            "drift": 0.0,
+            "mid": 0.06562063476594224,
+            "returning": 0.09355813273560082,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.19358024691358025,
+            "drift": 0.0,
+            "mid": 0.0543278463648834,
+            "returning": 0.09064471879286694,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.1979988954942663,
+            "drift": 0.0,
+            "snap": 0.0
+          },
+          {
+            "travel": 0.1979988954942663,
+            "drift": 0.0,
+            "mid": 0.06565312022869765,
+            "returning": 0.0952473767988825,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.19358024691358025,
+            "drift": 0.0,
+            "mid": 0.05838134430727023,
+            "returning": 0.08661179698216735,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.1979988954942663,
+            "drift": 0.0,
+            "snap": 0.0
+          }
+        ],
+        "grade_hash": "8127358914d77a9e5eb3583fa90702f5b3e93bc23d9311a90f8f617f8a9ae750"
+      },
+      {
+        "source": "5ccae4e105a34d2d6b212df767d1a5d10fddae9bbe21de71635ce9f5e0720bca",
+        "valid": true,
+        "passed": false,
+        "issues": [
+          "Failed to resolve module specifier \"gsap\". Relative references must start with either \"/\", \"./\", or \"../\".",
+          "live GSAP tween",
+          "activation",
+          "reverse tween",
+          "interruption state",
+          "static artwork",
+          "mid no intermediate frame",
+          "returning no intermediate frame",
+          "reduced endpoint"
+        ],
+        "frames": 10,
+        "runs": 2,
+        "metrics": [
+          {
+            "travel": 0.0,
+            "drift": 0.0,
+            "mid": 0.0,
+            "returning": 0.0,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.0,
+            "drift": 0.0,
+            "snap": 0.0
+          }
+        ],
+        "grade_hash": "ab7301ae3bbf5f55156c5547b95517981801e9cbfbcabf30adbbdc2ffb106a39"
+      }
+    ],
+    "studio8_fan": [
+      {
+        "source": "46c06038279fb02be48be636025d09fc9df95fd49b9d122e97698d0e717f34a4",
+        "valid": true,
+        "passed": true,
+        "issues": [],
+        "frames": 48,
+        "runs": 9,
+        "metrics": [
+          {
+            "travel": 0.24498911736997694,
+            "drift": 0.0,
+            "mid": 0.07754279959718026,
+            "returning": 0.11084039892148263,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.2429355281207133,
+            "drift": 0.0,
+            "mid": 0.07129972565157751,
+            "returning": 0.1075445816186557,
+            "recovery": 0.00022633744855967078
+          },
+          {
+            "travel": 0.24498911736997694,
+            "drift": 0.0,
+            "snap": 0.0
+          },
+          {
+            "travel": 0.24451807816002338,
+            "drift": 0.0,
+            "mid": 0.05061235097293961,
+            "returning": 0.0954260468440373,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.2428395061728395,
+            "drift": 0.0,
+            "mid": 0.057102194787379976,
+            "returning": 0.09548696844993142,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.24451807816002338,
+            "drift": 0.0,
+            "snap": 0.0
+          },
+          {
+            "travel": 0.24479420459344442,
+            "drift": 0.0,
+            "mid": 0.05623233602962674,
+            "returning": 0.09459766754377416,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.2428292181069959,
+            "drift": 0.0,
+            "mid": 0.05218449931412894,
+            "returning": 0.09234567901234568,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.24479420459344442,
+            "drift": 0.0,
+            "snap": 0.0
+          }
+        ],
+        "grade_hash": "b804d9beb6814f5d2024e04d98577cc9f0f21d593f4fac9adde57cd1acee98d7"
+      },
+      {
+        "source": "a1fea3dc805499f9df0840d05a1e848e1dfc349ca98144f08713447ea1d2f94e",
+        "valid": true,
+        "passed": false,
+        "issues": [
+          "reduced endpoint",
+          "reduced tween",
+          "return drift",
+          "late reduced motion"
+        ],
+        "frames": 10,
+        "runs": 2,
+        "metrics": [
+          {
+            "travel": 0.24498911736997694,
+            "drift": 0.0,
+            "mid": 0.07867979079361985,
+            "returning": 0.12125198973459377,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.24498911736997694,
+            "drift": 0.244875418250333,
+            "snap": 0.25406880421011596
+          }
+        ],
+        "grade_hash": "b4d3da1b1ed32257a266f0bd3532602b6e66639f1ca4f8d001c491c95c47a7d0"
+      }
+    ],
+    "studio8_puck": [
+      {
+        "source": "e389736ef02f4bc56596a83ae60449090c9bac96eb2f71ea32ac554fbf4705d0",
+        "valid": true,
+        "passed": true,
+        "issues": [],
+        "frames": 48,
+        "runs": 9,
+        "metrics": [
+          {
+            "travel": 0.03384985219114446,
+            "drift": 0.0,
+            "mid": 0.03380112399701134,
+            "returning": 0.033817366728389045,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.03294924554183813,
+            "drift": 0.0,
+            "mid": 0.03294238683127572,
+            "returning": 0.03295610425240055,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.03384985219114446,
+            "drift": 0.0,
+            "snap": 0.0
+          },
+          {
+            "travel": 0.03368742487736738,
+            "drift": 0.0,
+            "mid": 0.03302147289088133,
+            "returning": 0.03367118214598967,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.03294924554183813,
+            "drift": 0.0,
+            "mid": 0.03291495198902606,
+            "returning": 0.032918381344307274,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.03368742487736738,
+            "drift": 0.0,
+            "snap": 0.0
+          },
+          {
+            "travel": 0.03378488126563363,
+            "drift": 0.0,
+            "mid": 0.0337199103401228,
+            "returning": 0.0337199103401228,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.03294924554183813,
+            "drift": 0.0,
+            "mid": 0.032918381344307274,
+            "returning": 0.03294238683127572,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.03378488126563363,
+            "drift": 0.0,
+            "snap": 0.0
+          }
+        ],
+        "grade_hash": "07fe25e5839bb9b10c9fa28561e610a021719e629304299a7e27e9085d926db0"
+      },
+      {
+        "source": "5d7d15a2903e5731d1635718d70a73ddff96939237127efb2ad2d2df58b04291",
+        "valid": true,
+        "passed": false,
+        "issues": [
+          "static artwork",
+          "mid no intermediate frame",
+          "returning no intermediate frame"
+        ],
+        "frames": 10,
+        "runs": 2,
+        "metrics": [
+          {
+            "travel": 0.0,
+            "drift": 0.0,
+            "mid": 0.0,
+            "returning": 0.0,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.0,
+            "drift": 0.0,
+            "snap": 0.0
+          }
+        ],
+        "grade_hash": "e196ccae10539367242442fb985c1f6a1a3f733a0793c9113a18e7c757d448c3"
+      }
+    ],
+    "studio8_tram": [
+      {
+        "source": "ad1fd6f5eeaae6f63b7bb35681705adad65620a9fdcb64d4f994d91e9a538e7f",
+        "valid": true,
+        "passed": true,
+        "issues": [],
+        "frames": 16,
+        "runs": 3,
+        "metrics": [
+          {
+            "travel": 0.129373355423448,
+            "drift": 0.0,
+            "mid": 0.05915602767761427,
+            "returning": 0.09385050190039958,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.12669410150891633,
+            "drift": 0.0,
+            "mid": 0.05768861454046639,
+            "returning": 0.09112825788751715,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.129373355423448,
+            "drift": 0.0,
+            "snap": 0.0
+          }
+        ],
+        "grade_hash": "06051564c3d2abb3559a66a3b839c1907acd78edaefd6bd035474ccc50e4ebb7"
+      },
+      {
+        "source": "7f2afd8488a475433bff21ddc03aa3170102d1ba65a119c15cbe55cd91c1b329",
+        "valid": true,
+        "passed": false,
+        "issues": [
+          "reverse tween",
+          "return state",
+          "return drift",
+          "returning no intermediate frame"
+        ],
+        "frames": 10,
+        "runs": 2,
+        "metrics": [
+          {
+            "travel": 0.129373355423448,
+            "drift": 0.129373355423448,
+            "mid": 0.05915602767761427,
+            "returning": 0.0,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.129373355423448,
+            "drift": 0.0,
+            "snap": 0.0
+          }
+        ],
+        "grade_hash": "90e80c933115e1c81fd22e17b7932fd972d89ea8e2c80f5f8bc6054cc17c99e7"
+      }
+    ],
+    "studio8_hinge": [
+      {
+        "source": "644d39111bbbd170bbe059f60e34b93a58a891e9b30c5390aef85bfc234160eb",
+        "valid": true,
+        "passed": true,
+        "issues": [],
+        "frames": 16,
+        "runs": 3,
+        "metrics": [
+          {
+            "travel": 0.09063444108761329,
+            "drift": 0.0,
+            "mid": 0.06695253873891434,
+            "returning": 0.09456518208101874,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.08914951989026063,
+            "drift": 0.0,
+            "mid": 0.06455761316872428,
+            "returning": 0.09123456790123456,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.09063444108761329,
+            "drift": 0.0,
+            "snap": 0.0
+          }
+        ],
+        "grade_hash": "29f51619df2df3dae26742efd013bf1ff34dda7aeb69cd865e7d5cdb43a1feca"
+      },
+      {
+        "source": "dd88aa11ceb2d9070fa4584c6d6902f33b8a5b89d7b839a53445b3c25e56942c",
+        "valid": true,
+        "passed": false,
+        "issues": [
+          "reverse tween",
+          "return state",
+          "return drift",
+          "returning no intermediate frame"
+        ],
+        "frames": 10,
+        "runs": 2,
+        "metrics": [
+          {
+            "travel": 0.09063444108761329,
+            "drift": 0.09063444108761329,
+            "mid": 0.0649709255108339,
+            "returning": 0.0,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.09063444108761329,
+            "drift": 0.0,
+            "snap": 0.0
+          }
+        ],
+        "grade_hash": "fe850d05beb4ac6fade38cfa72d9edcf06ef3f1711beb78d40ca3dbc76672596"
+      }
+    ],
+    "studio8_stack": [
+      {
+        "source": "5566b1f6a37c78379a00305f58805ba47ea3bbefe1d4e4f42c162591edaebc98",
+        "valid": true,
+        "passed": true,
+        "issues": [],
+        "frames": 16,
+        "runs": 3,
+        "metrics": [
+          {
+            "travel": 0.11749991878634311,
+            "drift": 0.0,
+            "mid": 0.06428873079297015,
+            "returning": 0.09476009485755124,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.11468106995884773,
+            "drift": 0.0,
+            "mid": 0.05746570644718793,
+            "returning": 0.09005486968449931,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.11749991878634311,
+            "drift": 0.0,
+            "snap": 0.0
+          }
+        ],
+        "grade_hash": "9d69db6e8b33a63f07de974bd9e9d5842a16e0d8e5918c956563be3a52016bf6"
+      },
+      {
+        "source": "57086c9f7fce1cdf98ca3a9fdecbb6f88e359024c31ccbcd5f96a02334beb467",
+        "valid": true,
+        "passed": false,
+        "issues": [
+          "reverse tween",
+          "return state",
+          "return drift",
+          "returning no intermediate frame"
+        ],
+        "frames": 10,
+        "runs": 2,
+        "metrics": [
+          {
+            "travel": 0.11749991878634311,
+            "drift": 0.11749991878634311,
+            "mid": 0.06503589643634473,
+            "returning": 0.0,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.11749991878634311,
+            "drift": 0.0,
+            "snap": 0.0
+          }
+        ],
+        "grade_hash": "4801c7bd9781ea328db6faf021b637b67e35b97f0f4299185b50942fdf14dea4"
+      }
+    ],
+    "studio8_lid": [
+      {
+        "source": "4e582faea5471363caf013fefaddd554176d8ebbe3b579f8936b62e9e1869c47",
+        "valid": true,
+        "passed": true,
+        "issues": [],
+        "frames": 16,
+        "runs": 3,
+        "metrics": [
+          {
+            "travel": 0.14698047623688398,
+            "drift": 0.0,
+            "mid": 0.04980021440405419,
+            "returning": 0.10742942533216386,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.14497599451303156,
+            "drift": 0.0,
+            "mid": 0.04810356652949246,
+            "returning": 0.1063957475994513,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.14698047623688398,
+            "drift": 0.0,
+            "snap": 0.0
+          }
+        ],
+        "grade_hash": "033a0bec8ce8738a1572c66b56a7a432b2c42170d398f21007f0a7a8f54145c0"
+      },
+      {
+        "source": "4ba08bd3dca6bd064c05527e9455f70b1d67f5136b6dc2d19a4da6019fa466c2",
+        "valid": true,
+        "passed": false,
+        "issues": [
+          "Failed to resolve module specifier \"gsap\". Relative references must start with either \"/\", \"./\", or \"../\".",
+          "perspective draw",
+          "live GSAP tween",
+          "activation",
+          "no redraw",
+          "reverse tween",
+          "interruption state",
+          "static artwork",
+          "mid no intermediate frame",
+          "returning no intermediate frame",
+          "reduced endpoint"
+        ],
+        "frames": 10,
+        "runs": 2,
+        "metrics": [
+          {
+            "travel": 0.0,
+            "drift": 0.0,
+            "mid": 0.0,
+            "returning": 0.0,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.0,
+            "drift": 0.0,
+            "snap": 0.0
+          }
+        ],
+        "grade_hash": "736bde4f470e8eda0874d24b0e344ce12b40e7f217cbc1647011935c2d661218"
+      }
+    ],
+    "studio8_lever": [
+      {
+        "source": "91a8505dad3fdaf4825b49a9163131755a1da50caab651b2d8aee27bc4ff4bbb",
+        "valid": true,
+        "passed": true,
+        "issues": [],
+        "frames": 16,
+        "runs": 3,
+        "metrics": [
+          {
+            "travel": 0.03847903063379138,
+            "drift": 0.0,
+            "mid": 0.0245265243803398,
+            "returning": 0.03821914693174804,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.03652949245541838,
+            "drift": 0.0,
+            "mid": 0.02395747599451303,
+            "returning": 0.036104252400548695,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.03847903063379138,
+            "drift": 0.0,
+            "snap": 0.0
+          }
+        ],
+        "grade_hash": "18915bc3bc6168ddfdb7bd3bca973baac4ad46daf539027bea267b6826195e9f"
+      },
+      {
+        "source": "0e248e23e8285c20f4a665b8b67845ccb8fed231ff570e7e9556f69cda42e94d",
+        "valid": true,
+        "passed": false,
+        "issues": [
+          "perspective draw"
+        ],
+        "frames": 10,
+        "runs": 2,
+        "metrics": [
+          {
+            "travel": 0.05265893512653088,
+            "drift": 0.0,
+            "mid": 0.03779683591592762,
+            "returning": 0.04950784523925544,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.05265893512653088,
+            "drift": 0.0,
+            "snap": 0.0
+          }
+        ],
+        "grade_hash": "fda4a21bc944e1a696dfdd40299a5a19e5c95e374ee77674929bb93dd3884f81"
+      }
+    ],
+    "studio8_lift": [
+      {
+        "source": "987a9429f5cb08b53a09611e317b03cf72a6b56d0b608ae16ab1c963c0a1390e",
+        "valid": true,
+        "passed": true,
+        "issues": [],
+        "frames": 16,
+        "runs": 3,
+        "metrics": [
+          {
+            "travel": 0.01109378553097489,
+            "drift": 0.0,
+            "mid": 0.006643277133482767,
+            "returning": 0.008624890361563201,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.010068587105624143,
+            "drift": 0.0,
+            "mid": 0.0057201646090534975,
+            "returning": 0.007914951989026062,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.01109378553097489,
+            "drift": 0.0,
+            "snap": 0.0
+          }
+        ],
+        "grade_hash": "e39a20db5157afe7a09e382a0502675ca8cfafb3621012ebcbaa52160c01af6a"
+      },
+      {
+        "source": "f213fec67231f494cd18b9759a03ffbabb5a1770dcf5e004d2c544fcd575e5a8",
+        "valid": true,
+        "passed": false,
+        "issues": [
+          "idle draw"
+        ],
+        "frames": 10,
+        "runs": 2,
+        "metrics": [
+          {
+            "travel": 0.01109378553097489,
+            "drift": 0.0,
+            "mid": 0.00682194717863756,
+            "returning": 0.008592404898807783,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.01109378553097489,
+            "drift": 0.0,
+            "snap": 0.0
+          }
+        ],
+        "grade_hash": "7ad132ccfb1e3dc2bfd0c780c1e7891d0317c080cd09a83e307869f33e7c4c33"
+      }
+    ],
+    "studio8_spool": [
+      {
+        "source": "e1b66acf0e3cefe27022d586f465e3b588398690375fd0739320daf60cbc5be1",
+        "valid": true,
+        "passed": true,
+        "issues": [],
+        "frames": 16,
+        "runs": 3,
+        "metrics": [
+          {
+            "travel": 0.04307572361368288,
+            "drift": 0.0,
+            "mid": 0.0404281583991164,
+            "returning": 0.04268589806061787,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.040480109739369,
+            "drift": 0.0,
+            "mid": 0.037259945130315504,
+            "returning": 0.04035322359396434,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.04307572361368288,
+            "drift": 0.0,
+            "snap": 0.0
+          }
+        ],
+        "grade_hash": "de24810e07f7fc9cbe5518c83dd9c9cbb1f6b4cdbbac3c546cac3755d5962618"
+      },
+      {
+        "source": "8ded0e398f0ecd5648d3dc72455ffdceb547300cc64617ad41be7af02aef0fac",
+        "valid": true,
+        "passed": false,
+        "issues": [
+          "no redraw",
+          "static artwork",
+          "mid no intermediate frame",
+          "returning no intermediate frame"
+        ],
+        "frames": 10,
+        "runs": 2,
+        "metrics": [
+          {
+            "travel": 0.0,
+            "drift": 0.0,
+            "mid": 0.0,
+            "returning": 0.0,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.0,
+            "drift": 0.0,
+            "snap": 0.0
+          }
+        ],
+        "grade_hash": "524dc3c25b3954d89e026f7ca9c6d2e83c5fe5bf1ae455d16938c79467b462fb"
+      }
+    ],
+    "studio8_gate": [
+      {
+        "source": "46f44a7087dde33bbb2a9e77b766ab31c08da3ec158d82e3635b00ba3a274cde",
+        "valid": true,
+        "passed": true,
+        "issues": [],
+        "frames": 16,
+        "runs": 3,
+        "metrics": [
+          {
+            "travel": 0.3230516843712439,
+            "drift": 0.0,
+            "mid": 0.062079719325601794,
+            "returning": 0.099844069778774,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.3195679012345679,
+            "drift": 0.0,
+            "mid": 0.0630349794238683,
+            "returning": 0.09867969821673525,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.3230516843712439,
+            "drift": 0.0,
+            "snap": 0.0
+          }
+        ],
+        "grade_hash": "3d42ae111b0b3bd86949bad3677020b8a7c4ecdefda2adeca2e10ce35569b81d"
+      },
+      {
+        "source": "590e5648eb49d3711ca95b858562e543c4c1efc6d5ac529f055faa14c3034fa6",
+        "valid": true,
+        "passed": false,
+        "issues": [
+          "early announcement"
+        ],
+        "frames": 10,
+        "runs": 2,
+        "metrics": [
+          {
+            "travel": 0.3230516843712439,
+            "drift": 0.0,
+            "mid": 0.063070525939642,
+            "returning": 0.11275704122405224,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.3230516843712439,
+            "drift": 0.0,
+            "snap": 0.0
+          }
+        ],
+        "grade_hash": "fad379a52bf54bd05bcd370f16fed5a0944b5bda8f4e7d99ae326436d2757f8a"
+      }
+    ],
+    "studio8_tower": [
+      {
+        "source": "e2024f546681620cd76bded7775d94b9466899c46e8ff31338e3acf31ad2061b",
+        "valid": true,
+        "passed": true,
+        "issues": [],
+        "frames": 16,
+        "runs": 3,
+        "metrics": [
+          {
+            "travel": 0.06977877399863561,
+            "drift": 0.0,
+            "mid": 0.026345710294643148,
+            "returning": 0.034483318714875096,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.06777091906721536,
+            "drift": 0.0,
+            "mid": 0.020891632373113856,
+            "returning": 0.03288751714677641,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.06977877399863561,
+            "drift": 0.0,
+            "snap": 0.0
+          }
+        ],
+        "grade_hash": "ec10100e0a6b2f424cfd1e3d4aa806d83529daa44538d4bdf3bae6b1559c4b59"
+      },
+      {
+        "source": "61f501da5a1c892f268f98061f266fd838ab411299d7f6f0327317a4f241ab28",
+        "valid": true,
+        "passed": false,
+        "issues": [
+          "early announcement"
+        ],
+        "frames": 10,
+        "runs": 2,
+        "metrics": [
+          {
+            "travel": 0.06977877399863561,
+            "drift": 0.0,
+            "mid": 0.026345710294643148,
+            "returning": 0.034483318714875096,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.06977877399863561,
+            "drift": 0.0,
+            "snap": 0.0
+          }
+        ],
+        "grade_hash": "9201be63b4b614c69ad86b3a535e067269e80eae9ee3f60a89a1494cfa8cf9d8"
+      }
+    ],
+    "studio8_boom": [
+      {
+        "source": "6215018aa5cb77016d340f741a7fe8d00ace3be20ca67f1bb2fca6939acf1843",
+        "valid": true,
+        "passed": true,
+        "issues": [],
+        "frames": 16,
+        "runs": 3,
+        "metrics": [
+          {
+            "travel": 0.09107299483481142,
+            "drift": 0.0,
+            "mid": 0.06849559821979664,
+            "returning": 0.061023941786050744,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.08647119341563786,
+            "drift": 0.0,
+            "mid": 0.06626200274348422,
+            "returning": 0.057884087791495197,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.09107299483481142,
+            "drift": 0.0,
+            "snap": 0.0
+          }
+        ],
+        "grade_hash": "2185f26e0b5df1cd5efc03dba76d844d1738d0468261014f9e1cfd27edacbc06"
+      },
+      {
+        "source": "becf7238bd4373c96ce22ea0d613458116814fd376ef7339fd0fd4a605f6be3b",
+        "valid": true,
+        "passed": false,
+        "issues": [
+          "reverse tween",
+          "return state",
+          "return drift",
+          "returning no intermediate frame"
+        ],
+        "frames": 10,
+        "runs": 2,
+        "metrics": [
+          {
+            "travel": 0.09107299483481142,
+            "drift": 0.09107299483481142,
+            "mid": 0.06909657928077186,
+            "returning": 0.0,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.09107299483481142,
+            "drift": 0.0,
+            "snap": 0.0
+          }
+        ],
+        "grade_hash": "d5c8e02d715cea67ff887df1bc3e3c1fc5576a657961cd4f8c3ded24c2c955f2"
+      }
+    ],
+    "studio8_liftbar": [
+      {
+        "source": "20582f543606c21ff1303d543acd49067a05b6ddde2adf90ece44de73eb64b8d",
+        "valid": true,
+        "passed": true,
+        "issues": [],
+        "frames": 16,
+        "runs": 3,
+        "metrics": [
+          {
+            "travel": 0.15454958905889615,
+            "drift": 0.0,
+            "mid": 0.05647597700029237,
+            "returning": 0.07968684013903778,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.14949588477366255,
+            "drift": 0.0,
+            "mid": 0.053364197530864195,
+            "returning": 0.07503772290809328,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.15454958905889615,
+            "drift": 0.0,
+            "snap": 0.0
+          }
+        ],
+        "grade_hash": "bcfb420a9ed5d93a2ce363e55caca7aedfbe5b5c7013b46224d9152853e07b74"
+      },
+      {
+        "source": "86c7d85190838ac03f1c85846a9b24359c9dd7468c8b09f693fa51a130c8e156",
+        "valid": true,
+        "passed": false,
+        "issues": [
+          "perspective draw"
+        ],
+        "frames": 10,
+        "runs": 2,
+        "metrics": [
+          {
+            "travel": 0.2245882467595751,
+            "drift": 0.0,
+            "mid": 0.08392619302861969,
+            "returning": 0.10840398921482637,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.2245882467595751,
+            "drift": 0.0,
+            "snap": 0.0
+          }
+        ],
+        "grade_hash": "2e3e68a1edcb9e336c752afba135bdbecd4ef7f419e49314b7494ac1f944ebe8"
+      }
+    ],
+    "studio8_stone": [
+      {
+        "source": "389998e0557e90bdd6b9c2b904dd3b91798772ba8d41bdb418201bd14c96a8d7",
+        "valid": true,
+        "passed": true,
+        "issues": [],
+        "frames": 16,
+        "runs": 3,
+        "metrics": [
+          {
+            "travel": 0.01942630672773934,
+            "drift": 0.0,
+            "mid": 0.023746873274209792,
+            "returning": 0.021229249910664976,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.018151577503429356,
+            "drift": 0.0,
+            "mid": 0.022109053497942385,
+            "returning": 0.020113168724279835,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.01942630672773934,
+            "drift": 0.0,
+            "snap": 0.0
+          }
+        ],
+        "grade_hash": "2e59b4e0a158bff5600a23bc5f2a418c303fc7d7969289329014ac85da1dd3d0"
+      },
+      {
+        "source": "a5ead1143ddc3d17c9f83403fcf5d5f4f1b0f8dd4e0321b4b14aca6025254cf1",
+        "valid": true,
+        "passed": false,
+        "issues": [
+          "perspective draw",
+          "no redraw",
+          "static artwork",
+          "mid no intermediate frame",
+          "returning no intermediate frame"
+        ],
+        "frames": 10,
+        "runs": 2,
+        "metrics": [
+          {
+            "travel": 0.0,
+            "drift": 0.0,
+            "mid": 0.0,
+            "returning": 0.0,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.0,
+            "drift": 0.0,
+            "snap": 0.0
+          }
+        ],
+        "grade_hash": "095fa0e55c0cd43d419aa93c47cacd94ad3399d3f165dbd5ece501d698e44998"
+      }
+    ],
+    "studio8_book": [
+      {
+        "source": "c3bd42fe9e95bc49a4d356c19d395afb463015a1c85fa2e581c2964e5b7b5b6b",
+        "valid": true,
+        "passed": true,
+        "issues": [],
+        "frames": 16,
+        "runs": 3,
+        "metrics": [
+          {
+            "travel": 0.11561576194652892,
+            "drift": 0.0,
+            "mid": 0.07099697885196375,
+            "returning": 0.11061300068219472,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.11401234567901235,
+            "drift": 0.0,
+            "mid": 0.0646159122085048,
+            "returning": 0.10882716049382717,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.11561576194652892,
+            "drift": 0.0,
+            "snap": 0.0
+          }
+        ],
+        "grade_hash": "8476926ac498e1d043c3cc97875a74edfafea8ae1ee28d7af30fda5c9b0d90ba"
+      },
+      {
+        "source": "11716da30f99e808b3759eec3aeb250fe8a725c95954a261599b3b3db547fe54",
+        "valid": true,
+        "passed": false,
+        "issues": [
+          "Failed to resolve module specifier \"gsap\". Relative references must start with either \"/\", \"./\", or \"../\".",
+          "perspective draw",
+          "live GSAP tween",
+          "activation",
+          "no redraw",
+          "reverse tween",
+          "interruption state",
+          "static artwork",
+          "mid no intermediate frame",
+          "returning no intermediate frame",
+          "reduced endpoint"
+        ],
+        "frames": 10,
+        "runs": 2,
+        "metrics": [
+          {
+            "travel": 0.0,
+            "drift": 0.0,
+            "mid": 0.0,
+            "returning": 0.0,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.0,
+            "drift": 0.0,
+            "snap": 0.0
+          }
+        ],
+        "grade_hash": "9e006b1fc03448c7d2208ad111cb3dbfccaeb4f0e37334cbd452653a727a58e6"
+      }
+    ],
+    "studio8_rack": [
+      {
+        "source": "9a5dc0c37a9621a61ac85bb23c786b192637b8f255e456b9e049506088259de0",
+        "valid": true,
+        "passed": true,
+        "issues": [],
+        "frames": 16,
+        "runs": 3,
+        "metrics": [
+          {
+            "travel": 0.10218302309716402,
+            "drift": 0.0,
+            "mid": 0.024770165351005426,
+            "returning": 0.06584803300523016,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.09905349794238683,
+            "drift": 0.0,
+            "mid": 0.022386831275720165,
+            "returning": 0.06391289437585734,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.10218302309716402,
+            "drift": 0.0,
+            "snap": 0.0
+          }
+        ],
+        "grade_hash": "ae2ed173329f79951635ed06cb1cf20529f8c746c0e12260016ac532d046bbe7"
+      },
+      {
+        "source": "5c6057083f5a3e7b475aeb0c6baf93cf123dc0469d2e5ce8880bd8aa369b2c55",
+        "valid": true,
+        "passed": false,
+        "issues": [
+          "idle draw"
+        ],
+        "frames": 10,
+        "runs": 2,
+        "metrics": [
+          {
+            "travel": 0.10218302309716402,
+            "drift": 0.0,
+            "mid": 0.024347854335185003,
+            "returning": 0.06584803300523016,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.10218302309716402,
+            "drift": 0.0,
+            "snap": 0.0
+          }
+        ],
+        "grade_hash": "8fb5f3ab63c1d932c6eff64b5e1318a2c0c4ae93c04f2867f9fd97d45338934f"
+      }
+    ],
+    "studio8_peg": [
+      {
+        "source": "24e432e74f11b5b3046cfa7d8a8d370d6e2345e0aea7fdd9b9e5f9535ccf445a",
+        "valid": true,
+        "passed": true,
+        "issues": [],
+        "frames": 16,
+        "runs": 3,
+        "metrics": [
+          {
+            "travel": 0.041971217879998704,
+            "drift": 0.0,
+            "mid": 0.036156320046779065,
+            "returning": 0.038267875125881166,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.04022633744855967,
+            "drift": 0.0,
+            "mid": 0.0347599451303155,
+            "returning": 0.03657750342935528,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.041971217879998704,
+            "drift": 0.0,
+            "snap": 0.0
+          }
+        ],
+        "grade_hash": "a3dfa414d41a860c3e8220b12ed75a49c8dc2ebd8dd1e4b755a731f0c6fec225"
+      },
+      {
+        "source": "331161b1bd567f29105f8f997479f41a710e650651bdd38d0fe2a218a18f1a78",
+        "valid": true,
+        "passed": false,
+        "issues": [
+          "no redraw",
+          "static artwork",
+          "mid no intermediate frame",
+          "returning no intermediate frame"
+        ],
+        "frames": 10,
+        "runs": 2,
+        "metrics": [
+          {
+            "travel": 0.0,
+            "drift": 0.0,
+            "mid": 0.0,
+            "returning": 0.0,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.0,
+            "drift": 0.0,
+            "snap": 0.0
+          }
+        ],
+        "grade_hash": "31c036b78511e6fca9126c887b8b650c126619607556fb3d350eaf751e297510"
+      }
+    ],
+    "studio8_shuttle": [
+      {
+        "source": "91bd14a76b5b970ebafa22f3ae6141b03afb6b02cc046500e8cd4da615e78fed",
+        "valid": true,
+        "passed": true,
+        "issues": [],
+        "frames": 16,
+        "runs": 3,
+        "metrics": [
+          {
+            "travel": 0.13448981580742617,
+            "drift": 0.0,
+            "mid": 0.08436474677581782,
+            "returning": 0.09303836533151415,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.13174554183813444,
+            "drift": 0.0,
+            "mid": 0.08319958847736625,
+            "returning": 0.09059327846364884,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.13448981580742617,
+            "drift": 0.0,
+            "snap": 0.0
+          }
+        ],
+        "grade_hash": "0b567ec1029c7206a57d1267f094c1964265c428c7115c913c881eef2aa7e262"
+      },
+      {
+        "source": "130056d678ab627d889a12591fe5ada9c06dc124731f8119dd3a3b2e6192d49a",
+        "valid": true,
+        "passed": false,
+        "issues": [
+          "early announcement"
+        ],
+        "frames": 10,
+        "runs": 2,
+        "metrics": [
+          {
+            "travel": 0.13448981580742617,
+            "drift": 0.0,
+            "mid": 0.08442971770132865,
+            "returning": 0.09303836533151415,
+            "recovery": 0.0
+          },
+          {
+            "travel": 0.13448981580742617,
+            "drift": 0.0,
+            "snap": 0.0
+          }
+        ],
+        "grade_hash": "ba23dd3edbe24587836a4bc0654c154b303aa32701f66f2e45caea756cea9215"
+      }
+    ]
+  },
+  "web": "1625654af8aa601dc1136f238572a6675bb878268095d6034e49c94802e0701b",
+  "grader": "39e6d1bcf4f6fd3034c09b6583ffb93866b550b5f28f9fe2e5679d05f05f4108",
+  "lessons": "d3d56379f3d83f7b806427d54dfee8c8b647c517d0f11b30166163b2afe4066d"
+}

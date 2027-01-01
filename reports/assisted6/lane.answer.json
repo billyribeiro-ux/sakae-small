@@ -1,0 +1,11 @@
+{
+  "id": "lane",
+  "request": "ccac3bc08f2c994bfbd6a2460b6fa5cbf7acfcc0612314b591947c63193d2736",
+  "prompt": "a5c9b8fcfe979484504326c05643bca64fb4497dcfa86ed87e254e73d9a3e62a",
+  "input_tokens": 787,
+  "response": "d69fb217bfa90fc70bbc039a9abdfb32e865d383ffadd8a7816f057f98e40677",
+  "tokens": 155,
+  "sequence": "4d9de74d53194ef496f7d5e72dd36557d6aebd22908d285b28fab8dae305452b",
+  "finish": "stop",
+  "text": "```rust\n#![crate_type = \"lib\"]\n#![forbid(unsafe_code)]\n\nuse tokio::sync::{OwnedSemaphorePermit, Semaphore, TryAcquireError};\n\n/// Acquires a non-blocking permit from the semaphore pool.\n/// Returns the permit if capacity is available, or a static error string otherwise.\n/// Dropping the permit restores capacity.\npub fn enter(pool: &std::sync::Arc<Semaphore>) -> Result<OwnedSemaphorePermit, &'static str> {\n    pool.clone().try_acquire_owned().map_err(|e| match e {\n        TryAcquireError::Closed => \"closed\",\n        TryAcquireError::NoPermits => \"full\",\n    })\n}\n```"
+}

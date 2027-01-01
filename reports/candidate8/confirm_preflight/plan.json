@@ -1,0 +1,28 @@
+{
+  "parent": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "arms": [
+    "base",
+    "prior",
+    "current"
+  ],
+  "first": "dda6a0677dd6778c565a2853f3fdb32b84bc9d433cc3c8f4c3ff3a990572e410",
+  "pilot": "07f26e10bc0ff9576e153f7c7f083a257d2dc40d4f9db8b5539905e142e9eb2c",
+  "protocol": "greedy, nonthinking, one call, unchanged geometry, all checks required",
+  "seed": 80217,
+  "cap": 1320,
+  "overlap": "ae85e9f2738f04d3ed07e1307cb574a78a5b962756c441c4ff5b4031a0d9b2d3",
+  "inputs": "e700d643cdde8a1183853f743519684e811f0f2282ab1196a35913c1eeeb1ac2",
+  "panel": "1a20a7ebc71eac43c93fb3023b179a49ea250cf81d007b6bef588edd820db6d5",
+  "files": {
+    "confirm8.py": "a36a60e7f0b7b998a5dc94a08cb59a092a322217e4ba610dd9eff64d568ac877",
+    "confirm8.json": "571dc3af2a97543526be58b5642722dd468f40570c0cce7692b29b965498f061",
+    "skill8.py": "a1b567627ca60df8d686c5d74fdbcd9cccd19426f554432937a3e408537877ca",
+    "agent8.py": "5f2f49d5a586a16d59f6d1a554bf97933f74687107f82deb087b91f37d15624b",
+    "skill_grade.py": "63b6f2ce5accd7c9640b6f38c89a97970a4d28d932d6a2b44d7fdd81e70a7dc4",
+    "quality8.py": "1303c1c40ee9eb0dfb139312a4ee961503bf2682f3d430bced9ad69ed3a54e0b",
+    "geometry.cjs": "aaee286108ad53e73a9f8fe0060dd677c2ff4ffb1923c59cb749632203f742df",
+    "web.cjs": "1625654af8aa601dc1136f238572a6675bb878268095d6034e49c94802e0701b",
+    "browser.py": "39e6d1bcf4f6fd3034c09b6583ffb93866b550b5f28f9fe2e5679d05f05f4108",
+    "tune.py": "9c7ab564dcfc827208bb9639ede4bdc07b0c7c46be75d285d27ea85f547b098a"
+  }
+}

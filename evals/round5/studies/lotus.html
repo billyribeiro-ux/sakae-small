@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Night bloom</title>
+<style>
+:root{color-scheme:dark}
+body{margin:0;background:#141326;color:#ffd6c1;font:16px/1.4 system-ui}
+main{max-width:1180px;margin:auto;display:grid;place-items:center;background:radial-gradient(ellipse closest-side,#412045,transparent);padding:4vh 4vw}
+p,output{margin:0;letter-spacing:.16em;text-transform:uppercase;font:600 .75rem/1.7 ui-monospace,monospace}
+h1{margin:12px 0 14px;font:italic clamp(3.2rem,9vw,7rem)/1 Georgia,serif;letter-spacing:-.054em}
+canvas{display:block;width:100%;height:clamp(260px,53svh,650px);min-width:0}
+button{cursor:pointer;font:inherit;border-radius:40px;padding:14px 32px;color:#1b1024;background:#ffd6c1;border:none;margin:8px 0 16px}
+button:focus-visible{outline:2px solid white;outline-offset:6px}
+</style>
+</head>
+<body>
+<main>
+<p>Nocturnes &nbsp; / &nbsp; 02</p>
+<h1>Night bloom</h1>
+<canvas role="img" aria-label="Three whorls of folded petals around a golden centre"></canvas>
+<button type="button" aria-pressed="false">Unfold petals</button>
+<output>At rest</output>
+</main>
+<script type="module">
+import {WebGLRenderer,Scene,PerspectiveCamera,Mesh,BufferGeometry,Float32BufferAttribute,
+  MeshStandardMaterial,DoubleSide,Group,HemisphereLight,PointLight,SphereGeometry} from 'three';
+const surface=document.querySelector('canvas');
+const render=new WebGLRenderer({canvas:surface,alpha:true,antialias:true});
+const world=new Scene(),eye=new PerspectiveCamera(36,1,.05,40);
+eye.position.set(0,6,5.4);
+eye.lookAt(0,.54,0);
+const glow=new PointLight(0xffb272,6);
+glow.position.y=1.6;
+world.add(glow,new HemisphereLight(0xfff4fa,0xe25799,2.4));
+const vertices=[],triangles=[];
+for(let v=0;v<=24;v++){
+  const s=v/24;
+  const width=.56*Math.pow(Math.sin(Math.PI*s),.72)+.002;
+  for(let u=0;u<=12;u++){
+    const t=u/6-1;
+    vertices.push(width*t,.28*t*t*Math.sin(Math.PI*s)+.34*s*s,2*s);
+    const i=v*13+u;
+    if(v<24 && u<12)triangles.push(i,i+13,i+1,i+1,i+13,i+14);
+  }
+}
+const sheet=new BufferGeometry();
+sheet.setAttribute('position',new Float32BufferAttribute(vertices,3));
+sheet.setIndex(triangles);
+sheet.computeVertexNormals();
+const petals=[];
+for(const [ring,tint] of [0xcb2e65,0xff776b,0xffc389].entries()){
+  const tissue=new MeshStandardMaterial({color:tint,side:DoubleSide,roughness:.72});
+  const count=13-ring*3;
+  for(let j=0;j<count;j++){
+    const axis=new Group();
+    axis.rotation.y=2*Math.PI*j/count+ring*.82;
+    world.add(axis);
+    const leaf=new Mesh(sheet,tissue);
+    leaf.position.set(0,ring*.047,.26-ring*.055);
+    leaf.scale.setScalar(1-ring*.185);
+    axis.add(leaf);
+    petals.push({leaf,ring});
+  }
+}
+const pollen=new Mesh(new SphereGeometry(.27,32,24),new MeshStandardMaterial({color:0xffd543}));
+pollen.position.y=.29;
+world.add(pollen);
+let openness=0;
+function draw(f){
+  openness=f;
+  for(const {leaf,ring} of petals){
+    const t=Math.min(1,Math.max(0,f*1.3-ring*.15));
+    leaf.rotation.x=-1.12+(.99-.23*ring)*t*t*(3-2*t);
+  }
+  render.render(world,eye);
+}
+new ResizeObserver(()=>{
+  const {clientWidth:w,clientHeight:h}=surface;
+  if(Math.min(w,h)===0)return;
+  render.setPixelRatio(Math.min(devicePixelRatio,2));
+  render.setSize(w,h,false);
+  eye.aspect=w/h;
+  eye.zoom=Math.min(1,eye.aspect);
+  eye.updateProjectionMatrix();
+  draw(openness);
+}).observe(surface);
+const button=document.querySelector('button'),state=document.querySelector('output');
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
+const tween=window.gsap.to({v:0},{v:1,ease:'sine.inOut',duration:.65,paused:true,
+  onUpdate(){draw(this.targets()[0].v)}});
+let open=false;
+function update(){
+  if(motion.matches){tween.pause().progress(Number(open));draw(Number(open))}
+  else if(open)tween.play();
+  else tween.reverse();
+}
+motion.addEventListener('change',update);
+button.addEventListener('click',()=>{
+  open=!open;
+  button.setAttribute('aria-pressed',String(open));
+  state.value=open?'In flower':'At rest';
+  update();
+});
+window.addEventListener('pagehide',e=>{
+  if(e.persisted)return;
+  tween.kill();
+  const materials=new Set(petals.map(p=>p.leaf.material));
+  materials.forEach(m=>m.dispose());
+  sheet.dispose();
+  pollen.geometry.dispose();
+  pollen.material.dispose();
+  render.dispose();
+});
+</script>
+</body>
+</html>

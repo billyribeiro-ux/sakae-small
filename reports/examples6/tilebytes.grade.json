@@ -1,0 +1,8 @@
+{
+  "id": "tilebytes",
+  "answer": "927dd6827553eca33759aaf453c5ebdc34fc2fe15c660fdae9e042c401ef1784",
+  "grade": {
+    "passed": true,
+    "reason": "cargo_test"
+  }
+}

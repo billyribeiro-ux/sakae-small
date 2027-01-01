@@ -1,11 +1,5 @@
 #!/usr/bin/env python3
-"""Minimal, transparent MLX 6-bit exporter for Sakae Small (Qwen3.5-9B).
-
-Fuses all 248 PEFT LoRA modules (496 tensors: 120 linear_attn + 32 self_attn + 96 mlp),
-quantizes LM to 6-bit affine MLX, enforces BF16-vs-Q6 KL parity (mean <= 0.015, max <= 0.50),
-preserves 333/333 frozen BF16 vision_tower.* tensors and 29/29 frozen quantized MTP tensors,
-and emits EXPORT_RECEIPT.json.
-"""
+"""Fuse language LoRA, check bit-specific KL and reload staged MLX before publication."""
 from __future__ import annotations
 
 import argparse
@@ -29,7 +23,7 @@ import numpy as np
 MODEL_ID = "Qwen/Qwen3.5-9B"
 MODEL_REV = "c202236235762e1c871ad0ccb60c8ee5ba337b9a"
 CT_SHA256 = "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715"
-LOCK_SHA256 = "e4bc6cbdd5e2939916295f4f25a7a2c340c1efd2e6211da95858cbcc5226cea7"
+LOCK_SHA256 = "3d91c980a363286960e56c2a0425db68410b58a1e8edda23c3b0106b3b7a5fed"
 
 EXPECTED_LORA_MODULES = 248
 EXPECTED_LORA_TENSORS = 496
@@ -37,7 +31,8 @@ EXPECTED_VISUAL_TENSORS = 333
 EXPECTED_MTP_SOURCE_TENSORS = 15
 EXPECTED_MTP_QUANTIZED_TENSORS = 29
 Q_BITS, Q_GROUP_SIZE, Q_MODE = 6, 64, "affine"
-MAX_MEAN_KL, MAX_PEAK_KL = 0.015, 0.50
+KL_LIMITS = {8:(0.002,0.005),6:(0.008,0.015)}
+MAX_MEAN_KL, MAX_PEAK_KL = KL_LIMITS[6]
 
 _MTP_QUANT_PROJ_RE = re.compile(r"^language_model\.mtp\.layers\.\d+\.(?:mlp|self_attn)\.\w+_proj\.weight$")
 _MTP_RMSNORM_RE = re.compile(
@@ -48,6 +43,11 @@ _CAL_PROMPTS = [
     "Inspect package.json and explain the Vite 8 sveltekit({}) configuration.",
     "Write a minimal Svelte 5 $state counter component.",
     "Audit an Axum 0.8 handler for missing auth checks.",
+    "Debug a Svelte 5 route that overflows at 320px after switching tabs.",
+    "Add an animation with cancellation and a reduced-motion fallback.",
+    "Find and repair a double-submit race and write the regression test.",
+    "Implement a tenant-scoped Drizzle mutation using a transaction.",
+    "Plan a workspace edit after a file read failed with a stale path.",
 ]
 
 
@@ -164,7 +164,28 @@ def convert_peft_to_mlx(peft_dir: Path, mlx_dir: Path, *, expected_tensors: int 
     return {"rank": r, "lora_alpha": alpha, "scale": scale, "lora_tensors": len(mlx_w), "visual_lora_tensors": 0, "keys": sorted(rel_keys)}
 
 
-def attach_frozen_vision_and_mtp(out_dir: Path, snap_dir: Path, q_config: dict[str, Any]) -> dict[str, Any]:
+DEFAULT_GENERATION_CONFIG: dict[str, Any] = {
+    "do_sample": True,
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "presence_penalty": 0.4,
+    "repetition_penalty": None,
+    "eos_token_id": [248046, 248044],
+    "pad_token_id": 248044,
+}
+
+
+def write_generation_config(out_dir: Path, *, temperature: float | None = None) -> dict[str, Any]:
+    """Bake verified serving defaults into exported model's generation_config.json."""
+    cfg = dict(DEFAULT_GENERATION_CONFIG)
+    if temperature is not None:
+        cfg["temperature"] = float(temperature)
+    (out_dir / "generation_config.json").write_text(json.dumps(cfg, indent=2) + "\n", encoding="utf-8")
+    return cfg
+
+
+def attach_frozen_vision_and_mtp(out_dir: Path, snap_dir: Path, q_config: dict[str, Any], *, bits: int = Q_BITS) -> dict[str, Any]:
     import mlx.core as mx
 
     wm = json.loads((snap_dir / "model.safetensors.index.json").read_text(encoding="utf-8"))["weight_map"]
@@ -205,7 +226,7 @@ def attach_frozen_vision_and_mtp(out_dir: Path, snap_dir: Path, q_config: dict[s
             mk = "language_model.mtp." + k.split("mtp.", 1)[-1]
             if _MTP_QUANT_PROJ_RE.match(mk) and arr.ndim == 2:
                 base_k = mk[: -len(".weight")]
-                qw, qs, qb = mx.quantize(arr, group_size=Q_GROUP_SIZE, bits=Q_BITS, mode=Q_MODE)
+                qw, qs, qb = mx.quantize(arr, group_size=Q_GROUP_SIZE, bits=bits, mode=Q_MODE)
                 mtp_w[f"{base_k}.weight"], mtp_w[f"{base_k}.scales"], mtp_w[f"{base_k}.biases"] = qw, qs, qb
             elif _MTP_RMSNORM_RE.match(mk) and arr.ndim == 1:
                 mtp_w[mk] = (arr.astype(mx.float32) + 1.0).astype(mx.bfloat16)
@@ -233,7 +254,7 @@ def attach_frozen_vision_and_mtp(out_dir: Path, snap_dir: Path, q_config: dict[s
     idx_path.write_text(json.dumps(idx_doc, indent=2) + "\n", encoding="utf-8")
 
     full_cfg = json.loads((snap_dir / "config.json").read_text(encoding="utf-8"))
-    q_block = q_config.get("quantization") or {"group_size": Q_GROUP_SIZE, "bits": Q_BITS, "mode": Q_MODE}
+    q_block = q_config.get("quantization") or {"group_size": Q_GROUP_SIZE, "bits": bits, "mode": Q_MODE}
     full_cfg["quantization"] = q_block
     full_cfg["quantization_config"] = q_config.get("quantization_config") or dict(q_block)
     (out_dir / "config.json").write_text(json.dumps(full_cfg, indent=2) + "\n", encoding="utf-8")
@@ -249,7 +270,34 @@ def attach_frozen_vision_and_mtp(out_dir: Path, snap_dir: Path, q_config: dict[s
     return {"visual_frozen_tensors": len(vis_keys), "mtp_exported_tensors": len(mtp_keys)}
 
 
-def export_mlx6(adapter_dir: Path, output_dir: Path, *, base_snapshot: Path | None = None) -> dict[str, Any]:
+def publish(staged, target, verify):
+    """Keep an existing export as a rollback, never recursively delete a live model."""
+    backup=target.with_name(target.name+".rollback")
+    if target.is_symlink() or backup.exists() or backup.is_symlink():
+        raise FileExistsError("Inspect the previous rollback or symlink before exporting")
+    if target.exists():
+        if not (target/"EXPORT_RECEIPT.json").is_file():
+            raise ValueError("Target is not a recognized export")
+        target.rename(backup)
+    try:
+        staged.rename(target)
+        verify(target)
+    except BaseException:
+        if not staged.exists() and target.exists():
+            target.rename(staged)
+        if backup.exists():
+            backup.rename(target)
+        raise
+
+
+def export_mlx6(
+    adapter_dir: Path,
+    output_dir: Path,
+    *,
+    base_snapshot: Path | None = None,
+    temperature: float | None = None,
+    bits: int = Q_BITS,
+) -> dict[str, Any]:
     import mlx.core as mx
     from mlx.utils import tree_flatten, tree_map_with_path, tree_unflatten
     from mlx_lm.utils import load, quantize_model, save
@@ -280,7 +328,7 @@ def export_mlx6(adapter_dir: Path, output_dir: Path, *, base_snapshot: Path | No
                 mx.eval(out)
                 bf16_logits.append(np.array(out, copy=True))
 
-            model, q_config = quantize_model(model, config, group_size=Q_GROUP_SIZE, bits=Q_BITS, mode=Q_MODE)
+            model, q_config = quantize_model(model, config, group_size=Q_GROUP_SIZE, bits=bits, mode=Q_MODE)
             mx.eval(model.parameters())
             mx.clear_cache()
 
@@ -289,9 +337,10 @@ def export_mlx6(adapter_dir: Path, output_dir: Path, *, base_snapshot: Path | No
                 out = model(mx.array([tokenizer.encode(cp)]))[0, -1, :].astype(mx.float32)
                 mx.eval(out)
                 q6_logits.append(np.array(out, copy=True))
-            kl = compute_bf16_vs_q6_kl(bf16_logits, q6_logits)
+            mean,peak=KL_LIMITS[bits]
+            kl = compute_bf16_vs_q6_kl(bf16_logits, q6_logits,max_mean_kl=mean,max_peak_kl=peak)
             if not kl["bf16_vs_q6_kl_parity_passed"]:
-                raise RuntimeError(f"BF16-vs-Q6 KL parity FAILED: {kl}")
+                raise RuntimeError(f"BF16-vs-Q{bits} KL parity FAILED: {kl}")
 
             for name, arr in tree_flatten(model.parameters()):
                 if mx.issubdtype(arr.dtype, mx.floating) and not bool(mx.all(mx.isfinite(arr)).item()):
@@ -302,10 +351,15 @@ def export_mlx6(adapter_dir: Path, output_dir: Path, *, base_snapshot: Path | No
             gc.collect()
             mx.clear_cache()
 
-            vlm_mtp = attach_frozen_vision_and_mtp(tmp_out, snap, q_config)
+            vlm_mtp = attach_frozen_vision_and_mtp(tmp_out, snap, q_config, bits=bits)
+            gen_cfg = write_generation_config(tmp_out, temperature=temperature)
             receipt = {
-                "schema": "sakae-small-mlx6-export-receipt-v2",
+                "schema": "sakae-small-mlx6-export-receipt-v3",
                 "status": "PASSED",
+                "adapter_hashes":{f.name:sha256_file(f) for f in adapter_dir.glob("adapter*") if f.is_file()},
+                "payload_hashes":{f.name:sha256_file(f) for f in sorted(tmp_out.iterdir()) if f.is_file()},
+                "calibration_prompts":_CAL_PROMPTS,
+                "quantization_bits": bits,
                 "generated_at_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
                 "base_model": MODEL_ID,
                 "base_revision": MODEL_REV,
@@ -313,13 +367,18 @@ def export_mlx6(adapter_dir: Path, output_dir: Path, *, base_snapshot: Path | No
                 "lora_modules_fused": EXPECTED_LORA_MODULES,
                 "lora_conversion": conv,
                 "bf16_vs_q6_kl_parity": kl,
+                "generation_config": gen_cfg,
                 **vlm_mtp,
                 "elapsed_sec": round(time.time() - t0, 1),
             }
             (tmp_out / "EXPORT_RECEIPT.json").write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
-            if output_dir.exists():
-                shutil.rmtree(output_dir)
-            tmp_out.rename(output_dir)
+            def verify_reload(path):
+                candidate,tok=load(str(path),lazy=True)
+                for question,expected in zip(_CAL_PROMPTS,q6_logits,strict=True):
+                    logits=candidate(mx.array([tok.encode(question)]))[0,-1,:].astype(mx.float32)
+                    np.testing.assert_allclose(np.array(logits),expected,rtol=1e-3,atol=1e-3)
+            verify_reload(tmp_out)
+            publish(tmp_out,output_dir,verify_reload)
             return receipt
         finally:
             if tmp_out.exists():
@@ -331,10 +390,12 @@ def main() -> int:
     ap.add_argument("--adapter-dir", type=Path, required=True)
     ap.add_argument("--output-dir", type=Path, required=True)
     ap.add_argument("--base-snapshot", type=Path, default=None)
+    ap.add_argument("--temperature", type=float, default=0.35, help="Serving temperature baked into generation_config.json (v1.1 default: 0.35)")
+    ap.add_argument("--bits", type=int, choices=(6, 8), default=6, help="Quantization bit-width (6 or 8, default: 6)")
     ap.add_argument("--eval-out-dir", type=Path, default=None, help="Optional dir to run real eval suites after export")
     args = ap.parse_args()
 
-    receipt = export_mlx6(args.adapter_dir, args.output_dir, base_snapshot=args.base_snapshot)
+    receipt = export_mlx6(args.adapter_dir, args.output_dir, base_snapshot=args.base_snapshot, temperature=args.temperature, bits=args.bits)
     print(json.dumps(receipt, indent=2), flush=True)
 
     if args.eval_out_dir is not None:
@@ -345,9 +406,15 @@ def main() -> int:
             [sys.executable, str(evals / "run_greenfield_holdout_10.py"), "--model-dir", str(args.output_dir), "--out-json", str(args.eval_out_dir / "holdout10.json")],
             [sys.executable, str(evals / "run_sakae_small_full_eval.py"), "--model-dir", str(args.output_dir), "--out-dir", str(args.eval_out_dir)],
         ]
+        failures: list[str] = []
         for cmd in cmds:
             print(f"[eval] running: {' '.join(cmd)}", flush=True)
-            subprocess.run(cmd, check=True)
+            rc = subprocess.run(cmd, check=False).returncode
+            if rc != 0:
+                failures.append(f"{Path(cmd[1]).name}:rc={rc}")
+        if failures:
+            print(f"[eval] gate failures: {', '.join(failures)}", flush=True)
+            return 1
     return 0
 
 

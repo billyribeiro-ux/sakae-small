@@ -1,0 +1,112 @@
+{
+  "binding": "56149adcb232c510e7f865dd3cf03b024a17f0b1748d0e6abab4f9b8d5ac9274",
+  "doc": {
+    "runs": [
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "perspective draw"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "studio8_lever-chromium-360-motion-initial.png",
+            "sha256": "0becec702ac4dc46a603e34ce98514bb7a7e3e57b2d93ef6e741a1c9dc6b9cbd"
+          },
+          "mid": {
+            "file": "studio8_lever-chromium-360-motion-mid.png",
+            "sha256": "10eebc9ca1cba63de443eb49ffd6637fea11246f6a9c88f3d560acb6a692001a"
+          },
+          "end": {
+            "file": "studio8_lever-chromium-360-motion-end.png",
+            "sha256": "e65f2b7b71801d53a5496b62464c487fd93e3e4cb45962131d8122f1f971bf21"
+          },
+          "returning": {
+            "file": "studio8_lever-chromium-360-motion-returning.png",
+            "sha256": "72298f65852239f857774809766f59762ba5c3529683d14824d8ef9e483d2a8e"
+          },
+          "recovered": {
+            "file": "studio8_lever-chromium-360-motion-recovered.png",
+            "sha256": "e65f2b7b71801d53a5496b62464c487fd93e3e4cb45962131d8122f1f971bf21"
+          },
+          "back": {
+            "file": "studio8_lever-chromium-360-motion-back.png",
+            "sha256": "0becec702ac4dc46a603e34ce98514bb7a7e3e57b2d93ef6e741a1c9dc6b9cbd"
+          }
+        },
+        "clip": {
+          "x": 14.40625,
+          "y": 69.15625,
+          "width": 331.1875,
+          "height": 186.28125
+        },
+        "audits": {
+          "initial": [],
+          "end": []
+        },
+        "start": {
+          "draws": 10,
+          "instances": 0,
+          "matrices": 5,
+          "perspective": 0
+        },
+        "end": {
+          "draws": 225,
+          "instances": 0,
+          "matrices": 89,
+          "perspective": 0
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "perspective draw"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "studio8_lever-chromium-360-still-initial.png",
+            "sha256": "0becec702ac4dc46a603e34ce98514bb7a7e3e57b2d93ef6e741a1c9dc6b9cbd"
+          },
+          "early": {
+            "file": "studio8_lever-chromium-360-still-early.png",
+            "sha256": "e65f2b7b71801d53a5496b62464c487fd93e3e4cb45962131d8122f1f971bf21"
+          },
+          "end": {
+            "file": "studio8_lever-chromium-360-still-end.png",
+            "sha256": "e65f2b7b71801d53a5496b62464c487fd93e3e4cb45962131d8122f1f971bf21"
+          },
+          "back": {
+            "file": "studio8_lever-chromium-360-still-back.png",
+            "sha256": "0becec702ac4dc46a603e34ce98514bb7a7e3e57b2d93ef6e741a1c9dc6b9cbd"
+          }
+        },
+        "clip": {
+          "x": 14.40625,
+          "y": 69.15625,
+          "width": 331.1875,
+          "height": 186.28125
+        },
+        "start": {
+          "draws": 10,
+          "instances": 0,
+          "matrices": 5,
+          "perspective": 0
+        },
+        "end": {
+          "draws": 15,
+          "instances": 0,
+          "matrices": 7,
+          "perspective": 0
+        }
+      }
+    ],
+    "warnings": []
+  }
+}

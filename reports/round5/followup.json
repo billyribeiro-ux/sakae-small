@@ -1,0 +1,78 @@
+{
+  "authored": true,
+  "in_score": false,
+  "in_training": false,
+  "checks": {
+    "deadlines": {
+      "grade": {
+        "passed": true,
+        "reason": "cargo_test"
+      },
+      "initial": "74b86cb4aac5e513c66d8d40857dee63472c11aecd31b48ca54f81d304fc2bb3",
+      "source": "60b694e5f1b0dd515af985a7d61669210173431f6d3129809130604503eb9b88"
+    },
+    "detach": {
+      "grade": {
+        "passed": true,
+        "reason": "cargo_test"
+      },
+      "initial": "25e649437fcd1102cd840e7069c8574c94a346f980e59b39fcb9e85763b5dc95",
+      "source": "b78430f051796d46d2b96d13326677a5e3ab8089baec25840360184c099e3f24"
+    },
+    "headroom": {
+      "grade": {
+        "passed": true,
+        "reason": "cargo_test"
+      },
+      "initial": "a5b06355464ffc8978872682f782274208596df296425b125285d3c22e4908ed",
+      "source": "65a04ccc8134b31ffaa1a704b483c68a11b80c374a869df8a76f4ec84bf823ba"
+    },
+    "requeue": {
+      "grade": {
+        "passed": true,
+        "reason": "cargo_test"
+      },
+      "initial": "295222549db28ac2e3ec90bbcd6348f184dc74f652b25cd97cfa7f3162aef12a",
+      "source": "a731f821c3a022c28ca945116a3a81e812aeb018301a1678de5971f3b746365d"
+    },
+    "reserve": {
+      "grade": {
+        "passed": true,
+        "reason": "cargo_test"
+      },
+      "initial": "06d736e77f32730ad3965607cbe1e46b6261aab4e9cde11207f800dbd9881e96",
+      "source": "e64a1fd9f8732e959240379d655212bd3d0c28e34afb9daff5cc49411e6b4362"
+    },
+    "trimpeak": {
+      "grade": {
+        "passed": true,
+        "reason": "native_test_and_wasm_export"
+      },
+      "initial": "bb8012d9797bcc78647320d48dcbe08bed3e496a6dead31a4f40965bc3d7d637",
+      "source": "4a44c2c57b41a203cf71cea05e1b03bf63afabcbd7f648ca7aa88eab32a2f9d1"
+    }
+  },
+  "javascript": {
+    "binary": "8d8c8e20d1c77f885ae607c7bb14b8fa55b8cd96f6a2bd8d74166ed92f88f71b",
+    "cases": {
+      "outputs": 136469,
+      "samples": 65536,
+      "sizes": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        31,
+        64,
+        1000,
+        32767,
+        65536,
+        65537,
+        4294967295
+      ]
+    },
+    "source": "4a44c2c57b41a203cf71cea05e1b03bf63afabcbd7f648ca7aa88eab32a2f9d1",
+    "test": "1e3aabe59deee9b704fbdd6ccbec4c8e277d2a6e83a0d97eb552a3da99db6a0f"
+  }
+}

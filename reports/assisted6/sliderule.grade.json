@@ -1,0 +1,8 @@
+{
+  "id": "sliderule",
+  "answer": "377ab354676d91ed2882d044f9c264b03219fde3a8cc2fdca9cefbd64b479c26",
+  "grade": {
+    "passed": false,
+    "reason": "compile: The $ prefix is reserved, and cannot be used for variables and imports\nhttps://svelte.dev/e/dollar_prefix_invalid"
+  }
+}

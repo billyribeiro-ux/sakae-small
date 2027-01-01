@@ -1,0 +1,167 @@
+{
+  "binding": "4a8f2667a047c02cf5d6056007f0e724225da5f40f29f62394e1f8c20826a50d",
+  "grade": {
+    "passed": false,
+    "reason": "event_directive_deprecated; css_unused_selector; heading; control missing",
+    "warnings": [
+      "event_directive_deprecated",
+      "event_directive_deprecated",
+      "css_unused_selector"
+    ],
+    "runs": [
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "heading",
+          "control missing"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_proof-chromium-360-motion-initial.png",
+            "sha256": "329d18b14666c74ce60e5cdd7f2745bfb7065ff62ca92072b41d01571dd698e0"
+          }
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "heading",
+          "control missing"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_proof-chromium-1280-motion-initial.png",
+            "sha256": "095991c3ace19771f83523594e88bae54c0f8eb1a9abb46b240c5db78d87b36e"
+          }
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "heading",
+          "control missing"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_proof-chromium-360-still-initial.png",
+            "sha256": "d74eb883fa3f58ad3a9a396adaf3964b2af6be7c07b070ddc30d9af06e125d01"
+          }
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "heading",
+          "control missing"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_proof-firefox-360-motion-initial.png",
+            "sha256": "aaf108a6a1e7c3f19d5f7d8795a78708fa3f165c7ac3127ca187bf639259c606"
+          }
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "heading",
+          "control missing"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_proof-firefox-1280-motion-initial.png",
+            "sha256": "a24ec8d10c72d90ef4d0818bb29d7d586831a26807dda32c62c4d6c8612e630d"
+          }
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "heading",
+          "control missing"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_proof-firefox-360-still-initial.png",
+            "sha256": "75e171ab4b3cd7f9e52b3ddcfcd277877bb009d723a82d2f9a04d36dac6571d2"
+          }
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "heading",
+          "control missing"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_proof-webkit-360-motion-initial.png",
+            "sha256": "3c84160b7d3a62fa51d7d87037c0dc8894ee2bffb2014d96e9c14651a5ab9478"
+          }
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "heading",
+          "control missing"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_proof-webkit-1280-motion-initial.png",
+            "sha256": "afd73dcac59c86789521351ed82023e57bc7ce523a85012fa4fd4d80c4468344"
+          }
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "heading",
+          "control missing"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_proof-webkit-360-still-initial.png",
+            "sha256": "dc4536bcae291beb8ec9046b281f07ce1b260da1d97a8e014bb05985ab96ba93"
+          }
+        }
+      }
+    ]
+  }
+}

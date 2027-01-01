@@ -1,0 +1,10 @@
+[
+ ["sub","motion","Reef survey","Dive","At depth","Draw a little yellow submarine with blue portholes, a periscope and a propeller. Move the complete submarine downward past a bed of coral.","y+"],
+ ["lathe","3d","Workshop","Feed bit","At stop","A long blue metal lathe bed with a spindle on the right. Slide a brass cutting tool on its red holder to the right along the guide.","x+"],
+ ["compass","motion","Trail compass","Find east","East","Illustrate a round compass dial with rim and tick marks. The red and navy two-point needle and brass cap rotate clockwise by a quarter turn around the center.","r+"],
+ ["jack","3d","Service bay","Pump jack","Raised","Model a hydraulic jack with a black and yellow cylindrical body. A chrome piston and red saddle carrying a steel plate rise vertically in one piece.","y+"],
+ ["snail","motion","Garden path","Crawl back","Home","Draw a snail with a spiral-like shell, head, eye stalks and a foot. Move it leftward across a garden path below a row of flowers.","x-"],
+ ["windmill","3d","Wind farm","Turn rotor","Turn complete","A tall white wind turbine with a dark base. Rotate the orange hub and its three radial blue blades by a quarter turn around the positive Z axis in place.","rz+"],
+ ["trolley","motion","Cable crossing","Cross gorge","Far side","Draw a red gondola with two glass windows, support and hanger suspended from a dark horizontal cable. Carry the whole gondola to the right over rocky peaks.","x+"],
+ ["drawer","3d","Type case","Close drawer","Stored","A walnut storage cabinet stands behind a partly open drawer with a gold pull handle and blue folder. Slide the drawer, folder and handle back along negative Z.","z-"]
+]

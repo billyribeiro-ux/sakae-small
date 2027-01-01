@@ -1,0 +1,208 @@
+{
+  "binding": "edea591b1d26cbf0603213d710086e4c5ee9360534072dcee4e077293eb4768d",
+  "grade": {
+    "passed": false,
+    "reason": "control missing",
+    "warnings": [],
+    "runs": [
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "control missing"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_comet-chromium-360-motion-initial.png",
+            "sha256": "436de8d19b590ffef803f888d0c236f4ace0df8b9da5dd719efc6e0784c5be33"
+          }
+        },
+        "clip": {
+          "x": 0,
+          "y": 148.265625,
+          "width": 360,
+          "height": 500
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "control missing"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_comet-chromium-1280-motion-initial.png",
+            "sha256": "65781412986b2016e20d084461e3448768a4ec62a56ad10a6c818aecab603f40"
+          }
+        },
+        "clip": {
+          "x": 460,
+          "y": 157.765625,
+          "width": 360,
+          "height": 500
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "control missing"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_comet-chromium-360-still-initial.png",
+            "sha256": "436de8d19b590ffef803f888d0c236f4ace0df8b9da5dd719efc6e0784c5be33"
+          }
+        },
+        "clip": {
+          "x": 0,
+          "y": 148.265625,
+          "width": 360,
+          "height": 500
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "control missing"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_comet-firefox-360-motion-initial.png",
+            "sha256": "f0e1937ec4029e264b3be09e51e68f88847b43438b2fd310f0f05f5365dd6397"
+          }
+        },
+        "clip": {
+          "x": 0,
+          "y": 148.39999389648438,
+          "width": 360,
+          "height": 500.0000305175781
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "control missing"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_comet-firefox-1280-motion-initial.png",
+            "sha256": "f0e1937ec4029e264b3be09e51e68f88847b43438b2fd310f0f05f5365dd6397"
+          }
+        },
+        "clip": {
+          "x": 460,
+          "y": 157.39999389648438,
+          "width": 360,
+          "height": 500.0000305175781
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "control missing"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_comet-firefox-360-still-initial.png",
+            "sha256": "f0e1937ec4029e264b3be09e51e68f88847b43438b2fd310f0f05f5365dd6397"
+          }
+        },
+        "clip": {
+          "x": 0,
+          "y": 148.39999389648438,
+          "width": 360,
+          "height": 500.0000305175781
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "control missing"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_comet-webkit-360-motion-initial.png",
+            "sha256": "b5fe6e7274a6f56ff10c5f2cd86fb880cf36909250db77e5bd51c3e5129f7ffe"
+          }
+        },
+        "clip": {
+          "x": 0,
+          "y": 149.265625,
+          "width": 360,
+          "height": 500
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "control missing"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_comet-webkit-1280-motion-initial.png",
+            "sha256": "158595c722326009068ff9fd81c977b4d6ed72418a53ff438fe716e21511dd2a"
+          }
+        },
+        "clip": {
+          "x": 460,
+          "y": 158.765625,
+          "width": 360,
+          "height": 500
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "control missing"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_comet-webkit-360-still-initial.png",
+            "sha256": "b5fe6e7274a6f56ff10c5f2cd86fb880cf36909250db77e5bd51c3e5129f7ffe"
+          }
+        },
+        "clip": {
+          "x": 0,
+          "y": 149.265625,
+          "width": 360,
+          "height": 500
+        }
+      }
+    ]
+  }
+}

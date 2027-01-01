@@ -1,0 +1,11 @@
+{
+  "id": "thumbs",
+  "request": "f9468e759759a7920db8895e18f3d7f20b50a1f5efaa6267adabae46b938eabc",
+  "prompt": "e037f590e1f99beb8b830de6673cedaf07b8f2d0f9c1f3cc83e54ed72e1ed657",
+  "input_tokens": 433,
+  "response": "d40feeacc531450297510a65a867b60f38a39c54fb060e8a8b296daa9b9d563b",
+  "tokens": 162,
+  "sequence": "e9a4ca2c4c8a985498d3ec3c0aef50bbb0ef77ae2cfe6ec2aeb2478da542a0f7",
+  "finish": "stop",
+  "text": "```rust\nuse dashmap::DashMap;\nuse std::sync::atomic::{AtomicU64, Ordering};\n\npub fn hit(m: &DashMap<String, AtomicU64>, key: String) -> u64 {\n    let entry = m.entry(key);\n    match entry {\n        dashmap::Entry::Occupied(entry) => {\n            let count = entry.get();\n            let new_count = count.fetch_add(1, Ordering::Relaxed) + 1;\n            new_count\n        }\n        dashmap::Entry::Vacant(entry) => {\n            let new_count = AtomicU64::new(1);\n            entry.insert(new_count);\n            1\n        }\n    }\n}\n```"
+}

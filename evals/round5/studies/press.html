@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Edition 08</title>
+<style>
+*{box-sizing:border-box}
+body{font:1.1rem/1.45 Georgia,serif;margin:0;color:#172644;background:#f8f5ea}
+main{min-height:100svh;max-width:1260px;margin:auto;padding:4vw;display:grid;grid-template-columns:5fr 4fr;align-items:center;gap:7vw}
+figure{margin:0;border:1px solid #b3ada0;background:#fffff8;padding:2vw;box-shadow:3px 7px 12px #2a251315;transform:rotate(-2deg)}
+svg{display:block;width:100%;height:auto}
+h1,h2{font-weight:400;letter-spacing:-.055em;line-height:1.04;margin:.4em 0}
+h1{font-size:clamp(3.2rem,7.5vw,7rem)}
+h2{font-size:clamp(2rem,6vw,3rem)}
+p{max-width:36ch}
+small,button{font:600 .87rem/1.4 system-ui;letter-spacing:.06em}
+button{cursor:pointer;padding:16px 19px;color:inherit;background:none;border:1px solid;margin-top:10px}
+button:hover{background:#172644;color:white}
+button:focus-visible{outline:3px solid #87401e;outline-offset:4px}
+dialog{background:#f8f5ea;border:0;color:inherit;width:min(90vw,27rem);padding:clamp(22px,5vw,45px)}
+dialog::backdrop{background:#122648b8}
+@media(max-width:720px){main{grid-template-columns:minmax(0,1fr);justify-items:center;gap:20px;padding:25px 18px}
+figure{width:min(71vw,32svh);padding:12px}article{text-align:center}h1{margin:10px 0}p{margin:8px auto}}
+</style>
+</head>
+<body>
+<main>
+<figure>
+<svg viewBox="0 0 440 540" role="img" aria-label="A white fern silhouetted on a Prussian blue contact print">
+<defs>
+ <radialGradient id="dye"><stop stop-color="#234e94"/><stop offset="1" stop-color="#11285b"/></radialGradient>
+ <filter id="paper"><feTurbulence baseFrequency=".55" numOctaves="2" seed="18" type="fractalNoise"/></filter>
+</defs>
+<rect width="440" height="540" fill="url(#dye)"/>
+<g transform="rotate(18 220 270)" fill="#f9fcf1" opacity=".94">
+<path d="M218 524Q206 165 221 30Q213 140 226 524Z"/>
+<g id="leaves"></g>
+</g>
+<rect width="440" height="540" filter="url(#paper)" opacity=".14"/>
+</svg>
+</figure>
+<article>
+<small>HERBARIUM &nbsp; / &nbsp; 12 of 30</small>
+<h1>Edition 08</h1>
+<p>One silver fern, eight minutes of June sun. Hand washed on cotton paper with a natural deckle edge.</p>
+<p><i>24 × 30 cm &nbsp; · &nbsp; $48</i></p>
+<button type="button" aria-haspopup="dialog">Pickup options</button>
+</article>
+</main>
+<dialog aria-labelledby="pickup">
+<small>EDITION 08</small>
+<h2 id="pickup">Pickup details</h2>
+<p>Collect your print at Studio B on 17 June between noon and 5 pm. Bring a rigid folder for the walk home.</p>
+<form method="dialog"><button autofocus>Return to edition</button></form>
+</dialog>
+<script>
+const fern=document.querySelector('#leaves');
+for(let i=0;i<18;i++){
+  const length=27+127*Math.sin((i+1)*Math.PI/23);
+  for(const side of [-1,1]){
+    const y=61+22*i+side*4;
+    const branch=document.createElementNS(fern.namespaceURI,'path');
+    const points=['M0 0'];
+    for(let j=0;j<12;j++){
+      const x=j*length/12;
+      const w=Math.min(18,(12-j)*3,length/5);
+      points.push('Q'+x+' '+(-w)+' '+(x+length/12)+' '+(-w*.76)+' L'+(x+length/12)+' 0');
+    }
+    points.push('Q'+length*.44+' 19 0 2Z');
+    branch.setAttribute('d',points.join(' '));
+    branch.setAttribute('transform','translate('+(220-5*Math.sin(i/5))+' '+y+') scale('+side+' 1) rotate('+(-47+i*2.1)+')');
+    fern.append(branch);
+  }
+}
+const reserve=document.querySelector('main button');
+const pickup=document.querySelector('dialog');
+reserve.onclick=()=>pickup.showModal();
+pickup.onclose=()=>reserve.focus({preventScroll:true});
+</script>
+</body>
+</html>

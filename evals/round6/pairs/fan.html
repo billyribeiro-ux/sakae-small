@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fold no. 8</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#2a1520;color:#ffeecf;font:16px/1.55 system-ui}
+main{width:min(96%,1160px);margin:auto;padding:clamp(14px,3vw,42px)}
+header{display:flex;justify-content:space-between;border-bottom:1px solid #b79079;padding-bottom:16px}
+header,output{font:600 12px/1.4 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase}
+article{display:grid;grid-template-columns:1fr 1.7fr;align-items:center;gap:4vw;padding:4vh 0}
+h1{font:normal clamp(3rem,7.9vw,7.6rem)/.95 Georgia;margin:.25em 0;letter-spacing:-.06em}
+p{max-width:32ch;color:#efd4be;margin:18px 0 28px}
+footer{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+button{background:#f8ca82;color:#291418;font:bold 16px system-ui;border:0;padding:15px 24px;cursor:pointer;border-radius:28px}
+button:focus-visible{outline:3px solid #fff;outline-offset:4px}
+canvas{width:100%;height:clamp(330px,41vw,552px);display:block;background:radial-gradient(ellipse,#673338 0%,transparent 72%)}
+@media(max-width:740px){article{display:flex;flex-direction:column-reverse;align-items:stretch;gap:0;padding-top:8px}canvas{height:min(44svh,78vw)}p{margin:12px 0 20px}}
+</style></head>
+<body><main>
+<header><span>Lacquer collection</span><span>Object 08</span></header>
+<article>
+<div><h1>Fold no. 8</h1>
+<p>Sixteen ribs share a brass hinge. Open the fan to see a thin ribbon of gold follow the pleats.</p>
+<footer><button type="button" aria-pressed="false">Spread fan</button><output>Folded</output></footer></div>
+<canvas aria-label="A lacquer fan with red pleats and gold trim"></canvas>
+</article>
+</main>
+<script type="module">
+import * as T from 'three';
+const canvas=document.querySelector('canvas');
+const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:true});
+const camera=new T.PerspectiveCamera(33,1,.1,40);
+camera.position.set(0,1.16,10.9);
+camera.lookAt(0,.1,0);
+const scene=new T.Scene();
+const light=new T.DirectionalLight(0xffe1ad,3);
+light.position.set(-3,4,5);
+scene.add(light,new T.HemisphereLight(0xffefd9,0x8c4554,2));
+const material=(color,metalness)=>new T.MeshStandardMaterial({color,metalness,roughness:.36,side:T.DoubleSide});
+const gold=material(0xffc760,.53),wood=material(0x7e2a16,.14);
+const paper=[material(0xec4629,.05),material(0xb12424,.05)];
+const rib=new T.BoxGeometry(.076,3.12,.05);
+const ribs=[],folds=[];
+const fan=new T.Group();
+fan.position.y=-1.72;
+scene.add(fan);
+for(let i=0;i<16;i++){
+  const hinge=new T.Group(),stick=new T.Mesh(rib,wood);
+  stick.position.set(0,1.48,i*.012-.11);
+  hinge.add(stick);fan.add(hinge);ribs.push(hinge);
+  if(!i)continue;
+  for(const [inside,outside,mat] of [[1.25,3.45,paper[i%2]],[3.22,3.27,gold]]){
+    const geometry=new T.BufferGeometry();
+    geometry.setAttribute('position',new T.BufferAttribute(new Float32Array(12),3));
+    geometry.setIndex([0,1,2,2,1,3]);
+    const face=new T.Mesh(geometry,mat);
+    face.frustumCulled=false;
+    fan.add(face);
+    folds.push({i,inside,outside,geometry,trim:mat===gold});
+  }
+}
+const pin=new T.Mesh(new T.CylinderGeometry(.145,.145,.52,32),gold);
+pin.rotation.x=Math.PI/2;fan.add(pin);
+const pose={spread:0};
+function paint(){
+  const increment=(.46+2.16*pose.spread)/15;
+  const angle=i=>(i-7.5)*increment;
+  ribs.forEach((rib,i)=>rib.rotation.z=-angle(i));
+  for(const {i,inside,outside,geometry,trim} of folds){
+    const pos=geometry.attributes.position;
+    for(let corner=0;corner<4;corner++){
+      const index=i-1+corner%2;
+      const r=corner<2?inside:outside;
+      pos.setXYZ(corner,r*Math.sin(angle(index)),r*Math.cos(angle(index)),.13*(index%2)+(trim ? .018 : 0));
+    }
+    pos.needsUpdate=true;
+    geometry.computeVertexNormals();
+  }
+  renderer.render(scene,camera);
+}
+const size=new ResizeObserver(()=>{
+  const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
+  camera.aspect=w/h;camera.zoom=Math.min(1.32,camera.aspect*.88);
+  camera.updateProjectionMatrix();
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(w,h,false);
+  paint();
+});
+size.observe(canvas);
+const button=document.querySelector('button'),live=document.querySelector('output');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const unfold=window.gsap.to(pose,{spread:1,duration:.6,ease:'power1.inOut',paused:true,onUpdate:paint});
+let open=false;
+function sync(){
+  if(reduced.matches){unfold.pause().progress(Number(open));paint()}
+  else if(open)unfold.play();
+  else unfold.reverse();
+}
+reduced.addEventListener('change',sync);
+button.onclick=()=>{
+  open=!open;button.setAttribute('aria-pressed',String(open));
+  live.value=open?'Fan open':'Folded';
+  sync();
+};
+addEventListener('pagehide',e=>{
+  if(e.persisted)return;
+  reduced.removeEventListener('change',sync);
+  size.disconnect();unfold.kill();
+  for(const part of folds)part.geometry.dispose();
+  for(const resource of [rib,pin.geometry,gold,wood,...paper])resource.dispose();
+  renderer.dispose();
+});
+</script></body></html>

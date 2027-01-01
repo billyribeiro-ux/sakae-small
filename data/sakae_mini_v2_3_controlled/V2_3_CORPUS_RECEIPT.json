@@ -1,0 +1,34 @@
+{
+  "schema": "sakae-mini-v2_3-controlled-receipt-v1",
+  "generated_at_utc": "2026-12-29T02:44:06Z",
+  "train_rows": 3936,
+  "train_mod_16": 0,
+  "opt_steps_1ep_ga16": 246,
+  "valid_rows": 537,
+  "verbatim_v2_rows": 3867,
+  "dropped_v2_vlm_svelte_warn": 107,
+  "dropped_v2_valid_overlap": 10,
+  "surgical_rows_added": {
+    "pack_a_auditor_1to1": 32,
+    "pack_b_rust2024_cargo_test": 12,
+    "pack_c_svelte5_tsc": 13,
+    "pack_d_grounding_scaffold": 12,
+    "total": 69,
+    "share_pct": 1.75
+  },
+  "mode_counts": {
+    "think": 1753,
+    "instruct": 2183
+  },
+  "auditor_verdict_counts": {
+    "PASS": 367,
+    "FAIL": 368,
+    "ESCALATE": 107
+  },
+  "vlm_png_count": 142,
+  "sha256": {
+    "sft_train.jsonl": "c07757a2c23cb19efeb0f8e886c20954adfc64c1eedd6d17fa126941b7d2bb6a",
+    "sft_valid.jsonl": "9e72813f3b8f996010d6cb7d3372fe63f03807bf7c713597b5fc34f55290f4a4"
+  },
+  "elapsed_sec": 22.73
+}

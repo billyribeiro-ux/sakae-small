@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Counterform</title>
+<style>
+*{box-sizing:border-box}
+body,h1,p,figure{margin:0}
+button{font:inherit;color:inherit;cursor:pointer;min-height:48px;padding:.7rem 1.6rem;border:0}
+button:focus-visible{outline:2px solid currentColor;outline-offset:-5px}
+main{margin:auto;max-width:1230px;display:grid;gap:14px;padding:4vmin;height:100svh;min-height:480px;grid-template-rows:auto auto minmax(0,1fr) auto}
+h1{font:clamp(42px,9vw,14vh)/1 Georgia;letter-spacing:-.05em}
+svg{width:100%;height:100%}
+header,footer{display:flex;align-items:center;justify-content:space-between;font:14px monospace;border-top:1px solid;padding-top:1rem}
+button{font:600 17px system-ui}
+body{background:#10161f;color:#ffe6cd}
+h1{font:bold clamp(39px,9vw,110px)/1 system-ui;letter-spacing:-.062em}
+button{background:#ffd85c;color:#10161f}
+</style>
+</head>
+<body>
+<main>
+<header>WORKSHOP 06 <span>FLATBED PRESS</span></header>
+<h1>Counterform</h1>
+<svg viewBox="0 0 660 450" role="img" aria-label="A vermilion press arm over the bed">
+ <rect x="20" y="349" width="620" height="26" fill="#f35229"/>
+ <path fill="#ffe0ba" d="M99 350V208Q99 175 130 175T161 208V350ZM220 340H521V324H220Z"/>
+ <rect x="249" y="302" width="234" height="22" fill="#f35229"/>
+ <g id="arm">
+  <rect x="130" y="190" width="441" height="45" rx="21" fill="#ffdab5"/>
+  <rect x="465" y="180" width="163" height="65" rx="30" fill="#fc582d"/>
+  <path d="M292 228H440V269H479V302H250V269H292Z" fill="#ffd85c"/>
+ </g>
+ <circle cx="130" cy="212" r="22" fill="#141b20"/>
+ <circle cx="130" cy="212" r="11" fill="#ffcf45"/>
+</svg>
+<footer><button aria-pressed="false">Print</button><output>Ready</output></footer>
+</main>
+<script>
+const button=document.querySelector('button'),output=document.querySelector('output');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let down=false;
+const settle=()=>output.textContent=down?'Proof ready':'Ready';
+const arm=gsap.fromTo('#arm',{rotation:-22,svgOrigin:'130 212'},
+ {rotation:0,svgOrigin:'130 212',duration:.65,ease:'power2.inOut',paused:true,onComplete:settle,onReverseComplete:settle});
+function snap(){arm.pause().progress(down?1:0,true);settle()}
+reduced.addEventListener('change',snap);
+button.onclick=()=>{
+ down=!down;
+ button.setAttribute('aria-pressed',String(down));
+ if(reduced.matches||arm.progress()===Number(down))return snap();
+ output.textContent='Turning';
+ if(down)arm.play();else arm.reverse();
+};
+</script>
+</body>
+</html>

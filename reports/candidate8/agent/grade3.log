@@ -1,0 +1,6 @@
+current barrier True []
+current oven False ["format Expecting ',' delimiter: line 38 column 35 (char 1709)"]
+base rocket True []
+base carriage True []
+prior delivery True []
+prior liftkite True []

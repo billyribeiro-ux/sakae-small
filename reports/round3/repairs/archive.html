@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stereo Index</title>
+<style>
+*{box-sizing:border-box}
+body,h1,p,figure{margin:0}
+button{font:inherit;color:inherit;cursor:pointer;min-height:48px;padding:.7rem 1.6rem;border:0}
+button:focus-visible{outline:2px solid currentColor;outline-offset:-5px}
+main{max-width:1260px;margin:auto;min-height:100svh;padding:clamp(24px,5vw,72px);display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:1.5rem}
+.mark{font:13px/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.11em}
+dialog{width:min(32rem,94vw);max-height:94svh;color:inherit;border:none;padding:clamp(20px,4vw,42px)}
+dialog::backdrop{background:#0b110fc4}
+dialog h2{font:inherit;font-size:clamp(1.65rem,5vw,2.6rem);margin:0 0 1em}
+dialog form{margin-top:2rem}
+button{font-weight:bold}
+@media(prefers-reduced-motion:no-preference){
+  dialog[open]{animation:reveal .18s ease-out}
+  @keyframes reveal{from{opacity:0;transform:translateY(1rem)}}
+}
+body{font:18px/1.3 Helvetica,Arial,sans-serif;color:#121211;background:#f5f3e9}
+.mark{border-top:9px solid;width:100%;padding:12px 0}
+h1{font:700 clamp(2.95rem,13vw,16vh)/.9 Helvetica,Arial,sans-serif;letter-spacing:-.075em}
+section{width:100%;display:flex;gap:5vmin;align-items:end;flex-wrap:wrap}
+.vinyl{width:clamp(195px,min(64vw,38vh),425px);aspect-ratio:1;border-radius:100%;background:radial-gradient(circle,#f5f3e9 1.1%,#ed3b18 1.25% 25%,transparent 25.3%),repeating-radial-gradient(#111 0 5px,#444 5px 6px)}
+button{color:#fff;background:#121211;border-left:18px solid #e03318}
+dialog{background:#f5f3e9;border-top:14px solid #e03318}
+ol{padding:0}
+li{display:flex;justify-content:space-between;gap:8px;border-top:2px solid;padding:1em 0}
+time{font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<main>
+  <div class="mark">Tonarchiv &nbsp; — &nbsp; Zürich 06</div>
+  <h1>Stereo Index</h1>
+  <section>
+    <div class="vinyl" aria-hidden="true"></div>
+    <p><b>Field Recordings</b><br>Rivers, bridges, trains<br>Series 08 &nbsp; / &nbsp; 18:26</p>
+  </section>
+  <button id="reveal" aria-haspopup="dialog" aria-controls="detail">Tracklist</button>
+</main>
+<dialog id="detail" aria-labelledby="heading">
+  <h2 id="heading">Playing order</h2>
+  <ol>
+    <li><span>01 &nbsp; Upper river</span><time>06:18</time></li>
+    <li><span>02 &nbsp; Iron bridge</span><time>04:40</time></li>
+    <li><span>03 &nbsp; Passing train</span><time>07:28</time></li>
+  </ol><p>Side A &nbsp; · &nbsp; 18:26</p>
+  <form method="dialog"><button autofocus>Close</button></form>
+</dialog>
+<script>
+const panel = document.getElementById('detail');
+const launch = document.getElementById('reveal');
+launch.addEventListener('click', () => panel.showModal());
+panel.addEventListener('close', () => launch.focus({preventScroll:true}));
+</script>
+</body>
+</html>

@@ -1,0 +1,3362 @@
+{
+  "0224d9048a1798e526867af39885f988bcd8e620a667882652a9cedac8eadae6": {
+    "source": "v2_u_rs_1_v2_rs24_14_dashmap_semaphore_lease_manager",
+    "lang": "rust",
+    "label": "!= \u2192 ==",
+    "diagnostic": "tests::acquires_renews_caps_and_releases",
+    "sha256": "b2c9e165784b6eb5f9a9c3ab977f35fc2c8680dca553ecb9c6256ee913947e4f"
+  },
+  "036e17d0f3455ca2b3f6b986d39b05ef1f625a782a302c550867f99189ab3f5d": {
+    "source": "v1_2_rs24_jwt12_051_rbac_ord_1",
+    "lang": "rust",
+    "label": "<= \u2192 >",
+    "diagnostic": "tests::enforces_role_ordering_and_signature",
+    "sha256": "539e9292c424e20adae82634b8e59e0e730e47b8e00b8900f0bc339ce0d6527d"
+  },
+  "053d4499dbb3dde77ce16502859c04f3e5a33be144f469e94e4b530c4c0eebeb": {
+    "source": "v17_rust_axum_clone_state_jiff_router_think",
+    "lang": "rust",
+    "label": ".is_empty() \u2192 .is_empty() == false",
+    "diagnostic": "tests::post_then_get_deployment_returns_ok",
+    "sha256": "d6b09aaee00f9f0406afacfd6f93f0de059cf56d50fbcc3b8bd2b8df4112adfd"
+  },
+  "059490a8d8a616fd688aae93ec03925cb67f8e8e12b653e3176f2293b11a3517": {
+    "source": "v2_u_rs_0_v1_2_rs24_axum_dm_009_quota_1",
+    "lang": "rust",
+    "label": "> \u2192 <=",
+    "diagnostic": "tests::enforces_budget_and_retry_after_header",
+    "sha256": "f90eab0475887e16be24fd980177107e234e8a607e95951c11c1014eae106395"
+  },
+  "0811a7a92c44a4e611fcf081a39ee05f090b04d3fba8810c0ffab262e60355c3": {
+    "source": "v17_v3rust_lane_b_std_train_02",
+    "lang": "rust",
+    "label": "== \u2192 !=",
+    "diagnostic": "tests::paces_packets_and_drains_cleanly",
+    "sha256": "1c9a4d9b41a4ced4cdb76c55f2f9da7a51c6bdf756414f66e81795a13740e967"
+  },
+  "0957436aab1379225766f7003f52aa8269dc0bb3df3859449f844456eee84438": {
+    "source": "v19_e2e_reqwest13_retry_backoff_circuit",
+    "lang": "rust",
+    "label": ">= \u2192 <",
+    "diagnostic": "tests::fast_fails_immediately_when_circuit_breaker_opens",
+    "sha256": "1b395686649543d3e4646107abb42dbd751395bf69fe14e8a1a6876bb2372a48"
+  },
+  "10f5a0bc13f97d768ddc896710933870a4f4368c76d9ab6a60fcd8686c613362": {
+    "source": "v2_u_rs_0_v1_2_rs24_garde_005_onboarding_5",
+    "lang": "rust",
+    "label": "|| \u2192 &&",
+    "diagnostic": "tests::validates_email_and_custom_handle",
+    "sha256": "ad769a088027c0968996699f1642e94acf113a33b98061ca823c6c66ffa20107"
+  },
+  "2053dc1dc82d2ad402f8ec4abec9b7d5b9ecefdf1a00a3a23a719c1bda1c83ba": {
+    "source": "v17_v3rust_w2_b_std_train_34",
+    "lang": "rust",
+    "label": "< \u2192 >=",
+    "diagnostic": "tests::decodes_multibyte_utf8_across_one_byte_chunks",
+    "sha256": "5905e248787f9faa32919ff7a9edc7a222c32a0332b30d4577298272e7f35bea"
+  },
+  "1115682b0513a3f0d1f8bd5bf4c352c9dbcdc9451200a6ddd241b06aeb53afde": {
+    "source": "v2_u_rs_0_v1_2_rs24_jwt12_031_object_grant_1",
+    "lang": "rust",
+    "label": "!= \u2192 ==",
+    "diagnostic": "tests::enforces_object_scope_size_and_path_hygiene",
+    "sha256": "69ddf414b3a26ec0f08ada04619b3c2091625c69a71bfd57fa331a856e0ca664"
+  },
+  "1ff055f36bee426cfc75c8f819ded356f426fb86ce3a52ccd8191b2462f5749f": {
+    "source": "v18_rs_jiff_zoned_timestamp_api",
+    "lang": "rust",
+    "label": ".is_empty() \u2192 .is_empty() == false",
+    "diagnostic": "tests::heartbeat_returns_utc_timestamp",
+    "sha256": "24fa0c51a21a0c098963d2c38253adfd0a064a06ebd6900949692e013e5a1d08"
+  },
+  "2f6cf5185e4d590dfeeb670bfda1153688adcf533f396f74eceb1b0e620b063f": {
+    "source": "v19_e2e_request_id_tracing_layer",
+    "lang": "rust",
+    "label": "<= \u2192 >",
+    "diagnostic": "tests::preserves_inbound_or_mints_new_request_id",
+    "sha256": "b906d76a9bae9442eb835a7b0814976ded7de96536eb6bfd851de51a98d93ac7"
+  },
+  "32e69313b21a21ade224c2c257859f688c7a553f9d6a6d3706cfcf3c69e90e87": {
+    "source": "v19_e2e_refresh_token_rotation_reuse",
+    "lang": "rust",
+    "label": "> \u2192 <=",
+    "diagnostic": "tests::rotates_cleanly_and_revokes_family_on_token_replay",
+    "sha256": "269644b0e618492ffa79f9891d7199bf3d58d59ee4f251b26e0af463bc799218"
+  },
+  "35509af4e507bc237ecd75388916ab24b59aa9707d89dd4716ed05f78eed9c66": {
+    "source": "v19_rs_tonic014_grpc_status_mapping",
+    "lang": "rust",
+    "label": "== \u2192 !=",
+    "diagnostic": "tests::maps_domain_errors_to_exact_grpc_codes",
+    "sha256": "d19499431ab8ca620fb322d0332cafaf517c1b7a1f53694bee9ab567025f3e60"
+  },
+  "7e5ba26f36044ffe85974e411460a3d7f88eb5f34597be186e55c0019ad104ee": {
+    "source": "v19_rs_prost_bounded_wire_frame",
+    "lang": "rust",
+    "label": "< \u2192 >=",
+    "diagnostic": "tests::roundtrips_metric_frame_and_rejects_oversized_header",
+    "sha256": "239fd9056b646671e1125004e4a192180621b8b384c990b6245f4e008fee0217"
+  },
+  "867e6c6934ac626c0143db99bbf1bbf28277ed96649d01eb678295a771a3840c": {
+    "source": "v19_rs_axum_dashmap_sliding_rate_limiter",
+    "lang": "rust",
+    "label": ">= \u2192 <",
+    "diagnostic": "tests::enforces_sliding_window_limit",
+    "sha256": "8c260904a8e43d263bbc71e40f456fa826fa13a7dfbb6d47d9e9ee18895f4276"
+  },
+  "2dff58123e630c7522d0f2c9f7959b19f36c34adcb5da403fff107504cafe024": {
+    "source": "v18_rs_axum_semaphore_dashmap_limit",
+    "lang": "rust",
+    "label": ".is_empty() \u2192 .is_empty() == false",
+    "diagnostic": "tests::accepts_first_and_dedups_replay",
+    "sha256": "3d8c9a2d848c6c86d2436620d9668b17e4f9dcbfccab885ac5393ebfece0b3bb"
+  },
+  "6cd6872043956b071e9e80e03ee8be7f5c0a499d6ab00638b4cc571cd9568023": {
+    "source": "v19_rs_jiff11_timezone_billing_rollover",
+    "lang": "rust",
+    "label": "<= \u2192 >",
+    "diagnostic": "tests::classifies_active_grace_and_expired_windows",
+    "sha256": "9888dc3496e2cfff2a63a847554b226c7c3c30f85464edda73a7397a64d66113"
+  },
+  "3d1d68e843205bd2f6cbdb6a2a2d751d7fcedbc658f4573c24dbbc780aa81289": {
+    "source": "v18_rs_axum_nested_state_timeout_trace",
+    "lang": "rust",
+    "label": ".is_empty() \u2192 .is_empty() == false",
+    "diagnostic": "tests::enqueue_and_missing_lookup",
+    "sha256": "aaea1fa86750b7857a37463854636af398e5d3dc9e7aa668f0daa20955b01182"
+  },
+  "078ac9ba862ca97bff212411b1cea9610a494357dd7dfa45207d26c8ad9e1bf0": {
+    "source": "v1_2_rs24_garde_046_semver_dryrun_0",
+    "lang": "rust",
+    "label": "&& \u2192 ||",
+    "diagnostic": "tests::supports_dry_run_and_semver_validation",
+    "sha256": "e062ff84e5c744360c904805ece6bff866ea88d90a3af45ea1c2768f8bbb6bfe"
+  },
+  "a8ecf8345ce5d387a0fc57e95fe69f7fdb223f60df33a2928761cf425b59deba": {
+    "source": "v2_u_rs_1_v2_rs24_01_axum_dashmap_semaphore_batcher",
+    "lang": "rust",
+    "label": ".is_some() \u2192 .is_none()",
+    "diagnostic": "tests::accepts_new_and_rejects_duplicate_and_overload",
+    "sha256": "05cb77b402bb1e711be1f1ccea315c2f50ea00f61403bffbdbef2b7dc49e0c82"
+  },
+  "210db912a9a7fd38975c12b1210ce1cb2053ec07c31bf7ac0a4e26df39b30d2f": {
+    "source": "v2_u_rs_0_v1_2_rs24_axum_dm_051_catalog_3",
+    "lang": "rust",
+    "label": "|| \u2192 &&",
+    "diagnostic": "tests::upserts_and_searches_by_prefix",
+    "sha256": "983d138c760e408b380c7c170ffb88c95f418c5b103d9ffb3e8f2e7ade2c1561"
+  },
+  "bdc8b4548d64dcc0bb7267ef5eaa33318c7b35f6f46fc3126be3c36b8567f761": {
+    "source": "v17_v3rust_w2_b_std_train_38",
+    "lang": "rust",
+    "label": ".is_some() \u2192 .is_none()",
+    "diagnostic": "tests::concurrent_add_wins_over_remove",
+    "sha256": "29401d15d6e34c78674acf8ad425419a9742694e91d4712acdfa5ca9e4b2deb1"
+  },
+  "1395aab5793e7db384605cf27703da78c8fad9ff3c9bb474f46ab5695435f08f": {
+    "source": "v17_v3rust_lane_b_std_train_29",
+    "lang": "rust",
+    "label": "== \u2192 !=",
+    "diagnostic": "tests::blocks_illegal_and_unguarded_transitions",
+    "sha256": "673ffa2f39e3283a1cb93d8527acef3060f1c99d1fceff9ba13626af9a3e8e31"
+  },
+  "21d1f975d270a5b06cee0b0e05e68373362409a1927f9b4a6531e3d48834c2c2": {
+    "source": "v2_u_rs_1_v1_2_rs24_garde_001_onboarding_1",
+    "lang": "rust",
+    "label": "|| \u2192 &&",
+    "diagnostic": "tests::validates_email_and_custom_handle",
+    "sha256": "a896af3ff8392fedd18ea116b067f53e55dbe4f4cbb5003474bbdbf0f9ac6773"
+  },
+  "2acc42fe77ce16207ee1e553677187edf7b95d1872c0157d81ad384424c95f0e": {
+    "source": "v2_u_rs_0_v1_2_rs24_jwt12_017_access_refresh_5",
+    "lang": "rust",
+    "label": "!= \u2192 ==",
+    "diagnostic": "tests::mints_pair_and_blocks_token_kind_confusion",
+    "sha256": "6a95cdd70c648d3644976dad5c171ffe98c06a68aa8fc965c2b48607597c5163"
+  },
+  "0de0517e3806054abab4d879e3f92efab33042229a79a9d8d318387cbb5e3165": {
+    "source": "v1_2_rs24_garde_025_dns_bucket_1",
+    "lang": "rust",
+    "label": "&& \u2192 ||",
+    "diagnostic": "tests::enforces_dns_label_and_uniqueness",
+    "sha256": "b0f615fdf3abf9cafe26ec16b49ba3b3122c9418ce1e3424edc9877f0e359652"
+  },
+  "0b3beb45620f34ce7ba3ee0d6ca50afbbeef2dc17cb16e622d5f6c3bf9a226a2": {
+    "source": "v2_u_rs_0_v2_rs24_06_garde_custom_validator_slug",
+    "lang": "rust",
+    "label": "> \u2192 <=",
+    "diagnostic": "tests::enforces_custom_slug_and_uniqueness",
+    "sha256": "44e8f6484a1c1223aeb214f2f66ff8947eb6bda4de22bc30d42cb0d8059e7536"
+  },
+  "20250bc96322a4e5a97f03d90884c351735aeba87153fbe7efb7a11a7f05c4da": {
+    "source": "v17_v3rust_lane_b_std_train_09",
+    "lang": "rust",
+    "label": ">= \u2192 <",
+    "diagnostic": "tests::allocates_without_losing_minor_units",
+    "sha256": "fea4ce58b1dfa73d0aee7776f224deb23f056a98f7aa5aa111824adb34a1305b"
+  },
+  "42cdb151657ed6bc096c2447db267daf5d9b1a79b4d24a4d52c5f0b912d58a62": {
+    "source": "v2_u_rs_1_v1_2_rs24_axum_dm_058_replay_2",
+    "lang": "rust",
+    "label": "< \u2192 >=",
+    "diagnostic": "tests::rejects_replay_and_sweeps_old_tokens",
+    "sha256": "3106926802914d3b65b9e713f5504ceb3fd5cc764b7a69a68aec8163888b01a5"
+  },
+  "1e6d06653f02402581328f0a73f316ee556ea40832561ba25e943c066b565b1b": {
+    "source": "v2_u_rs_1_v1_2_rs24_jwt12_018_axum_bearer_0",
+    "lang": "rust",
+    "label": "== \u2192 !=",
+    "diagnostic": "tests::enforces_bearer_jwt_and_required_scope",
+    "sha256": "a39985cea1231c968ea9cf26f02b6f0744030e8dca9a7f35c0405964fce10b25"
+  },
+  "284b5978825876626af2e23c284dc79cae817536c88ad7ae3c0848ca184e6d49": {
+    "source": "v2_u_rs_0_v1_2_rs24_garde_024_dns_bucket_0",
+    "lang": "rust",
+    "label": "|| \u2192 &&",
+    "diagnostic": "tests::enforces_dns_label_and_uniqueness",
+    "sha256": "d38ee41674927096ec06c2599a49a38eaea221b3d95fdea1dcad7660f55a83d6"
+  },
+  "3080a52438aa1ac961dc7b2882ecb983e766b9489b4e63ffbc8dea06607a3f29": {
+    "source": "v17_v3rust_w2_b_std_train_08",
+    "lang": "rust",
+    "label": "!= \u2192 ==",
+    "diagnostic": "tests::matches_rfc3720_standard_check_value",
+    "sha256": "71f0ad2ae22e67a314edab41c0b301c9454f3fef13587675fa42719ac004607b"
+  },
+  "177c683085f9e2d15d50ff7248946a1f3998701e805e6fcd08b5b237029af342": {
+    "source": "v1_2_rs24_garde_029_dns_bucket_5",
+    "lang": "rust",
+    "label": "&& \u2192 ||",
+    "diagnostic": "tests::enforces_dns_label_and_uniqueness",
+    "sha256": "0a9d6c0be15d69e410457d2b09e53cfd22f762e0b94f86e26851f3e4711e3a6b"
+  },
+  "10d2d7671d6589b5c53e6febace9a3d0698ef058dce35dbe96ec7c0cbafa8bb0": {
+    "source": "v2_u_rs_1_v1_2_rs24_axum_dm_007_lease_3",
+    "lang": "rust",
+    "label": "> \u2192 <=",
+    "diagnostic": "tests::lease_lifecycle_conflict_and_release",
+    "sha256": "da21927c748606e434d97f1321b1e70c044d14127f640b143573703941bf01dc"
+  },
+  "1415c2ae3bb89d36d4c0b921a68df5db3114be203de60d4f298e4313bbe240da": {
+    "source": "v17_v3rust_lane_b_std_train_10",
+    "lang": "rust",
+    "label": "<= \u2192 >",
+    "diagnostic": "tests::computes_gaps_inside_query_window",
+    "sha256": "5fcfd864f60c0741b239f189774bf47726864f8ba9d0af47d51b6ca6d8a370e3"
+  },
+  "4066636432e3e934f02a853a549f7775c1417351563405496329283849afb527": {
+    "source": "v17_v3rust_w2_b_std_train_60",
+    "lang": "rust",
+    "label": ">= \u2192 <",
+    "diagnostic": "tests::accepts_out_of_order_within_window_and_rejects_duplicates",
+    "sha256": "b2b0bfae4e3d4e71cda20a4e655ed27daf629230ac776f571130c6e9c4187a90"
+  },
+  "5f47cc04ce56aafe1336914046075aba6c64e6b04e47f97a886af23724ab716b": {
+    "source": "v2_u_rs_0_v1_2_rs24_jwt12_054_rbac_ord_4",
+    "lang": "rust",
+    "label": "< \u2192 >=",
+    "diagnostic": "tests::enforces_role_ordering_and_signature",
+    "sha256": "9bd235bacc40da1ba58c1441af950ade94a1f45eddae83534ef9889106714498"
+  },
+  "186472a19b2d0bb2894e26018530f23f9fc18e791a794b169b17dfd47dadba81": {
+    "source": "v2_u_rs_1_v1_2_rs24_garde_050_semver_dryrun_4",
+    "lang": "rust",
+    "label": ".is_empty() \u2192 .is_empty() == false",
+    "diagnostic": "tests::supports_dry_run_and_semver_validation",
+    "sha256": "b2783e5d24cbca15c766e3ff2139a14a27f55833c6589c53d00356cb2fcb9d2b"
+  },
+  "4c8aa8d741b7ef32d8c8555fffe37e577879c8be0fc226ca3a22bb3fa2f71b76": {
+    "source": "v2_u_rs_1_v17_v3rust_w2_b_std_train_20",
+    "lang": "rust",
+    "label": "> \u2192 <=",
+    "diagnostic": "tests::detects_overlaps_and_peak_while_ignoring_touching_edges",
+    "sha256": "a0e16037a686f5899134a2182d3bc7a33ff73e3878b1958d5bea9e748db20f5c"
+  },
+  "1b7a5eb431db0af93b339640102641edaaddda61d05626572f68d7300ac7ac33": {
+    "source": "v1_2_rs24_garde_002_onboarding_2",
+    "lang": "rust",
+    "label": "&& \u2192 ||",
+    "diagnostic": "tests::validates_email_and_custom_handle",
+    "sha256": "6bdfdd27413f0a1544a9217ffda4814bedd0c074baf0801886023c5df176cedc"
+  },
+  "054897aa102f0ec25ad6d7ef0b3e8529df1862be10e9ab3075f213b9cea6c350": {
+    "source": "v2_u_rs_1_v1_2_rs24_axum_dm_005_lease_1",
+    "lang": "rust",
+    "label": "!= \u2192 ==",
+    "diagnostic": "tests::lease_lifecycle_conflict_and_release",
+    "sha256": "df2454e861a6beff4220de149135f921da3f9bdaf4cac6deb673cd0892229930"
+  },
+  "18e1cf242acf54fa7b6682d16076763647558f7c69fe704f5f74318edaa587dc": {
+    "source": "v17_v3rust_lane_b_std_train_05",
+    "lang": "rust",
+    "label": "== \u2192 !=",
+    "diagnostic": "tests::fifo_push_pop_and_wraparound",
+    "sha256": "01e7815ca13b05a3f45833f9c1df352ec84029dd7bd4693fe997278b32dbe598"
+  },
+  "449345e7c91107a1923e09335265a48b9cbfc9417cebcacd397a687d2d82e078": {
+    "source": "v2_u_rs_1_v1_2_rs24_jwt12_005_aud_hs256_5",
+    "lang": "rust",
+    "label": "<= \u2192 >",
+    "diagnostic": "tests::roundtrips_enforces_aud_and_rejects_tamper",
+    "sha256": "45db0078181f2a1ccb1da521f99a0af133466ae9fc39670696d1c75c37710e31"
+  },
+  "982542182b0e7a975f54deb12e4d63e64ebec3bba74bc498f9768a9e08d47944": {
+    "source": "v17_v3rust_w2_b_std_train_12",
+    "lang": "rust",
+    "label": "< \u2192 >=",
+    "diagnostic": "tests::seed_and_tail_length_produce_distinct_deterministic_hashes",
+    "sha256": "f2c8ac26b4b1260a18495d62a8c578d1064bff9f1fe0426961850600ecd61b17"
+  },
+  "986a597d6e9b5b9580880777ad649968892314c812bb075d76e0723235bfc467": {
+    "source": "v2_u_rs_1_v17_v3rust_lane_b_std_train_20",
+    "lang": "rust",
+    "label": ">= \u2192 <",
+    "diagnostic": "tests::aging_promotes_waiting_tasks_and_enforces_capacity",
+    "sha256": "fffcd83476db73707490cfceab99dfa79960bd162d6d8375854de501b31b8e02"
+  },
+  "2cb8730f9d6fa3de62afa3ed84b20dba2c24f025372dd291101370ebc8793098": {
+    "source": "v2_u_rs_1_v1_2_rs24_garde_016_https_hook_4",
+    "lang": "rust",
+    "label": ".is_empty() \u2192 .is_empty() == false",
+    "diagnostic": "tests::rejects_http_url_and_supports_crud",
+    "sha256": "843c6bba7800c7933b74c3c27a9b4dd3aefc2f42eb5838159871f8d80fd9ea04"
+  },
+  "28f9634f8e1b1c947c91a66ab700a8c3921aba2ffd3d43b7f9e32e42744ca7d6": {
+    "source": "v1_2_rs24_garde_026_dns_bucket_2",
+    "lang": "rust",
+    "label": "&& \u2192 ||",
+    "diagnostic": "tests::enforces_dns_label_and_uniqueness",
+    "sha256": "1235b0bc965571d45d0826228892a66f3967fae70f860f9a0985e9becccf2dc1"
+  },
+  "54486452b69f301f2093b3e86f744a5ca0535a3c85a24050fcfa1f36a7a5eb22": {
+    "source": "v2_u_rs_0_v1_2_rs24_jwt12_033_object_grant_3",
+    "lang": "rust",
+    "label": "|| \u2192 &&",
+    "diagnostic": "tests::enforces_object_scope_size_and_path_hygiene",
+    "sha256": "ec5ebe47d95d31508ec054722ce6e21327563e3e44235483d861556f73e3b726"
+  },
+  "17cdd882edd8003c8ff3d7553ab39cc99f5ed8f20699147f9ab76067ed5fbc8d": {
+    "source": "v2_u_rs_0_v1_2_rs24_axum_dm_017_cas_kv_1",
+    "lang": "rust",
+    "label": "!= \u2192 ==",
+    "diagnostic": "tests::enforces_if_match_precondition",
+    "sha256": "bdd6197988d0e6ae7d5b52546bb9658ce361693e69b864952b229b13bf048bfe"
+  },
+  "1e6e1ce7b32d8bd80fb7b88134498d0778325360a4633a6582569a92f6ea1b5a": {
+    "source": "v17_v3rust_w2_b_std_train_13",
+    "lang": "rust",
+    "label": "== \u2192 !=",
+    "diagnostic": "tests::estimates_cardinality_and_merges_disjoint_sets",
+    "sha256": "e4b19bcbcbf6f221a2fb54a72a2c6828d52d224527e2851f203bae2ace934d27"
+  },
+  "2ce3ef497a20507173d4b6d49f27a29e83624c3e41d928e59a98f3cf9db5e005": {
+    "source": "v17_v3rust_lane_b_std_train_17",
+    "lang": "rust",
+    "label": "<= \u2192 >",
+    "diagnostic": "tests::suppresses_brief_spikes_and_flips_after_dwell",
+    "sha256": "c1ee437affc5ef0bb2532df33e3e0d03d25e194de5d62a2220be1c2ae092d670"
+  },
+  "c8fe62ffcbac57852694caba3aace7af05bb8bdf216e47a76a1834766c15b9cc": {
+    "source": "v2_u_rs_1_v2_rs24_07_jiff_sla_window_calculator",
+    "lang": "rust",
+    "label": "< \u2192 >=",
+    "diagnostic": "tests::computes_sla_within_and_past_budget",
+    "sha256": "927f2fd3ac9545095ed6ed4643d58aae512bdf1530612e5753cf1943e5ba6046"
+  },
+  "74fc4221da0d4d4e79f3b0a6cd2cc47f3b3cf6db1f1530d9725bad105d80babd": {
+    "source": "v2_u_rs_0_v1_2_rs24_garde_009_nested_inv_3",
+    "lang": "rust",
+    "label": "== \u2192 !=",
+    "diagnostic": "tests::validates_nested_lines_and_computes_total",
+    "sha256": "68aacd9bcb728590338f60c87d6a126f02b9d5bb953b319d829b18975f5639ce"
+  },
+  "06a84c0cbef31c5c5609ff09c0536a13cee2e9b003b18bbf302e6497f846317c": {
+    "source": "v1_2_rs24_axum_dm_054_dlq_2",
+    "lang": "rust",
+    "label": ">= \u2192 <",
+    "diagnostic": "tests::quarantines_after_max_attempts_and_allows_delete",
+    "sha256": "f51be0ef0fcadd755ae2405fa2c50988ec4cdca0ae2bae02f662e7db052cb7e4"
+  },
+  "4f1fd358029ac81e63a8ee2e0c3abcf4794135aa67b7135f2dfdeaecbaabcefd": {
+    "source": "v17_v3rust_lane_b_std_train_31",
+    "lang": "rust",
+    "label": "> \u2192 <=",
+    "diagnostic": "tests::rejects_stale_sequence_and_over_budget_writes",
+    "sha256": "ebb821ae87e3591c6bdebe2e38361729c37c1f49fa2627e82f398402ac50d70e"
+  },
+  "ec55822bf6192f831a97c61a9af72e21d8b62bfd490101101b3339c63986d250": {
+    "source": "v2_u_rs_0_v1_2_rs24_axum_dm_050_catalog_2",
+    "lang": "rust",
+    "label": "|| \u2192 &&",
+    "diagnostic": "tests::upserts_and_searches_by_prefix",
+    "sha256": "f147bf4184aeb679230bd57e64c86fe30afdca8e02f74f10c521572aa4f29e8d"
+  },
+  "1f9a891c483920a2b605cf610422822ddef5a6b8f370a7b0b77b59d27d32bf19": {
+    "source": "v2_u_rs_0_v1_2_rs24_jwt12_032_object_grant_2",
+    "lang": "rust",
+    "label": ".is_empty() \u2192 .is_empty() == false",
+    "diagnostic": "tests::enforces_object_scope_size_and_path_hygiene",
+    "sha256": "a8a72e0d145908e34d0c1c111a2c8d3d8b74c19e86d38a14262e3a5852520b25"
+  },
+  "88c94afba3a95cc011a21597f7abc22f5cf5990c4ccfc205f5d60c1abf6e0f6e": {
+    "source": "v2_u_rs_1_v2_rs24_33_jwt12_axum08_bearer_extractor",
+    "lang": "rust",
+    "label": "!= \u2192 ==",
+    "diagnostic": "tests::enforces_bearer_and_tenant_scope",
+    "sha256": "4c090d62bd22331bf1912dfa6efb95e9782b65611640620e8d686c18d4e85cb2"
+  },
+  "99120482044193bd34fd631a28ff2991847b8400e19817b91b87fc0f1cafb6b0": {
+    "source": "v2_u_rs_0_v1_2_rs24_garde_037_rate_policy_1",
+    "lang": "rust",
+    "label": "<= \u2192 >",
+    "diagnostic": "tests::enforces_route_and_burst_invariant",
+    "sha256": "2a93ca6ae7ddfda61c6a8bfb2dd9e35efdc251059623180f412b74606d0066aa"
+  },
+  "2124bc4d06492cfca129ace664d1818097722ea4648268fdd9419d4ff8aa99c6": {
+    "source": "v17_v3rust_w2_b_std_train_48",
+    "lang": "rust",
+    "label": "== \u2192 !=",
+    "diagnostic": "tests::parallel_merge_matches_single_pass_high_offset_data",
+    "sha256": "699f83c03d04be0594c93db21f42c3ef21a760d1cd40524c1d4a42fccc916ca5"
+  },
+  "37cc1a8cfe7934237ab125f211ac2509a1dfb58b5da39bd7e4015f045c75feaa": {
+    "source": "v1_2_rs24_garde_027_dns_bucket_3",
+    "lang": "rust",
+    "label": "&& \u2192 ||",
+    "diagnostic": "tests::enforces_dns_label_and_uniqueness",
+    "sha256": "1ff53d1f3696c7a831cfe2c601d86f3018578e6abaf43ab6553396ee6c7c9eb4"
+  },
+  "30302ebfd837b78356ae4b1c213bb52eef9b3521def82fd0e1863a4af6c626de": {
+    "source": "v17_v3rust_lane_b_std_train_25",
+    "lang": "rust",
+    "label": "< \u2192 >=",
+    "diagnostic": "tests::conservative_update_tracks_heavy_hitters_accurately",
+    "sha256": "922a87562ca55500d550fea1b128201ab0100d328b6ccc27f182912a0f1bd1e0"
+  },
+  "6bb061b3e9aa9efbb421846f344694558533b1e8f828c7eeefcec896c3d8c2c3": {
+    "source": "v2_u_rs_1_v1_2_rs24_axum_dm_027_breaker_3",
+    "lang": "rust",
+    "label": ">= \u2192 <",
+    "diagnostic": "tests::trips_after_threshold_and_recovers_on_success",
+    "sha256": "5e47ebd0bfc193f72e725cd17eafb7f680b1fd0d473568a2942828c9b54ffd0c"
+  },
+  "e47910d852ed453e82f13d26ff271f02151836a0354c3784633a1387f8689fc7": {
+    "source": "v2_u_rs_0_v2_rs24_08_secrecy_ephemeral_vault",
+    "lang": "rust",
+    "label": "> \u2192 <=",
+    "diagnostic": "tests::burns_secret_after_single_read",
+    "sha256": "622a203e8ba1ad7170bad62d7a979e7716760094c5188c405160a39d4a8641f0"
+  },
+  "554b37322b5c0971739d3dd0ed151b799755ecb0586bad92575bda0c294fff83": {
+    "source": "v2_u_rs_0_v1_2_rs24_jwt12_041_tenant_hub_1",
+    "lang": "rust",
+    "label": "!= \u2192 ==",
+    "diagnostic": "tests::isolates_tenant_tokens_strictly",
+    "sha256": "2872cd8db4c570cfe1b57e9a17e6225bd3c449b1f8d381e34919116fb67c055a"
+  },
+  "bf9d56e67a1b49bda6082d87e0604075911b9e43a8bec7f31075efed22059f6a": {
+    "source": "v2_u_rs_1_v1_2_rs24_garde_014_https_hook_2",
+    "lang": "rust",
+    "label": ".is_empty() \u2192 .is_empty() == false",
+    "diagnostic": "tests::rejects_http_url_and_supports_crud",
+    "sha256": "3539db5497e3d092954c43e449efe1fee40c7a7c2143cdfd320aee5b2adc6819"
+  },
+  "749af2e2d9a37ec2f95c47299e2d4e5e2852767f72c65b6003f0a4a3fd82e162": {
+    "source": "v17_v3rust_w2_b_std_train_09",
+    "lang": "rust",
+    "label": "== \u2192 !=",
+    "diagnostic": "tests::matches_official_siphash24_test_vectors",
+    "sha256": "f91a4640e0414f7b656034c15e8a9c221f10ed7fe2d40aa7848675ccfbe3c103"
+  },
+  "2963fd2c0cab17fed170e4411743eb6a400c4ee23df7820a2fb85e1103f6c349": {
+    "source": "v1_2_rs24_garde_003_onboarding_3",
+    "lang": "rust",
+    "label": "|| \u2192 &&",
+    "diagnostic": "tests::validates_email_and_custom_handle",
+    "sha256": "6acca207cae1707261d7175a0040fe010916c87db1f5373b38724af7206d8e9e"
+  },
+  "332d60557dc6bf14d50286769a54f4f6fa8f6a35f26899ddffa37e299bd03978": {
+    "source": "v17_v3rust_lane_b_std_train_11",
+    "lang": "rust",
+    "label": ">= \u2192 <",
+    "diagnostic": "tests::respects_cap_and_exhausts_attempts",
+    "sha256": "ea1d3eeadcd29f0fced6c7bd4f6c72db5de919f70c8e1f8ac5fa4ba2ae6765e8"
+  },
+  "7725d8835a7a4997ba3631382327057b8e9a7eba1478732952b2b093570c57a2": {
+    "source": "v2_u_rs_0_v1_2_rs24_jwt12_028_jti_revoke_4",
+    "lang": "rust",
+    "label": "<= \u2192 >",
+    "diagnostic": "tests::revokes_jti_immediately_and_prunes_stale",
+    "sha256": "7b8997e096151cb84f3e322322beee8ca3b733bdbc84ea0afb0ba9d7eb23896e"
+  },
+  "8c278c0875ba840ed929102062f631bcc6563da59d97784b77adc82c98b8046c": {
+    "source": "v2_u_rs_0_v1_2_rs24_axum_dm_032_heartbeat_0",
+    "lang": "rust",
+    "label": "< \u2192 >=",
+    "diagnostic": "tests::tracks_beats_and_filters_healthy_nodes",
+    "sha256": "ebca9756a448309f01b59d4d909b4d3fec040b517bc866db6b2e97fb523222c1"
+  },
+  "58ab54cd3d28c513f8e8ac90ebce8302ca2844b04372928d5f845615ddd0fe2d": {
+    "source": "v2_u_rs_1_v2_rs24_13_axum_default_body_limit_bytes",
+    "lang": "rust",
+    "label": ".is_empty() \u2192 .is_empty() == false",
+    "diagnostic": "tests::enforces_non_empty_and_body_limit",
+    "sha256": "1b4c50e60b1b95c10824d29bffb0bc76b1ef9c052c0f485260ef6b67b75ee6d5"
+  },
+  "fc129bb252f0facb767c8d173c0ccd7b08cb8f316b8d4aaa44c83c1dc438b772": {
+    "source": "v2_u_rs_0_v1_2_rs24_garde_032_future_sched_2",
+    "lang": "rust",
+    "label": "<= \u2192 >",
+    "diagnostic": "tests::rejects_past_and_accepts_future_timestamp",
+    "sha256": "07fca5dfa452c5f86fbf95477121251bf6749ef560b05023f432f9c0b68e24e2"
+  },
+  "5457b16a99f9ea1318ab27090c0ba6f6d03b0308d7f21bb958c48f5523832708": {
+    "source": "v1_2_rs24_garde_049_semver_dryrun_3",
+    "lang": "rust",
+    "label": "&& \u2192 ||",
+    "diagnostic": "tests::supports_dry_run_and_semver_validation",
+    "sha256": "65bfeb93316f4a4e808b734636ac54eae2a2cff8c584a9f3a289755c5480f4b1"
+  },
+  "19ef7d0dfe2a879c69aaaa69ea11f6c29ee6df7b1b8f62bc92dfed40fcbf2c9e": {
+    "source": "v17_v3rust_lane_b_std_train_18",
+    "lang": "rust",
+    "label": "!= \u2192 ==",
+    "diagnostic": "tests::stale_handle_cannot_access_recycled_slot",
+    "sha256": "302ee6f722fb3032feff9e5954ec866e7afcf18f8d2d1acdeed2acf9c2cb1d7c"
+  },
+  "3aa3beb4d8ebc0088c5925c23eb1f034f38bd5638abbdb07e193fcbce2fc7b15": {
+    "source": "v2_u_rs_0_v1_2_rs24_jwt12_007_keyring_rot_1",
+    "lang": "rust",
+    "label": "== \u2192 !=",
+    "diagnostic": "tests::verifies_active_and_rotated_keys_and_rejects_unknown_kid",
+    "sha256": "bc65e994e2a0dd41ba8bff33bafadab3fa5358a7b63c6b1fcfe03226a9377916"
+  },
+  "4a377916ed152352bc935e8625f21fc07dd818ee8fd63e85464f3261fc63212a": {
+    "source": "v2_u_rs_1_v1_2_rs24_axum_dm_019_cas_kv_3",
+    "lang": "rust",
+    "label": "!= \u2192 ==",
+    "diagnostic": "tests::enforces_if_match_precondition",
+    "sha256": "ba3c32367742e2b5c0645effffa738252ae64436d547645fbf639bec8a544461"
+  },
+  "fe2e8e0ab22aed74be2ff6e94aa1a85516b5f358b6dd79df7ccc2c9339789a79": {
+    "source": "v2_u_rs_0_v1_2_rs24_garde_031_future_sched_1",
+    "lang": "rust",
+    "label": "<= \u2192 >",
+    "diagnostic": "tests::rejects_past_and_accepts_future_timestamp",
+    "sha256": "035fe78b01adfb08024994e03f61cea622c3e20fa2c4fdf27d5ea35bcb9456c5"
+  },
+  "1283ef4ced1d8b1f14c146824e6723d66600b57bd178210ffa4f1f5d66280b66": {
+    "source": "v1_2_rs24_jwt12_034_object_grant_4",
+    "lang": "rust",
+    "label": "> \u2192 <=",
+    "diagnostic": "tests::enforces_object_scope_size_and_path_hygiene",
+    "sha256": "767579e75b26d6c4afc3a3c231d61206be5b95013c8626723db6cdc1566c75bf"
+  },
+  "414343672cb3f6a2dd3a0aecdca981eb6be819099b9560fb432d5436c6cc9834": {
+    "source": "v17_v3rust_lane_b_std_train_03",
+    "lang": "rust",
+    "label": ">= \u2192 <",
+    "diagnostic": "tests::interpolates_previous_window_weight_exactly",
+    "sha256": "303b5464e7fe283831935e2258d6559a35e8ac4eca75c94b7078707bf40a5780"
+  },
+  "9abfce3597a4cc57c7a25a5c6b706d577717d3b68f4af9e5c216e51224a738a5": {
+    "source": "v2_u_rs_1_v1_2_rs24_axum_dm_046_jobs_2",
+    "lang": "rust",
+    "label": ".is_empty() \u2192 .is_empty() == false",
+    "diagnostic": "tests::enqueues_completes_and_guards_double_complete",
+    "sha256": "9e251de4d910435127d0a8649ad3ed5792bea0bf67f0aea5731556644c0b0a75"
+  },
+  "8c4bc24799cd4d66a9d6a31bf8c81ff0d498d73a4eed7ad64f9c4b2f19d8f5f2": {
+    "source": "v2_u_rs_0_v1_2_rs24_garde_010_nested_inv_4",
+    "lang": "rust",
+    "label": "== \u2192 !=",
+    "diagnostic": "tests::validates_nested_lines_and_computes_total",
+    "sha256": "348a82c67dad4300d016942614fa0c3138bd6f5b1b00be8d50ca0b72f7c4f574"
+  },
+  "aead539e54d4a2eee315a7648d943842d5390d3f59f91ffb4ae080959f2e4c52": {
+    "source": "v2_u_rs_1_v1_2_rs24_jwt12_040_tenant_hub_0",
+    "lang": "rust",
+    "label": "!= \u2192 ==",
+    "diagnostic": "tests::isolates_tenant_tokens_strictly",
+    "sha256": "2717d566e2d5dfdf86ad4f5ad05212a8fd79329738c5762fd5b88e63567e3716"
+  },
+  "54f7dee7320138048df8471d33799eebc559080c163a0356375796ef691ad871": {
+    "source": "v1_2_rs24_garde_028_dns_bucket_4",
+    "lang": "rust",
+    "label": "&& \u2192 ||",
+    "diagnostic": "tests::enforces_dns_label_and_uniqueness",
+    "sha256": "3b7283cd519f7ce1bd120a470f650d761238b4dec896fb665f9d92dc721a886f"
+  },
+  "45398edb9af49b5761fb1cffc6db5cc0efd4a2002ddd7e94951b085c5f18a83c": {
+    "source": "v17_v3rust_lane_b_std_train_27",
+    "lang": "rust",
+    "label": "< \u2192 >=",
+    "diagnostic": "tests::maintains_bounded_sample_and_computes_percentiles",
+    "sha256": "53feec00179ef26944c349abbd62e8abd30af67774060e3cde9fc04b1226625a"
+  },
+  "be023f93818816fbc9f5eaed7f660fb2f6a783490bbe2a01fc68b5e5bf5177d8": {
+    "source": "v2_u_rs_0_v1_2_rs24_jwt12_004_aud_hs256_4",
+    "lang": "rust",
+    "label": "<= \u2192 >",
+    "diagnostic": "tests::roundtrips_enforces_aud_and_rejects_tamper",
+    "sha256": "a20489f8ac53bb4f89954b53e6a5d6bf2d6e725e0d97b3114800ad986a3dae42"
+  },
+  "3fc145503b54baada73f2b2bd4956f5a46ceedc09c2ba8c17f77f1e3c9dd551d": {
+    "source": "v2_u_rs_1_v1_2_rs24_axum_dm_037_pubsub_1",
+    "lang": "rust",
+    "label": "== \u2192 !=",
+    "diagnostic": "tests::manages_subscriptions_and_fanout",
+    "sha256": "ad5f93abefa0e00b426320db8f3d642fab1073d4cfb6a2f5227d9ff445ff168f"
+  },
+  "969ada1ef104cf5fe59cfbe27b723cce9e93bcb662eb71146c53c9c79dbb696d": {
+    "source": "v1_2_rs24_axum_dm_049_catalog_1",
+    "lang": "rust",
+    "label": "|| \u2192 &&",
+    "diagnostic": "tests::upserts_and_searches_by_prefix",
+    "sha256": "1910887ce920bfdf0abc28a1e1e262eb349f3692e98e0b22a8469555a8be3364"
+  },
+  "05792c74645ef138a0ebe84bcede3e855215ce4ec0392c044fee2a02fbc4c0bf": {
+    "source": "v17_v3rust_lane_b_std_train_32",
+    "lang": "rust",
+    "label": ".is_empty() \u2192 .is_empty() == false",
+    "diagnostic": "tests::clamps_end_and_rejects_unsatisfiable_or_excessive_ranges",
+    "sha256": "10d635f3278ba1f74a6de14ddf03560836bdaeb502d7dd9b385eb6be3d2b0b1a"
+  },
+  "73f970a894257e42b0d39e886f994c99d1d81ecc1eb9c083eefead09e1e1501a": {
+    "source": "v2_u_rs_0_v1_2_rs24_axum_dm_036_pubsub_0",
+    "lang": "rust",
+    "label": "!= \u2192 ==",
+    "diagnostic": "tests::manages_subscriptions_and_fanout",
+    "sha256": "12eaa8c5af87a548eee485188a901505a492b0edaeb87ed59b0c29138b130062"
+  },
+  "d8afe77994fc24e24ce11f98ce830b4178b255ff830fc3a0ae9e5a353e5ae485": {
+    "source": "v2_u_rs_1_v1_2_rs24_jwt12_025_jti_revoke_1",
+    "lang": "rust",
+    "label": "<= \u2192 >",
+    "diagnostic": "tests::revokes_jti_immediately_and_prunes_stale",
+    "sha256": "b0da9b1470869d1faf926774b1b8f5f97029ed9e09d03c7b08f3992ac5d863fa"
+  },
+  "25b34d119237b0b25a5a045104e00e8e62bc17b02d2db9784d197ebae9cfc0b7": {
+    "source": "v1_2_rs24_axum_dm_011_quota_3",
+    "lang": "rust",
+    "label": "> \u2192 <=",
+    "diagnostic": "tests::enforces_budget_and_retry_after_header",
+    "sha256": "2e469ff9adef6c15999619de6a8c8b3e86569328a0990270d0e7c9a75476f364"
+  },
+  "5e936690905c5454f5099e9082928ba846270b3d90278b04a52cb5376aeeb0b3": {
+    "source": "v17_v3rust_lane_b_std_train_07",
+    "lang": "rust",
+    "label": ".is_empty() \u2192 .is_empty() == false",
+    "diagnostic": "tests::removal_excludes_departed_member",
+    "sha256": "7183724ce22bb86899665b20836a7c015da48ea2a895ef5f57b528a789bc07d8"
+  },
+  "a6c2841fb7bde7a2954b061136bfd3804464e9a005ccc720c40d8b96b91965e3": {
+    "source": "v2_u_rs_0_v1_2_rs24_jwt12_019_axum_bearer_1",
+    "lang": "rust",
+    "label": "== \u2192 !=",
+    "diagnostic": "tests::enforces_bearer_jwt_and_required_scope",
+    "sha256": "01707da29a92fdb85b2d0fe17f4703613ddee7bb8e1a875b48fd503338692875"
+  },
+  "5d72e97aec48fa3aaf1ef3de38c7c8f0bac36b71b0c57925f6a1aec4898eb5ac": {
+    "source": "v1_2_rs24_garde_047_semver_dryrun_1",
+    "lang": "rust",
+    "label": "&& \u2192 ||",
+    "diagnostic": "tests::supports_dry_run_and_semver_validation",
+    "sha256": "c02cd0599a4b3843d013a09ad35bf194f9d1c651b30547592b1308a4364c33ad"
+  },
+  "c9c80c2cc161c60ad3058b1efab8cdce3473daecfbf08d20b0ab79a0ee6aec36": {
+    "source": "v2_u_rs_1_v1_2_rs24_jwt12_042_tenant_hub_2",
+    "lang": "rust",
+    "label": "!= \u2192 ==",
+    "diagnostic": "tests::isolates_tenant_tokens_strictly",
+    "sha256": "773847c3eaf10ebc039c126ee3cd34d3b3a1dd24d5b119504b325ba648d66a2f"
+  },
+  "23870e0dfb3297cdf18415c9f62aeef4ca250853f738d6964b615986b98f44f9": {
+    "source": "v17_v3rust_lane_b_std_train_12",
+    "lang": "rust",
+    "label": "== \u2192 !=",
+    "diagnostic": "tests::no_false_negatives_and_union_preserves_membership",
+    "sha256": "47226910cdb7eb75b2a3f0bdf6f07c5fa23f959d5247694afad2b18a8e153cc6"
+  },
+  "ae066f8206c73fe54389c55575809d5e7ffb75c78fa72894d7aa9de904723f71": {
+    "source": "v1_2_rs24_garde_004_onboarding_4",
+    "lang": "rust",
+    "label": "|| \u2192 &&",
+    "diagnostic": "tests::validates_email_and_custom_handle",
+    "sha256": "2f6215a3d6c6a3569d562e5a9d3643d94ce645bec6bdf42796334a3692aa3393"
+  },
+  "d0e41d5933c3bdf1099a16e14986915c7ea99e38fed0bdf42d850f101f78bc86": {
+    "source": "v2_u_rs_1_v1_2_rs24_jwt12_043_tenant_hub_3",
+    "lang": "rust",
+    "label": "!= \u2192 ==",
+    "diagnostic": "tests::isolates_tenant_tokens_strictly",
+    "sha256": "544d471291b30ae04e4a07c959bd090b6a38eac969d4f0e94bc10abcf22e2665"
+  },
+  "040d5f6382ffb4827aab47cf7fb5eba7a2c4b3b7b2e85e8f624dee78df7b9ba0": {
+    "source": "v1_2_rs24_jwt12_052_rbac_ord_2",
+    "lang": "rust",
+    "label": "< \u2192 >=",
+    "diagnostic": "tests::enforces_role_ordering_and_signature",
+    "sha256": "1a5361b79dc694397b2a95b68217a9301f1a9725156991225fa498e3802a9684"
+  },
+  "bc4f784258d8f5eea6484575701d3b26b2e682c628c2c20e4a8995c01e4dd0f1": {
+    "source": "v2_u_rs_0_v1_2_rs24_jwt12_020_axum_bearer_2",
+    "lang": "rust",
+    "label": "== \u2192 !=",
+    "diagnostic": "tests::enforces_bearer_jwt_and_required_scope",
+    "sha256": "d48b8008e4b4b83f5b8343652e508b5c23a5909bb6f84948ee06dc4116b20cc3"
+  },
+  "07e1269ccb80c6652f6d036901a86d14de7bcb5a45fd09d3abc307442cc53355": {
+    "source": "v1_2_rs24_axum_dm_053_dlq_1",
+    "lang": "rust",
+    "label": ">= \u2192 <",
+    "diagnostic": "tests::quarantines_after_max_attempts_and_allows_delete",
+    "sha256": "a844e6eb05079513624d8628ea00fc8453b4e8d4f9861467dcf4524f550eca65"
+  },
+  "d28304a3a03839eb6144621654147588bedc2ab83bfcf258ec8b44716008f541": {
+    "source": "v2_u_rs_1_v1_2_rs24_jwt12_010_keyring_rot_4",
+    "lang": "rust",
+    "label": "== \u2192 !=",
+    "diagnostic": "tests::verifies_active_and_rotated_keys_and_rejects_unknown_kid",
+    "sha256": "23e4136ece6c047f4904e4d874245fd8a0acdda5e1717d97efcff2bc54b58beb"
+  },
+  "2976c436cc60e7aa79e8dc5815b2beba0ed2ec387623310acf8618f1459b6845": {
+    "source": "v1_2_rs24_axum_dm_048_catalog_0",
+    "lang": "rust",
+    "label": "> \u2192 <=",
+    "diagnostic": "tests::upserts_and_searches_by_prefix",
+    "sha256": "1194eb44090429090a3dda9670f7cc4e818835a9f90c0ba0bd71c6af95a0b252"
+  },
+  "f0154a042d9a68b9a50d76a0b43986dfd42c290db21c296b95ce3e25c9742dce": {
+    "source": "v2_u_rs_0_v1_2_rs24_jwt12_022_axum_bearer_4",
+    "lang": "rust",
+    "label": "== \u2192 !=",
+    "diagnostic": "tests::enforces_bearer_jwt_and_required_scope",
+    "sha256": "eb79ef9a565af06dc772e6aed9d5a790068cf632d492e9b1983712ad411809be"
+  },
+  "d47d81b616fd8edb9e7cb21d2fb720ff2a1456d59fa91422643e7c181fa3a112": {
+    "source": "v1_2_rs24_garde_048_semver_dryrun_2",
+    "lang": "rust",
+    "label": "&& \u2192 ||",
+    "diagnostic": "tests::supports_dry_run_and_semver_validation",
+    "sha256": "21c97c868da1548305d726983d21d9bb2d6f452620bc68ec46a018763abe3d10"
+  },
+  "132a8f2e9de5512bed11be436d6427d0275deaad77626194b84389447a98e9ab": {
+    "source": "v1_2_rs24_axum_dm_052_dlq_0",
+    "lang": "rust",
+    "label": ">= \u2192 <",
+    "diagnostic": "tests::quarantines_after_max_attempts_and_allows_delete",
+    "sha256": "9c4fbdd11fc36bdf5bc3e738058e7a80ac2e0e1049e9a461d567eeed862ca9e8"
+  },
+  "2c0161090cc6c52da197fe2a1d06aea8ad3fc3d77f2f0b033d4fcb654fa07f12": {
+    "source": "v1_2_rs24_axum_dm_004_lease_0",
+    "lang": "rust",
+    "label": "> \u2192 <=",
+    "diagnostic": "tests::lease_lifecycle_conflict_and_release",
+    "sha256": "076390fe9daee82838ec03aafa7bc63b5c9b2d1a98e10b037eb6b995e11a11b1"
+  },
+  "30615a9b6aac58f54019bf93a32c7e70b7a41d03b9a7a0a31aec0c39849e5e71": {
+    "source": "v1_2_rs24_garde_038_rate_policy_2",
+    "lang": "rust",
+    "label": "< \u2192 >=",
+    "diagnostic": "tests::enforces_route_and_burst_invariant",
+    "sha256": "5f27a4c129de69db4be7ed32b00809206eaf65ef78c8d6ae5cfe260a0ec7cdd0"
+  },
+  "232c26b2cde168ca6d1417edf9b1e52874bbce9ca87ffdfb168cffdd33da6079": {
+    "source": "v1_2_rs24_axum_dm_026_breaker_2",
+    "lang": "rust",
+    "label": ">= \u2192 <",
+    "diagnostic": "tests::trips_after_threshold_and_recovers_on_success",
+    "sha256": "5ff135629fc2ff9218b2319ea7e9feb3600fa30b824cc06584b9929d6a7dcb0f"
+  },
+  "3fd68a9e40f9ad797f0c3ea84c64cce7f223326cd34a09988a1747f6859f4f09": {
+    "source": "v1_2_rs24_axum_dm_014_flags_2",
+    "lang": "rust",
+    "label": "> \u2192 <=",
+    "diagnostic": "tests::upserts_and_evaluates_deterministically",
+    "sha256": "03ba9d23f28beaae911b132569aab6d6b9b7143d3fea382bb2dd13b9969d54bb"
+  },
+  "4b2838e57cd803689759ddb00b63fbba1e74637af348e3d58a86607f51345974": {
+    "source": "v1_2_rs24_axum_dm_057_replay_1",
+    "lang": "rust",
+    "label": "< \u2192 >=",
+    "diagnostic": "tests::rejects_replay_and_sweeps_old_tokens",
+    "sha256": "01d15a5de440f8b66c30e235ff0ebdb44685b1069d798b9ecc7ad133df1d581c"
+  },
+  "06d6e7d5c4894c2fbfbd36b8d29181f4aeb1da0e037b5ac64b618ae5669b61a5": {
+    "source": "v1_2_rs24_axum_dm_047_jobs_3",
+    "lang": "rust",
+    "label": ".is_empty() \u2192 .is_empty() == false",
+    "diagnostic": "tests::enqueues_completes_and_guards_double_complete",
+    "sha256": "1740baf707abdf58abc94786a04c789e426876c89c2c1aaf275ec164898a1662"
+  },
+  "1c7849f8b22f1a95c9c3611b79d4186c53e6092cc633ecb8fe5eaa7222993922": {
+    "source": "v1_2_rs24_garde_033_future_sched_3",
+    "lang": "rust",
+    "label": "<= \u2192 >",
+    "diagnostic": "tests::rejects_past_and_accepts_future_timestamp",
+    "sha256": "7e0e12a767b141cc551df5e93b62ef7cd3105712bf8d65060f2c9713b29da74b"
+  },
+  "488df4ff48ae3b9b27416816b410ea986330ca6ce9db08ad1244a147bc379ee0": {
+    "source": "v1_2_rs24_axum_dm_013_flags_1",
+    "lang": "rust",
+    "label": "> \u2192 <=",
+    "diagnostic": "tests::upserts_and_evaluates_deterministically",
+    "sha256": "ba7091ed283e2a3b2d959b2b95402403119448f20abde18638ddd4712e57b6d3"
+  },
+  "55781548581c1d80591f13d82669cf11148001a7cbf5602fdf2e9c7262b4e1a5": {
+    "source": "v1_2_rs24_axum_dm_025_breaker_1",
+    "lang": "rust",
+    "label": ">= \u2192 <",
+    "diagnostic": "tests::trips_after_threshold_and_recovers_on_success",
+    "sha256": "0fb13ab0a60012cde07628227b8f470f5a9ea98c568fe3668ee0df50a46d41a8"
+  },
+  "7195b7dbd11eab21c528ea0dc014545fb03053324bd21953da6215b8a30601be": {
+    "source": "v1_2_rs24_axum_dm_035_heartbeat_3",
+    "lang": "rust",
+    "label": "< \u2192 >=",
+    "diagnostic": "tests::tracks_beats_and_filters_healthy_nodes",
+    "sha256": "58484123fc36d16d76f0e0c182fd34651f0cc492063ab77ab6cb0380054ef40e"
+  },
+  "1a636aec2dcdee4fcf2770adc05397234b1136cabc7554bad1190bc4e37b4325": {
+    "source": "v1_2_rs24_garde_012_https_hook_0",
+    "lang": "rust",
+    "label": ".is_empty() \u2192 .is_empty() == false",
+    "diagnostic": "tests::rejects_http_url_and_supports_crud",
+    "sha256": "7579e3d53828d4f6df41c328a74ecb0a8dc744a73efddc2d5f5429329adf6475"
+  },
+  "23200e688826117f6d1bcd415755762690ccd970816219b89f0cd2242cd9648f": {
+    "source": "v1_2_rs24_garde_040_rate_policy_4",
+    "lang": "rust",
+    "label": "<= \u2192 >",
+    "diagnostic": "tests::enforces_route_and_burst_invariant",
+    "sha256": "9e2eda4f121ff054fe2da53c41d78d92e1b7adf32610a16f52cfb998b13f4462"
+  },
+  "709ad811f84c1aa0b82bdf356d09c66ce49dd7872e5bd0dbd35cdbd08ea82554": {
+    "source": "v1_2_salvage_v2_rs24_20_circuit_breaker_registry",
+    "lang": "rust",
+    "label": ">= \u2192 <",
+    "diagnostic": "tests::opens_breaker_at_threshold",
+    "sha256": "e587566da56d4e9beb15cf808c27c9114b6453ea6fc250f0bd24aed6b8b016ef"
+  },
+  "77380abf97ea81de62b5b3a32a7348ec98089be3a319b458f35ab0eb3533ba27": {
+    "source": "v1_2_rs24_axum_dm_010_quota_2",
+    "lang": "rust",
+    "label": "> \u2192 <=",
+    "diagnostic": "tests::enforces_budget_and_retry_after_header",
+    "sha256": "90c17492b88f0152d22fb49e0be6c96cd52cf0411636938c2a1340661f6cfb07"
+  },
+  "8195c79bbd3014b9de2d57001f3cd4ca67fce0520f5197f4ff94c222b1923518": {
+    "source": "v1_2_rs24_garde_036_rate_policy_0",
+    "lang": "rust",
+    "label": "< \u2192 >=",
+    "diagnostic": "tests::enforces_route_and_burst_invariant",
+    "sha256": "87e52f037688a05adccc6c9aef50f42914fecf9c842c664fdedc951a46dc5970"
+  },
+  "1fea76779313b94e91bd1fef8e764b247c8720e676d6337a7ac1971f40f1c430": {
+    "source": "v1_2_rs24_jwt12_013_access_refresh_1",
+    "lang": "rust",
+    "label": "!= \u2192 ==",
+    "diagnostic": "tests::mints_pair_and_blocks_token_kind_confusion",
+    "sha256": "8ac2b332990d17f4ffb8da63ac0472e3d5808e81ccece0ae63444af1d0d1cbc4"
+  },
+  "2ad617666bf3ea00e327c1db8a2ee8f716a513a03227841354917cbb35f59c3a": {
+    "source": "v1_2_rs24_garde_034_future_sched_4",
+    "lang": "rust",
+    "label": "<= \u2192 >",
+    "diagnostic": "tests::rejects_past_and_accepts_future_timestamp",
+    "sha256": "5b80569b94a9b6ffaff72e351efa9aa93d0bf31a6242c1a4911f36de9373da0b"
+  },
+  "2ecd4157b79611bf39c03999946ec605da546bec001adff167223e671237d65f": {
+    "source": "v1_2_rs24_garde_013_https_hook_1",
+    "lang": "rust",
+    "label": ".is_empty() \u2192 .is_empty() == false",
+    "diagnostic": "tests::rejects_http_url_and_supports_crud",
+    "sha256": "742fe6c5c5f397aa5a73bb5ba822a6ec8bc6311ddfa95cd2f71a514f64ac989b"
+  },
+  "76e6cb5ddc3ff2249412a288f3075d58029d079fb1e95fa262416618bdd73d46": {
+    "source": "v1_2_rs24_axum_dm_024_breaker_0",
+    "lang": "rust",
+    "label": ">= \u2192 <",
+    "diagnostic": "tests::trips_after_threshold_and_recovers_on_success",
+    "sha256": "b6a1b356be43be2b717624df530fe30d57921004c726785c031d5ecbab0e2d29"
+  },
+  "9712b037ce62715cf91765094f60ede21a59501d19615f4add1a2525b5398027": {
+    "source": "v1_2_rs24_jwt12_053_rbac_ord_3",
+    "lang": "rust",
+    "label": "< \u2192 >=",
+    "diagnostic": "tests::enforces_role_ordering_and_signature",
+    "sha256": "d03ee4c2d9d3175457c3aaee78136643e6fe0753a934c8f24fb835a414e696da"
+  },
+  "c3bad6d943cab92ce6cc25d6923ae3f6ce99401ca2eacb3ea5fc7e057610e58b": {
+    "source": "v1_2_rs24_axum_dm_008_quota_0",
+    "lang": "rust",
+    "label": "> \u2192 <=",
+    "diagnostic": "tests::enforces_budget_and_retry_after_header",
+    "sha256": "795e63f139441e26c0c7bba2aaa858c7c32f06c1ae4d4932d4de480814170ba9"
+  },
+  "23be11212b19199f1159ea6ddc34cd28b46c964d18d7f52eabeadef20a1851a1": {
+    "source": "v1_2_rs24_jwt12_044_tenant_hub_4",
+    "lang": "rust",
+    "label": "!= \u2192 ==",
+    "diagnostic": "tests::isolates_tenant_tokens_strictly",
+    "sha256": "cef7a02582de7de591938ead3c416e7c547e5054a3d17baa576cd15a5fceef33"
+  },
+  "2fa18368ef50fa67e89f8ffb71a5279786688012a82b972581cbabd1077f57cb": {
+    "source": "v1_2_rs24_jwt12_026_jti_revoke_2",
+    "lang": "rust",
+    "label": "<= \u2192 >",
+    "diagnostic": "tests::revokes_jti_immediately_and_prunes_stale",
+    "sha256": "55815874a7826f77c8870f94d9c4d7475211916875173ad518b7624db21e30a9"
+  },
+  "6cbb5b7401dbb389f113043c23127adcacd84579dea4b505df0a805c3b494cf3": {
+    "source": "v1_2_rs24_garde_017_https_hook_5",
+    "lang": "rust",
+    "label": ".is_empty() \u2192 .is_empty() == false",
+    "diagnostic": "tests::rejects_http_url_and_supports_crud",
+    "sha256": "d8d221f74beacc0851cec34d2d560a9683acf4954e1a5fa72819abb60d25c2b0"
+  },
+  "a2f882bc5b0d50932e1084326345fad6d76fcc01634dbf0fb5eef38ef9b9e4ba": {
+    "source": "v1_2_rs24_axum_dm_034_heartbeat_2",
+    "lang": "rust",
+    "label": "< \u2192 >=",
+    "diagnostic": "tests::tracks_beats_and_filters_healthy_nodes",
+    "sha256": "11d71970d3155f07770d04b2a2023468cfa36cc427ab08bed2e20e62f509db04"
+  },
+  "b9b43d7e9ec93729030b8d9507883ea4c2db86aa6d09671d2eccf95f06e809ce": {
+    "source": "v1_2_rs24_axum_dm_055_dlq_3",
+    "lang": "rust",
+    "label": ">= \u2192 <",
+    "diagnostic": "tests::quarantines_after_max_attempts_and_allows_delete",
+    "sha256": "ba216617f4ccb56703722b2c97c43efb71a84f945c9eb7830d867bf40879782c"
+  },
+  "e4b47794e2d33e4f8ade43b2e3ffeecf48a0ccf7a297eadfc2f7486779da72d9": {
+    "source": "v1_2_rs24_axum_dm_012_flags_0",
+    "lang": "rust",
+    "label": "> \u2192 <=",
+    "diagnostic": "tests::upserts_and_evaluates_deterministically",
+    "sha256": "b8d2ee67d3295da5297ac9af49c050fefabe6f2221343568afd0f738ad0c0794"
+  },
+  "314e3c9e334b4da771efa1f173e84aacc9b92cd2e2fb154ba6c2ea864e83e89e": {
+    "source": "v1_2_rs24_jwt12_012_access_refresh_0",
+    "lang": "rust",
+    "label": "!= \u2192 ==",
+    "diagnostic": "tests::mints_pair_and_blocks_token_kind_confusion",
+    "sha256": "7ae07bd2536dfb24c8f82296d2c5d32d286bf529c9480babcd5434b4e342d464"
+  },
+  "38fc07e5e929852e99a8e9fb40aebd2f17510d1227e657688cd32ae133f7b21d": {
+    "source": "v1_2_rs24_jwt12_050_rbac_ord_0",
+    "lang": "rust",
+    "label": "<= \u2192 >",
+    "diagnostic": "tests::enforces_role_ordering_and_signature",
+    "sha256": "eba0b91d828858e33bcea6c14567c70c31d4cda3f72a778caf4af1fac0b28567"
+  },
+  "7266e9b4bd59d68f8dc0e821543ecb59315828b1f9b82fcf37f8dbe9edc35c5c": {
+    "source": "v1_2_rs24_axum_dm_044_jobs_0",
+    "lang": "rust",
+    "label": ".is_empty() \u2192 .is_empty() == false",
+    "diagnostic": "tests::enqueues_completes_and_guards_double_complete",
+    "sha256": "5b37e3df0587b22674d3d55bdd1d9ad7a4d95bf8ae4fdec89063dcc073534a15"
+  },
+  "ac2dced185d1b2917597f789cd9f627d6d8fee27ed3ab5c9e4ce47cc20130df6": {
+    "source": "v1_2_rs24_axum_dm_056_replay_0",
+    "lang": "rust",
+    "label": "< \u2192 >=",
+    "diagnostic": "tests::rejects_replay_and_sweeps_old_tokens",
+    "sha256": "e7617c255e42ac9b7b8d193976897f6fbe4b43fc7d5e80db967adc9625e3b1bf"
+  },
+  "11f6465f68922090b2a0c426f51845b612c53dd7931aee3323caefd4f7d88976": {
+    "source": "v1_2_rs24_jwt12_006_keyring_rot_0",
+    "lang": "rust",
+    "label": "== \u2192 !=",
+    "diagnostic": "tests::verifies_active_and_rotated_keys_and_rejects_unknown_kid",
+    "sha256": "558a054515e4bd9110585ca2ece114d23ea394ed3212df9cbdb1fb54cc4a93ff"
+  },
+  "4eaa88c16d5de9e0a064bad7102ea806c144c651da8cfbb04ff0e79443329c55": {
+    "source": "v1_2_rs24_jwt12_001_aud_hs256_1",
+    "lang": "rust",
+    "label": "<= \u2192 >",
+    "diagnostic": "tests::roundtrips_enforces_aud_and_rejects_tamper",
+    "sha256": "25d7671a5c1d1d7b6db66cef0ff6fede615d3ad66e8ea890389ef0a41e802185"
+  },
+  "5b156ca7590d50bcd61384c63962a53ed72a7c646f93d25907d673426617e941": {
+    "source": "v1_2_rs24_jwt12_014_access_refresh_2",
+    "lang": "rust",
+    "label": "!= \u2192 ==",
+    "diagnostic": "tests::mints_pair_and_blocks_token_kind_confusion",
+    "sha256": "b4a29bd6d0667e6e2d0e8526325db9dc58d998b85ee38f6d34c897987a7f603f"
+  },
+  "afa5f290704679abc7597fda70e565c123cea218bbc92ca091ad632ce698311e": {
+    "source": "v1_2_rs24_axum_dm_033_heartbeat_1",
+    "lang": "rust",
+    "label": "< \u2192 >=",
+    "diagnostic": "tests::tracks_beats_and_filters_healthy_nodes",
+    "sha256": "6a994bcccac1e98a58c59c83f7e74d122868fb3d7a4e7bb14380b3ee9f113a7f"
+  },
+  "295faf9c7ba53d83649db4ac32f8bda45b77102775f895130ab6e0a1150324ac": {
+    "source": "v1_2_rs24_jwt12_009_keyring_rot_3",
+    "lang": "rust",
+    "label": "== \u2192 !=",
+    "diagnostic": "tests::verifies_active_and_rotated_keys_and_rejects_unknown_kid",
+    "sha256": "0380d0030ff31686216a9a795c1fcfde959fddbdd3fa377301a7d3c189d6c3d2"
+  },
+  "74e16be6b0e1eef370d10f3ff1c701d56a6a080c313a66e1262641a9e41c3779": {
+    "source": "v1_2_rs24_axum_dm_018_cas_kv_2",
+    "lang": "rust",
+    "label": "!= \u2192 ==",
+    "diagnostic": "tests::enforces_if_match_precondition",
+    "sha256": "4130fd520d2f76903e51db6bc02fb3b5ccdf732c4602e88d384cb028b7da2dce"
+  },
+  "8093753c186fcbfe2e58aec2c07284e5323e76f3df9bd83bc96fbee3cb567329": {
+    "source": "v1_2_rs24_jwt12_029_jti_revoke_5",
+    "lang": "rust",
+    "label": "<= \u2192 >",
+    "diagnostic": "tests::revokes_jti_immediately_and_prunes_stale",
+    "sha256": "3df62f18a563745e3956d319570bcfea022bc7c96a0314f6528ee558afaa6b4f"
+  },
+  "d8e14a747389c93f420d03088309efcd2c159ae771bc3965769916ab57b3c2f9": {
+    "source": "v1_2_rs24_axum_dm_059_replay_3",
+    "lang": "rust",
+    "label": "< \u2192 >=",
+    "diagnostic": "tests::rejects_replay_and_sweeps_old_tokens",
+    "sha256": "1e05c7939dac932cf7e396d175094f8b0c0cb30ea8eb980aeb94629db3a6a452"
+  },
+  "2ba6f0bba2f2bf6ab344551a7716e109a41e2fac9e8ab4b7f55f2f1f3c5c5525": {
+    "source": "v1_2_rs24_jwt12_011_keyring_rot_5",
+    "lang": "rust",
+    "label": "== \u2192 !=",
+    "diagnostic": "tests::verifies_active_and_rotated_keys_and_rejects_unknown_kid",
+    "sha256": "0de1b61c8dfdbb4230684b60e8b84acf4b87467b7720e83b7da04137bfc0cac0"
+  },
+  "75ef05008344986f50d771577cfe085e4cd2e91bd094aecc4e116689f0bc2ee0": {
+    "source": "v1_2_rs24_axum_dm_016_cas_kv_0",
+    "lang": "rust",
+    "label": "!= \u2192 ==",
+    "diagnostic": "tests::enforces_if_match_precondition",
+    "sha256": "10e91f469a967854247ae014789372365a96d7bff3a267c1eea230b613d29182"
+  },
+  "92165816190eedc99203f8a1a34b68cb7d9148d1038c2fa3491028476213b049": {
+    "source": "v1_2_rs24_jwt12_002_aud_hs256_2",
+    "lang": "rust",
+    "label": "<= \u2192 >",
+    "diagnostic": "tests::roundtrips_enforces_aud_and_rejects_tamper",
+    "sha256": "b6e0613d8d62cb36816b64f87edcf391096c26bc31faf59d9b3f9db4084134ea"
+  },
+  "ef71c043c6e0913f12a5362e5611c99320051b4b6f0a5bc03e371ea67e87c457": {
+    "source": "v1_2_rs24_garde_039_rate_policy_3",
+    "lang": "rust",
+    "label": "< \u2192 >=",
+    "diagnostic": "tests::enforces_route_and_burst_invariant",
+    "sha256": "16f69e0db2e3b3b52d8d1d7609a82ef9bbd06473bf54234801b6cc0a12e05e4f"
+  },
+  "2c016a27a500a0761ba1463f24d1f9ddd7f341166489ac63027bc9608dac25ef": {
+    "source": "v1_2_rs24_axum_dm_038_pubsub_2",
+    "lang": "rust",
+    "label": "== \u2192 !=",
+    "diagnostic": "tests::manages_subscriptions_and_fanout",
+    "sha256": "60e5901bf16999f50bd27539dd4d82455438e694bef2b0382dd0a118c9406ea5"
+  },
+  "9cb563a82d4e1cfff7a75f3b31270e2ba598a10a97c476cd8a67ab32d0fc7d39": {
+    "source": "v1_2_rs24_jwt12_049_s2s_nbf_4",
+    "lang": "rust",
+    "label": "<= \u2192 >",
+    "diagnostic": "tests::enforces_zero_leeway_nbf_and_issuer",
+    "sha256": "8b3423d7a59b579e3e3fae723e6f379fd480c6b0e2d767eff4d459853dd4934c"
+  },
+  "aadda186d18356ca0325d23bd209cd759e09342624f98a6dafccfa3805227bab": {
+    "source": "v1_2_rs24_axum_dm_039_pubsub_3",
+    "lang": "rust",
+    "label": "!= \u2192 ==",
+    "diagnostic": "tests::manages_subscriptions_and_fanout",
+    "sha256": "e2e356de68d604a835367f01cb13275fa5785807791e78c56485eadbc22886c5"
+  },
+  "37499dd9562351fea1a0cc7b06b1f912f9214ac52a611f45766783844f870c82": {
+    "source": "v1_2_rs24_jwt12_008_keyring_rot_2",
+    "lang": "rust",
+    "label": "== \u2192 !=",
+    "diagnostic": "tests::verifies_active_and_rotated_keys_and_rejects_unknown_kid",
+    "sha256": "a0e259f854288a2c2438dc50d6ceb619e06670e71d01abfd7405271fa8530632"
+  },
+  "a287d86ddf42006a4b91be8fdf99924cd4e3004a5b203e8bf5572c2f862d1620": {
+    "source": "v1_2_rs24_jwt12_048_s2s_nbf_3",
+    "lang": "rust",
+    "label": "<= \u2192 >",
+    "diagnostic": "tests::enforces_zero_leeway_nbf_and_issuer",
+    "sha256": "2a22516ebe091c6c5301bc13e9a33c47db82ce99bf5eb4fd9897e1c04b5ae3f4"
+  },
+  "d662b21e2405bf6a7d14464fd8632acce24f6e6c0ab31329537a81af94bde935": {
+    "source": "v1_2_rs24_jwt12_016_access_refresh_4",
+    "lang": "rust",
+    "label": "!= \u2192 ==",
+    "diagnostic": "tests::mints_pair_and_blocks_token_kind_confusion",
+    "sha256": "8dd5de87615f1a1c2865db4115e254a43dcd9db2c201bda59b393b0b2794453e"
+  },
+  "6c8c0fac55af9b4cf5c3fdf0c8e64c7cad1d708c51163e2af57315787dcd358b": {
+    "source": "v1_2_salvage_v2_rs24_34_jwt12_scope_and_audience_guard",
+    "lang": "rust",
+    "label": "== \u2192 !=",
+    "diagnostic": "tests::checks_hs384_audience_and_scope",
+    "sha256": "ebba72f5ded867a8492719283989daae79a7979d5c329b78170fe57317c908b5"
+  },
+  "a2c19f90bd3ba47029e68f0ec9ab4cc62f1dc34787a40525df4e2c3218b16b4d": {
+    "source": "v1_2_rs24_jwt12_046_s2s_nbf_1",
+    "lang": "rust",
+    "label": "<= \u2192 >",
+    "diagnostic": "tests::enforces_zero_leeway_nbf_and_issuer",
+    "sha256": "ea7ff602da65ca1ea5d54762156351c95ac6857a685f0f524cc16aa64df48ec1"
+  },
+  "702b8f1aace2c465006c670ea6b5e12544f0b5fc7936db7501134e1b6cbea702": {
+    "source": "v1_2_rs24_jwt12_023_axum_bearer_5",
+    "lang": "rust",
+    "label": "== \u2192 !=",
+    "diagnostic": "tests::enforces_bearer_jwt_and_required_scope",
+    "sha256": "d4a3c59ce17abcbf0362dff5ae5099bb22506d2d43c4bb73744cee5a4de36209"
+  },
+  "a76ad91a1541e1a8bae4c053cc31c4c58b69fcac6a176a515697ef43b347df92": {
+    "source": "v1_2_rs24_jwt12_003_aud_hs256_3",
+    "lang": "rust",
+    "label": "<= \u2192 >",
+    "diagnostic": "tests::roundtrips_enforces_aud_and_rejects_tamper",
+    "sha256": "2b8739b230104fc430388f50dfda2bad72de3ae0114b917c759683185734a7ce"
+  },
+  "000072c36ceb25d506536eb6d7b23529ff7c4961de7ea070358ba925863bfc79": {
+    "source": "v18_ink_ca_082",
+    "lang": "svelte",
+    "label": "reactive assignment",
+    "diagnostic": "non_reactive_update",
+    "sha256": "1db6787b8643a9a125245e5f8887a7ecfca8cd7216ba14a3b9cdab915e70448e"
+  },
+  "006ba14602df16e5c9688eaf25bab06fb401c693f14d1bf68d1c6e5bc94c6457": {
+    "source": "v4bank_sv5_props_0015",
+    "lang": "svelte",
+    "label": "event migration",
+    "diagnostic": "Mixing old (on:click) and new syntaxes for event handling is not allowed. Use only the onclick syntax",
+    "sha256": "73716fb902ab16a004af5d558faa221cbd4c98fb37bdbefe973775824f7d5320"
+  },
+  "007304a69e2b99eee9560ff07bec155c323ef4bf54a89dcbeb7984687c15225c": {
+    "source": "v1_2_sv5_wizard_103_domainverifywizard",
+    "lang": "svelte",
+    "label": "lost keyboard semantics",
+    "diagnostic": "a11y_click_events_have_key_events,a11y_no_static_element_interactions",
+    "sha256": "6217a8747168183af982d5d9ebe9c300e78889846f1a6f06a8ee3427bfd92ad1"
+  },
+  "02268d5bd888f597d3bca98d27aebd5b5f75045928ead7ba34bb9cc815ec0f5a": {
+    "source": "v2_u_sv_1_v1_stageA_sv5_props_billing_toggle_v2",
+    "lang": "svelte",
+    "label": "snapshot tracking",
+    "diagnostic": "state_referenced_locally",
+    "sha256": "a64f107825d16d00242bc3bac284f2d0637a334a40f526a757254144291481be"
+  },
+  "0273335c326c8b2c4d5da6d2ac154b37f4cd4eabb604aa4a735b58a80b4a45c1": {
+    "source": "SFT-02-O1013",
+    "lang": "svelte",
+    "label": "derived value",
+    "diagnostic": "state_referenced_locally,state_referenced_locally",
+    "sha256": "d7e74fb38b98f108e245dbdb4f530cbaa17c43a3b4dad269562fc78f591efeea"
+  },
+  "5d6f3ea9fde5dbad64685850d59c52f604c4613471abf03f2ddab2b885cec4fe": {
+    "source": "v18_ink_c4_005",
+    "lang": "svelte",
+    "label": "focus order",
+    "diagnostic": "a11y_positive_tabindex",
+    "sha256": "0f3e9f1430d197ab845c0116a18b229c4e7ac648cae02140e5f27eaf556d9d9a"
+  },
+  "a40f3a0d1be788680499b53289e7cce73dce683a8674d3171ebfcc9209e2254f": {
+    "source": "v2_sv5_drw_03_export",
+    "lang": "svelte",
+    "label": "unlabeled control",
+    "diagnostic": "a11y_consider_explicit_label",
+    "sha256": "327d691b3ae54f115a8b51479ab71b3fb6e286a5ce87c373fe6b4142d865063f"
+  },
+  "0117c436e7b356d12312e0661c55206a03befb09c47be009ba72de9c6a93cdff": {
+    "source": "v8_zed_acp_empty_ws_hero_train_12",
+    "lang": "svelte",
+    "label": "lost keyboard semantics",
+    "diagnostic": "a11y_click_events_have_key_events,a11y_no_static_element_interactions",
+    "sha256": "696053466177b17efeb28fdfc92af7097c959223f37c0981de258b822fef4cc5"
+  },
+  "012a69255d5ec685209e8814daa44ae855037c145f4e0fbe1cd21aa0529c2e08": {
+    "source": "clean_v5_s5_sft_in_train_040",
+    "lang": "svelte",
+    "label": "reactive assignment",
+    "diagnostic": "non_reactive_update",
+    "sha256": "b4ee57751d6489c75b79e6c6800d6894e0c9b4ecb80b0cc3f9703346474bca12"
+  },
+  "01c09ac508ce9999036a584efdcb2c3d023a805aa83811ee1e476f50cdb32530": {
+    "source": "clean_v8_s5_instruct_v8_compact_train_02",
+    "lang": "svelte",
+    "label": "event migration",
+    "diagnostic": "Mixing old (on:click) and new syntaxes for event handling is not allowed. Use only the onclick syntax",
+    "sha256": "7361f86e387b5a4eee4fd70b33e9c05f49aebf2137ada43cc9f0118278cb5a78"
+  },
+  "065d8110ecf2087f936234c3f40620300b9fc393c61016c3f7f2fab233248ebc": {
+    "source": "v4bank_motion_sv5_0042",
+    "lang": "svelte",
+    "label": "derived value",
+    "diagnostic": "state_referenced_locally",
+    "sha256": "31be04e1371f3375297678cf21bfc6bbccf36e345e0a33b616a2fe7afa29b158"
+  },
+  "11883aa2b1331d606e5c79bb0870accadf3ad1ed6c2c6a4449c763264f645f0a": {
+    "source": "v18_sv_props_untrack_editable_field_zero_warn_think",
+    "lang": "svelte",
+    "label": "snapshot tracking",
+    "diagnostic": "state_referenced_locally",
+    "sha256": "fc8cba15c082d6a39ce6f79e20395987f5ecca73f262efd67b4b7d4def3c073b"
+  },
+  "01e216ef2d907b09ccd007a176c2d09c338e266c1a1352325268f8f736825eb0": {
+    "source": "SFT-06-O1119",
+    "lang": "svelte",
+    "label": "reactive assignment",
+    "diagnostic": "non_reactive_update",
+    "sha256": "b7e6bdf1f7cbd99502c60d072b6628c70c9ca8b0b9c956c52ed029f7e9adf7f5"
+  },
+  "027f68cc33e3cb1992e57082f5294b889de4c5a631158d9e933a7e8f9664b5e6": {
+    "source": "v4_wasm32_step_sv5_009",
+    "lang": "svelte",
+    "label": "event migration",
+    "diagnostic": "event_directive_deprecated",
+    "sha256": "c5a156b313129aed117b215b120e66103826a11f577a04b7da4dea78b6fb7c10"
+  },
+  "052c43bc6c1c0038247be12533791cb46a96f1ecb3e013ed21a6e94792ebf271": {
+    "source": "SFT-06-O916",
+    "lang": "svelte",
+    "label": "lost keyboard semantics",
+    "diagnostic": "a11y_click_events_have_key_events,a11y_no_static_element_interactions,css_unused_selector,css_unused_selector",
+    "sha256": "a5f9e06d3a01c2c2c49d8d152d32b206019994015cbf4b31e98a398ebd6ade98"
+  },
+  "081b0cc547f3e435026d7e9084593fa86182cb0626a6e4b06dbe0231267d5791": {
+    "source": "clean_v5_s5_sft_th_train_129",
+    "lang": "svelte",
+    "label": "derived value",
+    "diagnostic": "state_referenced_locally",
+    "sha256": "0c57701d8f71b918b72ba3f1bedf07a11ded4c7ff63c03d2399cd0bc4a254d01"
+  },
+  "04becfe623939e54c2cdebc7a8166069283cc2665bf124586ee8b5cb64100af4": {
+    "source": "SFT-02-O1018",
+    "lang": "svelte",
+    "label": "reactive assignment",
+    "diagnostic": "non_reactive_update",
+    "sha256": "666cb209301f4ad1254fa0dce7f9a6d8df6ea9947c1fa13b95e659d899899b3d"
+  },
+  "05acb85d0ccd41ad2bf1cc03fb3cace90a19ce5531fa443ac30a43511b3645b1": {
+    "source": "SFT-10-O805",
+    "lang": "svelte",
+    "label": "lost keyboard semantics",
+    "diagnostic": "a11y_click_events_have_key_events,a11y_no_static_element_interactions",
+    "sha256": "1737416bb87634258a76486a7fb39c280e69c362738094da7d5ec0a898c5cc1d"
+  },
+  "080b389d8508956c9268fa4fe9d837d32be232cfc2401cebd43c2a465254cfe1": {
+    "source": "SFT-06-O903",
+    "lang": "svelte",
+    "label": "event migration",
+    "diagnostic": "event_directive_deprecated",
+    "sha256": "d1feb33b7055d8b080d536ce3df581f4ba56d887d1132d8595a518e611dc698b"
+  },
+  "16d4ada710b35fffbc3a1b398aeca644df7076a896aceff47d9d704a4f958e9a": {
+    "source": "SFT-10-O1212",
+    "lang": "svelte",
+    "label": "derived value",
+    "diagnostic": "state_referenced_locally,state_referenced_locally",
+    "sha256": "c5d409fe04cbb0aab610cff917d3faebd8aaacfdf87ef08c5d19f70a2ed8e904"
+  },
+  "054f1507ed03fe2d285ddff1e75d5efc7d8523ade7d4424fd1a89b76d81536da": {
+    "source": "SFT-02-O1008",
+    "lang": "svelte",
+    "label": "reactive assignment",
+    "diagnostic": "non_reactive_update",
+    "sha256": "54f86cb151a87d02b5d767b06f9ad73a6b6ef4d0aa59b264f20301c5917cb462"
+  },
+  "07f589987fedd2b644a3262fbe30983d5644aaf7f246a270c253611c56dd31fb": {
+    "source": "SFT-02-O1441",
+    "lang": "svelte",
+    "label": "lost keyboard semantics",
+    "diagnostic": "a11y_click_events_have_key_events,a11y_no_static_element_interactions,css_unused_selector",
+    "sha256": "02fd997d5bb1aec5c608a324287544aee5f84915e53d4d5188b7dd04d166017e"
+  },
+  "08c3e600bdd3a8f24fdabf397816f29d9fce612dffe0a8d92d593605c39d7234": {
+    "source": "clean_v8_s5_think_v8_compact_train_03",
+    "lang": "svelte",
+    "label": "event migration",
+    "diagnostic": "Mixing old (on:click) and new syntaxes for event handling is not allowed. Use only the onclick syntax",
+    "sha256": "d65024a1493b9d377ccc9d003ac5febfeda0305c8dc80adae72c934de06022fd"
+  },
+  "1edfcf11d8df6d32385ed7f3af2c9854e90a535ac11e7bc17d4692dddc1ce189": {
+    "source": "SFT-08-O607",
+    "lang": "svelte",
+    "label": "derived value",
+    "diagnostic": "state_referenced_locally",
+    "sha256": "212b1a0b4a4fffe576d6021109095e9e10e196264049d288cc8e207338c5df51"
+  },
+  "0946ec38cd8604f9e70100a669a2b686f52c773c62ef3f2a530ccc759f631b04": {
+    "source": "SFT-02-O1003",
+    "lang": "svelte",
+    "label": "reactive assignment",
+    "diagnostic": "non_reactive_update",
+    "sha256": "2861281294646630b9fb0fe1f11c45b3dce3f455f52100bbb30f96c32605c5c3"
+  },
+  "09a12d0b4a6fc1effa1570c3d427d7c3f9ca9782b2318858d52bc34e2528bca6": {
+    "source": "SFT-10-O626",
+    "lang": "svelte",
+    "label": "event migration",
+    "diagnostic": "Mixing old (on:click) and new syntaxes for event handling is not allowed. Use only the onclick syntax",
+    "sha256": "32416ff95d347909f9d6081f426c0536f7fb848505539d67ec61d66eeb441ba5"
+  },
+  "0b83455a80543ec8bec3de9465d78717c94e3f9844b985fc59b32f943c600f64": {
+    "source": "SFT-08-O1307",
+    "lang": "svelte",
+    "label": "lost keyboard semantics",
+    "diagnostic": "a11y_click_events_have_key_events,a11y_no_static_element_interactions",
+    "sha256": "08152684dee4be292fc1c2cdd5155e6cad7e917cb3c0efcf0e483b4d83012468"
+  },
+  "21bff4dd4d5b6875c7896981d95cb022b218389fc082cbd08d59ef6f44ec5531": {
+    "source": "SFT-10-O1318",
+    "lang": "svelte",
+    "label": "derived value",
+    "diagnostic": "state_referenced_locally",
+    "sha256": "b284dd818cb7355c73d02e24dc19766ea1a42975f89211ee661bc234dd3f89fc"
+  },
+  "09e4034234b824b8d1f5b3d0a4939f07f1b42f8f8b7e8b35be96384d38e51cdb": {
+    "source": "SFT-11-O642",
+    "lang": "svelte",
+    "label": "reactive assignment",
+    "diagnostic": "non_reactive_update",
+    "sha256": "d83b75ea894a85ebb7bd7c86f0c63b2c4dc4ae44fc558b200f9972208ab0b5b7"
+  },
+  "0aa3edeec503b8ee68105bc2f3a6f970e63a16074ede5900ecdd1b177407380e": {
+    "source": "SFT-11-O1002",
+    "lang": "svelte",
+    "label": "event migration",
+    "diagnostic": "Mixing old (on:click) and new syntaxes for event handling is not allowed. Use only the onclick syntax",
+    "sha256": "6dc06f466108d6e54d7d1a1591d64edc45509ae13817f6712585602a37fd37d9"
+  },
+  "191f29c4766138354bafd8674ca11732ef4893361dfa48a5a296b2bc6cd9d35c": {
+    "source": "SFT-02-O1015",
+    "lang": "svelte",
+    "label": "lost keyboard semantics",
+    "diagnostic": "a11y_click_events_have_key_events,a11y_no_static_element_interactions,css_unused_selector,css_unused_selector",
+    "sha256": "f9c2e2cdb28a2684c07e9bc37918ee25b15da91f141eb428c078488a0d7d9bf2"
+  },
+  "2a431171d19e43d02a8982616762b26790768d17edb9158409b18ec56867d484": {
+    "source": "clean_v7_s5_think_train_v7_tr_05_c2",
+    "lang": "svelte",
+    "label": "derived value",
+    "diagnostic": "state_referenced_locally,state_referenced_locally",
+    "sha256": "f5be3bbbfe0ced04cb732dee7bdff7dd8240bee238b912019db7827fcb85abee"
+  },
+  "0cc123bd51adf98dd04f1a165c327ff4cf803946c16b20081ed3e4dcd629111f": {
+    "source": "SFT-09-O728",
+    "lang": "svelte",
+    "label": "event migration",
+    "diagnostic": "event_directive_deprecated",
+    "sha256": "aa89a6cac7269de020e2506dd716f44f548ebaf2f04dd22be563f3e811dc27e0"
+  },
+  "0e0bff5da8e131138a7a17a681522c68df3a63874a3c369a61fa1e638173b1ec": {
+    "source": "SFT-02-O1023",
+    "lang": "svelte",
+    "label": "reactive assignment",
+    "diagnostic": "non_reactive_update",
+    "sha256": "3bef856fce0fa38bb721a041b0cecaf4bc946ad21e4c8107ac253f85e68a8b57"
+  },
+  "19b3a121db3b01c0336aae2ba90116b70a826a6fb332cc0c84924c0dc408d3f4": {
+    "source": "SFT-01-O1316",
+    "lang": "svelte",
+    "label": "lost keyboard semantics",
+    "diagnostic": "a11y_click_events_have_key_events,a11y_no_static_element_interactions,css_unused_selector,css_unused_selector,css_unused_selector,css_unused_selector,css_unused_selector",
+    "sha256": "e1eee55a1946bd3ea09ad43e95f916fb39f41fd8f62581c1c4621f52f8a13b5c"
+  },
+  "2c544d94eaf73f9bd45d8575d1a7dec886228cf4f0e32af6e0f08add28aa629f": {
+    "source": "SFT-02-O1439",
+    "lang": "svelte",
+    "label": "derived value",
+    "diagnostic": "state_referenced_locally,state_referenced_locally",
+    "sha256": "4050530de3676b2ee61f6654a8c8537f468c22e8248f71832cbc712561e8a62a"
+  },
+  "0d2b7ae270114d24b8b48bf8ece86e34ec5a0c9e7da6feeb7971960fdde6cd68": {
+    "source": "SFT-01-O1306",
+    "lang": "svelte",
+    "label": "event migration",
+    "diagnostic": "event_directive_deprecated",
+    "sha256": "ccb1eb58a110ad86abc04016209342f983e4cb6858bbb567e7b0218f25e50bce"
+  },
+  "112f1d68ab77385e6dd860caac233ae7613caeb1c5da31241b139b7f882b443f": {
+    "source": "v18_motion_ogl_glsl_267",
+    "lang": "svelte",
+    "label": "reactive assignment",
+    "diagnostic": "non_reactive_update",
+    "sha256": "1aa37a1c1d717d380f5732ac24c2b26f999a38bc2c9f689e27d9f25c245c4f1a"
+  },
+  "1ac3141ad73b18659e6380bef0ef4abac91ea0a0e2f4f8d18739062456d4c3f8": {
+    "source": "SFT-09-O906",
+    "lang": "svelte",
+    "label": "lost keyboard semantics",
+    "diagnostic": "a11y_click_events_have_key_events,a11y_no_static_element_interactions,css_unused_selector,css_unused_selector,css_unused_selector,css_unused_selector,css_unused_selector",
+    "sha256": "91cb0758982fa79217642340b6dd867076edff0de6c0d1c6112621861062a1ab"
+  },
+  "2e88dcc18f4ee2aef747f483508b53fdc4d67490ad4786f1d546b625edf95aa8": {
+    "source": "SFT-10-O1214",
+    "lang": "svelte",
+    "label": "derived value",
+    "diagnostic": "state_referenced_locally,state_referenced_locally",
+    "sha256": "67d76098a8336ffd7895ceead90487a4c717012b956083e2b1eaa61a1eb45335"
+  },
+  "0d65b48b3624fa05e1cb7b101ee20a694c1d3a1eb3911be5f76f176089531dcf": {
+    "source": "v3_google_sv5_refactor_01",
+    "lang": "svelte",
+    "label": "event migration",
+    "diagnostic": "event_directive_deprecated",
+    "sha256": "650788b560c899955d2fd7c842026466771c71119b5fff3db710e6313314478c"
+  },
+  "12013b6c0b70a8eb640fd70988063637781c9344efacaf2be21cd939fd861c6c": {
+    "source": "forge_design_vlm_sft::d6b_l10_0046",
+    "lang": "svelte",
+    "label": "reactive assignment",
+    "diagnostic": "non_reactive_update",
+    "sha256": "3f16fcd9dd1c4093ca84b7dbf4d88bd4d1d6c64d698bd79110462fa488f50e3b"
+  },
+  "2004d3488c071b1ad092ab5f5230670dac1556bad2686c2cb7f6cee91d8c8f01": {
+    "source": "SFT-10-O403",
+    "lang": "svelte",
+    "label": "lost keyboard semantics",
+    "diagnostic": "a11y_click_events_have_key_events,a11y_no_static_element_interactions",
+    "sha256": "e0fc9b67fff52e78913dc504bdc228042aabca471a8932ad10ed55e004330eeb"
+  },
+  "32d5f76795f0cb296a9deafed93b1ed94dda52f5defb3534eb6d72609fbc2a10": {
+    "source": "SFT-08-O504",
+    "lang": "svelte",
+    "label": "derived value",
+    "diagnostic": "state_referenced_locally",
+    "sha256": "13df5ba5c64255126871311e7a6d35e7751822747711b830519d1a51d2bbd065"
+  },
+  "0dabf80551db848c7d4a4047b67cd6be932e83880cce3d6b09ff45268310b27d": {
+    "source": "SFT-02-O1005",
+    "lang": "svelte",
+    "label": "event migration",
+    "diagnostic": "Mixing old (on:click) and new syntaxes for event handling is not allowed. Use only the onclick syntax",
+    "sha256": "8d98d6c5d90cfe586d627896da4d1d42513d2704352238673686e0d15ca94f75"
+  },
+  "1754794fef1a9e7f08fcbb49ed228a5cb062d9cbd6a7058d537e4f14ed7feb94": {
+    "source": "SFT-07-O512",
+    "lang": "svelte",
+    "label": "reactive assignment",
+    "diagnostic": "non_reactive_update",
+    "sha256": "d01b3a9ee1a9d08f03edd21ba72c72996e3e5a3c4bc38ddcaec518e0edf47cef"
+  },
+  "23c963d1e8e54df97b2069cb5ad21ef9529409516c2f8bc53f6c44f7ee6492e6": {
+    "source": "SFT-02-O1024",
+    "lang": "svelte",
+    "label": "lost keyboard semantics",
+    "diagnostic": "a11y_click_events_have_key_events,a11y_no_static_element_interactions,css_unused_selector,css_unused_selector",
+    "sha256": "fd75ff7d5cbd7b4d481ae3e71267225d5948b69d8365454c7a817d4e2be2901b"
+  },
+  "408c882cf80809d13561b2b2c5b5d10fdc021fcc77840c8bcf038b3b441c0f59": {
+    "source": "SFT-10-O1117",
+    "lang": "svelte",
+    "label": "derived value",
+    "diagnostic": "state_referenced_locally,state_referenced_locally",
+    "sha256": "16eaf1772caf140df596a594b852b0f2f536cae553f9d0401d43cafdfe4ae02b"
+  },
+  "0f6b970b0c79e2b663463bc2d3bb833f22898dbc754df2f9e1f7dfd07dedb4b4": {
+    "source": "SFT-02-O1429",
+    "lang": "svelte",
+    "label": "event migration",
+    "diagnostic": "Mixing old (on:click) and new syntaxes for event handling is not allowed. Use only the onclick syntax",
+    "sha256": "1489084b31a5e84a0513448790e5e98fda2c0283a8ace46f04549c2dd92d1be7"
+  },
+  "1857163f0bad52bb0d5eb0dc7f94a2320490f6dca8a7f36671550acfac7721a4": {
+    "source": "SFT-02-O424",
+    "lang": "svelte",
+    "label": "reactive assignment",
+    "diagnostic": "non_reactive_update",
+    "sha256": "c208e99d76862a3f4bd034b6c88151ee47077f574a4cd9724031518bccd3e60f"
+  },
+  "247a83833c8a890f62cf51dbb5c8676f93006e1b83a8aa7c5cf4a739ac8329e3": {
+    "source": "SFT-07-O703",
+    "lang": "svelte",
+    "label": "lost keyboard semantics",
+    "diagnostic": "a11y_click_events_have_key_events,a11y_no_static_element_interactions,css_unused_selector",
+    "sha256": "a48805ee1cdbb186c237c782caca6fa1f1492c8717c5c69b8cd81808f062b704"
+  },
+  "45bb57ee344329c3511f235c441bc04b7d0aeabc87a0b09e5a03a3b7db036ff9": {
+    "source": "v8_zed_div_s5_refactor_train_00",
+    "lang": "svelte",
+    "label": "derived value",
+    "diagnostic": "state_referenced_locally",
+    "sha256": "3890974905ea38a8343da7d896ed09c9ef9d6cca2d1ea9b8174640cc79d46bf0"
+  },
+  "0fbdc3b053de74fbd0e8a642e44000b84409c09528f443110f15774aff234035": {
+    "source": "v4bank_cdp_test_0385",
+    "lang": "svelte",
+    "label": "event migration",
+    "diagnostic": "event_directive_deprecated",
+    "sha256": "3f173cbbc1634b62e981258c38181fac2dab8d2fafbd87ae8fc9e2556327e476"
+  },
+  "1a4d88e566ba47b23e72c8fbddf55c92d8bdc2ba9701aae84d485254ce66f7eb": {
+    "source": "v10_inbox_train_045_SFT-11-O1209",
+    "lang": "svelte",
+    "label": "reactive assignment",
+    "diagnostic": "non_reactive_update",
+    "sha256": "386a83966aec31ce50d10a29ca9723acf3ff8432e0afe6c09ef1c869c5a397d2"
+  },
+  "26c24fb7e75c2fae4b32a538918af4dc83e2d26f61b774b159e2f8f85a31b5c0": {
+    "source": "SFT-08-O527",
+    "lang": "svelte",
+    "label": "lost keyboard semantics",
+    "diagnostic": "a11y_click_events_have_key_events,a11y_no_static_element_interactions",
+    "sha256": "801984252c88977b4fc7aabc78722114b07757db5ca0b676dbe07e8290eb8657"
+  },
+  "553244c12bda1f2ef6dce06150431b3efc17009fc18494768862e5b4dbbb744b": {
+    "source": "v14_sv5_02_props_workorder_list_zero_warn_think",
+    "lang": "svelte",
+    "label": "derived value",
+    "diagnostic": "state_referenced_locally",
+    "sha256": "b2512a9d16644af357572228c4faa39b9079238e8f0a2bb2f9bf9450f21d036e"
+  },
+  "1027b17e547dd3370aaac4de8f597c7b459bffc4fef8cfcff03fc3635d6cbff1": {
+    "source": "SFT-07-O801",
+    "lang": "svelte",
+    "label": "event migration",
+    "diagnostic": "Mixing old (on:click) and new syntaxes for event handling is not allowed. Use only the onclick syntax",
+    "sha256": "d094ab6801dffb5d0dab7f9e1fa921db31bb79b7f9b345a0095a517ea0cf3462"
+  },
+  "222bf9e19b7ee46344ae9aea69169d5f85bf451d77d15088237ed845a17a4c90": {
+    "source": "SFT-10-O633",
+    "lang": "svelte",
+    "label": "reactive assignment",
+    "diagnostic": "non_reactive_update",
+    "sha256": "b249e3f0ceafbcec5720e6fdd1ac52b9632a4a270ae1de224fb4cecbafad561e"
+  },
+  "2ad7a54e32765135cccc337e55d78392c6d6a33f2bfafba3cad70eeb7c59631d": {
+    "source": "SFT-02-O1009",
+    "lang": "svelte",
+    "label": "lost keyboard semantics",
+    "diagnostic": "a11y_click_events_have_key_events,a11y_no_static_element_interactions,css_unused_selector,css_unused_selector",
+    "sha256": "f140342c301124631918cf7ac43da5364d85a97049b2f0a7b74283dc65456455"
+  },
+  "7dcbe010e5fdd23267e85bb2db67884fa3c99baa8b0c19d0ccde5d8adbd4c8e2": {
+    "source": "v18_ink_p4_044",
+    "lang": "svelte",
+    "label": "derived value",
+    "diagnostic": "state_referenced_locally",
+    "sha256": "e10a2df0968e36acecf4a2ebc21a724121357d6e874f03fe96e69560ebbfb028"
+  },
+  "114d2019af64455d7d9427773b0528ec1ca755bc56dd63a4815eea4a5326d5e5": {
+    "source": "SFT-08-O522",
+    "lang": "svelte",
+    "label": "event migration",
+    "diagnostic": "Mixing old (on:click) and new syntaxes for event handling is not allowed. Use only the onclick syntax",
+    "sha256": "72668c384d19cc26d273329f961bb671c81192c136843bfce8a447a8687fa2f6"
+  },
+  "26a039f406aacd751d058669dde609b9a159fbc62f53e845ace0f0e64cdf5484": {
+    "source": "SFT-09-O1010",
+    "lang": "svelte",
+    "label": "reactive assignment",
+    "diagnostic": "non_reactive_update",
+    "sha256": "2bd6489778649bfaf5e2d1fcc2c7bbecbfc907d7eae0c60470e12e29a5a7d1da"
+  },
+  "2b02df54dbee39e609bedc05f0f12c76f54c58b3fb2cd75991bad3fe65ef6535": {
+    "source": "SFT-08-O507",
+    "lang": "svelte",
+    "label": "lost keyboard semantics",
+    "diagnostic": "a11y_click_events_have_key_events,a11y_no_static_element_interactions,css_unused_selector,css_unused_selector",
+    "sha256": "c7e567ed55864aac063d0ca41ab3bc055aadd644cee2a2f91a38527511a8e011"
+  },
+  "13eda425fd7b06d771e0f60bfd0736c50c430625a9adbb80aff56a4da67c2591": {
+    "source": "SFT-08-O612",
+    "lang": "svelte",
+    "label": "event migration",
+    "diagnostic": "Mixing old (on:click) and new syntaxes for event handling is not allowed. Use only the onclick syntax",
+    "sha256": "1429f6a9fd6838fe5efb77a96b44d1f082de30a10c1d410266b6d620893ab022"
+  },
+  "27d93cfc034022f98b4eb31ec49c27c7a92948e806fb22a7b721a61e49ff40dc": {
+    "source": "SFT-07-O613",
+    "lang": "svelte",
+    "label": "reactive assignment",
+    "diagnostic": "non_reactive_update",
+    "sha256": "b1888d04aaef6cb00cc4b0a2054472f44291e103bbfcc82f4d05782b2f29832d"
+  },
+  "37f92dfe544f7179f1113cdacbe743b71e1a9ec37aa86c1986c8037acfcb1731": {
+    "source": "SFT-10-O618",
+    "lang": "svelte",
+    "label": "lost keyboard semantics",
+    "diagnostic": "a11y_click_events_have_key_events,a11y_no_static_element_interactions,css_unused_selector,css_unused_selector,css_unused_selector,css_unused_selector,css_unused_selector,css_unused_selector,css_unused_selector,css_unused_selector,css_unused_selector",
+    "sha256": "5ef8e40d734d1b816a33470399cec662d1e301e7bc5b6962482c80db6ed564e5"
+  },
+  "1442755f271740cc07a696154466c0098c1ff09aeb32576563b848d68bcc66e9": {
+    "source": "v8_unhinted_s5_instruct_train_019",
+    "lang": "svelte",
+    "label": "event migration",
+    "diagnostic": "Mixing old (on:click) and new syntaxes for event handling is not allowed. Use only the onclick syntax",
+    "sha256": "fd33caa968e7a746055b00b2406dd34d853e3988e0ce2f0017d3db7abff9e2df"
+  },
+  "2b8651fcc7055a5ab9c2f4ef9dc9745d13191ed5b5c10b25dde3fcae37d70df9": {
+    "source": "SFT-03-O1118",
+    "lang": "svelte",
+    "label": "reactive assignment",
+    "diagnostic": "non_reactive_update",
+    "sha256": "880b5d436e79f9423bf1fed5a24ee790237b6ce8d19afae19e43875ab662be9b"
+  },
+  "39b566036f918a6c43af663f13fd183b0bff88e1701a46f451c43933ccf7a935": {
+    "source": "SFT-07-O522",
+    "lang": "svelte",
+    "label": "lost keyboard semantics",
+    "diagnostic": "a11y_click_events_have_key_events,a11y_no_static_element_interactions,css_unused_selector,css_unused_selector",
+    "sha256": "ebdb83fc568cc83ff7debb7789ac00d5c9dcc4f52f8607f12abde4af17a4cc6b"
+  },
+  "17e3ea6fefdcca58d35d72ce17fa8429d5ca50db08f316311afd251a67fea213": {
+    "source": "v18_ink_c5_093",
+    "lang": "svelte",
+    "label": "event migration",
+    "diagnostic": "Mixing old (on:click) and new syntaxes for event handling is not allowed. Use only the onclick syntax",
+    "sha256": "71f3ffc42c9395f49847b38882ff901107db6f634576a7280b111353f6469b5f"
+  },
+  "33dc40ac072c8ed5a79b7bcdf61cdbc69983b9027d1e42d9851326cb6389b33b": {
+    "source": "SFT-11-O641",
+    "lang": "svelte",
+    "label": "reactive assignment",
+    "diagnostic": "non_reactive_update",
+    "sha256": "af2a8931ad9dbdff5b4e1c43de8034ac3af6d377e61168022bafe7c82af2fdbd"
+  },
+  "39bab01588c0c61980f26e1d7feb1abe0ea18cb4fb6698fafae75fde8e8968c0": {
+    "source": "SFT-01-O1010",
+    "lang": "svelte",
+    "label": "lost keyboard semantics",
+    "diagnostic": "a11y_click_events_have_key_events,a11y_no_static_element_interactions,css_unused_selector,css_unused_selector,css_unused_selector,css_unused_selector,css_unused_selector",
+    "sha256": "edc800300bdff2908dd67cd6e60202cc224594d1af36d716f3cc96498296d1cc"
+  },
+  "1c3b55ce3c80d19ae6182b16c304ff875c783d9267a2f8a9498de25e0bb5bc72": {
+    "source": "SFT-09-O1102",
+    "lang": "svelte",
+    "label": "event migration",
+    "diagnostic": "Mixing old (on:click) and new syntaxes for event handling is not allowed. Use only the onclick syntax",
+    "sha256": "222d8495d54932ac44a5988c9dcc6b4e56829c5c3d011a03c570384204163c9e"
+  },
+  "3636beb3ee7d80bffd6e1f96ac84553150fbdae7328485e54a7300318190bb8f": {
+    "source": "SFT-06-O918",
+    "lang": "svelte",
+    "label": "reactive assignment",
+    "diagnostic": "non_reactive_update",
+    "sha256": "436050c7b089d2f6cd7f5ef55a0de5482f4e4ab02efd34f1cc486efadee96fc8"
+  },
+  "3bbb8e36b997e785bed7de2ffba00f4df650f9a1ba6d0104ba8ee09b87941983": {
+    "source": "SFT-01-O1124",
+    "lang": "svelte",
+    "label": "lost keyboard semantics",
+    "diagnostic": "a11y_click_events_have_key_events,a11y_no_static_element_interactions,css_unused_selector,css_unused_selector,css_unused_selector,css_unused_selector",
+    "sha256": "3912e8a0638c9f4c640b855d9d4b5d1d4bbdedcfac3f7833ed7a9568a2cecdcc"
+  },
+  "28ce57d4781a49e1bf0d2a1904e2cca8c18c9298b3561316b1c22ebc984f70c8": {
+    "source": "SFT-06-O1405",
+    "lang": "svelte",
+    "label": "event migration",
+    "diagnostic": "event_directive_deprecated",
+    "sha256": "ebc8d3e8c4a3f718292640413808df66cad90f1ee01aa3c01b4d27133a2e2a0b"
+  },
+  "3677791a34f8c502ebed52fc8a27fb5caccb6adb6d4040ee4d8ed57c637e041d": {
+    "source": "v18_ink_ge_013",
+    "lang": "svelte",
+    "label": "reactive assignment",
+    "diagnostic": "non_reactive_update",
+    "sha256": "c3da2b4f2a2a6e41d728304fbf6ea5eb391dd1e1e156659892a38f31409fefc1"
+  },
+  "40928b284ea6cfd484e2edc1206d835066913fef9a6ff731b0edd43f4446a319": {
+    "source": "SFT-06-O909",
+    "lang": "svelte",
+    "label": "lost keyboard semantics",
+    "diagnostic": "a11y_click_events_have_key_events,a11y_no_static_element_interactions,css_unused_selector,css_unused_selector",
+    "sha256": "b10460fd19d25a6fb3164dde9ccb1b86cd372879bbedf2b32dd86fc2a079d165"
+  },
+  "361212672b041f5afd206a513e3aec9596e9ddc2ecad0d48bc4a31ae635f2636": {
+    "source": "SFT-11-O413",
+    "lang": "svelte",
+    "label": "event migration",
+    "diagnostic": "event_directive_deprecated",
+    "sha256": "a9f27e0aa340f00839a48c54a04b6e4be20d0a0c529c4c762fb3ee94475fe202"
+  },
+  "372fe2fdf5f4819a2964f2c2d6fbf8c13fe4b414f6508b545bd101081247da4b": {
+    "source": "v18_ink_c3_016",
+    "lang": "svelte",
+    "label": "reactive assignment",
+    "diagnostic": "non_reactive_update",
+    "sha256": "a3de4112c354d7447f8c851212fbf4517d03b5218581a3b3b83ba8680a94a565"
+  },
+  "413986e57ea8d7c813f2122275a430f9993c1ea85e84f80cf40347b0583d4656": {
+    "source": "SFT-10-O1003",
+    "lang": "svelte",
+    "label": "lost keyboard semantics",
+    "diagnostic": "a11y_click_events_have_key_events,a11y_no_static_element_interactions,css_unused_selector,css_unused_selector",
+    "sha256": "3279bff1b6277447218f22e655500b4eaea5e6b328f631a218fd65d4c027eb74"
+  },
+  "39d8d01d09c2b5153414418fb6198424ac4fcdd6f5675468490948413f6642bf": {
+    "source": "SFT-01-O1104",
+    "lang": "svelte",
+    "label": "event migration",
+    "diagnostic": "event_directive_deprecated",
+    "sha256": "c78aa19c051d2c08babe2c7d3d36554cfeaee082acc181cdbb4481d16c456942"
+  },
+  "3a038e5dcc6da5a48bd48ec382fd929777dfccb7ed29bf5531780cbdf2fc2605": {
+    "source": "SFT-06-O1415",
+    "lang": "svelte",
+    "label": "reactive assignment",
+    "diagnostic": "non_reactive_update",
+    "sha256": "fefba340c27b2034eb8546bbe66400e81b2f5a42b9a08482696466cbffb83d20"
+  },
+  "456362f1fe653adbbebd5b0d3be74ca38f4ef947e90b703d8c408853e931201d": {
+    "source": "SFT-10-O913",
+    "lang": "svelte",
+    "label": "lost keyboard semantics",
+    "diagnostic": "a11y_click_events_have_key_events,a11y_no_static_element_interactions,css_unused_selector,css_unused_selector,css_unused_selector",
+    "sha256": "e3a0b006972279738e29aea382823906bbf307b48c869f55a601703b86585ef4"
+  },
+  "3d245003d5d33b6276cf691a2737cbc0927116b8789d5c7ca49328a98f5dee6c": {
+    "source": "SFT-09-O1116",
+    "lang": "svelte",
+    "label": "reactive assignment",
+    "diagnostic": "non_reactive_update",
+    "sha256": "2a77a06a5c5a6a9f92751a7f4ca73f4d438e6d971aa985cdaadc27c26fb21dba"
+  },
+  "40caf53d9700883af5a6bf68ddec26f07793c8ae07cd5ae75c16391b837ef4c6": {
+    "source": "v18_ink_gc_027",
+    "lang": "svelte",
+    "label": "event migration",
+    "diagnostic": "Mixing old (on:click) and new syntaxes for event handling is not allowed. Use only the onclick syntax",
+    "sha256": "9ff9c297dafa1086164ed80d404d7ad3e7393628fb5e848f065f1aadfe5cac22"
+  },
+  "4bc8f19e5b48e57191273c8370c933ad83d09d0619a550a99a0a5f4cb9e2d72c": {
+    "source": "SFT-06-O915",
+    "lang": "svelte",
+    "label": "lost keyboard semantics",
+    "diagnostic": "a11y_click_events_have_key_events,a11y_no_static_element_interactions,css_unused_selector,css_unused_selector",
+    "sha256": "b78380101f0c99ed76d37dde8900078298bdf33c2a9e8a9d937e5d460c965958"
+  },
+  "3f58558cf0ccb4b23a251e66be8596676aa3805549c92a0371af76b2262f66a7": {
+    "source": "SFT-10-O501",
+    "lang": "svelte",
+    "label": "reactive assignment",
+    "diagnostic": "non_reactive_update",
+    "sha256": "b01ef176fb81d04a2c05dcf956e182e525a7f6e7bac44a80d01015c62f025c8c"
+  },
+  "4cff5951291343569badb982dbdad39f5457e0fbef469f3fe6e1914357065aba": {
+    "source": "v10_ms_sft_s5_attach_settled_02",
+    "lang": "svelte",
+    "label": "event migration",
+    "diagnostic": "event_directive_deprecated",
+    "sha256": "1811d7c6f85526f6af1dc26acf3e2a43cd28a912cfbfe7281948723c042eb8dc"
+  },
+  "5290f3fe082e297e4721789cc1a534d7b507e38e0a116b3390e0f5cc9877f55d": {
+    "source": "SFT-02-O1019",
+    "lang": "svelte",
+    "label": "lost keyboard semantics",
+    "diagnostic": "a11y_click_events_have_key_events,a11y_no_static_element_interactions,css_unused_selector,css_unused_selector",
+    "sha256": "d3d7be091e644efc92fa398fbc90396206a3f134e4cb3caa99baa1f1f59ef703"
+  },
+  "463e054c19e65935b71c812d3616dffcabd38e1af35dcbc4096509c147e858b4": {
+    "source": "SFT-11-O628",
+    "lang": "svelte",
+    "label": "reactive assignment",
+    "diagnostic": "non_reactive_update",
+    "sha256": "2a89bc905ea716617ba43ca3530efd4e0875d921fe0eb64f4160c48c454a50c4"
+  },
+  "4d0f544b442bce2a4f7f7d8ac82dbd094003883ba410212ef36c5dc059fff4df": {
+    "source": "v18_ink_pn_080",
+    "lang": "svelte",
+    "label": "event migration",
+    "diagnostic": "event_directive_deprecated",
+    "sha256": "fc75805b1162a47ab18d28246bbba3cc81fc1d3af8110bcf4602f691f48ba348"
+  },
+  "56c7fa8b44bfdb3a59d693d0badad469466ac6b1409a9260e90b9651b3dd2abb": {
+    "source": "SFT-08-O1120",
+    "lang": "svelte",
+    "label": "lost keyboard semantics",
+    "diagnostic": "a11y_click_events_have_key_events,a11y_no_static_element_interactions",
+    "sha256": "0f4fd460e347109ea2a981d51c5d1289a16218905fd2f63b3e925d9496cb37e8"
+  },
+  "49bc878e4fcca2459530aa972edd6d435ab4a2259c59ff1df5d55b484ed569e7": {
+    "source": "SFT-05-O1074",
+    "lang": "svelte",
+    "label": "reactive assignment",
+    "diagnostic": "non_reactive_update",
+    "sha256": "a80802ef9017de760b6fadee9965e0e489fa0f096fcc3720a0adff2693233231"
+  },
+  "5d512f72353fb5653a05cb82c5bee8016a2a63ce023c4520ab01177db6a53f2a": {
+    "source": "v18_ink_p3_016",
+    "lang": "svelte",
+    "label": "event migration",
+    "diagnostic": "Mixing old (on:click) and new syntaxes for event handling is not allowed. Use only the onclick syntax",
+    "sha256": "8f5c713f9f6494f5640ceb95e4659f0b51c26215127f4a86230191de24d546fc"
+  },
+  "9670c3f7273db7bb6ca0421eedd9707c5212b1a0d6233ad6c38d9b64eebcaf88": {
+    "source": "v18_sv_props_derived_counter_zero_warn_think",
+    "lang": "svelte",
+    "label": "lost keyboard semantics",
+    "diagnostic": "a11y_click_events_have_key_events,a11y_no_static_element_interactions",
+    "sha256": "df5e76fb5c240cfe0b2cbe5c621cb9ebb81750fe7c9a06f047852fd9bea5f60b"
+  },
+  "49d68eb8cb481a5bae0bdb4d996a35cd5869698f37046c14a7ab175bae6d9be5": {
+    "source": "SFT-11-O633",
+    "lang": "svelte",
+    "label": "reactive assignment",
+    "diagnostic": "non_reactive_update",
+    "sha256": "774b35d24e2028e4746ead0266859266f7c1045a7d9e89cf4ef4435622f796ce"
+  },
+  "738772a9a87efcdf5ed58bf2a098ae8245f98c02b30a1dccdf4de3a7d8a32eba": {
+    "source": "v18_ink_p5_016",
+    "lang": "svelte",
+    "label": "event migration",
+    "diagnostic": "Mixing old (on:click) and new syntaxes for event handling is not allowed. Use only the onclick syntax",
+    "sha256": "7729b28251ab6a385efb938c90a0c538e7de6b25bbc4ebdf283e61886bb0501b"
+  },
+  "6638714e90793dd99c3edbb9d69982d92a3fad4fd2751b218420b68953409da1": {
+    "source": "SFT-09-O1360",
+    "lang": "svelte",
+    "label": "reactive assignment",
+    "diagnostic": "non_reactive_update",
+    "sha256": "22bcf5f480f98b5cf6129701ab30d5fbce16a66fc2e7d05ce7eb5e39214b6969"
+  },
+  "d39358cfde5f0df46655992b36eb3a4d5d0f585269dd0b10068a92e336b35357": {
+    "source": "v18_ink_gm_035",
+    "lang": "svelte",
+    "label": "event migration",
+    "diagnostic": "event_directive_deprecated",
+    "sha256": "fb191c727baaeeb665280cd148882d00dfc5142ffddfb15b19c2e69ed39c72f3"
+  },
+  "6a3c424c199f8a8171bd9dfe5e8e7f5fd59713e36ae6ebe1f8999f1869935353": {
+    "source": "SFT-11-O643",
+    "lang": "svelte",
+    "label": "reactive assignment",
+    "diagnostic": "non_reactive_update",
+    "sha256": "bbceb77fc75ff88d931b1bb71e1a42bbd3180fc4cacdbf603eaacec9e0e5b81e"
+  },
+  "7689cfa21f8e133bc12c9a750b619ff6c26c69806213e461e7e715a66d8492d3": {
+    "source": "SFT-11-O639",
+    "lang": "svelte",
+    "label": "reactive assignment",
+    "diagnostic": "non_reactive_update",
+    "sha256": "4cd11057de084e65daba5a2312ad51e10c419314a7e8f698d5c8f572f513da4b"
+  },
+  "78e6452c5588098d117ebff259098529377606d18a6fd04bf022fa449fe8bf91": {
+    "source": "SFT-05-O1060",
+    "lang": "svelte",
+    "label": "reactive assignment",
+    "diagnostic": "non_reactive_update",
+    "sha256": "a86075b88abfd600c2f59fe7bacbe7ee4a1c20d45f3ee4d1512bdcde2cd63b8b"
+  },
+  "87460db220ac4b9f6c52aef3787c8a0ad5dac11414ec46b9f9de0d22493a1936": {
+    "source": "SFT-09-O1362",
+    "lang": "svelte",
+    "label": "reactive assignment",
+    "diagnostic": "non_reactive_update",
+    "sha256": "77999bfbf1965cc79c6336a28538b75576de04f29089b4aba10c930fd8e5f2de"
+  },
+  "90eb7acba69d8a1002fe9831f7422581cfa08e48012c485c0f1136d740a2c7cf": {
+    "source": "SFT-11-O644",
+    "lang": "svelte",
+    "label": "reactive assignment",
+    "diagnostic": "non_reactive_update",
+    "sha256": "2a6ec2585aad451e3bf5cfec7f075e2d035438febdf5959e6ce74e42dfc43d7e"
+  },
+  "9ca145369b93108cb6b331b94d1c1f4763b9f9f69d551c67c87c62c456e513e2": {
+    "source": "SFT-11-O649",
+    "lang": "svelte",
+    "label": "reactive assignment",
+    "diagnostic": "non_reactive_update",
+    "sha256": "687a99e92925723e96d25b0877b643320b466db095f05edf3f00a93d017fe40d"
+  },
+  "a5cd7b801cd0074232b44278b96f389506c37bbcd829bf1dd78c1db89bb630c2": {
+    "source": "SFT-11-O645",
+    "lang": "svelte",
+    "label": "reactive assignment",
+    "diagnostic": "non_reactive_update",
+    "sha256": "06960f8bf40126588507959ccc866ebfd3cce51f34c2e923a29bb08ad8243f5e"
+  },
+  "ce43c6b3a5c4e50e9c4da6b3844a3d7d41e6b36e5cf2f9553ee00272db98c99c": {
+    "source": "SFT-11-O627",
+    "lang": "svelte",
+    "label": "reactive assignment",
+    "diagnostic": "non_reactive_update",
+    "sha256": "4c6bd300020c5e035d219057757fb64e84184686d8fee9f5a96e5252674c4d9e"
+  },
+  "f539291765156b7800f75a21b288eb27bff1e459c2c672f85976883c57edb7d8": {
+    "source": "SFT-05-O1053",
+    "lang": "svelte",
+    "label": "reactive assignment",
+    "diagnostic": "non_reactive_update",
+    "sha256": "b0265b584747a48622bb747b006f25a1d55f079609eca4ba75df99e43ab1bbaf"
+  },
+  "063d02d0d627fdb997b0e2b8a384ae23d96b8c722d3f336111f555838c6e4720": {
+    "source": "v2_u_sv_0_v1_stageA_sv5_props_filter_drawer_v3",
+    "lang": "svelte",
+    "label": "snapshot tracking",
+    "diagnostic": "state_referenced_locally",
+    "sha256": "3a3713dbab9d61252a9d0ae00112d89e8ae074be3306fefeb41d0577bfc0a49e"
+  },
+  "0184a2c01dff7c779cb50ddaf967d4e2260d1696758945a80a59cd2ef767e708": {
+    "source": "v1_2_wasm32_sv5_023_mandelbrot_fractal_preview",
+    "lang": "svelte",
+    "label": "derived value",
+    "diagnostic": "state_referenced_locally,state_referenced_locally",
+    "sha256": "15087a2ba6b194084a3d9ef52184dd5e5790e26a94a3b4f156911483ef8a5062"
+  },
+  "036e775c16abe3b4a5f449f0fa0b9183cbb03645678247c52f9beb41d87bd50e": {
+    "source": "v4bank_sv5_props_0037",
+    "lang": "svelte",
+    "label": "derived value",
+    "diagnostic": "state_referenced_locally,state_referenced_locally",
+    "sha256": "53c4275a562bcb8eb8a4f3aca5672f7631289f690ebb43593a004e2e05939f3e"
+  },
+  "05e286ebaa094bb6c1a732639a84d0432090901d47199e11db86bdf2b6d95b38": {
+    "source": "v8_zed_acp_empty_ws_hero_train_18",
+    "lang": "svelte",
+    "label": "derived value",
+    "diagnostic": "state_referenced_locally",
+    "sha256": "614fc5a6162c90ed176f3cadf5c5ea61789d532dbdec52890d870b718cb85518"
+  },
+  "0c8add53d05ca1f0fe71e37c1a173a0360c3e8af0bbf7516b3df4faa80be98d4": {
+    "source": "clean_v5_s5_sft_th_train_103",
+    "lang": "svelte",
+    "label": "derived value",
+    "diagnostic": "state_referenced_locally",
+    "sha256": "29adf2a2f9ee105512c62dee28b5e1bde0d30cda39f8b421a4b68067f0c978a4"
+  },
+  "0d8dbc61e1cb281247a9d3f9eebad8370fe29113ee81adba784cd34f7d8d1510": {
+    "source": "v18_ink_c4_093",
+    "lang": "svelte",
+    "label": "derived value",
+    "diagnostic": "state_referenced_locally",
+    "sha256": "8b5aa54c764739e75e9ddc4b23bb06633f7ef96d8056daf67636915543adcf23"
+  },
+  "315ec3cf1018ca181de88c0ef91adef18507891d34df96993280d859e45634ab": {
+    "source": "clean_v7_s5_think_train_v7_tr_06_c3",
+    "lang": "svelte",
+    "label": "derived value",
+    "diagnostic": "state_referenced_locally,state_referenced_locally",
+    "sha256": "976da1a7087df56fd9322c46f89402704479952f2c8258d7e4b3960551e03841"
+  },
+  "48462c84f56b2514c5354e8bdc943007da96d3677d7cd5591fc3a5b049f9e39f": {
+    "source": "clean_v5_s5_sft_in_train_035",
+    "lang": "svelte",
+    "label": "derived value",
+    "diagnostic": "state_referenced_locally",
+    "sha256": "41b2f68bf6451e7dcdbf3f69040f5a070a92165f36cbb26e35a4a05c11827547"
+  },
+  "532249ac7e2126b233f24cd15283f97f053af2784802692708382215310c3c32": {
+    "source": "v8_zed_div_s5_refactor_train_04",
+    "lang": "svelte",
+    "label": "derived value",
+    "diagnostic": "state_referenced_locally",
+    "sha256": "e8d74fd5a9f284db48d5953383b7fbc8c356d641052456d2bfc33424b5ac64fa"
+  },
+  "78ccfb162ff82d46ed00b00cd5be75d6f415f291d7d1b8d9ffe6469b7814e7c8": {
+    "source": "clean_v8_s5_think_v8_compact_train_00",
+    "lang": "svelte",
+    "label": "derived value",
+    "diagnostic": "state_referenced_locally,state_referenced_locally",
+    "sha256": "b01005ebaa1a55e25b27cbd4bae6767ceed406eb39a2d7f7747cbf6adc89c4d7"
+  },
+  "cd35e209a5614f03531b2ff8e3d06d3989a47971cc32d7f369fbd0845bd96195": {
+    "source": "v14_sv5_03_accessible_faq_accordion_think",
+    "lang": "svelte",
+    "label": "lost keyboard semantics",
+    "diagnostic": "a11y_click_events_have_key_events,a11y_no_static_element_interactions",
+    "sha256": "02fa7218d5f2b76360c83f3428b2d0897aebe2f73367a6fb9fb8e002f805d310"
+  },
+  "0a37aa184583e4e2d7fe9fccaa6a5e494ff7e7d66241e4dd231000bf5af95aac": {
+    "source": "v4_wasm32_step_sv5_016",
+    "lang": "svelte",
+    "label": "event migration",
+    "diagnostic": "event_directive_deprecated",
+    "sha256": "3799a173bcbb69146a295ccb23a56e682a8751a434d6fa5daf502a0236d7eef4"
+  },
+  "10f6f028dd9d71911ac4d58488a53539614cb3a1b1cc6ea1d36960183383f4f3": {
+    "source": "v3_google_sv5_refactor_10",
+    "lang": "svelte",
+    "label": "event migration",
+    "diagnostic": "event_directive_deprecated",
+    "sha256": "b8671ebf21b4795007f34ececbeb08862dd9482de1ed0a56dab737ecb9ea7228"
+  },
+  "1a8c1f00a3b17c21532ae663582948ebfaa1685c4e68d5d280d8c64992f943e9": {
+    "source": "v18_ink_ca_012",
+    "lang": "svelte",
+    "label": "event migration",
+    "diagnostic": "Mixing old (on:click) and new syntaxes for event handling is not allowed. Use only the onclick syntax",
+    "sha256": "ce08f524781d3bfaaea259b64d3862cd89583eed301cb30d73d279477563d3dd"
+  },
+  "601729a98278540f1f28415777606ce7ea0ffd255097698a6b525c4cd8ccf088": {
+    "source": "v8_unhinted_s5_instruct_train_069",
+    "lang": "svelte",
+    "label": "event migration",
+    "diagnostic": "Mixing old (on:click) and new syntaxes for event handling is not allowed. Use only the onclick syntax",
+    "sha256": "a0c68fd1f6d44275143f26b2e45efed3669d138b2d0cc24751b85a4d5c7d378b"
+  },
+  "63e3f172a7a3231ce70d3b584de48fa0ac24635cb978a32cbef7964c44e2a12c": {
+    "source": "v18_ink_p4_007",
+    "lang": "svelte",
+    "label": "event migration",
+    "diagnostic": "Mixing old (on:click) and new syntaxes for event handling is not allowed. Use only the onclick syntax",
+    "sha256": "9230f85e8ddb1f2a76e7d9aa5065ffafbd8001c78335315bf376327aab925a62"
+  },
+  "7ab13705062509fce16ae0221aaa0240851f72ea932557549e3c32f20318f296": {
+    "source": "v4bank_cdp_test_0212",
+    "lang": "svelte",
+    "label": "event migration",
+    "diagnostic": "Mixing old (on:click) and new syntaxes for event handling is not allowed. Use only the onclick syntax",
+    "sha256": "20b3d7a6c1b147f002ffc9855e645bb0104ccdc573873055e6e93cac1e827b75"
+  },
+  "9272a96d406aeaba291d2f6ae494cfcb7d2bb4d12792a87a4705d42a360c36c0": {
+    "source": "v18_ink_gc_021",
+    "lang": "svelte",
+    "label": "event migration",
+    "diagnostic": "Mixing old (on:click) and new syntaxes for event handling is not allowed. Use only the onclick syntax",
+    "sha256": "29e9122f65b6c9ef82adf45a961a9d2453b4de6b38c2b3c43b9ccb5b3ebf135e"
+  },
+  "946825311146b793f41530a5c01e439e02aa9bbfe45fa49cf4e1bcc7ed987f0c": {
+    "source": "v18_ink_c5_084",
+    "lang": "svelte",
+    "label": "event migration",
+    "diagnostic": "event_directive_deprecated",
+    "sha256": "4e8ad832db680ba1d43aab9ca895c3df414a67bda55623f2ed4fc3c560a3081b"
+  },
+  "a4238d866cc77c9be00f80f652cd9c78e4e9beb71ed2ac2b61c83bf6332bc3ed": {
+    "source": "v18_ink_p3_066",
+    "lang": "svelte",
+    "label": "event migration",
+    "diagnostic": "event_directive_deprecated",
+    "sha256": "9377757b09ea6fea0f21230ea43f8d0fa9111bbf42ea2ef8854e4167a2702cc8"
+  },
+  "1f01c6be139f2aacde469e0ef7bf2437ff0c6f95909707b95d771257e0e6a71a": {
+    "source": "forge_design_vlm_sft::d6b_l10_0041",
+    "lang": "svelte",
+    "label": "reactive assignment",
+    "diagnostic": "non_reactive_update",
+    "sha256": "f4de58567cc46a6634f313ef2e444ef9d1bfccd695274c522aa3bf65a2ed9cd4"
+  },
+  "51a33df987e3b9e5bad4269ac06f9f2a3fb6de03f785d8155c1e7ecb7c4c79dd": {
+    "source": "v4bank_motion_sv5_0075",
+    "lang": "svelte",
+    "label": "reactive assignment",
+    "diagnostic": "non_reactive_update",
+    "sha256": "7c74e841a660e9c4a95987815d004c7783117fc31378f5a245d16f62ff448005"
+  },
+  "69e2b6b61bc91bdbc9aff2d67e87ffe586d5a1bee46fb7d8112a989811c52b49": {
+    "source": "v18_ink_ge_012",
+    "lang": "svelte",
+    "label": "reactive assignment",
+    "diagnostic": "non_reactive_update",
+    "sha256": "fb2125f75b6cf6ff9334b4b618bac83b80f4442c657c5bc25a075b6e23eb9888"
+  },
+  "ad8af514b4ddf96c9203bebe5ee028f52de601e3bce6bed95ecd3ff4ab951453": {
+    "source": "v18_ink_c3_089",
+    "lang": "svelte",
+    "label": "reactive assignment",
+    "diagnostic": "non_reactive_update",
+    "sha256": "0a538188315d3bd83eed6d46e2a40330bd84a5ab9a51112d80fca57e03501eea"
+  },
+  "06c00380d86e30e7e3abe38527e4fa28d3879a6e1e31ccaf61e75a0167d7b984": {
+    "source": "v2_u_sv_1_v1_stageA_sv5_props_deploy_config_v3",
+    "lang": "svelte",
+    "label": "snapshot tracking",
+    "diagnostic": "state_referenced_locally",
+    "sha256": "941768abecf03c7b5c25c5bea06ba978bb808bacf4b660f1fbe6987ff32e3779"
+  },
+  "03de251ff7c9d4c43f9a95d71b09d49eb7c26b9cf3833c0cabadf7577d996a33": {
+    "source": "v1_2_sv5_canvas_069_ribbonstreamcanvas",
+    "lang": "svelte",
+    "label": "derived value",
+    "diagnostic": "state_referenced_locally,state_referenced_locally",
+    "sha256": "a28aae36314d4e747bc9f5b845587bb771fcb03e212c9b8da8fd56b7922288b2"
+  },
+  "0dffbd2a70200356500ea09cc88f5fa173e48f3c0e8c2934ad98a6e1ab0444ed": {
+    "source": "v4bank_sv5_props_0054",
+    "lang": "svelte",
+    "label": "derived value",
+    "diagnostic": "state_referenced_locally,state_referenced_locally,state_referenced_locally",
+    "sha256": "aa4008c65c2512a5a591c0f31b50e3e7ecbd56604ab3d249390283d3eae5df2c"
+  },
+  "189b01fa955111b4eea4a6d11a1cd914c0330a5c6a9eb34e3ec8b1b06a301d04": {
+    "source": "clean_v5_s5_sft_th_train_133",
+    "lang": "svelte",
+    "label": "derived value",
+    "diagnostic": "state_referenced_locally",
+    "sha256": "8aad3cec55223a820a99f3f4353cebf2e633eb755e34e7ab36705aef09b728ae"
+  },
+  "19b0ef81840fbb29fae132a3a0377277e0e8effa1705d29aa5b5ea38468ef6a9": {
+    "source": "v18_ink_c4_076",
+    "lang": "svelte",
+    "label": "derived value",
+    "diagnostic": "state_referenced_locally,state_referenced_locally",
+    "sha256": "0195714317d7a9099fb50d0f86683584c31db89fa9fee8f5ac73820e53ead3dd"
+  },
+  "037c3d72c190a3bc32c82bc8919165a8fc157406b17732c32113d609669d8786": {
+    "source": "v8_zed_acp_empty_ws_hero_train_14",
+    "lang": "svelte",
+    "label": "lost keyboard semantics",
+    "diagnostic": "a11y_click_events_have_key_events,a11y_no_static_element_interactions",
+    "sha256": "2ec65db0d845fa0be6369f5611827e033b6c3ea74ccf20fffcea7856930f9b77"
+  },
+  "4b2432f33666edbbe89621410003ff3193c5a01aadce25277ec40c531c222203": {
+    "source": "clean_v7_s5_think_train_v7_tr_01_c2",
+    "lang": "svelte",
+    "label": "derived value",
+    "diagnostic": "state_referenced_locally,state_referenced_locally",
+    "sha256": "4e0117897d3aab6cce14da60c06662e6bdab15b9c43c03b683911d95d2d5a11f"
+  },
+  "2d4e6c71f413afbbba632abb94a47754bf94a22e4917f4c120c641dd61e237cd": {
+    "source": "clean_v5_s5_sft_in_train_017",
+    "lang": "svelte",
+    "label": "lost keyboard semantics",
+    "diagnostic": "a11y_click_events_have_key_events,a11y_no_static_element_interactions,css_unused_selector",
+    "sha256": "5e05178f7b208de5794712655ca7de2a8ede1c7af36a933d72ae2c072fe3a6fb"
+  },
+  "e7defce1aa63227be8d7a2f5b56903659b66b62b8a9a89cb05ac840d76214712": {
+    "source": "v14_sv5_04_accessible_modal_dialog_think_nosys",
+    "lang": "svelte",
+    "label": "lost keyboard semantics",
+    "diagnostic": "a11y_click_events_have_key_events,a11y_no_static_element_interactions",
+    "sha256": "577096765f56d8132a7d16c6fd867821e9c8134250c1f7ce3afac98235410070"
+  },
+  "2da97125acd8d43ee38fa99b1f9fd6c4ed7b1ce18daea55da2ebbb20db9dc425": {
+    "source": "v4_wasm32_step_sv5_001",
+    "lang": "svelte",
+    "label": "event migration",
+    "diagnostic": "event_directive_deprecated",
+    "sha256": "3601bb654eaf198aba27cc3ef88c2c3e1e787af98a18ceca207527e4da3509d5"
+  },
+  "4457c9c74008501862daf13f5f9848fcab436aa5c9b4db9db040088af1059302": {
+    "source": "v8_zed_div_s5_refactor_train_18",
+    "lang": "svelte",
+    "label": "event migration",
+    "diagnostic": "event_directive_deprecated",
+    "sha256": "1cc2cb519e01280af719fe1a2d36089111fb76c5a64ca5bf6034dc47c73d0b67"
+  },
+  "63fcaa7a00ff7df1447f5b5b55d25d57ec3a278a97ff3e59b3324af40773c331": {
+    "source": "v3_google_sv5_refactor_09",
+    "lang": "svelte",
+    "label": "event migration",
+    "diagnostic": "event_directive_deprecated",
+    "sha256": "2eaf8d528d8a8953a33c21cbfd6218e3bf4b96bdd1f566b2b85015c7c30d95e8"
+  },
+  "95b09257820af5a0ba3429e08e288df6ddec8b3e676fb0d1e0603d098ad39173": {
+    "source": "v8_unhinted_s5_instruct_train_040",
+    "lang": "svelte",
+    "label": "event migration",
+    "diagnostic": "Mixing old (on:click) and new syntaxes for event handling is not allowed. Use only the onclick syntax",
+    "sha256": "3e0a5900d57701de1992f8fcd9a2ec005a2b044feff1331d81b9939d367c4d42"
+  },
+  "28ec9756ae5ae8aeb132f4f95b0e7f2d5afb43d4b81ba9c53eb63ceed3d65eca": {
+    "source": "v18_ink_p4_045",
+    "lang": "svelte",
+    "label": "reactive assignment",
+    "diagnostic": "non_reactive_update",
+    "sha256": "c5e2435e105811d9b8dd9f62794c4dee44840e793dc7ded99e4cca4a10a75422"
+  },
+  "2923e003ccbf12f1f64b9e4e88031ad4edd311e13510966a98941093f410e626": {
+    "source": "forge_design_vlm_sft::d6b_l10_0031",
+    "lang": "svelte",
+    "label": "reactive assignment",
+    "diagnostic": "non_reactive_update",
+    "sha256": "04764d2ead75e4499d5b65ff8102f98c3d6d33879643f0bf93aa8d03cae7d1b0"
+  },
+  "5dfcb86fbf3c485d8b2c040fa8d3ca807fd4ba2681c63639a363392f671e6530": {
+    "source": "v4bank_motion_sv5_0087",
+    "lang": "svelte",
+    "label": "reactive assignment",
+    "diagnostic": "non_reactive_update",
+    "sha256": "7635ff767f36f051bd31dedbb07fa059beca01d4487262c9f0b40a11816c668e"
+  },
+  "5fc7d2cc45aa3ddb7c2c3f57ca83ec68f528604f7428763d9ff4a35e61a3d63a": {
+    "source": "v18_ink_p3_036",
+    "lang": "svelte",
+    "label": "reactive assignment",
+    "diagnostic": "non_reactive_update",
+    "sha256": "7c39b417860d15490cfdb4abccaaa66a228a54406b95d4bd2328fb02af47032e"
+  },
+  "0b11b1fdcc7679a3d2b00220afb66db525c3c9aee3df188f866e8853837b7851": {
+    "source": "v2_u_sv_1_v1_stageA_sv5_props_retention_policy_v1",
+    "lang": "svelte",
+    "label": "snapshot tracking",
+    "diagnostic": "state_referenced_locally",
+    "sha256": "6549b8a133c67709506e9cb530460d559597a9ed8607f4a6cfd99c9c32c9992e"
+  },
+  "0aee0afa4e1f8791636eb8e48e2f7e55804c010495a51206af4f758fd54d3c46": {
+    "source": "v1_2_wasm32_sv5_004_sepia_studio_telemetry",
+    "lang": "svelte",
+    "label": "derived value",
+    "diagnostic": "state_referenced_locally,state_referenced_locally",
+    "sha256": "64413ae317b1665a9f95f6b74375283101ced90b5ceeb01d4d778243a8685ded"
+  },
+  "226b09665a5a187f1454664bf58c0a1178da318e70271b12715d47b347a1d14e": {
+    "source": "v4bank_sv5_props_0038",
+    "lang": "svelte",
+    "label": "derived value",
+    "diagnostic": "state_referenced_locally,state_referenced_locally",
+    "sha256": "d49027b18752dcaa2cf69d31e2b75016fee49f950615b46af29ba65f2b917b2b"
+  },
+  "08e5111ea708b5b97cdf965d52628fa066e754ce0406336f12ee62e8e4ef89cd": {
+    "source": "clean_v5_s5_sft_th_train_107",
+    "lang": "svelte",
+    "label": "lost keyboard semantics",
+    "diagnostic": "a11y_click_events_have_key_events,a11y_no_static_element_interactions",
+    "sha256": "9c8f949aab7db5b318f4e3e33260aae30bbe10758d684372951d04ac40df36d4"
+  },
+  "317e867ccb4f2ac76c833c227ad5990cbc1e2af648db469ba7062faf7009d79c": {
+    "source": "v18_ink_c4_061",
+    "lang": "svelte",
+    "label": "derived value",
+    "diagnostic": "state_referenced_locally",
+    "sha256": "dfaf78793a8c525dfe49aa2884015a3e67901ac30eec82d3d795c9858e00a500"
+  },
+  "1690578012148efc38f627fa86377a3d9634404a4907592adba328ff34037209": {
+    "source": "v8_zed_acp_empty_ws_hero_train_10",
+    "lang": "svelte",
+    "label": "lost keyboard semantics",
+    "diagnostic": "a11y_click_events_have_key_events,a11y_no_static_element_interactions",
+    "sha256": "451fd449e9b81d0d129659655bc9dbe5891cd983f89f2ee29907037acea65b4a"
+  },
+  "5ac9fbacd71689225111007b70453585ad43dd965aaeb47744e249b370f8e2c8": {
+    "source": "clean_v7_s5_think_train_v7_tr_07_c0",
+    "lang": "svelte",
+    "label": "derived value",
+    "diagnostic": "state_referenced_locally,state_referenced_locally",
+    "sha256": "964dc321f1117e5ff277ff992ecb8fd25aa0b80cec7f13730004db7ee864b733"
+  },
+  "914b1a09ccdaa7c7b0e7fb00f85396a2ad642a4c8383be551983c1dcb9ce4c53": {
+    "source": "v3_google_sv5_refactor_04",
+    "lang": "svelte",
+    "label": "event migration",
+    "diagnostic": "event_directive_deprecated",
+    "sha256": "3e1a8c1bfdbcba6c8b2ef1f1fd046dd0626b9b3995afb6e86ca10b549fad9ae8"
+  },
+  "aac1aeb56b0243df9ca85dadba6da06769bc193965eb25dbb9efab0ca91ef3ad": {
+    "source": "v18_ink_p4_006",
+    "lang": "svelte",
+    "label": "event migration",
+    "diagnostic": "event_directive_deprecated",
+    "sha256": "6e94f8b647f8ec7453631ef70d843e0b2eb8ebf6d651da58f021703b33dc7f5c"
+  },
+  "057c3a866bf99b6f23b52f06a1fd5ded2952f7d97324bb052077960446bc6980": {
+    "source": "v4_wasm32_step_sv5_015",
+    "lang": "svelte",
+    "label": "reactive assignment",
+    "diagnostic": "non_reactive_update",
+    "sha256": "756498399682ee218867f51a2d81290a53cdf803f7a7468f1671b364af06d9ac"
+  },
+  "2d8004cbf11d20a1e4a6a44412c8f3c99a9f379c765fa51750459fe2cc992620": {
+    "source": "forge_design_vlm_sft::d6b_l10_0033",
+    "lang": "svelte",
+    "label": "reactive assignment",
+    "diagnostic": "non_reactive_update",
+    "sha256": "34f762779c5d79e15e7fa48a5b959bece6d26eb4d008071cbeb815c58457df4f"
+  },
+  "0e3657b784b19423e32f24b61a28247e000e55c116b09308b676b60f1afd40a6": {
+    "source": "v2_u_sv_0_v1_stageA_sv5_props_alert_threshold_v2",
+    "lang": "svelte",
+    "label": "snapshot tracking",
+    "diagnostic": "state_referenced_locally",
+    "sha256": "587297c25275c7fcc9e5840da2ad5b3a7be9706c9a8e2841358ed097af36c345"
+  },
+  "061b825da432a6b4233a48454f259fea8d07938137727a83051b750230c337da": {
+    "source": "v1_2_wasm32_sv5_070_heatmap_field_telemetry",
+    "lang": "svelte",
+    "label": "lost keyboard semantics",
+    "diagnostic": "a11y_click_events_have_key_events,a11y_no_static_element_interactions",
+    "sha256": "748503084d2d6b3693fd738f74a0e307a19426efdd36de8bfb7518f413ad7e39"
+  },
+  "2518ab59ec5a7f4b1985fadf5a6ea5ab1b5f5987014561b29fb760e7853d60ca": {
+    "source": "clean_v5_s5_sft_th_train_095",
+    "lang": "svelte",
+    "label": "derived value",
+    "diagnostic": "state_referenced_locally",
+    "sha256": "de8cb55b0e8b15d205365b748bbf48f299e6c2c186f6667b3cd1bcd7702cd748"
+  },
+  "0d983a813fd0da816761e344d092e9316b73ba75b6e4a2758d9cf46ac71d7c69": {
+    "source": "v4bank_sv5_props_0029",
+    "lang": "svelte",
+    "label": "lost keyboard semantics",
+    "diagnostic": "a11y_click_events_have_key_events,a11y_no_static_element_interactions",
+    "sha256": "5a562c3dd2c3136127f0cdb0fe2b0b885d51fde89091b01a24ca23cbb98fd0d4"
+  },
+  "7d3d8c6923ce78f8139dfa2015b9fcc22c8de31c4465922a959aaa78a1dfc2df": {
+    "source": "v8_zed_acp_empty_ws_hero_train_02",
+    "lang": "svelte",
+    "label": "derived value",
+    "diagnostic": "state_referenced_locally",
+    "sha256": "d21c7849d1bc29f1050dbb0d0b7ad9ba1ac85d4234af9125ddf25f237a7aa31e"
+  },
+  "54af22148c88522c408480ef617d9d1ff6f161a81aea0cd6cbbdc35e77d8642a": {
+    "source": "clean_v7_s5_think_train_v7_tr_02_c3",
+    "lang": "svelte",
+    "label": "lost keyboard semantics",
+    "diagnostic": "a11y_click_events_have_key_events,a11y_no_static_element_interactions",
+    "sha256": "3ae410dd60ac1afeb3bbc8d73d27d21dc7603dc3f449d4ae86b412e855a6a4f4"
+  },
+  "9f5d587310c03b3192c3539bd34d893c5e828004322ad8f633dfb45abfdd6afd": {
+    "source": "v18_ink_c4_041",
+    "lang": "svelte",
+    "label": "derived value",
+    "diagnostic": "state_referenced_locally",
+    "sha256": "7dc6fc78e4f3c54aa1d4b541a4a56979c15add6c72100286d9fbc67f4abe0e16"
+  },
+  "ab418a767a258d4e2ecb080895c574431037ed437d2efde10f9aec289f33f820": {
+    "source": "v3_google_sv5_refactor_07",
+    "lang": "svelte",
+    "label": "event migration",
+    "diagnostic": "event_directive_deprecated",
+    "sha256": "1f307c5f03db54282457c1b40358f52b4c3817b7b928b9f3fb9a201236ffcacd"
+  },
+  "29745498e14138dd1a52caccc36d0ba20363093621beed450d750b948837211c": {
+    "source": "v4_wasm32_step_sv5_018",
+    "lang": "svelte",
+    "label": "reactive assignment",
+    "diagnostic": "non_reactive_update",
+    "sha256": "c7fa319f705edc1479730db4e4d7d4996361fef6de7929c8f14d28716eac420d"
+  },
+  "35d752b0c891b6468951fbdb1ce46ce147189b154b9015640986a81481d4b8cb": {
+    "source": "forge_design_vlm_sft::d6b_l10_0012",
+    "lang": "svelte",
+    "label": "reactive assignment",
+    "diagnostic": "non_reactive_update",
+    "sha256": "d97513d6ec7e2876986ab5fe2ed044fc6932297266d779cfe088c7321076c389"
+  },
+  "2f18f9f1a8435bde067a74db7f01a861c8f95350876591a6b90d5447f2dcdbed": {
+    "source": "v2_u_sv_0_v1_stageA_sv5_props_webhook_form_v1",
+    "lang": "svelte",
+    "label": "snapshot tracking",
+    "diagnostic": "state_referenced_locally",
+    "sha256": "f44ea1112f5718e98dc0c78106030e37702f0fbef40799fe92c60ff637c1a536"
+  },
+  "0702ec93fc922403dbb905a5f61815b071d7283c83eec012e12e1ea68a078f53": {
+    "source": "v1_2_sv5_dialog_011_failoverdbdialog",
+    "lang": "svelte",
+    "label": "lost keyboard semantics",
+    "diagnostic": "a11y_click_events_have_key_events,a11y_no_static_element_interactions",
+    "sha256": "86a1ed82b99790eb68e9959d043411832fa47f71a6961cda927b9eced92f41f2"
+  },
+  "3a56c0e8cf4177cb7e5d6705746e8f258159c7060147a4d73beaa182d8839e92": {
+    "source": "clean_v5_s5_sft_th_train_044",
+    "lang": "svelte",
+    "label": "derived value",
+    "diagnostic": "state_referenced_locally",
+    "sha256": "cf0d07aa62169fbfc7fa24bbddfa1301618cc9c6ec631d35f6df8a9438dada3f"
+  },
+  "206f98921e21d541a7a2c0da7a9904d9825f2e3aaf2662eca9e47fd16fb6d9e0": {
+    "source": "v8_zed_acp_empty_ws_hero_train_16",
+    "lang": "svelte",
+    "label": "lost keyboard semantics",
+    "diagnostic": "a11y_click_events_have_key_events,a11y_no_static_element_interactions",
+    "sha256": "85dc35bef629dcf1f7f70ab74ebe154e0a19b5b6da90e081b84a5654d9cadb40"
+  },
+  "40f15c2e90c1ad79ba301e91a011c6da0271092ee7f81222604a921ad03776ba": {
+    "source": "v4bank_sv5_props_0016",
+    "lang": "svelte",
+    "label": "derived value",
+    "diagnostic": "state_referenced_locally,state_referenced_locally",
+    "sha256": "b03fd85e9f418c1406b1360e8b09ee040734b74b416a6df2d3d7c4461b31e089"
+  },
+  "81c48d819227c147736eb08dd6cf38e4c2b04190652bd13b0932847d009774a7": {
+    "source": "clean_v7_s5_think_train_v7_tr_32_c1",
+    "lang": "svelte",
+    "label": "lost keyboard semantics",
+    "diagnostic": "a11y_click_events_have_key_events,a11y_no_static_element_interactions",
+    "sha256": "21e849ab25fb1fcf5959611eb3afbf239f87ee94de456a8ea199d50fcc0b6cad"
+  },
+  "e9c937c9f7bb0b1e136a11eb468a55c71f9c087c193d3fa0ba518c4fbdb5f441": {
+    "source": "v18_ink_c4_055",
+    "lang": "svelte",
+    "label": "derived value",
+    "diagnostic": "state_referenced_locally",
+    "sha256": "1465c4425530ea94643020e80f6eaa0ba58de775422e7bdfa8843fbb08310547"
+  },
+  "365311a9af504cc9422c8e9e118a54d1baa80d44a7b8513961d36e385d0205c5": {
+    "source": "forge_design_vlm_sft::d6b_l10_0013",
+    "lang": "svelte",
+    "label": "reactive assignment",
+    "diagnostic": "non_reactive_update",
+    "sha256": "97f8b3fafc32a58d0b4aa4c6ec02f2d4fb9ae641ed983bfbe891262cf7d187ef"
+  },
+  "4aa3a39530432eca0b70daf545fc9f5ef96015d63c705b328439c5c06d4e575b": {
+    "source": "v4_wasm32_step_sv5_011",
+    "lang": "svelte",
+    "label": "reactive assignment",
+    "diagnostic": "non_reactive_update",
+    "sha256": "01da4d0347e4446c3aee2ec8002aa5e829ecb1fa5d43f4b931405934515f7631"
+  },
+  "02d5c3e502dc57758e2c29c0c565b537a8533cc65a8b2e0c4d59166a8fea11f0": {
+    "source": "v2_u_sv_1_v1_stageA_sv5_props_rate_limit_card_v0",
+    "lang": "svelte",
+    "label": "lost keyboard semantics",
+    "diagnostic": "a11y_click_events_have_key_events,a11y_no_static_element_interactions",
+    "sha256": "948d933db70f1db409eaf94b275d583f7218791c524dc8391e88d42b78d68172"
+  },
+  "0da379a35d2c2bcbea3c355b11fb71e4a698a152d3daff386ad2ac8cabb2781b": {
+    "source": "v1_2_wasm32_sv5_012_box_blur_studio",
+    "lang": "svelte",
+    "label": "derived value",
+    "diagnostic": "state_referenced_locally,state_referenced_locally",
+    "sha256": "9abd133ef7c4969b942717c9ec76c3c44e090b8fb307c1cdf84f4f79a421b346"
+  },
+  "11caeeddff291c6e52b61ef14f4c7b6624afcae6ea6cf5bf978cef1d16d73a4e": {
+    "source": "clean_v5_s5_sft_th_train_039",
+    "lang": "svelte",
+    "label": "lost keyboard semantics",
+    "diagnostic": "a11y_click_events_have_key_events,a11y_no_static_element_interactions",
+    "sha256": "18fbf2478374f8af314deb39b1ae242fcce08a6d3fa539a6c15c365b9248c6ad"
+  },
+  "5833febe1c1dd413d50eec74a84f3e6225291287d7917d247608da8e076af857": {
+    "source": "v4bank_sv5_props_0011",
+    "lang": "svelte",
+    "label": "derived value",
+    "diagnostic": "state_referenced_locally",
+    "sha256": "7306fb7bcf95de1d12a43b8410a6af9357c33c36e525809f47d56220f992203a"
+  },
+  "3febee8e6db29bde5dc8ffed8e80214f6e809d2361a55b1380396faa5106be1a": {
+    "source": "v8_zed_acp_empty_ws_hero_train_00",
+    "lang": "svelte",
+    "label": "lost keyboard semantics",
+    "diagnostic": "a11y_click_events_have_key_events,a11y_no_static_element_interactions",
+    "sha256": "a1ffd898f71ea4dca38129923705f07ea1e296470dcb4b8983fdc341b267b2b5"
+  },
+  "837e593b85d2f1ca1cf9c87f1c3e75f4a5c5c05fd1200cc86e01e50b9d08154d": {
+    "source": "clean_v7_s5_think_train_v7_tr_04_c3",
+    "lang": "svelte",
+    "label": "lost keyboard semantics",
+    "diagnostic": "a11y_click_events_have_key_events,a11y_no_static_element_interactions",
+    "sha256": "b419053c1fede1868a8c0c421e73da3184cbd0421463cf3fee34244331573f7a"
+  },
+  "b9681635c0bb8a36687136fb023bdd25616dd7e71f9a23bd73207d20500d6145": {
+    "source": "v18_ink_c4_034",
+    "lang": "svelte",
+    "label": "event migration",
+    "diagnostic": "Mixing old (on:click) and new syntaxes for event handling is not allowed. Use only the onclick syntax",
+    "sha256": "c12ed0ca948857a0ae9099d6c431c6188f6111f9456dfcbed22912df94c4f56b"
+  },
+  "6cacfddd540e425966a2e7294987d2eaacc6a5b88f20e75261bb382409b12e06": {
+    "source": "v4_wasm32_step_sv5_006",
+    "lang": "svelte",
+    "label": "reactive assignment",
+    "diagnostic": "non_reactive_update",
+    "sha256": "609f4fa2f68acc35943e8114021524672fa21cab983b77e3617ad6a40bb34ecf"
+  },
+  "0da54e3bed50d100b48004ba43e374e0c0b33b484b11a17dbff3f2dd4ea0af39": {
+    "source": "v1_2_wasm32_sv5_002_sepia_studio_workbench",
+    "lang": "svelte",
+    "label": "derived value",
+    "diagnostic": "state_referenced_locally,state_referenced_locally",
+    "sha256": "084c9bba7d83d54a2f586a9e89a67ee5cbb0e0a5659e625cabc7c131795fbfb5"
+  },
+  "408265b0d8c1953f061f1460b912305acbf38fb8af3aeb01140a3d17d3f98cb6": {
+    "source": "clean_v5_s5_sft_th_train_040",
+    "lang": "svelte",
+    "label": "derived value",
+    "diagnostic": "state_referenced_locally,state_referenced_locally",
+    "sha256": "7c06d8d52b014cf567b8841be1f83ecd29073d5802e018992292712811714445"
+  },
+  "02e86226aacd8f2252f55b91c1ab6852e6a7ebaaa29e2dfd0145b219d326c5de": {
+    "source": "v2_u_sv_0_v1_stageA_sv5_props_search_bar_v0",
+    "lang": "svelte",
+    "label": "lost keyboard semantics",
+    "diagnostic": "a11y_click_events_have_key_events,a11y_no_static_element_interactions",
+    "sha256": "3342691ab7842be2491a3cb82e47e321c5d2f7d901d61d7cf71ff9aff32c1d1d"
+  },
+  "be256a48ea4e803016a8a046f5ffd9f34941cf37f057472e694b5f2289f28f90": {
+    "source": "v4bank_sv5_props_0005",
+    "lang": "svelte",
+    "label": "derived value",
+    "diagnostic": "state_referenced_locally",
+    "sha256": "04c05836794c856e3f67832581f29ecd5ad83b7574a9a72ba02880681409bc2f"
+  },
+  "49d0ef7fb251ef0c113adcd399fb18097380176594c552797144c6779258dd05": {
+    "source": "v8_zed_acp_empty_ws_hero_train_08",
+    "lang": "svelte",
+    "label": "lost keyboard semantics",
+    "diagnostic": "a11y_click_events_have_key_events,a11y_no_static_element_interactions",
+    "sha256": "36ab9b680931d1c975a0662de1738615c1a0922da3d2a727a7e61f48869bcac6"
+  },
+  "83eb6e14730fa526a9e41a6193daf7db80e209983a5cd610744995dea5572b91": {
+    "source": "clean_v7_s5_think_train_v7_tr_38_c0",
+    "lang": "svelte",
+    "label": "lost keyboard semantics",
+    "diagnostic": "a11y_click_events_have_key_events,a11y_no_static_element_interactions,css_unused_selector",
+    "sha256": "7387a01a71bc738c07faeeb81410ad1ba0d832dbb2a9d28a1c659712dadfc509"
+  },
+  "0e37c672a36f4d8c5e0e3381d38f7e9fd29fdba71030d8fcbb0dc1101c612a99": {
+    "source": "v1_2_wasm32_sv5_046_plasma_wave_telemetry",
+    "lang": "svelte",
+    "label": "derived value",
+    "diagnostic": "state_referenced_locally,state_referenced_locally",
+    "sha256": "87ec3921618e262ab0e3b129c60339e3b450ff59c758f2598999ad2c5f31a609"
+  },
+  "40b6e1d56e341ecffc8ab94af5f71e6c21e22c1f1951a5fb0243d180d714e757": {
+    "source": "clean_v5_s5_sft_th_train_028",
+    "lang": "svelte",
+    "label": "derived value",
+    "diagnostic": "state_referenced_locally",
+    "sha256": "f584e4bba71b86ea7740d051b73a73a3748d8c628b7787575a59ad74bb1f5c8f"
+  },
+  "1049617be2deaaed7a678645210cd0e459baf9badbee9711a8dddc2a42b4cbce": {
+    "source": "v4bank_sv5_props_0008",
+    "lang": "svelte",
+    "label": "event migration",
+    "diagnostic": "Mixing old (on:click) and new syntaxes for event handling is not allowed. Use only the onclick syntax",
+    "sha256": "92313a2bda5c120c4352779d3b25431ca9686550d6be7713ccc25845bf86d104"
+  },
+  "88d29ae0c3064573a8a05c71a6a5af23e2f67859e7646eec576ab2f82e116ba0": {
+    "source": "clean_v7_s5_think_train_v7_tr_03_c1",
+    "lang": "svelte",
+    "label": "lost keyboard semantics",
+    "diagnostic": "a11y_click_events_have_key_events,a11y_no_static_element_interactions",
+    "sha256": "3bba3f51e35652009055e34909f04fd22df177d644b1df68ffa1c95cdbd8ad7a"
+  },
+  "8dd3cd39f4501bbe3b74e01a645840eb0179a6e1508ced60422f4e112fc884e2": {
+    "source": "v8_zed_acp_empty_ws_hero_train_04",
+    "lang": "svelte",
+    "label": "lost keyboard semantics",
+    "diagnostic": "a11y_click_events_have_key_events,a11y_no_static_element_interactions",
+    "sha256": "60ba27fb81b3223e2bcb70303620ed8cfca6c87f9151f0c8fe9b145afd30abf1"
+  },
+  "113b36a6179bbe35390dc7d47c2712b9c260c0c7d24d67280c201a0150c217b4": {
+    "source": "v1_2_wasm32_sv5_007_sobel_edges_inspector",
+    "lang": "svelte",
+    "label": "derived value",
+    "diagnostic": "state_referenced_locally,state_referenced_locally",
+    "sha256": "05ae252ad603b6370e170d7b5443e5fe58a8b25f76b6793073d93236e059d082"
+  },
+  "08c385184303789e5735fc9fbdeafa7a92f55faafeb5631ef280eacd6f4eab93": {
+    "source": "clean_v5_s5_sft_th_train_024",
+    "lang": "svelte",
+    "label": "event migration",
+    "diagnostic": "event_directive_deprecated",
+    "sha256": "a8b4600b10570d1d01317509a0dab1dd34281c46b26a2e1ef9ed017f396361da"
+  },
+  "f3e5d7e1263a687f23daf60f006896604a2f87689704301774454edfa64516d8": {
+    "source": "v4bank_sv5_props_0010",
+    "lang": "svelte",
+    "label": "derived value",
+    "diagnostic": "state_referenced_locally",
+    "sha256": "43523cfa0a375480adb720d29fd6f53895ca41438407702ea85de7310d003b3d"
+  },
+  "1cc376e1a7e901bbc599842a9cecb0ae8786c4af3f98799a6de8539a39e5c779": {
+    "source": "clean_v7_s5_think_train_v7_tr_08_c0",
+    "lang": "svelte",
+    "label": "event migration",
+    "diagnostic": "Mixing old (on:click) and new syntaxes for event handling is not allowed. Use only the onclick syntax",
+    "sha256": "d8e92b129aa6417690d624fbd594ee6b2df1f77ef70d455a59148d226eccedb2"
+  },
+  "db8183659a64a21f2786faab5e5fe7a09fa4cef4ff73a6f8b00adfe5fcb7b80c": {
+    "source": "v8_zed_acp_empty_ws_hero_train_06",
+    "lang": "svelte",
+    "label": "lost keyboard semantics",
+    "diagnostic": "a11y_click_events_have_key_events,a11y_no_static_element_interactions",
+    "sha256": "2bbbe350ac65195988ce112a2a74c1f5c03f35ccfd18e2766483d5ef838ab96b"
+  },
+  "15da7787167b44789498873e74780e9611c32b42d293b3abab4147801f50846f": {
+    "source": "v1_2_sv5_canvas_077_fluidwavecanvas",
+    "lang": "svelte",
+    "label": "derived value",
+    "diagnostic": "state_referenced_locally,state_referenced_locally",
+    "sha256": "6c83976c94d89214d7317e72a3fa6144f96ec040f85693b2776cb19e7a368180"
+  },
+  "11a45ae2427507719a013dd4c482944b11c1b256d71d7489a7db8cf2eeb03d66": {
+    "source": "v4bank_sv5_props_0036",
+    "lang": "svelte",
+    "label": "event migration",
+    "diagnostic": "Mixing old (on:click) and new syntaxes for event handling is not allowed. Use only the onclick syntax",
+    "sha256": "7c10cf787decc2d0d134db0ea57dac43348f59fd292ac5f614f520cb2ffd427e"
+  },
+  "150d06dc08dd66c34fed8cc73839cbde0fa1a5ec5315f637194c043f17eb0c3a": {
+    "source": "clean_v5_s5_sft_th_train_020",
+    "lang": "svelte",
+    "label": "lost keyboard semantics",
+    "diagnostic": "a11y_click_events_have_key_events,a11y_no_static_element_interactions",
+    "sha256": "cafa411acb8cefe9c7ed8ee630037806a195394b17ec2e3db6c811be7c95e8cf"
+  },
+  "17bf25fc9506756454b767152f3231dd54966f2f2940819c40f85591c269e426": {
+    "source": "v1_2_wasm32_sv5_061_spectrum_dft_inspector",
+    "lang": "svelte",
+    "label": "derived value",
+    "diagnostic": "state_referenced_locally,state_referenced_locally",
+    "sha256": "a5d36a62db0a0089a727998a54d997f2cf035dcdf991fc0c36995d6376424ecf"
+  },
+  "226df2893a03ceb9d11ee3edbd4c54f636fa5848a9d10640844d0f0a46c46199": {
+    "source": "v4bank_sv5_props_0002",
+    "lang": "svelte",
+    "label": "lost keyboard semantics",
+    "diagnostic": "a11y_click_events_have_key_events,a11y_no_static_element_interactions",
+    "sha256": "5fd07ca8582081b7537debfe79295ceb253e66c9796263d487795b101d6afccf"
+  },
+  "40f8b5eedf3be5d5e186f42db4a8e739e92d5f596d6a4e4a9d6efac2ecf29e02": {
+    "source": "clean_v5_s5_sft_th_train_142",
+    "lang": "svelte",
+    "label": "derived value",
+    "diagnostic": "state_referenced_locally,state_referenced_locally",
+    "sha256": "230e91fcc80f511200b2fef5086770962ca592ac899dc4c9b2d21a58178b679d"
+  },
+  "009dcfe4845ea7cb189cd8970d9a99376b79ff6295d5aba76f8c973050a180c7": {
+    "source": "v1_2_sv5_override_acc_026_apierrorsguide",
+    "lang": "svelte",
+    "label": "event migration",
+    "diagnostic": "event_directive_deprecated",
+    "sha256": "2862dd92e0103f61c6e53821ff8534bae2c8f767660b02e971e0f9c03b91cbd4"
+  },
+  "27356669e69946a06a54d5a96c5186d2b2f1a2e3ef0d31de829c1add1b241e63": {
+    "source": "v4bank_sv5_props_0007",
+    "lang": "svelte",
+    "label": "event migration",
+    "diagnostic": "Mixing old (on:click) and new syntaxes for event handling is not allowed. Use only the onclick syntax",
+    "sha256": "4657687d21543d23814feeff6de848870381909ecb8ac2c073b1fbb53d3ac467"
+  },
+  "2e7508e3e1fc671d87e02d067546ff733288b2c98951b786897adc5ea0ed4549": {
+    "source": "clean_v5_s5_sft_th_train_077",
+    "lang": "svelte",
+    "label": "lost keyboard semantics",
+    "diagnostic": "a11y_click_events_have_key_events,a11y_no_static_element_interactions",
+    "sha256": "039fd5d0d0b80cbe6bf00536a53f5db140758be726ebe5a9ddffb2b8227ca171"
+  },
+  "1846eba18107cba02b73e9cdb88d0ecfa9a3666332cf1a43448ce4d253cb9f05": {
+    "source": "v1_2_sv5_palette_062_servicejumpmenu",
+    "lang": "svelte",
+    "label": "derived value",
+    "diagnostic": "state_referenced_locally,state_referenced_locally",
+    "sha256": "be86a99a88650d0fe4aaeb97cd87d1f35451aa409d8fae48f6ce7b8dde8dd1a2"
+  },
+  "2a54bba36eae2fe963553036fcdccbcdd4aa332ed529ae7be6ee2938042976d8": {
+    "source": "v4bank_sv5_props_0004",
+    "lang": "svelte",
+    "label": "lost keyboard semantics",
+    "diagnostic": "a11y_click_events_have_key_events,a11y_no_static_element_interactions",
+    "sha256": "8b087888e780234caae1a9613c7303676ffad967c688071b70879830365872b1"
+  },
+  "45fdbf745fe5958b44392695fdeb2546ec0fbe41e2ecbe9a36318ea7469afc7f": {
+    "source": "clean_v5_s5_sft_th_train_088",
+    "lang": "svelte",
+    "label": "derived value",
+    "diagnostic": "state_referenced_locally",
+    "sha256": "12dd0c85a40af1e0d620f942c96f8149c1707fe9603aa169ef26930e395e1f03"
+  },
+  "00d2b3a26ee127bbe760238ded1517b5e09a659c9299dc887caf0916522a93f5": {
+    "source": "v1_2_sv5_canvas_084_meshgraphcanvas",
+    "lang": "svelte",
+    "label": "event migration",
+    "diagnostic": "Mixing old (on:click) and new syntaxes for event handling is not allowed. Use only the onclick syntax",
+    "sha256": "acc7fa5c637bb64343272eb2459b2ff7499a2fd39d129ed7e950a1730b98a2ef"
+  },
+  "0a348251613c78885e12bc2004fe0a9f092495085dd33b0907325127ea589c97": {
+    "source": "clean_v5_s5_sft_th_train_011",
+    "lang": "svelte",
+    "label": "reactive assignment",
+    "diagnostic": "non_reactive_update",
+    "sha256": "d368643d50c6374f56b6b1bba9963744ed47a2a014a475d113fbfb87c9560ea4"
+  },
+  "42710c450848b037c62264c37bf71334d27dddafebe2d0098fbd02020c213ea9": {
+    "source": "v4bank_sv5_props_0033",
+    "lang": "svelte",
+    "label": "event migration",
+    "diagnostic": "Mixing old (on:click) and new syntaxes for event handling is not allowed. Use only the onclick syntax",
+    "sha256": "3823b889478fa05e38d77acb12d0d9aec206a22cc00460b5df9343a18916d90f"
+  },
+  "0b3db9460b6517346b7c587d9891861bb67877b36d140c2f95ecbcb457a0ab3a": {
+    "source": "v1_2_sv5_dialog_006_suspendtenantdialog",
+    "lang": "svelte",
+    "label": "lost keyboard semantics",
+    "diagnostic": "a11y_click_events_have_key_events,a11y_no_static_element_interactions",
+    "sha256": "f78cbeb88581f0c4835a347769a506ac74f4d85ad9fb3fce4ef2bf2f87ad3d8b"
+  },
+  "0d6b6ee8b13545dff6d70606f379caa05193e487c517c16cf5e4b000dc2bd25a": {
+    "source": "clean_v5_s5_sft_th_train_010",
+    "lang": "svelte",
+    "label": "reactive assignment",
+    "diagnostic": "non_reactive_update",
+    "sha256": "4b8595e20273c10a61d40a2ae2988dff3c07b3c6172d8f6b0da14b83c96c3763"
+  },
+  "5e04dd7c6407fcc0067a1c0a34a464a1fb4f4dd543dde6d5f24548fb2077eb3d": {
+    "source": "v4bank_sv5_props_0003",
+    "lang": "svelte",
+    "label": "lost keyboard semantics",
+    "diagnostic": "a11y_click_events_have_key_events,a11y_no_static_element_interactions,css_unused_selector",
+    "sha256": "659ba1b5deeb66bd198b8b42c8b0fcf90d168070cf9cf43c8fc08219cd350896"
+  },
+  "19058580083b4551c285cb7c4482ccabf7425ac9cdef3e4de85bac3086175b26": {
+    "source": "v1_2_sv5_telemetry_124_fleettelemetrygrid",
+    "lang": "svelte",
+    "label": "derived value",
+    "diagnostic": "state_referenced_locally,state_referenced_locally",
+    "sha256": "be68eb0271488831f905d722068f35aa8ae0602e62a1d23a8fb56042933d4a62"
+  },
+  "677795fc4d6bb964a41865115efbea78f96bc2e679c939498ad92a9e4f632fbe": {
+    "source": "clean_v5_s5_sft_th_train_137",
+    "lang": "svelte",
+    "label": "event migration",
+    "diagnostic": "event_directive_deprecated",
+    "sha256": "1863ab43f42e872bb3f983cf439e959f8f241515d5f0ab1e209412eb5910a681"
+  },
+  "12b200eaacf9b72263c5f41385c0788b3c27ae6d6fda1de838484f7f25cc3c0e": {
+    "source": "v4bank_sv5_props_0012",
+    "lang": "svelte",
+    "label": "reactive assignment",
+    "diagnostic": "non_reactive_update",
+    "sha256": "c69c4dc2ac452d42bdd0b1ca6098820e3a77e455a3cd88ce44f84e5ed86dcf39"
+  },
+  "1bc664f0d7d00772dbe4799a6910ae3ce52e3ac5ed9d8e8126fa80078df98159": {
+    "source": "v1_2_sv5_slider_135_opacityslider",
+    "lang": "svelte",
+    "label": "derived value",
+    "diagnostic": "state_referenced_locally,state_referenced_locally",
+    "sha256": "f36fe9dc0a0e00515f847ddab510357bbde3f477b9d4a7787d559651e255f3eb"
+  },
+  "368f5a0000bf6489e6b1426f6eb30d911fed28c211408c8f8dbe9a6ea1c3006f": {
+    "source": "clean_v5_s5_sft_th_train_001",
+    "lang": "svelte",
+    "label": "lost keyboard semantics",
+    "diagnostic": "a11y_click_events_have_key_events,a11y_no_static_element_interactions",
+    "sha256": "2ef18be31e32a953cca01d21b76d91dfce2965d10daae0dcfb0e2a492f5f8300"
+  },
+  "148e77f8ffcbfd820a43bb3659206d7bcea8d6fa40e43573a23c3fa99bfb2833": {
+    "source": "v4bank_sv5_props_0009",
+    "lang": "svelte",
+    "label": "reactive assignment",
+    "diagnostic": "non_reactive_update",
+    "sha256": "5151a44bec73f45d91a4637118619fb3ff3720b2b843f708aee91b6414558f80"
+  },
+  "044149a926e02a1ed94bccb11b1cede8d93c64a6916a995cf471428e08dfc0dd": {
+    "source": "v1_2_wasm32_sv5_005_sepia_studio_preview",
+    "lang": "svelte",
+    "label": "event migration",
+    "diagnostic": "Mixing old (on:click) and new syntaxes for event handling is not allowed. Use only the onclick syntax",
+    "sha256": "cf67ed594829976159252576e93c3c63494e28df38abd41e6e410580a8cfbe26"
+  },
+  "395cb8e6b591a0f2b1fc53b6a951da9282566682730c717500051dfe75fbe728": {
+    "source": "clean_v5_s5_sft_th_train_091",
+    "lang": "svelte",
+    "label": "lost keyboard semantics",
+    "diagnostic": "a11y_click_events_have_key_events,a11y_no_static_element_interactions,css_unused_selector",
+    "sha256": "7aed187a1711583b585958f5b1f92b9eb7eb5027d519759619691acf94f14d8f"
+  },
+  "31ea4b4a779fc3c7fada5160fe02db3b8ea358fc0837e522799d2d3d0c6bfc7d": {
+    "source": "v4bank_sv5_props_0013",
+    "lang": "svelte",
+    "label": "reactive assignment",
+    "diagnostic": "non_reactive_update",
+    "sha256": "3cd852a84f26b2ad9ffa7ad1d3f87e422bef6f8eb7e054122a7105fff481646c"
+  },
+  "1bebbb6280b027484fbdadb6b536eb325ea5e32aa56f6640e062a1665cdf2a2a": {
+    "source": "v1_2_sv5_override_tab_037_slatermslisttabs",
+    "lang": "svelte",
+    "label": "derived value",
+    "diagnostic": "state_referenced_locally,state_referenced_locally,state_referenced_locally",
+    "sha256": "21758903702bd9a1580d4da3aa2055cce4c7677dd376fd55e01868187731ee0e"
+  },
+  "404eb249dd7ec62f946471985e9410d35106345fb1e72d88960cc574e92fdc37": {
+    "source": "clean_v5_s5_sft_th_train_050",
+    "lang": "svelte",
+    "label": "lost keyboard semantics",
+    "diagnostic": "a11y_click_events_have_key_events,a11y_no_static_element_interactions,css_unused_selector",
+    "sha256": "b565fbb21643c9862f2545affbbd207d6597025eecd6296cc1c833af8a88b3e5"
+  },
+  "7dda7482243b14729f0050769a966c1ba2d14a66bdaedaff696e0a6372fabc5c": {
+    "source": "v4bank_sv5_props_0031",
+    "lang": "svelte",
+    "label": "lost keyboard semantics",
+    "diagnostic": "a11y_click_events_have_key_events,a11y_no_static_element_interactions",
+    "sha256": "59dbf3a9951fda6eb4ef67aea2e305cc7e53727ecc3e7f82252c203eb6290ab1"
+  },
+  "072f615c4590c13c62c04a3fde3fe61bfaffefbe9705b039fa8dd4d22a2198a0": {
+    "source": "v1_2_wasm32_sv5_017_box_blur_preview",
+    "lang": "svelte",
+    "label": "event migration",
+    "diagnostic": "Mixing old (on:click) and new syntaxes for event handling is not allowed. Use only the onclick syntax",
+    "sha256": "bc6c74b49d59cd9e65511dc59d67096698f4e1e72021e927d2adeee5e03d01a1"
+  },
+  "10af67f5ef69b3ec1d28deb17cb2131b9d7460079f9f30c0925f351f334f31b7": {
+    "source": "clean_v5_s5_sft_th_train_069",
+    "lang": "svelte",
+    "label": "reactive assignment",
+    "diagnostic": "non_reactive_update",
+    "sha256": "9088bba531d36f28aea32996e035ec617f417109785004984cae884d1652b442"
+  },
+  "8ad8e15e4f6649bdcd2ea1ca2e5bddb759a61eeac7182b03dd9d24f3f7e69c44": {
+    "source": "v4bank_sv5_props_0001",
+    "lang": "svelte",
+    "label": "reactive assignment",
+    "diagnostic": "non_reactive_update",
+    "sha256": "1bce1eb004768ebe3a2ebd0396f02ac3dc16c4331c3997e491bd3f07bc23e793"
+  },
+  "1bfecb69d72b11b95731febcbed834d7fc80502cd9662f484338e568f1a26b55": {
+    "source": "v1_2_sv5_slider_137_bitrateslider",
+    "lang": "svelte",
+    "label": "derived value",
+    "diagnostic": "state_referenced_locally,state_referenced_locally",
+    "sha256": "ddbe7228f60745cec0efa969056792eb29e8fd1f1c1ecd3801569ec05a3d95d0"
+  },
+  "46a978690cfd4d7d40d5222c62cdda621fe2feb6c4c888346d40694ba2ab6ddb": {
+    "source": "clean_v5_s5_sft_th_train_015",
+    "lang": "svelte",
+    "label": "lost keyboard semantics",
+    "diagnostic": "a11y_click_events_have_key_events,a11y_no_static_element_interactions",
+    "sha256": "936a546c2dc033d06287ee65a80c01d0625720592bd89607ecfd2b0dbe323350"
+  },
+  "08a198c645612fd5a610b7f40c6d25086858f0b7f9295dad73328c37c16f444e": {
+    "source": "v1_2_sv5_checklist_059_envvarpalettechecklist",
+    "lang": "svelte",
+    "label": "event migration",
+    "diagnostic": "Mixing old (on:click) and new syntaxes for event handling is not allowed. Use only the onclick syntax",
+    "sha256": "d4fd84c68c7c477648e3b89d84e64ab119c8dba479fb426f459cbe26a85bd769"
+  },
+  "14730bfe5a04ec130ddc014d0a510615a80497d5d71424cb67c43a32ee0d9be3": {
+    "source": "clean_v5_s5_sft_th_train_114",
+    "lang": "svelte",
+    "label": "reactive assignment",
+    "diagnostic": "non_reactive_update",
+    "sha256": "376b4f22f9d279a1068c04f227d09ad2b6044b6337bf3ea72afcbb4015ecc426"
+  },
+  "1fae31a8e586376da0bdff16d3537f401dbdca7442f58230ffc03b3bfaba91df": {
+    "source": "v1_2_sv5_canvas_086_voltagecanvas",
+    "lang": "svelte",
+    "label": "derived value",
+    "diagnostic": "state_referenced_locally,state_referenced_locally",
+    "sha256": "c3a2cdbe266d60727e51d9598c1891feb433c617b59eb4fb27749cab40afcf56"
+  },
+  "4d285b900965b6127603c89bf8f1877a6d26e63f3a93386fbf8aab652554bacb": {
+    "source": "clean_v5_s5_sft_th_train_030",
+    "lang": "svelte",
+    "label": "lost keyboard semantics",
+    "diagnostic": "a11y_click_events_have_key_events,a11y_no_static_element_interactions",
+    "sha256": "24b0f68b9ad68b0db80f697dbdbd3ef351a827480e988b14fbb1bdabc2fc88f9"
+  },
+  "0a1959403a626758f92b7815af6662cdd21e542f6fe4a2d5f02f709cc29c9cb8": {
+    "source": "v1_2_wasm32_sv5_053_histogram_contrast_preview",
+    "lang": "svelte",
+    "label": "event migration",
+    "diagnostic": "Mixing old (on:click) and new syntaxes for event handling is not allowed. Use only the onclick syntax",
+    "sha256": "9d8acc356c5eeee38d73f25e69715d744274dd1240bf0e1e1bca6760bda15cdd"
+  },
+  "4ea437f1108c32a2f3406cfcd3f5f487a3eccad79ef60e0b51173cb91cc18712": {
+    "source": "clean_v5_s5_sft_th_train_090",
+    "lang": "svelte",
+    "label": "reactive assignment",
+    "diagnostic": "non_reactive_update",
+    "sha256": "2b9f57372557f20e96005cf8e8648f2bf930d457070e80963864df4a4028ef56"
+  },
+  "21037cdc510b40444be7f901dfba5876e5141bcf68b2346a2b598cf9913827c4": {
+    "source": "v1_2_wasm32_sv5_029_chromatic_shift_preview",
+    "lang": "svelte",
+    "label": "derived value",
+    "diagnostic": "state_referenced_locally,state_referenced_locally",
+    "sha256": "3a1b02a9d40853d03b8b1c3828db1b66ab66fc32aae909efa515dea6936277ac"
+  },
+  "5c68a030354b459cb81523836bd63eb3bd83918d7e34225aee19f7c305cf3520": {
+    "source": "clean_v5_s5_sft_th_train_081",
+    "lang": "svelte",
+    "label": "lost keyboard semantics",
+    "diagnostic": "a11y_click_events_have_key_events,a11y_no_static_element_interactions,css_unused_selector",
+    "sha256": "09767c9b140a3ef2c49abedf35fc60545bdd6d69e0ca8c838358816bb9e3c2a3"
+  },
+  "0cd29a201b3b8810ad17a012c2cfbe967590ab2a7bd86e05a787fbe69eb5d5dc": {
+    "source": "v1_2_sv5_telemetry_127_queuehealthgrid",
+    "lang": "svelte",
+    "label": "event migration",
+    "diagnostic": "event_directive_deprecated",
+    "sha256": "7f4261736309fa1deeabcad488fcf1a405082825de1261b213dafa570f341171"
+  },
+  "735d9f3a72eb5f541389a0aaf844ffa5da13440b37184c405c3b4f58800d64ca": {
+    "source": "clean_v5_s5_sft_th_train_085",
+    "lang": "svelte",
+    "label": "lost keyboard semantics",
+    "diagnostic": "a11y_click_events_have_key_events,a11y_no_static_element_interactions",
+    "sha256": "064d7b0ea21842a4e157d1000ac4cccb2c08218cd92d9bc1ad7bc69e82ba63d9"
+  },
+  "2eda2a288549d59c4b6a96c3a4d7735e90c4848031470746f6aa3b92ffcf14b6": {
+    "source": "v1_2_wasm32_sv5_014_box_blur_workbench",
+    "lang": "svelte",
+    "label": "derived value",
+    "diagnostic": "state_referenced_locally,state_referenced_locally",
+    "sha256": "b8a6e877b07bc4dc93b5738dc33054f0a477bf4b82d863b6f2769f59f144bfdf"
+  },
+  "8e6549c4ee85afb338bec5a39cef1bafd819bfd8021fe2094e5f17b39864ca94": {
+    "source": "clean_v5_s5_sft_th_train_000",
+    "lang": "svelte",
+    "label": "lost keyboard semantics",
+    "diagnostic": "a11y_click_events_have_key_events,a11y_no_static_element_interactions",
+    "sha256": "430545008e0f897e2950028a49ea9534aa4b059acf82ebf12070fe4926484c64"
+  },
+  "0d48ce54d944f5b3171c81437e1832172bdf505c0b685c67d27802b1a7ade566": {
+    "source": "v1_2_sv5_slider_139_speedslider",
+    "lang": "svelte",
+    "label": "event migration",
+    "diagnostic": "Mixing old (on:click) and new syntaxes for event handling is not allowed. Use only the onclick syntax",
+    "sha256": "df02cccdcf3ea99bc2856da4e405bb4df0054740467cb354362bb5c2bf62faa6"
+  },
+  "f4d537288480a60f3ec407317f9ff05b258c7946c4c4ee97360e36798d130971": {
+    "source": "clean_v5_s5_sft_th_train_098",
+    "lang": "svelte",
+    "label": "lost keyboard semantics",
+    "diagnostic": "a11y_click_events_have_key_events,a11y_no_static_element_interactions",
+    "sha256": "3f87d1e764a36083375ce6e033edfb7a478795a481ed62b4845f7b29437328b5"
+  },
+  "2fcbe9126db103cbbfebf800942ab395ca9cba7d132be26789833238548a64a9": {
+    "source": "v1_2_sv5_palette_044_clusteractionpalette",
+    "lang": "svelte",
+    "label": "derived value",
+    "diagnostic": "state_referenced_locally,state_referenced_locally",
+    "sha256": "3fbba485bbebb18ef4a9bf56b04efe6e44596358c99aac888fe8b9f2aed38dcd"
+  },
+  "11a9a22321f69b272d81844579e6295b0c6d02d08ffffb1cb36c4872a8326452": {
+    "source": "v1_2_sv5_override_acc_036_slatermslist",
+    "lang": "svelte",
+    "label": "event migration",
+    "diagnostic": "event_directive_deprecated",
+    "sha256": "48f0639a42f89c23ef8f8cc68b2aff7f49b8e1fab4c59f0c3ce515cbdf0ba55d"
+  },
+  "36d7f17e2acdb2c7ee7b0ef3cc7cf056f55826cc85a412245b7e92e96ee56ea0": {
+    "source": "v1_2_sv5_override_acc_020_disclosurefaq",
+    "lang": "svelte",
+    "label": "derived value",
+    "diagnostic": "state_referenced_locally,state_referenced_locally,state_referenced_locally",
+    "sha256": "528001dd4d8cfaced478251b30fec94d72fcb1be370bc0c54765fa23575fcfce"
+  },
+  "01e1664e000fe0a5bc778c2af700c0983d348f2b3c60170c3a8c761bef1046be": {
+    "source": "v1_2_sv5_canvas_080_bandwidthcanvas",
+    "lang": "svelte",
+    "label": "reactive assignment",
+    "diagnostic": "non_reactive_update",
+    "sha256": "48a65f47501dd12e196a4da176dba7e8bf8c6095804157ac92c4d4befa0e5c2d"
+  },
+  "1248bad6d0bf996fce62d728629aab44a69d28a622e4cff3d0871e594a4304c8": {
+    "source": "v1_2_salvage_v2_wasm_02_invert_contrast",
+    "lang": "svelte",
+    "label": "event migration",
+    "diagnostic": "Mixing old (on:click) and new syntaxes for event handling is not allowed. Use only the onclick syntax",
+    "sha256": "000637e8f009fd50ee1061a5be281bf08f261cb68dcdeef71b404118b03993b3"
+  },
+  "3d86ed5f8f9f0430b4b2cf1642ba32df352a956ec2573c2ba8d17c70d05ea63e": {
+    "source": "v1_2_sv5_palette_054_featureflagfinder",
+    "lang": "svelte",
+    "label": "derived value",
+    "diagnostic": "state_referenced_locally,state_referenced_locally",
+    "sha256": "147810d5ca65f2fc6f7a842c6b48f15cd35f5d50b9a1b0a1a42cdf09f58d2c28"
+  },
+  "029efeae4abd218fb1caa8820f76b57a3f12a7276026226ccce455f900dfd235": {
+    "source": "v1_2_sv5_navbar_095_7",
+    "lang": "svelte",
+    "label": "reactive assignment",
+    "diagnostic": "non_reactive_update",
+    "sha256": "9f59011fe0f17bb171552d2d973968d61d5f90546ab53adae9b94cf15edf59d1"
+  },
+  "1424bd75ee74f0c491005ccb105f813c83bce74b03ce6bcd480ddbeb73563bc0": {
+    "source": "v1_2_sv5_palette_040_workspacecommandbar",
+    "lang": "svelte",
+    "label": "event migration",
+    "diagnostic": "Mixing old (on:click) and new syntaxes for event handling is not allowed. Use only the onclick syntax",
+    "sha256": "c7882a04fce040acfca5dd99fdcd16f910c1aa85af78b0bfc902dce538487354"
+  },
+  "42aac118a4ef3552f73d4eb640843c4b644174fa04114f802c34c91e4713bf40": {
+    "source": "v1_2_sv5_canvas_082_phaseringcanvas",
+    "lang": "svelte",
+    "label": "derived value",
+    "diagnostic": "state_referenced_locally,state_referenced_locally",
+    "sha256": "4bd9bfd7139cb6d5719413edfe974af0a7f7282f97e08ae1b26f442ace4fbd81"
+  },
+  "04f81e1c531c686dd21cbfa00b90a51acf3fd2b02fee92a615c71827fdd96238": {
+    "source": "v1_2_sv5_wizard_105_exportjobwizard",
+    "lang": "svelte",
+    "label": "reactive assignment",
+    "diagnostic": "non_reactive_update",
+    "sha256": "bd2465362d74299f7257d74444b2159ca932a7a17a5f8f141369eab04f7ed417"
+  },
+  "14496c7f3a8cf098e889de9d511bbe49fccc913ec7d3faaa26cce4aeb8b2ee33": {
+    "source": "v1_2_sv5_dialog_013_upgradeplandialog",
+    "lang": "svelte",
+    "label": "event migration",
+    "diagnostic": "Mixing old (on:click) and new syntaxes for event handling is not allowed. Use only the onclick syntax",
+    "sha256": "29831c2523d7d42ab19d371beaba4b675c37d0c1e16158e4afbca92e52cae62c"
+  },
+  "44f1552ef9529b5c3db367f0f60bed15fe6876d04a9d4d9c666e3bf9c980f6a3": {
+    "source": "v1_2_sv5_palette_058_envvarpalette",
+    "lang": "svelte",
+    "label": "derived value",
+    "diagnostic": "state_referenced_locally,state_referenced_locally",
+    "sha256": "f7a1314282c361e79cc4d4c190a50e312c9a11a5820ac68c7488cba562ffc347"
+  },
+  "051d13cdf94f42c5b2ecdc6757f6d4d2a6d3363b925162b3213902751442c462": {
+    "source": "v1_2_sv5_checklist_057_docsymbolsearchchecklist",
+    "lang": "svelte",
+    "label": "reactive assignment",
+    "diagnostic": "non_reactive_update",
+    "sha256": "c3ceb0796c688b788ef5f9ba4e84e9ffce467e568b85061d5ece07336cdba162"
+  },
+  "0c497371473ae5c4f6e59dc4b1f1024629e264684ee099995f85c61b30ce128d": {
+    "source": "v1_2_sv5_checklist_049_logquerypalettechecklist",
+    "lang": "svelte",
+    "label": "lost keyboard semantics",
+    "diagnostic": "a11y_click_events_have_key_events,a11y_no_static_element_interactions",
+    "sha256": "52f87ebabef81d0ac4e6c131c140af97e0cddae40c14f2dd00a97340196da264"
+  },
+  "14d87d025c76572c5bc4fdbc92ee7f6a1e793c3993e08af4d533a81440d7e02f": {
+    "source": "v1_2_salvage_v2_wasm_01_sepia_canvas",
+    "lang": "svelte",
+    "label": "event migration",
+    "diagnostic": "Mixing old (on:click) and new syntaxes for event handling is not allowed. Use only the onclick syntax",
+    "sha256": "1c6ade8149c727dd4a0ac7bb0533760659194537f1d2b1e7d9ff4cc826795b10"
+  },
+  "4515d306110bb0f1afaef93872066f5dcef2891a48dbeef940deec179c67d203": {
+    "source": "v1_2_sv5_palette_050_themepresetpicker",
+    "lang": "svelte",
+    "label": "derived value",
+    "diagnostic": "state_referenced_locally,state_referenced_locally",
+    "sha256": "ac33622623728c15c4a5bbcfaf1ed18d0791b41b310246d61166c89d010a0bce"
+  },
+  "065212ad4548bb29a068c9ac86a9451e3dc76041e18b945851f92487256884a2": {
+    "source": "v1_2_wasm32_sv5_041_life_grid_preview",
+    "lang": "svelte",
+    "label": "reactive assignment",
+    "diagnostic": "non_reactive_update",
+    "sha256": "06bd1c3b0c1df8da3cc4459051a389ba08c270dd80780c6294a5bb1e3ef40b37"
+  },
+  "10a2c82711878f0130d5b5b535f54afcc0ef6c8e83a7877a96d5dae62b6554e5": {
+    "source": "v1_2_sv5_dialog_018_publishpackagedialog",
+    "lang": "svelte",
+    "label": "lost keyboard semantics",
+    "diagnostic": "a11y_click_events_have_key_events,a11y_no_static_element_interactions",
+    "sha256": "44da385c11225cc760fdb3691008bde39fc9a4855c04449169bf4e8e7e166bda"
+  },
+  "15edadf5c187ba05bf429ab790982ae885d6445bd7b23894dc3d3089853fe485": {
+    "source": "v1_2_sv5_canvas_065_constellationcanvas",
+    "lang": "svelte",
+    "label": "event migration",
+    "diagnostic": "Mixing old (on:click) and new syntaxes for event handling is not allowed. Use only the onclick syntax",
+    "sha256": "3d83bf89c13f51e8af496a5159651c7362e01056b60a5c36660b72a11121d2de"
+  },
+  "5131107e8c7b8c36a3bb45e521f8f85b6285002b65d449a8e869cb3a6e4419bd": {
+    "source": "v1_2_sv5_canvas_081_jitterplotcanvas",
+    "lang": "svelte",
+    "label": "derived value",
+    "diagnostic": "state_referenced_locally,state_referenced_locally",
+    "sha256": "877cbed50345bbdc8a94084e6610cbffe7bf3b1f74d0251b37d3843827b2c833"
+  },
+  "097577a6080bbebbcc8ab41242cc5c4d2c905d0f55be7142116458e2cbdb0289": {
+    "source": "v1_2_sv5_canvas_074_cputracecanvas",
+    "lang": "svelte",
+    "label": "reactive assignment",
+    "diagnostic": "non_reactive_update",
+    "sha256": "7ba6dffcd03f54cadb9f101e01166724cc2fb6c209307696b35f295138f19dce"
+  },
+  "1303881f23e58d691c3d96a1de3d935260b3e5fc9f87151f06d43e867a187e57": {
+    "source": "v1_2_sv5_checklist_063_servicejumpmenuchecklist",
+    "lang": "svelte",
+    "label": "lost keyboard semantics",
+    "diagnostic": "a11y_click_events_have_key_events,a11y_no_static_element_interactions",
+    "sha256": "022e8fff02514e9533c944525b4800ba3c9a496ee659d9978d23634ff65a3ac9"
+  },
+  "1a7ec6ffe5ebed26ee3e0d9ea7758972ad4b62b3c3e08dc33aff2aa67d7db8ae": {
+    "source": "v1_2_sv5_canvas_073_clusternodescanvas",
+    "lang": "svelte",
+    "label": "event migration",
+    "diagnostic": "Mixing old (on:click) and new syntaxes for event handling is not allowed. Use only the onclick syntax",
+    "sha256": "38e2403c8a0ca755df244e9c66f3bf31271f15044a97bef36e9e96846e999ceb"
+  },
+  "557301ca4ce66030c2847db58bb2720c609cf7741a14b5722478b3599e0d33e8": {
+    "source": "v1_2_sv5_override_tab_027_apierrorsguidetabs",
+    "lang": "svelte",
+    "label": "derived value",
+    "diagnostic": "state_referenced_locally,state_referenced_locally,state_referenced_locally",
+    "sha256": "5017da61673653a534becadeb30e86eb83560c290ce5d3b169bbeb23774b7475"
+  },
+  "09d8789ed9a47fca055b2a860717d175ce9341d91f94920d43165148f641e513": {
+    "source": "v1_2_salvage_v2_wasm_06_histogram_equalizer",
+    "lang": "svelte",
+    "label": "reactive assignment",
+    "diagnostic": "non_reactive_update",
+    "sha256": "d72568a071fe61e4eb11bde2d6620a99ec717453a8043613ab234a11c8793a4f"
+  },
+  "16b1083e242caaa72af10f8e503c240ab11352cd1b812a37918dc0ad3c73170d": {
+    "source": "v1_2_wasm32_sv5_018_mandelbrot_fractal_studio",
+    "lang": "svelte",
+    "label": "lost keyboard semantics",
+    "diagnostic": "a11y_click_events_have_key_events,a11y_no_static_element_interactions",
+    "sha256": "f7901945a20f81d0358a99d08c0210f86686f0b42f07c9e5ae8f04b00d40f3b1"
+  },
+  "1b4d461c76cdfb3d1b386c0ae327a22ad36d24b15cb6c29f004062452ea64252": {
+    "source": "v1_2_sv5_canvas_087_compasscanvas",
+    "lang": "svelte",
+    "label": "event migration",
+    "diagnostic": "Mixing old (on:click) and new syntaxes for event handling is not allowed. Use only the onclick syntax",
+    "sha256": "ee5bac3ce3796d4fe5aa8e39b96297cf469aacd298ba824ce1770ad22862c6e6"
+  },
+  "7322afad02a636b10a87f3dadc0387ca302b7f9ad844cda45f21a981abce7394": {
+    "source": "v1_2_sv5_override_tab_031_ssosetupaccordiontabs",
+    "lang": "svelte",
+    "label": "derived value",
+    "diagnostic": "state_referenced_locally,state_referenced_locally,state_referenced_locally",
+    "sha256": "cd0304d35b39aa97b1e5cef6788412b45185c25949ad384ccb92d2b6220f7f88"
+  },
+  "0b62aa87dd4c1d2ad2ad8cac3764389f32d67788e638a122aa4973a950cc1683": {
+    "source": "v1_2_wasm32_sv5_033_bayer_dither_compact",
+    "lang": "svelte",
+    "label": "reactive assignment",
+    "diagnostic": "non_reactive_update",
+    "sha256": "5f147695c741057af63194185381487c6d4a09b0839e6bde9ab7aaace2ef8740"
+  },
+  "180c8b353e037cfd7163c6bbd36df905293b30d7ce846f6da86fbdd3675b56cc": {
+    "source": "v1_2_salvage_v19_wasm_percentile_telemetry_serde",
+    "lang": "svelte",
+    "label": "lost keyboard semantics",
+    "diagnostic": "a11y_click_events_have_key_events,a11y_no_static_element_interactions,css_unused_selector",
+    "sha256": "8f7ae224729fb6b811639df331b2a26aec506a4cd2fdc0b310c26dc65d9756d7"
+  },
+  "1b6b1949a36b12dada24ba4480bd73ef3d49fd4ff1ae4a0b7581b5245779abed": {
+    "source": "v1_2_sv5_palette_048_logquerypalette",
+    "lang": "svelte",
+    "label": "event migration",
+    "diagnostic": "Mixing old (on:click) and new syntaxes for event handling is not allowed. Use only the onclick syntax",
+    "sha256": "1632ba0f621a067c4a4da9a4686f6ecc0dfb3226bf6a36bec98c3c6e330cde3b"
+  },
+  "77d0ea02c7d165bb00646a4fe5913902e657b4f704ea0270929b0055cdb271f2": {
+    "source": "v1_2_sv5_slider_134_zoomslider",
+    "lang": "svelte",
+    "label": "derived value",
+    "diagnostic": "state_referenced_locally,state_referenced_locally",
+    "sha256": "86856e94ac06b7966def9d2645a1381b3e82624329a33e359c39f53b2ae568df"
+  },
+  "0e1139f69f8abc70fd0fc126b937af3a639587dfca140f67202bde53a239e182": {
+    "source": "v1_2_sv5_table_111_webhooklogtable",
+    "lang": "svelte",
+    "label": "reactive assignment",
+    "diagnostic": "non_reactive_update",
+    "sha256": "17e14eab52103991c407f370d866699ae3f02d9f8d90333f134f1a6dc31babb7"
+  },
+  "1c8465016013444fcc900bfdfa4c371c94351e25ddabf73568b858942ae67734": {
+    "source": "v1_2_wasm32_sv5_059_posterize_quant_preview",
+    "lang": "svelte",
+    "label": "event migration",
+    "diagnostic": "Mixing old (on:click) and new syntaxes for event handling is not allowed. Use only the onclick syntax",
+    "sha256": "6decfe2b513c028cb5a7e611a3cc51edb5f7cd3c9f6716207744512505e28cf6"
+  },
+  "1d37b24e0fe4c8622ff67d4f6948febd1381e4161a5da2f32377a84d9468bbe1": {
+    "source": "v1_2_sv5_pricing_121_computepricing",
+    "lang": "svelte",
+    "label": "lost keyboard semantics",
+    "diagnostic": "a11y_click_events_have_key_events,a11y_no_static_element_interactions",
+    "sha256": "d8dc01c46bacf8e73d4b205d53094b9cfb9bec605623aa80007a8124635af792"
+  },
+  "794009a6ab9f8267052734f8a4559c11a0e88d6f5d291804f9da9b93fcd3a78a": {
+    "source": "v1_2_sv5_palette_056_docsymbolsearch",
+    "lang": "svelte",
+    "label": "derived value",
+    "diagnostic": "state_referenced_locally,state_referenced_locally",
+    "sha256": "66a8ab880b54eb499148a29c71418905f0658014d4064ed1fc0d17b3dcec1ebc"
+  },
+  "0ecdcc66c1b01eea5a86ef382ce1ed8888605c5c3f854dffee4018bd75096547": {
+    "source": "v1_2_wasm32_sv5_085_vignette_lens_inspector",
+    "lang": "svelte",
+    "label": "reactive assignment",
+    "diagnostic": "non_reactive_update",
+    "sha256": "0e0798ebce6c62129e42cc434ad495949147e3f334b6cfa876fbbbda61a62f4b"
+  },
+  "1d009f9d92782b9bfd7a345c4eae5e1ee6936f198029e5424bc4a0fb7a73149c": {
+    "source": "v1_2_sv5_dialog_019_terminatesessiondialog",
+    "lang": "svelte",
+    "label": "event migration",
+    "diagnostic": "Mixing old (on:click) and new syntaxes for event handling is not allowed. Use only the onclick syntax",
+    "sha256": "cf50b22cb16b581815758c0ec6f17beceba0a3853d9f8e9713d260c5768e9bb1"
+  },
+  "241fb448c6aae96801d3c11baf7c704fadca2096af403ed91af4d5a8616ef11c": {
+    "source": "v1_2_sv5_checklist_061_shortcutlauncherchecklist",
+    "lang": "svelte",
+    "label": "lost keyboard semantics",
+    "diagnostic": "a11y_click_events_have_key_events,a11y_no_static_element_interactions",
+    "sha256": "364ef5846654fc814634bb207fdd3dc6fc6a522acd9f2737cccc989b67033ede"
+  },
+  "969716a6402a67dec86e57a817fc5c075f760b311e4f3257c08a19db060b1a55": {
+    "source": "v1_2_sv5_slider_136_tempslider",
+    "lang": "svelte",
+    "label": "derived value",
+    "diagnostic": "state_referenced_locally,state_referenced_locally",
+    "sha256": "99dcdf1d1290ca5a352a4eced60c73797c655990f994f5713487555215f61100"
+  },
+  "0f423a0d50de33ad80880c1577b6db6ebdb9720f7156a6dd20fc73f7e9641edd": {
+    "source": "v1_2_sv5_navbar_088_0",
+    "lang": "svelte",
+    "label": "reactive assignment",
+    "diagnostic": "non_reactive_update",
+    "sha256": "6955767f09308634ae980e872170cca54f30e6ae0b9c9a730bdb8e89bebc8c5c"
+  },
+  "21667775d78c8330cb5d05b1112e2f0c08aa7177afd7576c1dc461425487ee0f": {
+    "source": "v1_2_salvage_v19_wasm_stateful_particle_sim_raf",
+    "lang": "svelte",
+    "label": "event migration",
+    "diagnostic": "event_directive_deprecated",
+    "sha256": "34aeced8e1617dddf53ee3010bef473bf3021646ea71a3a608e0b2e29a25486d"
+  },
+  "25d2a40aa406a2f0c1a2f9e50d19f5301cbc73819e4531eb9b74835849935d8e": {
+    "source": "v1_2_wasm32_sv5_064_spectrum_dft_telemetry",
+    "lang": "svelte",
+    "label": "lost keyboard semantics",
+    "diagnostic": "a11y_click_events_have_key_events,a11y_no_static_element_interactions",
+    "sha256": "2bd0c87da6d8400efbac9dc8ef3492a5046a2ff64b22562754670ff5bf79e86c"
+  },
+  "9da18766b81086ba444a692321a11bc8c8bd41bdf519285e6c4dd44d5844ca59": {
+    "source": "v1_2_sv5_palette_052_memberquickassign",
+    "lang": "svelte",
+    "label": "derived value",
+    "diagnostic": "state_referenced_locally,state_referenced_locally",
+    "sha256": "8ba52eb3088c51673fa6a628d9894aef9d85acbfd6979ca353f6dc88098a8fac"
+  },
+  "10301a47fb7ce21531a6d29f076d6cdb029c7549a2bd090b200c28c208e74a56": {
+    "source": "v1_2_sv5_dialog_003_invitememberdialog",
+    "lang": "svelte",
+    "label": "reactive assignment",
+    "diagnostic": "non_reactive_update",
+    "sha256": "949ff11281a7a4d006c8ef80ec4d4ce526d9129b7b497f80a487c2a828f5a25f"
+  },
+  "226a479cbde71a138248ea111fe4cfdfd8e1128977cecfd034974f59449e8bd6": {
+    "source": "v1_2_sv5_override_acc_034_webhookeventsfaq",
+    "lang": "svelte",
+    "label": "event migration",
+    "diagnostic": "event_directive_deprecated",
+    "sha256": "336c14c9b2401faa694df329b020aa97c54147f0b3136736437a0c9ea6c83a71"
+  },
+  "27194a5cf17bea169263da2303a8b58bc53ccd19e73de02a3ca439110ebae8c5": {
+    "source": "v1_2_wasm32_sv5_020_mandelbrot_fractal_workbench",
+    "lang": "svelte",
+    "label": "lost keyboard semantics",
+    "diagnostic": "a11y_click_events_have_key_events,a11y_no_static_element_interactions",
+    "sha256": "b64c253c0ae7b01805acb9289a8abcc45203fb9e9bf7bbc76c5793e17b8b8606"
+  },
+  "9f7b4af4e14052e0a74afc8f6d21cbae860daace450cb45126104c488f7daf84": {
+    "source": "v1_2_sv5_override_tab_025_securitychecklisttabs",
+    "lang": "svelte",
+    "label": "derived value",
+    "diagnostic": "state_referenced_locally,state_referenced_locally,state_referenced_locally",
+    "sha256": "f02a8a82c3f214ab16a08c756eebcac181631311d41ff73e08e622e9776d56ae"
+  },
+  "11dd0154e6350c88d885c3b019c53a10575319f83126617e066ca9d2df7ce6a2": {
+    "source": "v1_2_wasm32_sv5_035_bayer_dither_preview",
+    "lang": "svelte",
+    "label": "reactive assignment",
+    "diagnostic": "non_reactive_update",
+    "sha256": "a9c45bf626328f21ba8e44dcf176be31bc4a4faf987be687d39a0132f817fa25"
+  },
+  "2393113d31888bfba98d08824ef6797d8651ae63e5b2ba1ccba01a48b6614dfe": {
+    "source": "v1_2_wasm32_sv5_043_plasma_wave_inspector",
+    "lang": "svelte",
+    "label": "event migration",
+    "diagnostic": "Mixing old (on:click) and new syntaxes for event handling is not allowed. Use only the onclick syntax",
+    "sha256": "7248081bb4f500135a2a6c7e93ec1cdef11a78f84cd63bbdb64f752e3f3f4819"
+  },
+  "27ebfd11be605da2aaf80d1b05bab64e7bdec8c2f780370212e8d7541c3624e3": {
+    "source": "v1_2_wasm32_sv5_044_plasma_wave_workbench",
+    "lang": "svelte",
+    "label": "lost keyboard semantics",
+    "diagnostic": "a11y_click_events_have_key_events,a11y_no_static_element_interactions",
+    "sha256": "aefd655cf0dfc0c5bcfe655d9389dc8a81554dc81169f539086abe85da44c021"
+  },
+  "afd4040cddddc75630312d56fa97fb8a3770877678aa4ef3bfe7acafda9c35ba": {
+    "source": "v1_2_sv5_override_tab_035_webhookeventsfaqtabs",
+    "lang": "svelte",
+    "label": "derived value",
+    "diagnostic": "state_referenced_locally,state_referenced_locally,state_referenced_locally",
+    "sha256": "5b609140c564a4741ffba56173173eb0dcdbf49555248e36892e167ca4713bca"
+  },
+  "131f325e907285e06b7e98dc092fe12f234fe85f894fac13f6c868bdc4e3b7d8": {
+    "source": "v1_2_wasm32_sv5_040_life_grid_telemetry",
+    "lang": "svelte",
+    "label": "reactive assignment",
+    "diagnostic": "non_reactive_update",
+    "sha256": "30499f20be2a707a72927595924f91e9fb06a725c2f218afaf243fdf22349125"
+  },
+  "23bafceef763542405d49a64d80f237b0c82332078ab8f80c26fc099d9771f78": {
+    "source": "v1_2_sv5_navbar_090_2",
+    "lang": "svelte",
+    "label": "event migration",
+    "diagnostic": "Mixing old (on:click) and new syntaxes for event handling is not allowed. Use only the onclick syntax",
+    "sha256": "4e66426dd881655ca85b32ae2578bf14d01b94fd42885360cfeb8250796b9a46"
+  },
+  "2cc274905f58c39abfa988ad3064a1bc6ae9aca7a91cc2ed0ad044e01debaeed": {
+    "source": "v1_2_salvage_v2_wasm_03_box_blur_buffer",
+    "lang": "svelte",
+    "label": "lost keyboard semantics",
+    "diagnostic": "a11y_click_events_have_key_events,a11y_no_static_element_interactions",
+    "sha256": "247856a94f9447372de3991bca914ce4140eb15dd17fde76ad81f553e2f51816"
+  },
+  "b52d5722048909a9d6f30c60549ec6ff1b90631c5ac0bef122487fe6d2338617": {
+    "source": "v1_2_sv5_slider_133_exposureslider",
+    "lang": "svelte",
+    "label": "derived value",
+    "diagnostic": "state_referenced_locally,state_referenced_locally",
+    "sha256": "d36ebffdb4a6aff78baf1e325acc34c6aab8ed0d87bad96f06ecce4e7dfdcd36"
+  },
+  "14299f3181f4ce7e15969581f9b62d790532327a8acf61f2a5b82005c5af004e": {
+    "source": "v1_2_sv5_canvas_066_latencysparkcanvas",
+    "lang": "svelte",
+    "label": "reactive assignment",
+    "diagnostic": "non_reactive_update",
+    "sha256": "34dded217b1598d048848e576ed927d445e475bd5094e726b2c0b67941b1c077"
+  },
+  "247f1a93c18a1709bcc2ffe7208fa15aceb977fcfad0b28b0f8a390c400d3684": {
+    "source": "v1_2_wasm32_sv5_039_life_grid_compact",
+    "lang": "svelte",
+    "label": "event migration",
+    "diagnostic": "Mixing old (on:click) and new syntaxes for event handling is not allowed. Use only the onclick syntax",
+    "sha256": "16f618fa9eca967c8e35c40a16a4186caf17acf3d9f3134cbcaea19e93e48f4f"
+  },
+  "33ce224bc0581d136f38c6f8aa371f5f8f4d6303212e47a8e5e7dc04e22a1802": {
+    "source": "v1_2_salvage_v2_wasm_07_white_balance_kelvin",
+    "lang": "svelte",
+    "label": "lost keyboard semantics",
+    "diagnostic": "a11y_click_events_have_key_events,a11y_no_static_element_interactions",
+    "sha256": "d65f09e5096403b6cfd656e2c4035a30c399725262e32df5ab04778f37a3aa2d"
+  },
+  "c4e5bd5478c4f42bc9c3ae93ecfd9e9fe2ca3049c45941b46e48045a42797955": {
+    "source": "v1_2_sv5_override_tab_029_planlimitsfaqtabs",
+    "lang": "svelte",
+    "label": "derived value",
+    "diagnostic": "state_referenced_locally,state_referenced_locally,state_referenced_locally",
+    "sha256": "33248c27f5eeb2f947320ba8d190cb4be505cb5918cf652f49819ba44d4d8499"
+  },
+  "14a8b814b21e214d11c9b6347d2e533a0edc95d12c04792caf6d8b319777680b": {
+    "source": "v1_2_wasm32_sv5_047_plasma_wave_preview",
+    "lang": "svelte",
+    "label": "reactive assignment",
+    "diagnostic": "non_reactive_update",
+    "sha256": "3b9ca16ea3c0e3620689455037ea5ea7407d2292e84f22c1ea23efb11bf424db"
+  },
+  "26dbf31165f666ad2f1cdce2a1bcfae6b97fafdaef061278aad45dfc63456aba": {
+    "source": "v1_2_sv5_navbar_096_8",
+    "lang": "svelte",
+    "label": "event migration",
+    "diagnostic": "Mixing old (on:click) and new syntaxes for event handling is not allowed. Use only the onclick syntax",
+    "sha256": "83c6e3708a952862b6c680ab81cf5516985b36931f202f505e0a9a1ee3292c68"
+  },
+  "38e556a4cec556c685b37155bf528bb9ece727100ffc100f47cf9059af1210e7": {
+    "source": "v1_2_sv5_telemetry_125_edgemetricsgrid",
+    "lang": "svelte",
+    "label": "lost keyboard semantics",
+    "diagnostic": "a11y_click_events_have_key_events,a11y_no_static_element_interactions",
+    "sha256": "4bcdba325a1e31eaba1cc4820a468134b62d00544b169359890e0c94a13f6a46"
+  },
+  "c792f3a28e56d445e0c012e9f6b6432ed55aa2405f4e7e554e6a23850dfd1c8b": {
+    "source": "v1_2_sv5_override_tab_033_migrationstepstabs",
+    "lang": "svelte",
+    "label": "derived value",
+    "diagnostic": "state_referenced_locally,state_referenced_locally,state_referenced_locally",
+    "sha256": "e2fe32398fb527887a963aba8cebcaaa1fe7ef33d39b7bf7819a0faa452aef87"
+  },
+  "16533cc661e6ae2c1ef4377d965eb9b40f2d312cc761d1d5acd9c0c4022f5c4d": {
+    "source": "v1_2_wasm32_sv5_003_sepia_studio_compact",
+    "lang": "svelte",
+    "label": "reactive assignment",
+    "diagnostic": "non_reactive_update",
+    "sha256": "cf0005b4565857a2908694107c68a0ee6fd92112f785e7e37597de686673e11e"
+  },
+  "2982ba55ace743e308da87f6dcc6544449ee7cf6a5c76719a566e3be5c37cbeb": {
+    "source": "v1_2_sv5_slider_132_gainslider",
+    "lang": "svelte",
+    "label": "event migration",
+    "diagnostic": "Mixing old (on:click) and new syntaxes for event handling is not allowed. Use only the onclick syntax",
+    "sha256": "17129a3fc74d6e00a1fc09347784b1051e53b13b1c731265e8fc283336bcd792"
+  },
+  "44b2bfaef594ef9f2d7af7ff87a15881bae3d88cfaa262fa2d039992632d4a63": {
+    "source": "v1_2_wasm32_sv5_062_spectrum_dft_workbench",
+    "lang": "svelte",
+    "label": "lost keyboard semantics",
+    "diagnostic": "a11y_click_events_have_key_events,a11y_no_static_element_interactions",
+    "sha256": "22f60d45882d8fa0a873c19b3a0e9a85583065a12fb4cd73704f0957a041350c"
+  }
+}

@@ -1,0 +1,345 @@
+{
+  "only_advisory": true,
+  "used_for_inference": false,
+  "records": {
+    "reserve": {
+      "control": [],
+      "source": "566bbec117841fefb2ba3e211ee7e1172cc25d2cedc87d49e17c0f9ede25cb88",
+      "contract": "rust",
+      "submission": "d4dd323c7241f9d6976aad0736a3a9d92d268bdecdf6982c9302a99f2309cbc2",
+      "issues": [
+        "Expected one rust fence"
+      ]
+    },
+    "deadlines": {
+      "control": [],
+      "source": "ae9e1f256438a7f6aea02360b467057c609eda3b95ec6a0c8937b2e7f95d0335",
+      "contract": "rust",
+      "submission": "46f2718cc90e980c43ef908c1e237500681e40671e89f43e3b8a4ac7fe913a7c",
+      "issues": [
+        "error E0432 unresolved import `tokio::sync::mpsc::error::Closed`",
+        "warning unused_imports unused import: `std::time::Duration`",
+        "warning unused_imports unused import: `error::Elapsed`",
+        "error E0308 mismatched types",
+        "error E0308 mismatched types",
+        "compile_failed"
+      ]
+    },
+    "paintorder": {
+      "control": [],
+      "source": "6390a8e98f515efeb13a9452078e50993f9f7156cde5c4010ba1cb38fbd4bafb",
+      "contract": "rust",
+      "submission": "7620893a22b875bd43c075cd6eaab2b385bb53a5e053014a562dce977077af1f",
+      "issues": []
+    },
+    "detach": {
+      "control": [],
+      "source": "d600094ff74b7b3f77f349fb366f85673ee372164fc80c6d1382ba1765707616",
+      "contract": "rust",
+      "submission": "407cdb4577322a153da0663e0e096fdbf2d78dfc0b9b16e96c0632e117922e2d",
+      "issues": [
+        "Expected one rust fence"
+      ]
+    },
+    "headroom": {
+      "control": [],
+      "source": "17d702e5ea6ad53f0c4fb4674c89d00e5fec7f465f49e625ff773d3c18131510",
+      "contract": "rust",
+      "submission": "a55b6462eb340f138ef77c14a7dfbc013de2e25dc9f1b082951ff38b96e8c02c",
+      "issues": [
+        "Expected one rust fence"
+      ]
+    },
+    "requeue": {
+      "control": [],
+      "source": "1970ca0c2c97a1e04069525341ecd5fa6086c086dc1e01de962b1174638adeb3",
+      "contract": "rust",
+      "submission": "e7968d7e3e9d5b77524d0e46714b8dab6dc22683e0a000686acca275a1563f93",
+      "issues": [
+        "Expected one rust fence"
+      ]
+    },
+    "duplex": {
+      "control": [],
+      "source": "62f0339b48ace2941817019d24105a496d1db66546733b74728e9d8fe98ffed7",
+      "contract": "rust",
+      "submission": "5f2c6c333a9027cb40c24d2ff4d2fc1e2fa3be518628fa07b5bd267f1b94dc07",
+      "issues": []
+    },
+    "graybox": {
+      "control": [],
+      "source": "874184281c738a2c3e1dda16df9e9336b03fd7555a6135b11d699f9ef3638a2b",
+      "contract": "rust",
+      "submission": "7e00ad286f31ece4564e16034f20d69f50c5d5f85adddb30b790a72ab85d31ba",
+      "issues": []
+    },
+    "raster": {
+      "control": [],
+      "source": "05e31f3677801d1298a82703ced07ec2df419c2e7f462f3831544771746c3d2c",
+      "contract": "wasm32",
+      "submission": "7006eacfad622595e9858a9a6fe627b7d06e7cee1f702cede4ad64f08bd425f4",
+      "issues": []
+    },
+    "trimpeak": {
+      "control": [],
+      "source": "96104fe2e3cb39731dbd053ad937235d94c20e011433086ec198103982622fe5",
+      "contract": "wasm32",
+      "submission": "2b4dc401821aaa05891754c5c95a4b74a473f8076857ecbf372b93e63d7ec347",
+      "issues": []
+    },
+    "logcap": {
+      "control": [],
+      "source": "666dffb603317d7724fcb3056bfda8fb087bffd90528c5f6c6b2c4158fccb521",
+      "contract": "ts",
+      "submission": "f02f5e884e1a43f97865f42657c9b4d485fa4e78a652667ec1c8c6a5892e0433",
+      "issues": []
+    },
+    "metrics": {
+      "control": [],
+      "source": "3e3eef086e89a3147b1a842670f62626d944645241117087366943d11fda48aa",
+      "contract": "ts",
+      "submission": "77966c90e3c4f4f86fea3932e912c3a2b08fec4efb567bb32092eb25f6b8b696",
+      "issues": []
+    },
+    "pitch": {
+      "control": [],
+      "source": "6eae18625e9c8eaac7bd4f153fb34593183fd44cac6749fd6a8a064d464d62f3",
+      "contract": "replacement",
+      "submission": "a696ebed6c84d7708186cd2039f4e955aff4b8fcfd943b6144225c629e042424",
+      "issues": []
+    },
+    "freshness": {
+      "control": [],
+      "source": "10589a2e3f314ebd6bb638d008d4996891b78bba5f9ce1b4345f493c313d3896",
+      "contract": "replacement",
+      "submission": "2a32b5b52ac323c050de53805c270061b0ca45a1930ff81b98ffc50df7fcee4a",
+      "issues": []
+    },
+    "cropname": {
+      "control": [],
+      "source": "3aecd043d74b890ad632b6c2a02cd25c8202de162d50a96d11a2e25bbc2a9d12",
+      "contract": "replacement",
+      "submission": "91bb6600596563d880495bee9d8c2503c45594d8bc9df327af846bcfc8bbc2c0",
+      "issues": [
+        "Invalid JSON or duplicate key"
+      ]
+    },
+    "ticks": {
+      "control": [],
+      "source": "6eae18625e9c8eaac7bd4f153fb34593183fd44cac6749fd6a8a064d464d62f3",
+      "contract": "replacement",
+      "submission": "c99e308981ddac7c46ce7347fe7e59417f5fb8ef1f8ed41c4cac6503e3466418",
+      "issues": []
+    },
+    "pairswap": {
+      "control": [],
+      "source": "46b970d48a6221a65c07fd8bcbee71ca0e02690cac7b355d95df44afd6fe5dce",
+      "contract": "replacement",
+      "submission": "955e40a33a57c19a04f76b007a67fbffc51b243a75b379bbd431a4aef4c91b0a",
+      "issues": []
+    },
+    "debt": {
+      "control": [],
+      "source": "6eae18625e9c8eaac7bd4f153fb34593183fd44cac6749fd6a8a064d464d62f3",
+      "contract": "replacement",
+      "submission": "3ad728b14421f55078e115ea905adb91b71072922b1edad526d80ad6a716741f",
+      "issues": []
+    },
+    "beacon": {
+      "control": [],
+      "source": "b59d54fe09f8a00ee97f27108c96e2ccb0ab031b81e7831f99c8de52e36b6b4e",
+      "contract": "html",
+      "submission": "992cd7f06e8449fdfe99b590045d4b305081f080962d790f8f05fd6e5641e58e",
+      "issues": [
+        "Remote import map"
+      ]
+    },
+    "rail": {
+      "control": [],
+      "source": "02b25254231d6aff7a5a64454b46d667933812ea8371684a0b425df75a4a6c36",
+      "contract": "html",
+      "submission": "0c107513ca4ceec79bd430cfbdc7a261b14ed3b0f5c9f3b772ee1d86b3555f76",
+      "issues": [
+        "Remote import map"
+      ]
+    },
+    "vault": {
+      "control": [],
+      "source": "c3d42f6249031ed190ebb15b9e05fe955a6343ee1326343d6f7f901502083b09",
+      "contract": "html",
+      "submission": "a95634e0705b2beb07c32573646aa5ba3e582a64a1aaa05686f3e3559309d4b3",
+      "issues": [
+        "Remote import map"
+      ]
+    },
+    "gauge": {
+      "control": [],
+      "source": "bf02de9889e2ae75bc4156a52baf95cd48e6a3f75552f641cfd1115316808469",
+      "contract": "html",
+      "submission": "bc6beeafa303dcbe79a3f783ab304200db1462cbaff41bae772be2ee2bc6beb9",
+      "issues": [
+        "Remote asset in offline document"
+      ]
+    },
+    "turbine": {
+      "control": [],
+      "source": "5d004bb5e4e451f46ed49584f1494fee104eb3d3bbadf3b701181b0e255889ec",
+      "contract": "html",
+      "submission": "5d206cdb7ee9285a2ce7c26cf471785312ba5402cb1bc679c87e63b7e08a8866",
+      "issues": [
+        "Remote asset in offline document"
+      ]
+    },
+    "terrain": {
+      "control": [],
+      "source": "212e019989538b72c60e87baeba016bacad156dbd03c52678e97456649b643c9",
+      "contract": "html",
+      "submission": "d201da46e68294e1f2cbaee50ef09a31baad6b28bf1317b2f423329555a8dcd2",
+      "issues": [
+        "Remote asset in offline document"
+      ]
+    },
+    "stacks": {
+      "control": [],
+      "source": "c276b3789c5e7248ec3be0c5e496a85f4fc3a2aecb8dedb9be22772523d83089",
+      "contract": "html",
+      "submission": "74c6a3926216dec6187e17594808551edfe695b758b2b6bdcba266d9af7e92cf",
+      "issues": [
+        "Remote asset in offline document"
+      ]
+    },
+    "textile": {
+      "control": [],
+      "source": "7901bbff0d03a7fe0c2af09f1d28c8eb8d07f85fe31956e0e21b006fbf25666e",
+      "contract": "html",
+      "submission": "746befb771c6e11373d91ffab244a19fd10c62a6a171ee2e65d84020664043a4",
+      "issues": [
+        "Remote asset in offline document",
+        "Remote import map"
+      ]
+    },
+    "isles": {
+      "control": [],
+      "source": "ee6ef1bd7f10b4d133936b93e3110637ed191535b90600da5fdce07b0d96d61d",
+      "contract": "html",
+      "submission": "42b62e73d80ae0f75fb5ca6704adb99a983dacd1a9faac0b746e705110e0ee5e",
+      "issues": [
+        "Remote asset in offline document"
+      ]
+    },
+    "magnify": {
+      "control": [],
+      "source": "ab632a1dc1943b3f0aab9e16daa973ef13262a0fa890344f03f79d4d56a32fed",
+      "contract": "svelte",
+      "submission": "7498cb3458938fbe539938a9e9ab71ec2af062625bfa31327db6d9b5d15bd18a",
+      "issues": [
+        "Expected one svelte fence"
+      ]
+    },
+    "silence": {
+      "control": [],
+      "source": "5e536602b1cd5800f04d89ed6df12c0d753bd879a5740159628a236c7a05be90",
+      "contract": "svelte",
+      "submission": "123e51d004f6b8efcd6f71f69b954c64ec8f3f98ce85f0b6a53b0eb2598f4533",
+      "issues": [
+        "Svelte js_parse_error at line 28"
+      ]
+    },
+    "sorter": {
+      "control": [],
+      "source": "c1244c30c8ff13bf12777b3b73ee5a7214f286ba862152899c7de335d7d3e2f9",
+      "contract": "svelte",
+      "submission": "6aac5883530d795e89c01c52d0b13a6ad8fb7f8c24ea16b0f71f849ac18fe160",
+      "issues": [
+        "Expected one svelte fence"
+      ]
+    },
+    "steps3": {
+      "control": [],
+      "source": "8adbf9957325baaaf8510bb1e6b1aa23569c16e7c8ebbb0513986e5d7efeb455",
+      "contract": "svelte",
+      "submission": "5e2d3cc5159b815a4ff50a2885631bd531d77303b27f1b776492e64e7e28c046",
+      "issues": [
+        "Expected one svelte fence"
+      ]
+    },
+    "zipper": {
+      "control": [],
+      "source": "2ad6234ccb0fa623120a411e756b7890b9279b3871ce0d65163f005b751b2350",
+      "contract": "svelte",
+      "submission": "06b6546927611f69a2796bc1679dd7e1371b0f13432019bc17be2843924c65af",
+      "issues": [
+        "Svelte event_directive_deprecated at line 173",
+        "Svelte event_directive_deprecated at line 174",
+        "Svelte non_reactive_update at line 7"
+      ]
+    },
+    "watchroom": {
+      "control": [],
+      "source": "9630956fc9e780e9c278d514fc908f84f1d59a2b5f535d7da97058199cfa3694",
+      "contract": "svelte",
+      "submission": "efcda82d87fd296ed7051d37b8d6a09adb0df8d805fc55771f03aceb583b420e",
+      "issues": [
+        "Svelte attribute_invalid_event_handler at line 199"
+      ]
+    },
+    "snapline": {
+      "control": [],
+      "source": "0591cc3f386d3f3d0c726dc1480f35598cf9e2e7b6a317bd7b0e817b511721f3",
+      "contract": "svelte",
+      "submission": "d6875790466bef28675dd9b2e8ef93d59624d5d6a44816f4645957fa1f7c675c",
+      "issues": [
+        "Svelte legacy_export_invalid at line 20"
+      ]
+    },
+    "nowrap": {
+      "control": [],
+      "source": "bf7a528307307fcb7967ca02393e986f0eb61a3ea863d71299436ad81e53d3e5",
+      "contract": "review",
+      "submission": "0332322721dafa0640714ccd2100476722f06a44de83f16beb2a40041b401d7f",
+      "issues": []
+    },
+    "framesec": {
+      "control": [],
+      "source": "ad785160f8f6a576141552e29febf957e25186048048f82eaca17d2d5926cc06",
+      "contract": "review",
+      "submission": "750f86515a91702f251af484683e2a1a903930911ec3e211948a5dcd5d276238",
+      "issues": []
+    }
+  },
+  "checker": {
+    "precheck.py": "7e4a2c66b7ec2c808507b99b7d8e58d2a4d34ff11d34429036f015a844418e01",
+    "contract.py": "f374969b4e7ed15162549862ed403bbdf081424df68a5d2ca841b9c5dae64590",
+    "offline.cjs": "4d0b44051908fdd424df926f605e70908f1cd0a4fd8e28a833b437fe6e494c95",
+    "feedback.py": "cac09b0c7eadfa13efb82727b0718e3b8bfa24532ce13d66a2623698ea0b7860"
+  },
+  "caught": [
+    "reserve",
+    "deadlines",
+    "detach",
+    "headroom",
+    "requeue",
+    "cropname",
+    "beacon",
+    "rail",
+    "vault",
+    "gauge",
+    "turbine",
+    "terrain",
+    "stacks",
+    "textile",
+    "isles",
+    "magnify",
+    "silence",
+    "sorter",
+    "steps3",
+    "zipper",
+    "watchroom",
+    "snapline"
+  ],
+  "missed": [
+    "trimpeak"
+  ],
+  "pass_alerts": [],
+  "control_alerts": []
+}

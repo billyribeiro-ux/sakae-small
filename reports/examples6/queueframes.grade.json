@@ -1,0 +1,8 @@
+{
+  "id": "queueframes",
+  "answer": "cfc12d099bbe4c34e1013dc005b7e9c04e93a06a20482d91a028038d44b577b6",
+  "grade": {
+    "passed": true,
+    "reason": "cargo_test"
+  }
+}

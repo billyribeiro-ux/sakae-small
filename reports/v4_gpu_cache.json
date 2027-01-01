@@ -1,0 +1,1721 @@
+[
+  {
+    "files": {
+      "chat_template.jinja": [
+        7756,
+        "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715"
+      ],
+      "config.json": [
+        3126,
+        "d0883072e01861ed0b2d47be3c16c36a8e81c224c7ffaa310c6558fb3f932b05"
+      ],
+      "merges.txt": [
+        3353259,
+        "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d"
+      ],
+      "model.safetensors-00001-of-00004.safetensors": [
+        5276436216,
+        "db6f444b43d318c92f360a13a25561a6a65b10c0631b8ed305a426dbaa6c380e"
+      ],
+      "model.safetensors-00002-of-00004.safetensors": [
+        5335161512,
+        "31c7d7e2dd5d207840b31cc59083c8f4c4718959149e0358c0364052bb9a0330"
+      ],
+      "model.safetensors-00003-of-00004.safetensors": [
+        5368717440,
+        "7ec36ba3a4176a44c3c0876ad80c56a2f70c84bf008d82e9501df642f17dadec"
+      ],
+      "model.safetensors-00004-of-00004.safetensors": [
+        3325995712,
+        "b62b0c4cd7e44edee103ee8f4fe225f246d5e768e07bfd5f25b63a8aa1fdd0c6"
+      ],
+      "model.safetensors.index.json": [
+        79657,
+        "26d3539b516be613f39563617cb9d33b3f83d401298125be392c80cefb8f7fe5"
+      ],
+      "preprocessor_config.json": [
+        390,
+        "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516"
+      ],
+      "tokenizer.json": [
+        12807982,
+        "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42"
+      ],
+      "tokenizer_config.json": [
+        16710,
+        "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8"
+      ],
+      "video_preprocessor_config.json": [
+        385,
+        "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13"
+      ],
+      "vocab.json": [
+        6722759,
+        "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003"
+      ]
+    },
+    "kind": "model",
+    "repo": "Qwen/Qwen3.5-9B",
+    "snapshot": "c202236235762e1c871ad0ccb60c8ee5ba337b9a"
+  },
+  {
+    "files": {
+      "build/torch-stable-abi210-cu132-x86_64-linux/__init__.py": [
+        1558,
+        "35076163ba7d04fa0cc34350a1d30a1533d2417065aec5f7c9474ff0c107c87d"
+      ],
+      "build/torch-stable-abi210-cu132-x86_64-linux/_activation_cuda_0d37d34.abi3.so": [
+        6047048,
+        "c40a814cc6389b2e1304290aa487c28de1b064d379a177c7e2a2657d2cc04c52"
+      ],
+      "build/torch-stable-abi210-cu132-x86_64-linux/_autograd.py": [
+        1970,
+        "cce13aed5f08c7c40799e3b55e3bca62e7b568880639ad81a6e27b69b9586cc8"
+      ],
+      "build/torch-stable-abi210-cu132-x86_64-linux/_ops.py": [
+        231,
+        "333874121dfd3e0b1795d238da0cc1afa011e7b4b55348dce338628e88deff26"
+      ],
+      "build/torch-stable-abi210-cu132-x86_64-linux/layers.py": [
+        3937,
+        "e21654ce673af03c08f4b760e2f8a667ad4e94dbb52874dd4c0cc782d2036686"
+      ],
+      "build/torch-stable-abi210-cu132-x86_64-linux/metadata.json": [
+        1189,
+        "9b12efdcb7c6f47cab1a9315910d41122d3a9a9bdaf7306c88b7b3f833cd7107"
+      ],
+      "build/torch-stable-abi210-cu132-x86_64-linux/metadata.json.sigstore": [
+        10970,
+        "5b70ad62db136c01a251e9be5992d79856fc38fb22815410fbedafb8bce5a9e5"
+      ],
+      "build/torch-stable-abi210-cu132-x86_64-linux/symbols.json": [
+        19669,
+        "2f527e98dd4ad3d0f9910bdb8d1ec1a65d843fcb3c073cacdb44c4d844a46b3e"
+      ]
+    },
+    "kind": "kernel",
+    "ref": "v2",
+    "repo": "kernels-community/activation",
+    "snapshot": "ac1456bb9b6a4afaafda9e7813162f9a6b8fd762"
+  },
+  {
+    "files": {
+      "build/torch-cuda/__init__.py": [
+        446,
+        "662e5417971dbf41234fdd28874cecbf425f8b841b4eb7d99c4d13bf9a27f05f"
+      ],
+      "build/torch-cuda/_backends.py": [
+        21281,
+        "ec10222967412cbbc08abc9f8700dbc318251835bd0e1e4534c4f51114aecf19"
+      ],
+      "build/torch-cuda/_ops.py": [
+        1142,
+        "9963ada7d244eb3d6b5596e3e6040869c66791eb9ab30e03566a78bea6dbe19d"
+      ],
+      "build/torch-cuda/_torch_specific.py": [
+        4132,
+        "0b1a46720aa5067e011fe424a66af774504f4e2775473fd1d1ff5319bdfa06cc"
+      ],
+      "build/torch-cuda/array_api.py": [
+        5247,
+        "8ce6fc461c0b4bdc286ff63f7bf2ab9c147a8a140fa01d8bcb4b5fac7afefd99"
+      ],
+      "build/torch-cuda/einops.py": [
+        37569,
+        "b17bc3f12585aae7f38b24092913e67c018754dd5c303bd838f36e67c2f55d05"
+      ],
+      "build/torch-cuda/experimental/__init__.py": [
+        0,
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ],
+      "build/torch-cuda/experimental/indexing.py": [
+        121,
+        "c8515f956dfe915ebfe4f3c953bfe3389b090425825a513874696ef60c123d7a"
+      ],
+      "build/torch-cuda/layers/__init__.py": [
+        3747,
+        "bc1b6702dd9a7ece1096aa5e154e1d95937106e0bd2179777e68a593ed8ecc73"
+      ],
+      "build/torch-cuda/layers/_einmix.py": [
+        11116,
+        "f5c0cc7029a7db2d6337dc4bc79f3b1806351826fef53bc48c959a34d5f8569b"
+      ],
+      "build/torch-cuda/layers/flax.py": [
+        2536,
+        "cc5cbcde048b466df570bb8a151bd9f36fc7b1e7e75cf6d1be42998752a40b52"
+      ],
+      "build/torch-cuda/layers/keras.py": [
+        212,
+        "fbb4a8d30f78a61bdff47756d318b6992781834daa54fbc0c9fa7fd57474d8d3"
+      ],
+      "build/torch-cuda/layers/oneflow.py": [
+        1864,
+        "6043f3cf8c5cec10d141f6fcba50f7b5ea9025d6ceeaa420ed9e0a20f5532f3f"
+      ],
+      "build/torch-cuda/layers/paddle.py": [
+        1907,
+        "f1c45943c053f6f60473387ba4d3eba2e4ccff75e32edcb686ddac76f5cd1622"
+      ],
+      "build/torch-cuda/layers/tensorflow.py": [
+        3324,
+        "4fdba1495c1b5d111a85cdf5011007a0de4afbbcecb92f0d44d3dd63a664d417"
+      ],
+      "build/torch-cuda/layers/torch.py": [
+        2399,
+        "e74e06f7d904832edd93550f05b8fd873266664007c1584c0c537ff09fa9dc2f"
+      ],
+      "build/torch-cuda/metadata.json": [
+        2013,
+        "685f00d14d830d26bf389aa673159e7ddf364f5a93f01ec5405f1d8bc29bda31"
+      ],
+      "build/torch-cuda/metadata.json.sigstore": [
+        10868,
+        "f828563dd28adbe15e2372cd9eca05d8bb7c469ac4c3fe192041a41f0c67c4e2"
+      ],
+      "build/torch-cuda/packing.py": [
+        7633,
+        "bc18f06d55acdcec2623cdc130da1ebb78c11406c08b2d748b70a5999c59b424"
+      ],
+      "build/torch-cuda/parsing.py": [
+        6741,
+        "b57712af85b599b78f52efa8218806d1c298371b0f5ee5581481f29e3d450a0e"
+      ],
+      "build/torch-cuda/symbols.json": [
+        16691,
+        "ebb7036b2cdcde84eb45206252eecb99df9e83c1fd0533a128e6b78340950c31"
+      ]
+    },
+    "kind": "kernel",
+    "ref": "v1",
+    "repo": "kernels-community/einops",
+    "snapshot": "67e5a843493541a978112ba53c8fb53f331949b3"
+  },
+  {
+    "files": {
+      "build/torch-cuda/__init__.py": [
+        449,
+        "7424376c4ab19ede180a72de0ce9b7674db610540e223c69468362ca71bd63cf"
+      ],
+      "build/torch-cuda/_deps.py": [
+        374,
+        "182aadf4e83c5b9157d959e782e5ce454398b6857f2e8291b98eab47771dec53"
+      ],
+      "build/torch-cuda/_ops.py": [
+        1139,
+        "884b85a8431cb90b3b628660c5119c973ada97ae9101aaa9b0a2cf7c2b9f3fd8"
+      ],
+      "build/torch-cuda/backends.py": [
+        9896,
+        "87ef517e59ae6d88c812cd05aa169d8fc4b31571ebfa08605c19aa9f94e6f6fe"
+      ],
+      "build/torch-cuda/layers.py": [
+        4061,
+        "328805f2724a06c82a2635572e354524704c6a48490a42b6a1fd7290f585d320"
+      ],
+      "build/torch-cuda/metadata.json": [
+        28997,
+        "2e809829c95545916ccab30c7a587a3be760a1a442cbec79321852131db9baa7"
+      ],
+      "build/torch-cuda/metadata.json.sigstore": [
+        11021,
+        "a96017603ea5ceeeb30ebe1353e8deae8bd756643fbddcfbbd105c6fb97da12a"
+      ],
+      "build/torch-cuda/modules/__init__.py": [
+        5136,
+        "aeae4cc5827e0e064b9ab29d05bfcf07543a3dcb99fab3f46edb9b284eee31d7"
+      ],
+      "build/torch-cuda/modules/activations/__init__.py": [
+        783,
+        "923628ea7cbbd67e983d377963a16b04f7a17e34b54e5eab661d5061c7e567d9"
+      ],
+      "build/torch-cuda/modules/activations/ops.py": [
+        37221,
+        "b6863d0d8f999ab02024be1ef103952a962ec3b41260b513c71094de6fbc65a4"
+      ],
+      "build/torch-cuda/modules/causal_conv1d/__init__.py": [
+        863,
+        "678dfd8eedc6dc442cbab1c5315bf431090a92db85c3cfddae7ca9f287e58f44"
+      ],
+      "build/torch-cuda/modules/causal_conv1d/backends/__init__.py": [
+        303,
+        "6714caeef664b59ed305007fe68889afea08ca9414d5c8246e7ff26f0265e39d"
+      ],
+      "build/torch-cuda/modules/causal_conv1d/backends/cuda/__init__.py": [
+        504,
+        "7ab4baf2407d80109a134ad7d444beb0aafc142284f691ff101deb3d60ab602b"
+      ],
+      "build/torch-cuda/modules/causal_conv1d/backends/cuda/cp.py": [
+        4029,
+        "b35c77c26f81b866d8d2e0151b0f9c2d404eb6e8b19991fcd04162c982c422f4"
+      ],
+      "build/torch-cuda/modules/causal_conv1d/backends/cuda/ops.py": [
+        8394,
+        "d60465ec58c6f6afc393c987704c2d7f90515c8e8c9d8baab520afefee611802"
+      ],
+      "build/torch-cuda/modules/causal_conv1d/backends/gluon.py": [
+        15640,
+        "2ad31298c3864a28a82467164f6dfb523dbbaf2a19aec68d331f01a0ea807fd5"
+      ],
+      "build/torch-cuda/modules/causal_conv1d/cp.py": [
+        13723,
+        "5067b84ffbad7c9fe68e13ccd560e70892fcabf23c738ae90505036d11635f28"
+      ],
+      "build/torch-cuda/modules/causal_conv1d/ops.py": [
+        46237,
+        "65f487de0726644235e60b63dd19243f24747d69a654b37b8abd6194b462b94d"
+      ],
+      "build/torch-cuda/modules/feature_map.py": [
+        9569,
+        "d7e0f7417808004b298cf337699e2e8154523de604589f9ea8dddd8d4c90a1f9"
+      ],
+      "build/torch-cuda/modules/fused_bitlinear.py": [
+        5039,
+        "714154c1e159166252fd997ef04c772a2b7d10724991c59a6f21fce70bb0b438"
+      ],
+      "build/torch-cuda/modules/fused_cross_entropy/__init__.py": [
+        590,
+        "9cb47336d1ea4f18f18104f4108b3d4739b07c0bba6daa1b92c054fd99ddeeb0"
+      ],
+      "build/torch-cuda/modules/fused_cross_entropy/gluon.py": [
+        14022,
+        "a8efc736ab8384c1c8a8dfb9f55949702dfb17072a0da4a8233de664ca07d8fa"
+      ],
+      "build/torch-cuda/modules/fused_cross_entropy/ops.py": [
+        18893,
+        "130580c0854720e16b07540f877df98e396f0d87d53c43752bd16356d1b11569"
+      ],
+      "build/torch-cuda/modules/fused_kl_div/__init__.py": [
+        430,
+        "2fa770d48aeef644e9aa9c0658ff35b8c05409fef5f40e5e17eedac17ae8358b"
+      ],
+      "build/torch-cuda/modules/fused_kl_div/ops.py": [
+        11250,
+        "043a7a8bb93f983b700a2e7b4ff64a094152d25269566d2f92d8861fbe9b4f2e"
+      ],
+      "build/torch-cuda/modules/fused_linear_cross_entropy/__init__.py": [
+        557,
+        "8747fa9c14f77b3681404c63c47fb466921f57ffa3ce9d1c1cd7ef4e42d05d8c"
+      ],
+      "build/torch-cuda/modules/fused_linear_cross_entropy/ops.py": [
+        20925,
+        "ab32c777e78f18f371ca7b07262657b90e5f1b14db84e47fabf9f7002004660b"
+      ],
+      "build/torch-cuda/modules/grpo/__init__.py": [
+        438,
+        "ffede87129d1155c79f6911f84a191863c3949072d10e95edcac0648752686b9"
+      ],
+      "build/torch-cuda/modules/grpo/ops.py": [
+        12869,
+        "e7c57739f230b787415cc0afa9a8811faa26d741ca102c157921c9d21f97bb31"
+      ],
+      "build/torch-cuda/modules/l2warp.py": [
+        1742,
+        "4eaf04bed948fba983a95863779b58619833084b8108bd0b25658d15d2a38d1c"
+      ],
+      "build/torch-cuda/modules/long_conv.py": [
+        5252,
+        "f642f39a441d18280afce2c6c2059210cecccdfc9aa281f94453f78331cef429"
+      ],
+      "build/torch-cuda/modules/mlp.py": [
+        5460,
+        "ab4f59c3906db6aab6ee19e5c9b6d0f6772bd234b0d540ab247d84c21f6ba15e"
+      ],
+      "build/torch-cuda/modules/norm/__init__.py": [
+        1319,
+        "a6366cb78c7477a0aea6ef691133cfcc4bff60864e836b396b620e130a406d90"
+      ],
+      "build/torch-cuda/modules/norm/fused_norm_gate.py": [
+        38440,
+        "4692162de024e59a5e977929aab476ec91f8bd21c1e3f22c5ccc34f0a3f6e214"
+      ],
+      "build/torch-cuda/modules/norm/l2norm.py": [
+        6732,
+        "dba38a912d522c283abe2471678879eccb98a9174fdfcd936dfd55ac81d607ad"
+      ],
+      "build/torch-cuda/modules/norm/layernorm.py": [
+        45201,
+        "ba2925de0b6e9da30bfb4daa146c7fe5621e673ef6c771d1692b91d458ef1139"
+      ],
+      "build/torch-cuda/modules/norm/layernorm_gated.py": [
+        17883,
+        "eb82f7a96d1d8e59c8854959d127885945164fe9fed7463ce1c7fd334f41c939"
+      ],
+      "build/torch-cuda/modules/norm/layernorm_quant.py": [
+        14019,
+        "0591c3fe43df36cccf97426c5bd8fe6543a71d0387d8bc1d691363f69bffa3f0"
+      ],
+      "build/torch-cuda/modules/parallel.py": [
+        1790,
+        "b28e899ee6a04c4fe764122384db3f9b085c66d01b46bf831300c24f7c8b077d"
+      ],
+      "build/torch-cuda/modules/rotary/__init__.py": [
+        424,
+        "5628efd27e3470661a697ff1dccd42b272c6ea08d5c6c9a34df9592f1ccd02ae"
+      ],
+      "build/torch-cuda/modules/rotary/ops.py": [
+        22123,
+        "86156282f5e63bec46ac7da5ed72ada41335ea1432b7ec666d7c4882eb56dbb5"
+      ],
+      "build/torch-cuda/modules/token_shift.py": [
+        17315,
+        "4a2897ae8ab4e67388f9f6064e93313ff27b3375671a89d6afa785e9b5aca48f"
+      ],
+      "build/torch-cuda/modules/token_shift_cp.py": [
+        7765,
+        "ab439c86c44b99497a99211d0e0b495294f96371c0e30ae95224961d8dc77328"
+      ],
+      "build/torch-cuda/ops/__init__.py": [
+        4005,
+        "735028cea20fd5584cf40fe557498efe7ac7ad391b81a367d9a4b233acb40827"
+      ],
+      "build/torch-cuda/ops/abc/__init__.py": [
+        365,
+        "5b02e2224622df12794621bf6ce08d35169e7aa98cb883d3ea7d60db7a9fa438"
+      ],
+      "build/torch-cuda/ops/abc/chunk.py": [
+        44101,
+        "52230f249829ff084e21d1b11f1f5991f2a06ccf0508c11bf6b778a175d0ddc4"
+      ],
+      "build/torch-cuda/ops/abc/naive.py": [
+        3308,
+        "a541e84c3659913db2514bc2570bca7a984467b4553ef7c0be52fc967428a6b7"
+      ],
+      "build/torch-cuda/ops/atk/__init__.py": [
+        560,
+        "ec3ea5bc61b133e3b9a00b113f646cf71f5f161e3c74113846e6a71ccd250ac3"
+      ],
+      "build/torch-cuda/ops/atk/backends/__init__.py": [
+        350,
+        "93fc1c7017621fc2ec2c78ecfcb07997abad0f1435c70c5e8732b5c02d42765d"
+      ],
+      "build/torch-cuda/ops/atk/chunk_atk_bwd.py": [
+        22865,
+        "28ff449387e64db2b1adedd396a8680b713391d9c8d036d5c39e7f80af1c9dd6"
+      ],
+      "build/torch-cuda/ops/atk/chunk_atk_fwd.py": [
+        15688,
+        "05162a7966b63349f682f90d9457c87a7872af485c30fdc17287a2a2312a5108"
+      ],
+      "build/torch-cuda/ops/attn/__init__.py": [
+        442,
+        "814ffaee62689db797a737f1822f0aec7206d9af17a6377480eb8293f3eef442"
+      ],
+      "build/torch-cuda/ops/attn/backends/__init__.py": [
+        402,
+        "6125351511e44cd62e3e51e9e4acb9642ece803d14977daa0112e25cf7faaa8a"
+      ],
+      "build/torch-cuda/ops/attn/backends/tilelang/__init__.py": [
+        3923,
+        "54975f31d2c8a32f415ade3d6bacf49a7c86885b48066cc715d7c746388162b2"
+      ],
+      "build/torch-cuda/ops/attn/backends/tilelang/parallel.py": [
+        20980,
+        "32faf3a0569347fcfeca58e6e4c0353e2ab9085213dfa92ed5b31561c84042b5"
+      ],
+      "build/torch-cuda/ops/attn/decoding.py": [
+        7444,
+        "275ba9f40b46a9e99425e97e6c709b639b574019ffa7f772f4ad27c2557510c3"
+      ],
+      "build/torch-cuda/ops/attn/naive.py": [
+        7762,
+        "36cd6f9773c1544716efee24c16f3b01309c70872086edb8b96af97c34d2d2ce"
+      ],
+      "build/torch-cuda/ops/attn/parallel.py": [
+        28824,
+        "2631d9c2976c9492fbe4b82e50099f713b71824905f90e6c673bbd106002a8d7"
+      ],
+      "build/torch-cuda/ops/attnres/__init__.py": [
+        455,
+        "fe58c193554d1630daf570013d7a88890d39bd4773455e836f1fca9108a1ad6b"
+      ],
+      "build/torch-cuda/ops/attnres/backends/__init__.py": [
+        612,
+        "474f2b4624ed24a71b3d9045b2595c1299db4f46d2cd09393464609fbefd8f98"
+      ],
+      "build/torch-cuda/ops/attnres/backends/gluon.py": [
+        27594,
+        "dd3c31119bc7f0d71c9623780aee0fcec618322a8e6d0c08a9839a2a699da622"
+      ],
+      "build/torch-cuda/ops/attnres/fused.py": [
+        19181,
+        "4717717db10acde674aef89e837ff89db9d5fb4d75b5bf59b5510e4f8ea69df7"
+      ],
+      "build/torch-cuda/ops/attnres/naive.py": [
+        3398,
+        "754acfdfc4f344fd3ee626a5edbc8722c4373af1446ee9077bee064c685f9169"
+      ],
+      "build/torch-cuda/ops/based/__init__.py": [
+        446,
+        "a9d04b52282982341a20ddc74edab9eeec68a806819d09196c588421fd7c46f9"
+      ],
+      "build/torch-cuda/ops/based/fused_chunk.py": [
+        13793,
+        "8019e0e2c995f17e5e1e7d29828ebbedbb2ef24bce67e0cd12425bbde801c59a"
+      ],
+      "build/torch-cuda/ops/based/naive.py": [
+        2518,
+        "2eea6f27f38bb2429959ac96c63181b9cb98f882cea70c3a5bef9f3f316247dc"
+      ],
+      "build/torch-cuda/ops/based/parallel.py": [
+        14175,
+        "75a0404cafafb6ba20dd7605c765a44dfca0d103c7d2019bfface5693642788b"
+      ],
+      "build/torch-cuda/ops/comba/__init__.py": [
+        563,
+        "1412a89dbbcf3c51d8eda9f602e875b175492db720c17f1a003e5fc62da879c6"
+      ],
+      "build/torch-cuda/ops/comba/chunk.py": [
+        12717,
+        "76dc464d77e0558d1cf1332aeae4810d406368ff6d364e56b2749c1325435692"
+      ],
+      "build/torch-cuda/ops/comba/fused_recurrent.py": [
+        11085,
+        "b153415a7e5babb3c8ed02290866c330605f97408ccc3cefefaede47ee630a2c"
+      ],
+      "build/torch-cuda/ops/comba/naive.py": [
+        5562,
+        "cd7e48e94bde2430591696c09b8b60c74dfabf48cc43f8247fc66e7504dc2494"
+      ],
+      "build/torch-cuda/ops/comba/utils.py": [
+        5196,
+        "d67082c06f1ff4a665ba964ec1bd4cdf31fc32450a20b078e0668b17123c714c"
+      ],
+      "build/torch-cuda/ops/comba/wy_fast.py": [
+        15425,
+        "f5c8a3b51e7e839e79d3c1de1cdd2779d711701bb976809969dffa6feafe36c3"
+      ],
+      "build/torch-cuda/ops/common/__init__.py": [
+        304,
+        "c8df6c53a24b9adea81e6381babb31cacf318f2927fd1b9b4258737fe17885fa"
+      ],
+      "build/torch-cuda/ops/common/backends/__init__.py": [
+        575,
+        "e75634511d91a3ef1253ead6a0734aa4635c0550be1740a34382a328c1c0f5c8"
+      ],
+      "build/torch-cuda/ops/common/backends/intracard.py": [
+        4328,
+        "984c51f97f5816e357928337c79b7fefc91dcd493fca966106afb45d698465f7"
+      ],
+      "build/torch-cuda/ops/common/backends/tilelang/__init__.py": [
+        3207,
+        "37819604ad83014a014aec6b4ca0f86f542c6f506d187419a81a57cb9ed6845e"
+      ],
+      "build/torch-cuda/ops/common/backends/tilelang/chunk_bwd.py": [
+        13896,
+        "bfa6cf813d6508ad4c05db1aae47ee956f6b1101c45587197725a1ee4e05d7a9"
+      ],
+      "build/torch-cuda/ops/common/chunk_delta_h.py": [
+        33300,
+        "ddc0be538334a525a305c3f476b799fcfe417623568e11c4915ecc8e28ebdff1"
+      ],
+      "build/torch-cuda/ops/common/chunk_h.py": [
+        16158,
+        "070c4cb08d0acd0133200ec80749144c98f5d10438712d0539f0086f8ad6fc8c"
+      ],
+      "build/torch-cuda/ops/common/chunk_h_parallel.py": [
+        18885,
+        "bcb1bb06205ee1686e07933cc77d2b01ea85aae19eaf3c08911076579217c15c"
+      ],
+      "build/torch-cuda/ops/common/chunk_h_split.py": [
+        20985,
+        "6cd1b0b59d50000fea849ea6a600d631c20aff7d38ddc4f3c8c30a532142369a"
+      ],
+      "build/torch-cuda/ops/common/chunk_o.py": [
+        27616,
+        "33319e6702d1492f6818f849a715117fb9dd3dc3edf1cbeeb0b158c9a3d8a811"
+      ],
+      "build/torch-cuda/ops/common/chunk_scaled_dot_kkt.py": [
+        4548,
+        "207b6f7bcd98cb91663f737c4eae05bc2ae59a8ab3179fb87e3afbad1622f3d3"
+      ],
+      "build/torch-cuda/ops/common/fused_chunk.py": [
+        22235,
+        "102fa191fd6893ba857427378603f31d1c48b3353898a28d4a00e5e8f13e75b2"
+      ],
+      "build/torch-cuda/ops/common/fused_recurrent.py": [
+        21615,
+        "66d1614c372b0789331ce127a95e209732c251fd71e913b5e02fab628af3fbe4"
+      ],
+      "build/torch-cuda/ops/common/gate.py": [
+        3126,
+        "58e098852ba5e29910bcd517ecb728dd10c5b1fe03b7a424e943757f945cf166"
+      ],
+      "build/torch-cuda/ops/common/intracard_cp.py": [
+        22266,
+        "1542456d689a2adfc03d5992d1343232b1d911501a022e9ebbf54ce23841a919"
+      ],
+      "build/torch-cuda/ops/cp/__init__.py": [
+        786,
+        "bae7765a4a1d26f1f95390e305ae6848b26d6751bc3b80f85c4baca57c82f650"
+      ],
+      "build/torch-cuda/ops/cp/chunk_delta_h.py": [
+        49092,
+        "387403f82b9b0b545f6cdab1b117b065587f35236a50c10eba995a366f4523b5"
+      ],
+      "build/torch-cuda/ops/cp/comm.py": [
+        5259,
+        "96ac900f098ad7dbe8c13b462463bee92127fe7785144d06f3116f9712ce99bd"
+      ],
+      "build/torch-cuda/ops/cp/context.py": [
+        10265,
+        "552fdf1ca43774084c2f53641e98dc878f220b52898c4d8a4c190be2b5656c5e"
+      ],
+      "build/torch-cuda/ops/cyfa/__init__.py": [
+        675,
+        "380c7c9000001e91554317b7f92576a6c692704209e646e701c38990ead6a34b"
+      ],
+      "build/torch-cuda/ops/cyfa/chunk.py": [
+        54910,
+        "4208c3fc1bfb4e52f4a8b775ed22d5585b38c5ab3ec3ad5743e65fab5ca83c9f"
+      ],
+      "build/torch-cuda/ops/cyfa/fused_recurrent.py": [
+        32043,
+        "5d62f3bf69794ce8c6884731e3a7fde1555c12b08e38c3b4faf0cef9d9fb19d0"
+      ],
+      "build/torch-cuda/ops/cyfa/naive.py": [
+        7736,
+        "f7919562a17fc17c017cbb0c7fdc7d97024b89293d2df3d61d0ca5d5018e627f"
+      ],
+      "build/torch-cuda/ops/cyfa/qk_norm.py": [
+        3526,
+        "a6185d9a6bf207aa91a2c9990bfc9b2c12ac6fa5235d08ff40553b823a187b4e"
+      ],
+      "build/torch-cuda/ops/cyfa/utils.py": [
+        7399,
+        "53e476062bb5b4fa391a82049e08764f519e6c8808d722ba8040df5fcaaa346c"
+      ],
+      "build/torch-cuda/ops/delta_rule/__init__.py": [
+        547,
+        "d6022405a8e1b5b570b893a03d0f8561876ae2d62036089bfaf78e9e89edf8de"
+      ],
+      "build/torch-cuda/ops/delta_rule/chunk.py": [
+        10998,
+        "b9e09576b0203a90b15556fb80382284344b41c93d758d1d39007fa9dc47c467"
+      ],
+      "build/torch-cuda/ops/delta_rule/fused_chunk.py": [
+        457,
+        "d8d894051025f7c6204551abdaecd8255db6a505b758d39ee9eb935f531dab2c"
+      ],
+      "build/torch-cuda/ops/delta_rule/fused_recurrent.py": [
+        18528,
+        "58483a59854791dbe69dc28fb577d8932e2c92a21ee708738eb5fdac4dcf007a"
+      ],
+      "build/torch-cuda/ops/delta_rule/naive.py": [
+        4869,
+        "5ce8c1a13f24cd2972855eb6f0fd656b2de569800186ef076516f0eb4818e2a5"
+      ],
+      "build/torch-cuda/ops/delta_rule/parallel.py": [
+        14016,
+        "c1478d4ce9094ef0f500008394bc2b06aee1a1f223fc3e744b660da0fa007b2b"
+      ],
+      "build/torch-cuda/ops/delta_rule/wy_fast.py": [
+        10832,
+        "be849a3c23024bf1bc72b069a304aa075288d6541965074dbb24659834e21952"
+      ],
+      "build/torch-cuda/ops/deltaformer/__init__.py": [
+        454,
+        "e75666345a07cb73f49559ffd841cabb5412d81302ea1fa19c0c1222bf6ccd88"
+      ],
+      "build/torch-cuda/ops/deltaformer/invcum.py": [
+        979,
+        "ade9f5f3503194706fd8ca1920799218c989d2c5ba1c36f7b7c7ea1bb80310b5"
+      ],
+      "build/torch-cuda/ops/deltaformer/naive.py": [
+        3214,
+        "5bbf02cd8532bb12d8f5f1242a08528767678eec7434e27aa4056120decce0f5"
+      ],
+      "build/torch-cuda/ops/deltaformer/parallel.py": [
+        27735,
+        "5cc284f6c2c5265e1456ca4e5d0c6179fcedcf2903114a7bf92f46c948663b0a"
+      ],
+      "build/torch-cuda/ops/dsa/__init__.py": [
+        365,
+        "64dcb0b3cf3d2cf06263c830079cd3b36bd0c09615f1b5f98e0e8295d924abdb"
+      ],
+      "build/torch-cuda/ops/dsa/naive.py": [
+        8577,
+        "9e6ef02ea36066d94be6c452c9fcb20dfc9860d043c3a82e3a5edf0991578963"
+      ],
+      "build/torch-cuda/ops/forgetting_attn/__init__.py": [
+        468,
+        "03aa3383dcdd12ccf89605005ea108518f0278da7ee4866a60a3a90a1a63fc0e"
+      ],
+      "build/torch-cuda/ops/forgetting_attn/naive.py": [
+        1947,
+        "2822805d89b19033735b137c0044bfdb8f2774565bb2ee8663f1b3fc96beaffe"
+      ],
+      "build/torch-cuda/ops/forgetting_attn/parallel.py": [
+        2083,
+        "9e6e2f9d313dd90408be017eabcd131a3c1e4f0f18157d2dc8de08a78bc4ee5b"
+      ],
+      "build/torch-cuda/ops/gated_delta_product/__init__.py": [
+        397,
+        "d0c03361dc4fd0e0d98cde16350fb71cbc228289327ccbf5e6b5d4a535feaa7c"
+      ],
+      "build/torch-cuda/ops/gated_delta_product/chunk.py": [
+        15045,
+        "34ae9ef77e6f201e665e641672554de7530bc7d789128d51d64d3390816086a2"
+      ],
+      "build/torch-cuda/ops/gated_delta_product/chunk_deltaproduct_h.py": [
+        20279,
+        "c3ff8654cfa1f9f7e3e6c85dd67feb3ea861c087dc71a74e89440f53ab25198b"
+      ],
+      "build/torch-cuda/ops/gated_delta_product/chunk_deltaproduct_o.py": [
+        5466,
+        "1c0989e68ca09f747b8077bb52be6458015ff6c577aad4b9ed98cc2faf45537e"
+      ],
+      "build/torch-cuda/ops/gated_delta_product/chunk_ref.py": [
+        2466,
+        "9ce9aed598819b308ca26c7db1a939d12661dd660cc0a7f04ba7a2df96fddbf3"
+      ],
+      "build/torch-cuda/ops/gated_delta_product/naive.py": [
+        2643,
+        "6c9d427379a58c77005e3738c35243cb18fe8b88668423eca042caad3932bc83"
+      ],
+      "build/torch-cuda/ops/gated_delta_rule/__init__.py": [
+        719,
+        "5edd21847af70840b26439812196a476e7e4ddbbef21afd5fe2066a64630a67c"
+      ],
+      "build/torch-cuda/ops/gated_delta_rule/backends/__init__.py": [
+        428,
+        "8b0a7086f41ea639031c2f920c0d9bdd2ce21c579e801efd3b3fa953e4ec4e5f"
+      ],
+      "build/torch-cuda/ops/gated_delta_rule/backends/flash_qla.py": [
+        5450,
+        "c69ab2062af4b2362a0162ecdf4f0d5939b7376629694a5a6fab643fee03f93d"
+      ],
+      "build/torch-cuda/ops/gated_delta_rule/chunk.py": [
+        20863,
+        "2c56ca46347e4c03c77a4422bba2d020399832882e7cbf166c5ae06c7bce072a"
+      ],
+      "build/torch-cuda/ops/gated_delta_rule/chunk_fwd.py": [
+        17193,
+        "df964d9387195b70961b7ddfaf25887172ed278586bd0bca3689ce348282bd63"
+      ],
+      "build/torch-cuda/ops/gated_delta_rule/fused_recurrent.py": [
+        17634,
+        "2374b6d4edbc5bc093268b43ff099f02f6f714b14c2a26eb40e739b6c1d3a5b6"
+      ],
+      "build/torch-cuda/ops/gated_delta_rule/gate.py": [
+        9610,
+        "a80ab89ca8ab459b6562d1d861b8bf8d70bc1d966245a7ed0b0bb485a1209a18"
+      ],
+      "build/torch-cuda/ops/gated_delta_rule/naive.py": [
+        5292,
+        "dde9eb7665aee055c2933e2c3297ea690877bc22db4c1f1218dd37cc1496bc20"
+      ],
+      "build/torch-cuda/ops/gated_delta_rule/wy_fast.py": [
+        11578,
+        "21acaace1b821a233a95b8e358a022d4653822f8179d9afefb148dab965f48a6"
+      ],
+      "build/torch-cuda/ops/gated_oja_rule/__init__.py": [
+        484,
+        "a12842fdc2f48cccbec5647b60157d431900771b75c5ab170c2ca918053a1e0a"
+      ],
+      "build/torch-cuda/ops/gated_oja_rule/chunk.py": [
+        9833,
+        "96afb905711a24b7cbe1daaa7096f84e6b7217d3ab3fd5a1f89a517e9773776b"
+      ],
+      "build/torch-cuda/ops/gated_oja_rule/chunk_h.py": [
+        32313,
+        "2ba83b38c28df7fb94a9ba007a5329b2ef230b0276a294ca79bc9988011f2181"
+      ],
+      "build/torch-cuda/ops/gated_oja_rule/chunk_kkt.py": [
+        17336,
+        "f4ada948cc50dc59261a0887dc9a9b37dd278b12729912bfc79f6887065838a9"
+      ],
+      "build/torch-cuda/ops/gated_oja_rule/chunk_o.py": [
+        22835,
+        "03140812a9c8ad66509ae9e233c824d61f989dde9de6c6a85de262829d37391c"
+      ],
+      "build/torch-cuda/ops/gated_oja_rule/fused_recurrent.py": [
+        7895,
+        "88775068b2462522ccf17e9f6263aab557b4ee8f7b62f89dca75c67b0346d34f"
+      ],
+      "build/torch-cuda/ops/gated_oja_rule/wy_fast.py": [
+        9897,
+        "ffea8745f0f6b6f59f39f3c76bb38c74559ecc72ea8c59c627286251b174daee"
+      ],
+      "build/torch-cuda/ops/gdn2/__init__.py": [
+        555,
+        "c6212c82f5447c784a72ead0a8bed92861b31015b606d180ca513dbf1a0d9809"
+      ],
+      "build/torch-cuda/ops/gdn2/backends/__init__.py": [
+        352,
+        "77765fd6a2df97f447b3c780b357068cdd391c1bdbc6fa1674c91eeecd416ad4"
+      ],
+      "build/torch-cuda/ops/gdn2/chunk.py": [
+        16132,
+        "cb8771f2b2b5081acf0d0b610e09de7bd580756af72582f9b7ef56d7f5ca01b0"
+      ],
+      "build/torch-cuda/ops/gdn2/chunk_bwd.py": [
+        16360,
+        "08669411b04a1d1fb26491fc20b80e18385b120f12ea2e12688f6157fb97168c"
+      ],
+      "build/torch-cuda/ops/gdn2/chunk_fwd.py": [
+        5061,
+        "1a08664f8e10ffc910d49735d2c19878071a2b19a195d8c97b1d86aff152c9e7"
+      ],
+      "build/torch-cuda/ops/gdn2/chunk_intra.py": [
+        34980,
+        "f3011b0af559fce4cf3c3ca8f5cbbb47459e44966ba99aaa2ce00014bd1cd9da"
+      ],
+      "build/torch-cuda/ops/gdn2/chunk_intra_token_parallel.py": [
+        5224,
+        "5beb62223afb0fe9f1abfe2cd62b43a25812ee6c9af8b0b76fd889d680e931df"
+      ],
+      "build/torch-cuda/ops/gdn2/fused_recurrent.py": [
+        16973,
+        "8befe960e0cfd7ee8306661ad1029ebb1b8c89c6977dcbf0e153e3411613ba61"
+      ],
+      "build/torch-cuda/ops/gdn2/naive.py": [
+        8777,
+        "6a65805401eb300df85b6297611a0dd158dd183423cf2bcd5e0f0ecdde3e9e7a"
+      ],
+      "build/torch-cuda/ops/gdn2/wy_fast.py": [
+        6910,
+        "3745d96a2be33d40c69963d2f2dc91ff6b6a79d51c32d947a5a651650827ef63"
+      ],
+      "build/torch-cuda/ops/generalized_delta_rule/__init__.py": [
+        601,
+        "727eab296103af15b0e36f0393a104cb863b9f2587a5cf2bb51f846d13bd9dd0"
+      ],
+      "build/torch-cuda/ops/generalized_delta_rule/dplr/__init__.py": [
+        489,
+        "17c4db6a265e44a8db2a1948e17628a4d7786dfcd5d747de34ed3a8b7da1d95a"
+      ],
+      "build/torch-cuda/ops/generalized_delta_rule/dplr/backends/__init__.py": [
+        351,
+        "564ba84b8f3e298e75deefece75429c7f429e284aecdc320a1eab373ef6ea961"
+      ],
+      "build/torch-cuda/ops/generalized_delta_rule/dplr/chunk.py": [
+        19565,
+        "285fe13ecc2f0e632d374f90d4e411f536e90ceacca80592b39a8f6ee04eb1cc"
+      ],
+      "build/torch-cuda/ops/generalized_delta_rule/dplr/chunk_A_bwd.py": [
+        20237,
+        "49fe0ae11ee3cceaa04c2a3f7cb8684f97af0478f4dec9f5a8abaa6192e9b77b"
+      ],
+      "build/torch-cuda/ops/generalized_delta_rule/dplr/chunk_A_fwd.py": [
+        13210,
+        "b3373594187b2ef32b7577eddce41643ebe4950c43aea8e67addddfbaf5502bd"
+      ],
+      "build/torch-cuda/ops/generalized_delta_rule/dplr/chunk_h_bwd.py": [
+        6399,
+        "feb07ea700daa67f5233cc6aa75c77468f8de04baf808a1886d7bd7f55a5d097"
+      ],
+      "build/torch-cuda/ops/generalized_delta_rule/dplr/chunk_h_fwd.py": [
+        6383,
+        "29706949954ae10be9ff65d37bc4d55d0c3a33cb74e8ddc01dd96574fd7e622e"
+      ],
+      "build/torch-cuda/ops/generalized_delta_rule/dplr/chunk_o_bwd.py": [
+        14604,
+        "f4d2d905a3d9f2794b49f15b6d5a68533ddf3391ff551f6745a8c1958d8dc74e"
+      ],
+      "build/torch-cuda/ops/generalized_delta_rule/dplr/chunk_o_fwd.py": [
+        4497,
+        "db5e799e6c626d15e7fa33b3d8c1ac52791d3615ac687285bce8e604099c22ae"
+      ],
+      "build/torch-cuda/ops/generalized_delta_rule/dplr/fused_recurrent.py": [
+        8832,
+        "413f419ad2383958ff361e90a3a50cdd361bf56f9989f4961d59c9146288e147"
+      ],
+      "build/torch-cuda/ops/generalized_delta_rule/dplr/naive.py": [
+        4318,
+        "f78df55c02caa7d4b53e45d38ac571556414b04372b3086d6216e0944c4bd45f"
+      ],
+      "build/torch-cuda/ops/generalized_delta_rule/dplr/wy_fast_bwd.py": [
+        6559,
+        "7dca4943190d96ce6d10a90ff5fc5a4aaac692b759c8dce6aee15f1a97bb8426"
+      ],
+      "build/torch-cuda/ops/generalized_delta_rule/dplr/wy_fast_fwd.py": [
+        17082,
+        "68da1d003546c7ae7a1564b97fd7b4d8b6f496ba78b3256c5bc351eb36191756"
+      ],
+      "build/torch-cuda/ops/generalized_delta_rule/iplr/__init__.py": [
+        489,
+        "e9583c31373e072ae79b1dc7273db2c928bd9e4da4c8a09283b68be02309f860"
+      ],
+      "build/torch-cuda/ops/generalized_delta_rule/iplr/chunk.py": [
+        16464,
+        "60c015bab8f5266a7defeb16b939737d439a09478a9614336d21974f3a1bc16e"
+      ],
+      "build/torch-cuda/ops/generalized_delta_rule/iplr/fused_recurrent.py": [
+        16003,
+        "bb92ca7ffd6eeeff4c4a76f79a2c7059aebfe61ec6743049e421dfdf94efd604"
+      ],
+      "build/torch-cuda/ops/generalized_delta_rule/iplr/naive.py": [
+        2963,
+        "0a77f1590f34ee4fee2a7b1700f68622cb8652834f3915ba9cb0b61012a570c0"
+      ],
+      "build/torch-cuda/ops/generalized_delta_rule/iplr/wy_fast.py": [
+        11362,
+        "86a55f2ed99d961427948794ecbac1c80c4170d62d5527a15453d95bfa3c6616"
+      ],
+      "build/torch-cuda/ops/gla/__init__.py": [
+        505,
+        "3d352aa90942e1c5eb851846fca471fbb5f79bd5892b11b2ceb201fd62445d2a"
+      ],
+      "build/torch-cuda/ops/gla/backends/__init__.py": [
+        350,
+        "dcb919e913f1ffe1670aa6a3e8d402f05a2fc8ed172a52d592b2a8a4612dfa79"
+      ],
+      "build/torch-cuda/ops/gla/chunk.py": [
+        48461,
+        "e714c6542cde433c5b49ff208371dd72904f0aa39f332913a315d4d4d23f4b58"
+      ],
+      "build/torch-cuda/ops/gla/fused_chunk.py": [
+        440,
+        "3a3cca723490ba3550f90f9dd4b9a0e2db13cd968aeb15acf001aea65467e73a"
+      ],
+      "build/torch-cuda/ops/gla/fused_recurrent.py": [
+        5310,
+        "4e8202ca31bf265f423db60a87ff170a677eb42d16ba4fb3411ac3733435c821"
+      ],
+      "build/torch-cuda/ops/gla/naive.py": [
+        1239,
+        "ac4b87e5b10089ec9ad424efb596de6d5168d89e4b74e5f5ced2f55a20e4641d"
+      ],
+      "build/torch-cuda/ops/gsa/__init__.py": [
+        441,
+        "f6eca06d5ea8acdb5a4e4665f47cfe680a7b12f4fa46e7df6b07de16db943441"
+      ],
+      "build/torch-cuda/ops/gsa/chunk.py": [
+        10357,
+        "940b7bca7c1da3f3ae3a6b9e1d0474e4a84f8023be46d673a4f8107fca73ef76"
+      ],
+      "build/torch-cuda/ops/gsa/chunk_bwd.py": [
+        17785,
+        "ce987c5cec5ad969b0900214a48b8b4e3a52b9b412a7cb8d8a984979e5be91f3"
+      ],
+      "build/torch-cuda/ops/gsa/chunk_fwd.py": [
+        9884,
+        "8280dce66f756d77b5b298849405f57cce51d38a934206dbbdd33b19273eaec5"
+      ],
+      "build/torch-cuda/ops/gsa/fused_recurrent.py": [
+        13850,
+        "04ec405c4130e93c1b315a552d1f7c6c1e7dd18e82ac439f3fbff116ed4ebf74"
+      ],
+      "build/torch-cuda/ops/gsa/gate.py": [
+        11664,
+        "fa8216b8ca38db475f2f9408c24db55428e4a2128a9b0b66a0811578176b93d0"
+      ],
+      "build/torch-cuda/ops/gsa/naive.py": [
+        2541,
+        "fcaed0668ea94588ba213184e1d37e0ab919415e3d3261f5cf83733a5c22e3fa"
+      ],
+      "build/torch-cuda/ops/hgrn/__init__.py": [
+        445,
+        "ebd0ccbfb15062fa1b4135ea385b6eee6b80b7593593d9efb055dc3009a34268"
+      ],
+      "build/torch-cuda/ops/hgrn/chunk.py": [
+        9837,
+        "a1d133dd7750d7084158e85841f095bcc4becf2e90677ea16fd512baa8f057ac"
+      ],
+      "build/torch-cuda/ops/hgrn/fused_recurrent.py": [
+        10166,
+        "49d7487269cfd4a51c1964e4dab246b4f1283390a7b95fb3ccc39498ae2973df"
+      ],
+      "build/torch-cuda/ops/hgrn/naive.py": [
+        1822,
+        "5caa3ee7327e1b87a59202b9011b285e6e566241b542275328d22e3d3e24e7cf"
+      ],
+      "build/torch-cuda/ops/kda/__init__.py": [
+        499,
+        "3ac0acd67690d6d65f92e4f77fff505eeb9f3efe1128233e1b26bb53c79ab2a5"
+      ],
+      "build/torch-cuda/ops/kda/backends/__init__.py": [
+        350,
+        "4ed12ad5fcfc15f62b76a6d27591cf03d28d6570a011167cb083710c2619c4df"
+      ],
+      "build/torch-cuda/ops/kda/backends/flash_kda.py": [
+        6055,
+        "9dc265a8f07d89c4b4871c7580b5800875f5bbd8162bd66ecf63a72d6eea4a9f"
+      ],
+      "build/torch-cuda/ops/kda/chunk.py": [
+        23626,
+        "a6710ddefed922e32427ad832bc5d37e65ede4dc6c55168f5a6e8541749a48b9"
+      ],
+      "build/torch-cuda/ops/kda/chunk_bwd.py": [
+        21572,
+        "6e1aa07866987e80d2822bba29a6eb3993f443a4294bbb6b03ced4ef8348c110"
+      ],
+      "build/torch-cuda/ops/kda/chunk_fwd.py": [
+        4560,
+        "c8f2caf177a154b5567b6765e6c5fd7858e3c4de46d585f5ad2291caef332e12"
+      ],
+      "build/torch-cuda/ops/kda/chunk_intra.py": [
+        37460,
+        "84bb2d0f725950200de9641cc1c62540a6ff203e772c3efa38e6d01d0e0eace1"
+      ],
+      "build/torch-cuda/ops/kda/chunk_intra_token_parallel.py": [
+        5625,
+        "6b776f22621f8b3a28a724368be7cab5eb4bef4d351dabdf39010d82ac35ebf2"
+      ],
+      "build/torch-cuda/ops/kda/fused_recurrent.py": [
+        18729,
+        "c8169503c5054af544fb310067552b30a64abd7e7b8e15ccbe4f3f305d4e8c74"
+      ],
+      "build/torch-cuda/ops/kda/gate.py": [
+        16212,
+        "e81d0d3a3c28ac76b6d0611de32254321c65286811cff84f1832fb60c4b5ccfd"
+      ],
+      "build/torch-cuda/ops/kda/naive.py": [
+        6341,
+        "804bca427e3274cb945cec72dece77a03dcb94b626772c9c5d30043ff1f35dba"
+      ],
+      "build/torch-cuda/ops/kda/wy_fast.py": [
+        12590,
+        "1b02b9c1c455b58b03ecaea52f78f3021d69bd7365ffbcc2285fbc0907351acd"
+      ],
+      "build/torch-cuda/ops/lightnet/__init__.py": [
+        491,
+        "c48ecc86d4aaa4d5e8311afd9e65d39aaf2cc0cf978f1044b0c1fef552aac2a0"
+      ],
+      "build/torch-cuda/ops/lightnet/chunk.py": [
+        2650,
+        "ec77b7573c0b46227b6afb423237b93b3fa7b9190c9ad304cdd154c4bc84874e"
+      ],
+      "build/torch-cuda/ops/lightnet/fused_recurrent.py": [
+        2657,
+        "8739ff75f2ec055adfa4ee3839086b790233cac593d0b60706822e6efa619957"
+      ],
+      "build/torch-cuda/ops/lightning_attn/__init__.py": [
+        485,
+        "14f55560d2e37cedc6250608a7ee07090e0c749b45f14671e7292d58321ab450"
+      ],
+      "build/torch-cuda/ops/lightning_attn/chunk.py": [
+        3329,
+        "c38dd0773a7ea2078c90600e2fc66fc5520557f9c1b6570dfb9be7fe80616420"
+      ],
+      "build/torch-cuda/ops/lightning_attn/fused_recurrent.py": [
+        3261,
+        "c3df1eab32ef2c4e06b3c4d1e2266f325ed7f261a398bdbe8d2a93bb487707a0"
+      ],
+      "build/torch-cuda/ops/linear_attn/__init__.py": [
+        553,
+        "dce7b276e2e6ca2d666a7ca8ec5433d592d2a0b8045c029b1ca9f5baa0dc2bdd"
+      ],
+      "build/torch-cuda/ops/linear_attn/chunk.py": [
+        3443,
+        "e71aa03a73cf03b9c63edfd175ae303b14a58c54c3dc8cf0eb7569b832c935df"
+      ],
+      "build/torch-cuda/ops/linear_attn/fused_chunk.py": [
+        3457,
+        "303e85c9c81949d9fc8d5f3c503bf1a62a0f030ea10b1bec4aae3da8d20aa66a"
+      ],
+      "build/torch-cuda/ops/linear_attn/fused_recurrent.py": [
+        3586,
+        "8d467980fb8dd959e0a9b79b1db37496b2003a264e624c4892ef82dc487ff55c"
+      ],
+      "build/torch-cuda/ops/linear_attn/naive.py": [
+        2726,
+        "38b72a363cd8037138cd288685e355e02341dd90585c8a7a06b430186c67116b"
+      ],
+      "build/torch-cuda/ops/linear_attn/utils.py": [
+        4929,
+        "b63a94ed24fdf7560157af19b3cdc5cbf962eac51231e28d3c613755c60cbdfa"
+      ],
+      "build/torch-cuda/ops/log_linear_attn/__init__.py": [
+        389,
+        "aac0217d749fa1004398fe8b8baf828cd77dcac3031a371b60ba27bdc65cae35"
+      ],
+      "build/torch-cuda/ops/log_linear_attn/chunk.py": [
+        59398,
+        "4d7249b13d8467841f64231c06af274585a144b311570cf85b0a30b5f422383b"
+      ],
+      "build/torch-cuda/ops/log_linear_attn/naive.py": [
+        2358,
+        "26eeef27b2fa8f5c52b763ab0c76f553c95743f1b973c4e9943570bf63861fa5"
+      ],
+      "build/torch-cuda/ops/mesa_net/__init__.py": [
+        590,
+        "df6c354438f18205c9f49a1b011d357439cdd946521b616e8bba9e3f2413d89e"
+      ],
+      "build/torch-cuda/ops/mesa_net/chunk.py": [
+        15268,
+        "e775716ea66ec7ceaaf7a264ed94fb88790b0657000caa7dc99baf043a2f4610"
+      ],
+      "build/torch-cuda/ops/mesa_net/chunk_cg_solver_bwd.py": [
+        5062,
+        "e9d50bf864b8e79a14f8cd903af44e9894e590623288d576a83d99fca9a563c2"
+      ],
+      "build/torch-cuda/ops/mesa_net/chunk_cg_solver_fwd.py": [
+        5838,
+        "db152d3d6dfa62651faa98f5a906e5269c989732cefcb5e73d66c7e1c1f22e81"
+      ],
+      "build/torch-cuda/ops/mesa_net/chunk_h_fwd.py": [
+        6316,
+        "914864f17562f463eb7ee562c0be2c84f89e37764266cf61bea693ecbec17fb8"
+      ],
+      "build/torch-cuda/ops/mesa_net/chunk_h_kk_intra_bwd.py": [
+        6352,
+        "4f3577462139937fc2dfc277d2580b7281c78f57d6893fb7f621e564facd2ef3"
+      ],
+      "build/torch-cuda/ops/mesa_net/chunk_h_kv_intra_bwd.py": [
+        7094,
+        "6f8b36aa417900d7a080d13c1eb3594fc2c47ddd3616a4cba35f8a638c092a8b"
+      ],
+      "build/torch-cuda/ops/mesa_net/chunk_h_kv_intra_bwd_separate.py": [
+        9782,
+        "ea0dcca595fcdf5dec2eb94c846bb003b318d9efb0557e7ac60c2aa168f73990"
+      ],
+      "build/torch-cuda/ops/mesa_net/decoding_one_step.py": [
+        5219,
+        "0f74103510ef4247c59d0e4257bee92b7d86a8ce2723c87942a0601fde6e05d2"
+      ],
+      "build/torch-cuda/ops/mesa_net/naive.py": [
+        5455,
+        "1ee96d11f2c676112a960e1380990f4c7669abf9d36e0812e0d651458440379d"
+      ],
+      "build/torch-cuda/ops/moba/__init__.py": [
+        369,
+        "3fb01135b2cb32c993b717313e4d3d34f9a372f1c6c160a6a285cf62f4fa00d9"
+      ],
+      "build/torch-cuda/ops/moba/parallel.py": [
+        20244,
+        "c337400baa9d32c9de03615f359ffa177745211324ca2c6aa4bd19e5125415cb"
+      ],
+      "build/torch-cuda/ops/momentum_delta_rule/__init__.py": [
+        667,
+        "e4e6875bf4adaed577017b007a5e60635b45628fef224b4d8804eb44d57a0b74"
+      ],
+      "build/torch-cuda/ops/momentum_delta_rule/chunk.py": [
+        6399,
+        "3cc8a39f4ce4f9f728ed3de34cf5770221898de2f773dc32c581a8cce1515381"
+      ],
+      "build/torch-cuda/ops/momentum_delta_rule/fused_recurrent.py": [
+        5693,
+        "814650336f62b1d8530ca6b878a2ff96fcebd9f6707bf8aedac68cea1bda9c9a"
+      ],
+      "build/torch-cuda/ops/momentum_delta_rule/naive.py": [
+        7294,
+        "9a66e9cbb2779c9618773b6d1e75fef7ad9a70da0c731cb143441c2488039f27"
+      ],
+      "build/torch-cuda/ops/nsa/__init__.py": [
+        420,
+        "e8cc36cc397867be105d58cc13577cf0f31229348efc06146b4d255bf20af9e2"
+      ],
+      "build/torch-cuda/ops/nsa/compression.py": [
+        19554,
+        "5f14c543b6227152c9fd16a378282440a50f283abeb74de532d8e08ab4e4ecc7"
+      ],
+      "build/torch-cuda/ops/nsa/naive.py": [
+        18139,
+        "137276044666a24f25525974c12a304df1a4577f303d802692b372a85b71ba92"
+      ],
+      "build/torch-cuda/ops/nsa/parallel.py": [
+        33539,
+        "49011ccbca7a2845fe31b21163efe8f486e55c93d14dc30e31d264f62e2449da"
+      ],
+      "build/torch-cuda/ops/nsa/utils.py": [
+        3521,
+        "95b8726cb0b40aa5d39fa96263c775b107d3759d8697efbe6391a8e77397e311"
+      ],
+      "build/torch-cuda/ops/parallax/__init__.py": [
+        563,
+        "836a533b26c5edcca8c9a30092ed60a6357930163ab3f2e5d57d8d4faff0fd83"
+      ],
+      "build/torch-cuda/ops/parallax/decode.py": [
+        14999,
+        "44c80ce22dcdc5a8a4b723cbc6e176c203f2b44e8eb3bbdbcb0bfd0e8be04153"
+      ],
+      "build/torch-cuda/ops/parallax/naive.py": [
+        3814,
+        "06e97d5099f5a09816dd0d91d386ff690f3b188071f0fbbe0cc6a59177667fc8"
+      ],
+      "build/torch-cuda/ops/parallax/parallel.py": [
+        35030,
+        "57c0317c29427e15dcf51ac6f00fa23745b03e0b4ff6e9a7c218dea429b9d07d"
+      ],
+      "build/torch-cuda/ops/path_attn/__init__.py": [
+        444,
+        "7b2bdd5792e4931cedcc34c360097ceb6be15c84d439c32d17a0fc9fa9f43bf1"
+      ],
+      "build/torch-cuda/ops/path_attn/cumprod_householder_bwd.py": [
+        5762,
+        "6a1797cca73fe73f6e837f761cef51be744b7eea01d88a8c0ea2460a8407756d"
+      ],
+      "build/torch-cuda/ops/path_attn/cumprod_householder_fwd.py": [
+        5001,
+        "67ef7de208a1b422072153900e9b191b8d0a018da1dd0a0f851592679c5333cf"
+      ],
+      "build/torch-cuda/ops/path_attn/intra_chunk_preprocess_bwd.py": [
+        7083,
+        "bf39eb58d56329256a267ae8357d2b753cd9b9b17a83305f228df450a1ff100b"
+      ],
+      "build/torch-cuda/ops/path_attn/intra_chunk_preprocess_bwd_prepare.py": [
+        7204,
+        "9bc27122c76b2bfd11420a00e290a976f8d3133eb54c8d7267681aec7e8d65f1"
+      ],
+      "build/torch-cuda/ops/path_attn/intra_chunk_preprocess_fwd.py": [
+        6109,
+        "0e5f893695f15f65987c5582ea91964839cdd7224f25d1d52e8278d6dfed80de"
+      ],
+      "build/torch-cuda/ops/path_attn/naive.py": [
+        3357,
+        "b634db532082ac39dd80fb9815a3c12ab5eaf8e284f78c47ad609d5c2ad86517"
+      ],
+      "build/torch-cuda/ops/path_attn/parallel.py": [
+        10159,
+        "670cf0a064eb91f9a757dfbc606f5547e1788f99e1f9dc6ea629d182b8d53cea"
+      ],
+      "build/torch-cuda/ops/path_attn/parallel_path_bwd_inter_dkv.py": [
+        6436,
+        "9ad5417cf81e4d6c505a37107de7b82a4fca466724e2413000316e4fe3df70e8"
+      ],
+      "build/torch-cuda/ops/path_attn/parallel_path_bwd_inter_dqh.py": [
+        6935,
+        "9a8218d4f862a0f0e66d641ced3dfb4f1db990a9ffd4eac318fb0139a8b5c538"
+      ],
+      "build/torch-cuda/ops/path_attn/parallel_path_bwd_intra.py": [
+        7770,
+        "c35b27e7cbc21229fde5a70bc859aaf9740341b1a288853abccf09fd7a797dac"
+      ],
+      "build/torch-cuda/ops/path_attn/parallel_path_fwd.py": [
+        7153,
+        "b91505535d1e241f590837159f8018339f8975345d28f2a1ef3e5ca44104f8d8"
+      ],
+      "build/torch-cuda/ops/path_attn/prepare_k_cache.py": [
+        3041,
+        "0ceba1b64d4d6343c6d16493c5071cf04bd8df316f4c54512e4c9df69ced39a2"
+      ],
+      "build/torch-cuda/ops/path_attn/transform_q.py": [
+        3889,
+        "aa9bba637fc1063f4ae1d60fecd8fd401ffdcd539cd051d963436e9b2a3264ba"
+      ],
+      "build/torch-cuda/ops/precond_gated_delta_rule/__init__.py": [
+        633,
+        "134e6e23d035a1c66f0b2488e3e9eee359823ebe0c266640d6ea54eebb801ccf"
+      ],
+      "build/torch-cuda/ops/precond_gated_delta_rule/backends/__init__.py": [
+        350,
+        "86804054b650fa33a25582561391b80357682f982a7aa3ff0f3d22b2d901a1e8"
+      ],
+      "build/torch-cuda/ops/precond_gated_delta_rule/chunk.py": [
+        18805,
+        "77a698e3cef4700a12c81918d3adf3be5e7b48733d1b7d4e67a39460bf3439a1"
+      ],
+      "build/torch-cuda/ops/precond_gated_delta_rule/chunk_precond_kkt_fwd.py": [
+        5393,
+        "e2b132f3748c07bf6aaa5f8518e979690eba3984e3e83e6fb4d1208dc24406b0"
+      ],
+      "build/torch-cuda/ops/precond_gated_delta_rule/chunk_precond_wy_bwd.py": [
+        12345,
+        "78d4af4c8c98f8b7c6e4edcf2c86ac1f7faf12c560f6e1587a8e5fd968e5c26c"
+      ],
+      "build/torch-cuda/ops/precond_gated_delta_rule/fused_recurrent.py": [
+        17550,
+        "c51677c9112eb51219daa155792e6ee100b2ddbcab78f61184bf39f547a7546d"
+      ],
+      "build/torch-cuda/ops/precond_gated_delta_rule/naive.py": [
+        5646,
+        "3baa67a5f35dc7230698e3f1761ec8675131318c15d4a27ed7f2fce11e84b5e8"
+      ],
+      "build/torch-cuda/ops/precond_kda/__init__.py": [
+        555,
+        "280e608d73c19661aceaf7354ab838ce7811fb9157bfe3b66b45492431eb6343"
+      ],
+      "build/torch-cuda/ops/precond_kda/chunk.py": [
+        29081,
+        "294a54b485f4a20a0a9f16ad2b948c3dd27b32cde55f9cef6d277863bd099b5d"
+      ],
+      "build/torch-cuda/ops/precond_kda/chunk_bwd.py": [
+        15465,
+        "a703729c50b2b61ade8968f3e9ecee0e36767aa35d4e6623d4fab2b017560927"
+      ],
+      "build/torch-cuda/ops/precond_kda/chunk_intra.py": [
+        40829,
+        "81c9bfe908a1992487a0de03852a8d1ae63644fadb2a9eb410d04e0e1b22df4a"
+      ],
+      "build/torch-cuda/ops/precond_kda/chunk_intra_token_parallel.py": [
+        5759,
+        "6b2056a3fc2a17f02253da8b0bb8c79996e4d3888605c77dfc535e63b0ae1c34"
+      ],
+      "build/torch-cuda/ops/precond_kda/fused_recurrent.py": [
+        21108,
+        "add73a36938c055668d66a676ec077c5d5fc23483b3b9dfb620033743fe60904"
+      ],
+      "build/torch-cuda/ops/precond_kda/naive.py": [
+        2325,
+        "ec18fab93598982c41447b8e0b3b3e3e1916b71945b131a4557033646ce187c5"
+      ],
+      "build/torch-cuda/ops/precond_kda/wy_fast.py": [
+        6434,
+        "a63f032d5106e7f5c75858fd4880b14caa61b609abcf866fbbe82232af0d15a6"
+      ],
+      "build/torch-cuda/ops/rebased/__init__.py": [
+        382,
+        "a5ac18933389fe6418e508f421bbaaf353f728d80ef4bbfab303b10a3943946b"
+      ],
+      "build/torch-cuda/ops/rebased/naive.py": [
+        858,
+        "5ceacc9f63a177b30327b42f3fdddd3df8efffaa6b9d95bfa33c47b54d0aa964"
+      ],
+      "build/torch-cuda/ops/rebased/parallel.py": [
+        14886,
+        "7019e7fca4eaf45956248a5ce898fdb89ec9d7855f18569daf1001a386eca107"
+      ],
+      "build/torch-cuda/ops/retention/__init__.py": [
+        608,
+        "8bab870359dd4d1e93fdf55fa2871e2a8d76c320451982ded44026d0ca3fb20d"
+      ],
+      "build/torch-cuda/ops/retention/chunk.py": [
+        3083,
+        "2f2ba71d46ff63422d50df440d36a2c7837765dd9effb0fd0283904d25f200c3"
+      ],
+      "build/torch-cuda/ops/retention/fused_chunk.py": [
+        2840,
+        "3739fa9d81dc3328cbf2e3969300f5d07b5b9f6f3186898b306e17674a7baeed"
+      ],
+      "build/torch-cuda/ops/retention/fused_recurrent.py": [
+        2257,
+        "58657a000769a061bbf578075a48c3905598f59a6f13df719aac2b7bae0ab990"
+      ],
+      "build/torch-cuda/ops/retention/naive.py": [
+        873,
+        "306d74ed298e89128b4d9f338aa69637ce676e020f8ff1aa34927b28cb794da8"
+      ],
+      "build/torch-cuda/ops/retention/parallel.py": [
+        2187,
+        "59106da81c425a9219fcb9b6bb76d7c276de2dbc3043d66bada8de61e341a138"
+      ],
+      "build/torch-cuda/ops/rwkv4/__init__.py": [
+        399,
+        "1a759a91db59890274f9f4d8c6aa88ca8b283f08c7e98a7c3f501ba472039edb"
+      ],
+      "build/torch-cuda/ops/rwkv4/fused_recurrent.py": [
+        13370,
+        "2c6f4f753b2e6e626f82abdb0ef4fc37ef72e525906595df4f10b41e0d63539b"
+      ],
+      "build/torch-cuda/ops/rwkv6/__init__.py": [
+        449,
+        "c0f6200bac06fb1738236bdeb2c1a1bf511a678b4be72b954154b08b5ac41149"
+      ],
+      "build/torch-cuda/ops/rwkv6/backends/__init__.py": [
+        352,
+        "dc7826d46b0c222978e63cdc4bee0f07d8998bbee533f5be3f8841955d7e7e3f"
+      ],
+      "build/torch-cuda/ops/rwkv6/chunk.py": [
+        43077,
+        "b1c40803d98356b1058d7e48a15346ed64439abf6cb3e719053a8b0d592210a9"
+      ],
+      "build/torch-cuda/ops/rwkv6/chunk_naive.py": [
+        1763,
+        "9acc87c8f79032f9e810c0674bacc69d2b441c260bbfa8cebdfc7a167d02c4d5"
+      ],
+      "build/torch-cuda/ops/rwkv6/fused_recurrent.py": [
+        22892,
+        "36b8acb3597c3420588f7cbfb482492c449cc4da390545d072a3987b64f81da7"
+      ],
+      "build/torch-cuda/ops/rwkv6/recurrent_naive.py": [
+        3338,
+        "fe50a0b9ad6f49a243a80e2d396594695c689790318b770e72323e9898fb3803"
+      ],
+      "build/torch-cuda/ops/rwkv7/__init__.py": [
+        509,
+        "74f2812122cd9f094a6fec69ffc7a3b1cda9782f60290dcd79db4c4f9c10d6c1"
+      ],
+      "build/torch-cuda/ops/rwkv7/channel_mixing.py": [
+        10292,
+        "c49033af133c7510720c20bd0dd2d18b6439e80cf10ca58f7298399e1ca8e305"
+      ],
+      "build/torch-cuda/ops/rwkv7/chunk.py": [
+        3848,
+        "8e24029b6d0a85611f337313f7d3029a6dcb259c964127ad8804b30448393f85"
+      ],
+      "build/torch-cuda/ops/rwkv7/fused_addcmul.py": [
+        9759,
+        "650e37ecab3be47c37a9aec5fa257e771efa4ca97b9c673225dd0812f9001089"
+      ],
+      "build/torch-cuda/ops/rwkv7/fused_k_update.py": [
+        10801,
+        "36e4783bf748fb850756ac0a2f180106c5c2ed209a0a94c079de9c636732e2a1"
+      ],
+      "build/torch-cuda/ops/rwkv7/fused_recurrent.py": [
+        10294,
+        "11425a53a828e568e1601f56ac084eae2074e1caf99eebc22701aec4d0e9ff55"
+      ],
+      "build/torch-cuda/ops/rwkv7/gate_output_correction.py": [
+        10572,
+        "af090b9a6777bea5bc76fa09211edfeeecf8891f0f80458132741b2dbe7cda4e"
+      ],
+      "build/torch-cuda/ops/simple_gla/__init__.py": [
+        618,
+        "a874ea802357ad3514ad34a8f991ba079e775d3083a279772b9f0ea50ed870c8"
+      ],
+      "build/torch-cuda/ops/simple_gla/backends/__init__.py": [
+        303,
+        "6714caeef664b59ed305007fe68889afea08ca9414d5c8246e7ff26f0265e39d"
+      ],
+      "build/torch-cuda/ops/simple_gla/chunk.py": [
+        11507,
+        "c262af479cde2116596a5d9888f4525d9569e9b2687396eb51f015d5f8db2a3c"
+      ],
+      "build/torch-cuda/ops/simple_gla/fused_chunk.py": [
+        4632,
+        "80dd4851df8657bd83b13c3eabd61ed9c3030ab7e6f5962fedd375ffe347b8fb"
+      ],
+      "build/torch-cuda/ops/simple_gla/fused_recurrent.py": [
+        5613,
+        "52e932b2e004856e3a92f2828c335fc9f0233454f62c5e10a9964cbed83e18c7"
+      ],
+      "build/torch-cuda/ops/simple_gla/naive.py": [
+        3674,
+        "bc6c596f9758a51c8ac8301607a24e3e38981f66492f9b650616934db4aba754"
+      ],
+      "build/torch-cuda/ops/simple_gla/parallel.py": [
+        23135,
+        "ea391e108c8dd2d1eb3061bf3cc70fa521df24ad4683a3a91a982e3e18eaba59"
+      ],
+      "build/torch-cuda/ops/stickbreaking_attn/__init__.py": [
+        559,
+        "037a751c4753606e1fd132d1586496413c928ec7ce5476d7f8483b285c97a503"
+      ],
+      "build/torch-cuda/ops/stickbreaking_attn/naive.py": [
+        3316,
+        "3f88e429456d4e0ec89b15967f16d9cc5b2afff5b98df81e2ccee06154130a59"
+      ],
+      "build/torch-cuda/ops/stickbreaking_attn/parallel.py": [
+        22287,
+        "8ea63b8e5d72452cc27d33b542d6265cfa8a41f4be51d8b2550d5708508e2968"
+      ],
+      "build/torch-cuda/ops/titans/__init__.py": [
+        385,
+        "e2df4e2b5698756d3723eb1495f5238f700b4decf533f5c50ff1fa2b3799b467"
+      ],
+      "build/torch-cuda/ops/titans/log_impl.py": [
+        5060,
+        "639b4c58982d544f865f7f780ddc501dde988abae0dec2f1eac8a731d42f9001"
+      ],
+      "build/torch-cuda/ops/titans/naive.py": [
+        14008,
+        "d18e11e7ddba997d82818239e4c8f155f9faa765f888ce290010b399567d7797"
+      ],
+      "build/torch-cuda/ops/ttt/__init__.py": [
+        457,
+        "70568b47101646c2a37265e1d356c96e1e54e7d65a15a33b0f06209bf28101ba"
+      ],
+      "build/torch-cuda/ops/ttt/chunk.py": [
+        50030,
+        "3f2a27df75114ea570c67a6b6e9f400bbc99718f7d3170564cec677f5880c68c"
+      ],
+      "build/torch-cuda/ops/ttt/fused_chunk.py": [
+        28646,
+        "b9504d333a4c804a33004bb38acff1615a41ac3af17f799c9d6c9fc372ebf58a"
+      ],
+      "build/torch-cuda/ops/ttt/naive.py": [
+        4334,
+        "a125a5c1817d9e041284da1da5d91a2306f79dd238447d230768ecb1a2aff3db"
+      ],
+      "build/torch-cuda/ops/utils/__init__.py": [
+        2050,
+        "dcd04edcaf8a4da41e47879b63a2d874b3a1754c4614e3d2a9d0103cb849b7f2"
+      ],
+      "build/torch-cuda/ops/utils/cache.py": [
+        19041,
+        "a8ffda1ca609efaf366207a87ad5002253d39fd4b5e1fd9446345245d110e6f9"
+      ],
+      "build/torch-cuda/ops/utils/constant.py": [
+        449,
+        "b952bdcf039dee433f0cf49093c725971e6791878ad0afca655c82bb464574f8"
+      ],
+      "build/torch-cuda/ops/utils/csr.py": [
+        7308,
+        "decffece0cee84c348468f54cab88347e67de0039f027c745400f655d982b334"
+      ],
+      "build/torch-cuda/ops/utils/cumsum.py": [
+        15080,
+        "d18f4bbbfd2a64bc53d39b719a962ec2f6e6bb196002c17a9a77a36cea7ce316"
+      ],
+      "build/torch-cuda/ops/utils/graph.py": [
+        1496,
+        "ba3e51d0357c832ded5bf547f694f8c4f9f765bd02c58256a47e33694f0a4ba1"
+      ],
+      "build/torch-cuda/ops/utils/index.py": [
+        7943,
+        "a1c3a2ad93ee11a57721a26ae38b28d326609667ee7f19f34c470c26f52556b8"
+      ],
+      "build/torch-cuda/ops/utils/logcumsumexp.py": [
+        1838,
+        "669633de2f45648ef5d97b43a88c42bacf00e166a654595823c6fab4755b9174"
+      ],
+      "build/torch-cuda/ops/utils/logsumexp.py": [
+        2217,
+        "aa495c7b78f2efa74df56acd4f5073c3917a2267be9a8d3475e298af24cc2d39"
+      ],
+      "build/torch-cuda/ops/utils/matmul.py": [
+        9328,
+        "16e33c29c594a0c7fffe2cc9c7f97f7c51daa81e00db6f4030c591dc2c91a634"
+      ],
+      "build/torch-cuda/ops/utils/op.py": [
+        3803,
+        "63f29c92cefaf24ba3c1c9629dd847b5b9d0c722637bb98c05545e0ef7a02b54"
+      ],
+      "build/torch-cuda/ops/utils/pack.py": [
+        5366,
+        "f76cf80269a4769279aebc933478c1f819129a5b01539b2c5c9a8fa0b5ea7457"
+      ],
+      "build/torch-cuda/ops/utils/pooling.py": [
+        6665,
+        "9ad8a8336c4eb713021090c17d1fa557185d835c7735d055f0f54afb339bffa4"
+      ],
+      "build/torch-cuda/ops/utils/sinkhorn/__init__.py": [
+        581,
+        "ec0636ed968fd86fe01aaa3f7aab852a9f612c751c029e8c9a2f311375060467"
+      ],
+      "build/torch-cuda/ops/utils/sinkhorn/gluon.py": [
+        5962,
+        "6c9f458c05e87797eec1e5b54faa4fdc2d50e9eb10443892fcc721a8664ab485"
+      ],
+      "build/torch-cuda/ops/utils/sinkhorn/naive.py": [
+        630,
+        "599619ce527f6ad0e65f346724514c59f07fb79248cada73c4bcfdf296a5ceaf"
+      ],
+      "build/torch-cuda/ops/utils/sinkhorn/ops.py": [
+        6454,
+        "d941fdb0be43b013d172bfaf5206a14ef39a23d3328367279d9bfba1c957c7fb"
+      ],
+      "build/torch-cuda/ops/utils/softmax.py": [
+        2493,
+        "6824c71a76b246a080e8f01df5e76d55e6fd12814d7f325d0660ed45988c64dd"
+      ],
+      "build/torch-cuda/ops/utils/softplus.py": [
+        3606,
+        "6248728b477e8ccdb3132169f1f42a98536a426b14e57cd46d4a67fa3aff467d"
+      ],
+      "build/torch-cuda/ops/utils/solve_tril.py": [
+        18114,
+        "e23d82d771d00abf85e54470c0b50ee2ddc36a0eaea679691b035ec35ee7a61b"
+      ],
+      "build/torch-cuda/ops/wall_attn/__init__.py": [
+        650,
+        "aff15b0c68c63bc58ad4368c6e5f5ac561e910d51ade9cd2734bfdaaf88727a2"
+      ],
+      "build/torch-cuda/ops/wall_attn/decode.py": [
+        12039,
+        "a39ab47ec2538b3fb45d6d113c5148d61057cfa3d74813124efa20f0173eb060"
+      ],
+      "build/torch-cuda/ops/wall_attn/naive.py": [
+        3324,
+        "f582b0052bd0f629b2db6f53e4a3182a9b9535bfb1133857b1774c7a6456aa34"
+      ],
+      "build/torch-cuda/ops/wall_attn/parallel.py": [
+        43882,
+        "bedc794fe0da569ba9e3524a4689e85b84092d2f1d0b41cb1fb48d948b597d91"
+      ],
+      "build/torch-cuda/symbols.json": [
+        47279,
+        "51cfcdec449f45618e7b11127fd920bf88201a472a3cef6ac92b5bae5ee65374"
+      ],
+      "build/torch-cuda/utils/__init__.py": [
+        2111,
+        "fbb8980d80091032fdcbf4d397f6cdaf9fced0ba52ca537213a27b735382031b"
+      ],
+      "build/torch-cuda/utils/decorators.py": [
+        13517,
+        "5f2d43086910ec74727df507117b152e19fa2c4ef181d218f58a1bd46166fdff"
+      ],
+      "build/torch-cuda/utils/env.py": [
+        5662,
+        "2c965b41300b94aa5c4b6770b7b241bff01d959f1887b2c2eed0830c9b340f63"
+      ],
+      "build/torch-cuda/utils/hardware.py": [
+        7854,
+        "d800381b14cbd56358233449405dce5c20ae0139e86f1f76f28e9b8d70f4534e"
+      ],
+      "build/torch-cuda/utils/layers.py": [
+        12495,
+        "11af7bad540a5525828f54e5becd85c24321ec2b3d770921b53f2a089a1379a2"
+      ],
+      "build/torch-cuda/utils/testing.py": [
+        1331,
+        "2975b008360ec4a2c4605c7366015f87fde4c73326fb5d95ab822cc496a83e53"
+      ]
+    },
+    "kind": "kernel",
+    "ref": "v3",
+    "repo": "kernels-community/fla",
+    "snapshot": "14c59d36abbf3a0762d10ea79f0d796bbfc436e2"
+  },
+  {
+    "files": {
+      "build/torch-stable-abi210-cu132-x86_64-linux/__init__.py": [
+        674,
+        "c39df18c7e235ca84ccfb5221a9445c069ec6c4f53a18248961089bba3c9d68e"
+      ],
+      "build/torch-stable-abi210-cu132-x86_64-linux/_causal_conv1d/__init__.py": [
+        802,
+        "d24e2a5bf848366b384f0cb50d422389199f792e3c033814dd37ce876fb9fcd4"
+      ],
+      "build/torch-stable-abi210-cu132-x86_64-linux/_causal_conv1d/causal_conv1d_interface.py": [
+        10311,
+        "59d804bb86dfade43a978d2378d51d108fd34fad7ff505d08761a1316dd67d3f"
+      ],
+      "build/torch-stable-abi210-cu132-x86_64-linux/_causal_conv1d/causal_conv1d_varlen.py": [
+        3524,
+        "bdb9c045012dda61e9f5471db988a2918160ef73726b2ed597d4185b1a47d6c0"
+      ],
+      "build/torch-stable-abi210-cu132-x86_64-linux/_causal_conv1d/cpp_functions.py": [
+        2596,
+        "02523b5ded15916654c9b3d37ec2be39dbf29545e9042987960d8dccd8a68168"
+      ],
+      "build/torch-stable-abi210-cu132-x86_64-linux/_deps.py": [
+        306,
+        "6ca84e9d5edf97696e696bb725e690b292e7f4ec8640991783149ca18d586144"
+      ],
+      "build/torch-stable-abi210-cu132-x86_64-linux/_mamba_ssm_cuda_0d37d34.abi3.so": [
+        751119288,
+        "2b7970f14be1cc24366f10c8d0ee9b657dd6de4a324b00ac986b1063aa0d0e07"
+      ],
+      "build/torch-stable-abi210-cu132-x86_64-linux/_ops.py": [
+        228,
+        "baf9440c6cc63cc2f8fb31bd78480c9d9b36aabee50ab2c00b859f528ea9b157"
+      ],
+      "build/torch-stable-abi210-cu132-x86_64-linux/distributed/__init__.py": [
+        0,
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ],
+      "build/torch-stable-abi210-cu132-x86_64-linux/distributed/distributed_utils.py": [
+        5825,
+        "aa17326d15edb25b2cb95f4b61a432dfb85a3da3ed925338614303c7d52f9e74"
+      ],
+      "build/torch-stable-abi210-cu132-x86_64-linux/distributed/tensor_parallel.py": [
+        12072,
+        "139d94d64322598315eb62e0eb698a50d7081086af013d4c4ce2ec8a5d753bd1"
+      ],
+      "build/torch-stable-abi210-cu132-x86_64-linux/layers.py": [
+        7342,
+        "d9e0153ce661b8fb5cca0a4924f3d9d9ed74c97d745be498b73d4cb004cd2aae"
+      ],
+      "build/torch-stable-abi210-cu132-x86_64-linux/metadata.json": [
+        4132,
+        "22013acf2975a8bcf1c3ec6fa22681457f876731d17173a33165f156e2bd4837"
+      ],
+      "build/torch-stable-abi210-cu132-x86_64-linux/metadata.json.sigstore": [
+        10966,
+        "8967ffac78ab0a4e39f38591c1675b6b4d991b7f8633fa40b32a8b94f49299aa"
+      ],
+      "build/torch-stable-abi210-cu132-x86_64-linux/models/__init__.py": [
+        85,
+        "9866bd8b4a0341a06212fe056e921faef1325a12bbe7014d3f9834a1bd29c355"
+      ],
+      "build/torch-stable-abi210-cu132-x86_64-linux/models/config_mamba.py": [
+        489,
+        "2a72c1686f775b56547e39ca4406ba10148d12fd7a791c57ce2ba85126010fcd"
+      ],
+      "build/torch-stable-abi210-cu132-x86_64-linux/models/mixer_seq_simple.py": [
+        11587,
+        "49e81175568140a9a5eaea0ca0a1395055911ed6b42222767e9e13c3526a1c8a"
+      ],
+      "build/torch-stable-abi210-cu132-x86_64-linux/modules/__init__.py": [
+        100,
+        "43aab4c27837b2654bbd6da9c420103d179a2a4c9dbc608d1c58ece0bbb72c1e"
+      ],
+      "build/torch-stable-abi210-cu132-x86_64-linux/modules/block.py": [
+        3876,
+        "7c7fca0c35e6528ea82b1e8af8d56609cb2e5b89c49bd6a104bb6f0e8dd2d606"
+      ],
+      "build/torch-stable-abi210-cu132-x86_64-linux/modules/mamba2.py": [
+        18183,
+        "3c26591be9114ae5137833dcae890151fcb50a6eb437e1bf78d2b40e893cb0d3"
+      ],
+      "build/torch-stable-abi210-cu132-x86_64-linux/modules/mamba2_simple.py": [
+        7903,
+        "7b2c200098a1803b46025c98a24fcd21407f6c00fce5c0914d33c036e26fb6af"
+      ],
+      "build/torch-stable-abi210-cu132-x86_64-linux/modules/mamba_simple.py": [
+        11604,
+        "4a9399ced930490e41b9e918d4a3677faca71749014e6561e410704ce51e5dbc"
+      ],
+      "build/torch-stable-abi210-cu132-x86_64-linux/modules/mha.py": [
+        13546,
+        "23e325376ce7cd8cec5692556828a2dcff30049b624a3d1b26250ab36a922e82"
+      ],
+      "build/torch-stable-abi210-cu132-x86_64-linux/modules/mlp.py": [
+        1130,
+        "d3aa360ae67608d2582975f25ec9adc57613e442f2edefcd88e91363e6de5021"
+      ],
+      "build/torch-stable-abi210-cu132-x86_64-linux/modules/ssd_minimal.py": [
+        4187,
+        "b4f5f5c73a2e280d3cc867784b07ae3120702300f1964cda4f530a6add801e80"
+      ],
+      "build/torch-stable-abi210-cu132-x86_64-linux/ops/__init__.py": [
+        103,
+        "b790c1e75188f07baf64ff8ff2b48709a98bed87fe018b067f6f0567c30a2ab0"
+      ],
+      "build/torch-stable-abi210-cu132-x86_64-linux/ops/selective_scan_interface.py": [
+        24860,
+        "7b932c8e9bc43299918e78f3c0e4d60295adc58d78ac85dd450f04dab8d2abb4"
+      ],
+      "build/torch-stable-abi210-cu132-x86_64-linux/ops/triton/__init__.py": [
+        144,
+        "12a67c35bec75b2843547608df83fced7d674dee5c986b4519ca6ec11c0511d6"
+      ],
+      "build/torch-stable-abi210-cu132-x86_64-linux/ops/triton/k_activations.py": [
+        5175,
+        "057a2c2674c22425d15ab8511564e0a0619e5d1fd18df977c93685d5f6bf4d68"
+      ],
+      "build/torch-stable-abi210-cu132-x86_64-linux/ops/triton/layer_norm.py": [
+        36008,
+        "e261962db7fa93254395921dd5b4a5657cec5f4cd09ba106aace24316b469cbd"
+      ],
+      "build/torch-stable-abi210-cu132-x86_64-linux/ops/triton/layernorm_gated.py": [
+        17743,
+        "adcfb7c56a69ef08975488ba337bd3b602af200ed436d28552f8bccdbfeb212b"
+      ],
+      "build/torch-stable-abi210-cu132-x86_64-linux/ops/triton/selective_state_update.py": [
+        11705,
+        "0d1db9f9ea0a43092b327c0258afe17a74c45a06531fea932dd4a3aba7bcb763"
+      ],
+      "build/torch-stable-abi210-cu132-x86_64-linux/ops/triton/softplus.py": [
+        328,
+        "addcf96f306dd2c9bf1c9ef9feda42381a6e55ad906dd92e220598fcfec7b508"
+      ],
+      "build/torch-stable-abi210-cu132-x86_64-linux/ops/triton/ssd_bmm.py": [
+        13645,
+        "da693b921f74fe99c0cfcc17550491d1dbc6609db7407873f02b20666d9285bc"
+      ],
+      "build/torch-stable-abi210-cu132-x86_64-linux/ops/triton/ssd_chunk_scan.py": [
+        105589,
+        "916fc9036a504803aeb224526bd91f025d233e7cc7504a166f3554285ac6cfb0"
+      ],
+      "build/torch-stable-abi210-cu132-x86_64-linux/ops/triton/ssd_chunk_state.py": [
+        56716,
+        "b27cbaaf61bc3f3453f582240b71a975e54b3dd6d675adb3c4e7e0bf5ea81b3b"
+      ],
+      "build/torch-stable-abi210-cu132-x86_64-linux/ops/triton/ssd_combined.py": [
+        63201,
+        "5977382b5736baa8ef05286e52440ad22f4ea33a7656c72e0b77f18fd8070c2c"
+      ],
+      "build/torch-stable-abi210-cu132-x86_64-linux/ops/triton/ssd_state_passing.py": [
+        16335,
+        "c9da5b50f591d445c0905e1bc64c7ffdbbc8b841da6178c3c45a32c56476ec2a"
+      ],
+      "build/torch-stable-abi210-cu132-x86_64-linux/utils/__init__.py": [
+        0,
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ],
+      "build/torch-stable-abi210-cu132-x86_64-linux/utils/device.py": [
+        841,
+        "dfc452774f588e13a28ebd164566f80ca975b82119230e27d42d5dc47560b0ab"
+      ],
+      "build/torch-stable-abi210-cu132-x86_64-linux/utils/generation.py": [
+        15324,
+        "fc68508cc7b6382fa4fddfa6c04269affd3fbafb4980de61a3d0bdf6bb71b751"
+      ],
+      "build/torch-stable-abi210-cu132-x86_64-linux/utils/hf.py": [
+        1060,
+        "7899c571a63342901351095fed08b5e6f6d793c88a32d02d11c82f345c8017c4"
+      ],
+      "build/torch-stable-abi210-cu132-x86_64-linux/utils/torch.py": [
+        676,
+        "1c3132a1a747e914874e84b5f300ea80d0297faba6eb9256cb5ac4b3d6413c06"
+      ]
+    },
+    "kind": "kernel",
+    "ref": "v7",
+    "repo": "kernels-community/mamba-ssm",
+    "snapshot": "d77c1f6cc38b3aab8cbf735eaf3b71c8d92cfbfc"
+  }
+]

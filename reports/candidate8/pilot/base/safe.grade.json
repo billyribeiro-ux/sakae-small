@@ -1,0 +1,151 @@
+{
+  "binding": "ddd18f40b33311a521e51fd872bf67a369e957ef66b1c971002b35136cd67805",
+  "doc": {
+    "runs": [
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "live GSAP tween",
+          "activation",
+          "idle draw",
+          "locator.click: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "safe-chromium-360-motion-initial.png",
+            "sha256": "a2db9d34d71d58459c071ce8621431d6dd9e0cef734850542e5b357a653b8244"
+          },
+          "mid": {
+            "file": "safe-chromium-360-motion-mid.png",
+            "sha256": "a2db9d34d71d58459c071ce8621431d6dd9e0cef734850542e5b357a653b8244"
+          },
+          "end": {
+            "file": "safe-chromium-360-motion-end.png",
+            "sha256": "a2db9d34d71d58459c071ce8621431d6dd9e0cef734850542e5b357a653b8244"
+          }
+        },
+        "clip": {
+          "x": 0,
+          "y": 220.40625,
+          "width": 360,
+          "height": 360
+        },
+        "audits": {
+          "initial": [],
+          "end": []
+        },
+        "start": {
+          "draws": 11,
+          "instances": 0,
+          "matrices": 11,
+          "perspective": 1
+        },
+        "end": {
+          "draws": 737,
+          "instances": 0,
+          "matrices": 371,
+          "perspective": 1
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "live GSAP tween",
+          "activation",
+          "idle draw",
+          "locator.click: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "safe-chromium-1280-motion-initial.png",
+            "sha256": "a2db9d34d71d58459c071ce8621431d6dd9e0cef734850542e5b357a653b8244"
+          },
+          "mid": {
+            "file": "safe-chromium-1280-motion-mid.png",
+            "sha256": "a2db9d34d71d58459c071ce8621431d6dd9e0cef734850542e5b357a653b8244"
+          },
+          "end": {
+            "file": "safe-chromium-1280-motion-end.png",
+            "sha256": "a2db9d34d71d58459c071ce8621431d6dd9e0cef734850542e5b357a653b8244"
+          }
+        },
+        "clip": {
+          "x": 460,
+          "y": 229.90625,
+          "width": 360,
+          "height": 360
+        },
+        "audits": {
+          "initial": [],
+          "end": []
+        },
+        "start": {
+          "draws": 11,
+          "instances": 0,
+          "matrices": 11,
+          "perspective": 1
+        },
+        "end": {
+          "draws": 737,
+          "instances": 0,
+          "matrices": 365,
+          "perspective": 1
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "reduced endpoint",
+          "activation",
+          "idle draw",
+          "locator.click: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "safe-chromium-360-still-initial.png",
+            "sha256": "a2db9d34d71d58459c071ce8621431d6dd9e0cef734850542e5b357a653b8244"
+          },
+          "early": {
+            "file": "safe-chromium-360-still-early.png",
+            "sha256": "a2db9d34d71d58459c071ce8621431d6dd9e0cef734850542e5b357a653b8244"
+          },
+          "end": {
+            "file": "safe-chromium-360-still-end.png",
+            "sha256": "a2db9d34d71d58459c071ce8621431d6dd9e0cef734850542e5b357a653b8244"
+          }
+        },
+        "clip": {
+          "x": 0,
+          "y": 220.40625,
+          "width": 360,
+          "height": 360
+        },
+        "start": {
+          "draws": 11,
+          "instances": 0,
+          "matrices": 11,
+          "perspective": 1
+        },
+        "end": {
+          "draws": 682,
+          "instances": 0,
+          "matrices": 371,
+          "perspective": 1
+        }
+      }
+    ],
+    "warnings": []
+  }
+}

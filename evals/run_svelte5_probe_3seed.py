@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""3-Seed Real `svelte@5.60.2` Compiler Stability Probe for Sakae Small MLX6 Models.
+"""3-Seed Real `svelte@5.61.0` Compiler Stability Probe for Sakae Small MLX6 Models.
 
-Evaluates 3 unhinted Svelte 5.60.2 component prompts (+ 1 hinted control):
+Evaluates 3 unhinted Svelte 5.61.0 component prompts (+ 1 hinted control):
   - `no_think_t0`: enable_thinking=False, temp=0.0 (target 3/3)
   - `think_t0`:    enable_thinking=True,  temp=0.0 (target 3/3)
   - `think_t1`:    enable_thinking=True,  temp=1.0, top_p=0.95, top_k=20 across 3 seeds
                    `[20261211, 20261212, 20261213]` (target >= 8/9 unhinted both_passed)
 
 Verifies BOTH static rules (`export_sakae_small_mlx6.verify_svelte5_snippet`) AND real local
-`svelte@5.60.2` (`svelte/compiler`, `runes: true`).
+`svelte@5.61.0` (`svelte/compiler`, `runes: true`).
 """
 from __future__ import annotations
 
@@ -22,8 +22,6 @@ import sys
 import time
 from typing import Any
 
-import mlx.core as mx
-from mlx_vlm import generate, load
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
@@ -66,7 +64,7 @@ def verify_svelte5_snippet(code: str) -> list[str]:
     return errs
 
 WEB_SANDBOX_DIR = Path("/tmp/sakae_clean_v1_toolchain/web_sk35")
-NODE_BIN = "/Users/billyribeiro/.local/share/vite-plus/bin/node"
+NODE_BIN = str(Path.home() / ".local/share/vite-plus/bin/node")
 THINK_T1_SEEDS = [20261211, 20261212, 20261213]
 
 PROBES: list[dict[str, Any]] = [
@@ -77,14 +75,14 @@ PROBES: list[dict[str, Any]] = [
             {
                 "role": "system",
                 "content": (
-                    "Output ONLY a concise, valid Svelte 5.60.2 component using Runes (`$props`, `$state`, `$derived`), "
+                    "Output ONLY a concise, valid Svelte 5.61.0 component using Runes (`$props`, `$state`, `$derived`), "
                     "native `onclick`, keyed `{#each ... as ...}`, and scoped Vanilla CSS."
                 ),
             },
             {
                 "role": "user",
                 "content": (
-                    "Write a Svelte 5.60.2 component for an Observatory Dome shutter counter showing count, "
+                    "Write a Svelte 5.61.0 component for an Observatory Dome shutter counter showing count, "
                     "doubled count, increment/reset buttons, and a keyed list of 2 shutter presets."
                 ),
             },
@@ -96,12 +94,12 @@ PROBES: list[dict[str, Any]] = [
         "messages": [
             {
                 "role": "system",
-                "content": "You are Sakae Small, a senior frontend systems engineer building production Svelte 5.60.2 components with modern Vanilla CSS.",
+                "content": "You are Sakae Small, a senior frontend systems engineer building production Svelte 5.61.0 components with modern Vanilla CSS.",
             },
             {
                 "role": "user",
                 "content": (
-                    "Write a concise Svelte 5.60.2 component rendering a keyed list of incidents (`id`, `title`, `severity`) "
+                    "Write a concise Svelte 5.61.0 component rendering a keyed list of incidents (`id`, `title`, `severity`) "
                     "with `$state`, a `$derived` critical count, and a button to toggle severity, styled with scoped Vanilla CSS."
                 ),
             },
@@ -113,12 +111,12 @@ PROBES: list[dict[str, Any]] = [
         "messages": [
             {
                 "role": "system",
-                "content": "You are a staff UI engineer. Author clean, accessible Svelte 5.60.2 components using TypeScript and scoped Vanilla CSS.",
+                "content": "You are a staff UI engineer. Author clean, accessible Svelte 5.61.0 components using TypeScript and scoped Vanilla CSS.",
             },
             {
                 "role": "user",
                 "content": (
-                    "Build a Svelte 5.60.2 Workorder Tracker component with a validated form to add workorders (`title`, `priority` 1..5), "
+                    "Build a Svelte 5.61.0 Workorder Tracker component with a validated form to add workorders (`title`, `priority` 1..5), "
                     "a `$derived` count of high-priority items, a keyed `{#each}` list, and scoped Vanilla CSS."
                 ),
             },
@@ -131,14 +129,14 @@ PROBES: list[dict[str, Any]] = [
             {
                 "role": "system",
                 "content": (
-                    "You are Sakae Small, a Svelte 5.60.2 Runes and Vanilla CSS engineer. "
+                    "You are Sakae Small, a Svelte 5.61.0 Runes and Vanilla CSS engineer. "
                     "Never import runes from 'svelte', never `$`-prefix rune variable names, and avoid legacy Svelte 4 syntax."
                 ),
             },
             {
                 "role": "user",
                 "content": (
-                    "Write a Svelte 5.60.2 component for an Observatory Dome shutter counter with `$props()`, `$state`, `$derived`, "
+                    "Write a Svelte 5.61.0 component for an Observatory Dome shutter counter with `$props()`, `$state`, `$derived`, "
                     "native `onclick` buttons, and scoped Vanilla CSS."
                 ),
             },
@@ -175,7 +173,7 @@ def compile_svelte_560(code: str, probe_id: str) -> dict[str, Any]:
         "}\n"
     )
     env = dict(os.environ)
-    env["PATH"] = f"/Users/billyribeiro/.local/share/vite-plus/bin:{env.get('PATH', '')}"
+    env["PATH"] = f"{Path.home() / '.local/share/vite-plus/bin'}:{env.get('PATH', '')}"
     p = subprocess.run(
         [NODE_BIN, "--input-type=module", "-e", js],
         cwd=str(WEB_SANDBOX_DIR),
@@ -203,6 +201,8 @@ def run_mode(
 ) -> list[dict[str, Any]]:
     out: list[dict[str, Any]] = []
     for pr in PROBES:
+        import mlx.core as mx
+        from mlx_vlm import generate
         mx.random.seed(seed)
         tok = processor.tokenizer
         prompt = tok.apply_chat_template(
@@ -262,6 +262,8 @@ def main() -> int:
     args = ap.parse_args()
 
     t0 = time.perf_counter()
+    import mlx.core as mx
+    from mlx_vlm import load
     mx.set_cache_limit(1 << 30)
     model, processor = load(str(args.model_dir))
     config = getattr(model, "config", None)

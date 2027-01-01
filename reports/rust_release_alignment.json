@@ -1,0 +1,22 @@
+{
+  "complete_blocks": {
+    "20261229": 32,
+    "20261231": 32,
+    "3736967335": 32
+  },
+  "dpo": "7fee2d970bea957148bbb7b4adfaa44ac9722118df42015d7188e03b6623917b",
+  "max_prompt": 1419,
+  "pairs": 1881,
+  "prompted": 192,
+  "rl_bank": "f948e269100660bc7ceb33e0727fa0cb430cda72cb485856e26c18abff27c8e8",
+  "tokenizer": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+  "tracks": {
+    "agentic_grounding": 32,
+    "rust_2024": 32,
+    "ship_auditor": 32,
+    "sk35_ts": 32,
+    "svelte5": 32,
+    "wasm32": 32
+  },
+  "verified_prefixes": 3762
+}

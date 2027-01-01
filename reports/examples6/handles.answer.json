@@ -1,0 +1,11 @@
+{
+  "id": "handles",
+  "request": "6a7b859d49c0f79086e2552758e0c673157d690b163195abc05229a489ed5064",
+  "prompt": "4883a66313730154bf6c262a36f59d8ae0d347d01d0e4a5eef810bb565f70517",
+  "input_tokens": 479,
+  "response": "5c67c4eb8300794ebb779f6b15ec80baf23fcdde3721d6cc6f23a64a63e947dc",
+  "tokens": 253,
+  "sequence": "9e21a26b696cf0bd10f4ca26384cc7b4bb2b4785a2b8d433b18f4a04a5b0e036",
+  "finish": "stop",
+  "text": "```rust\n/// Splits a virtual asset identifier on the last ASCII `#`.\n/// Returns `Some((base, fragment))` if both sides are non-empty.\n/// Preserves all earlier `#` characters in `base`.\n/// Returns `None` if the string contains no `#`, or if `#` is at the start/end.\npub fn split_asset(s: &str) -> Option<(&str, &str)> {\n    // Find the last ASCII '#'\n    let mut last_hash = s.find('#')?;\n    \n    // Ensure it's the last one by checking if there's another '#' after it\n    // Actually, we need the last one. The above finds the first.\n    // We need to find the last occurrence.\n    \n    // Re-approach: find the last index manually or using rfind\n    let last_hash = s.rfind('#')?;\n    \n    // Check boundaries: nonempty sides\n    if last_hash == 0 || last_hash == s.len() - 1 {\n        return None;\n    }\n    \n    Some((&s[..last_hash], &s[last_hash + 1..]))\n}\n```"
+}

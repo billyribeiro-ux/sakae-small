@@ -1,0 +1,29 @@
+{
+  "schema": "sakae-mini-v2-unified-sft-dpo-v1",
+  "sft_train_rows": 3984,
+  "sft_opt_steps_at_ga16": 249,
+  "dpo_train_pairs": 512,
+  "dpo_opt_steps_at_ga16": 32,
+  "benchmark_shingles_checked": 587,
+  "sft_benchmark_leaks": 0,
+  "dpo_benchmark_leaks": 0,
+  "sft_composition": {
+    "v1_canonical_anchors": 3294,
+    "rust2024_live_verified_2x": 472,
+    "svelte5_untrack_2x": 80,
+    "multiturn_stop_after_edit": 64,
+    "honest_no_manifest": 60,
+    "sqlx_clean_pass": 19
+  },
+  "dpo_categories": {
+    "sab70_fail_vs_fn": 80,
+    "rust2024_clean": 72,
+    "stop_after_edit": 80,
+    "svelte5_0warn": 120,
+    "sab70_pass_vs_fp": 80,
+    "honest_no_manifest": 80
+  },
+  "sft_train_sha256": "c1ac7b40f7e7f6f83087a998b4b1b1297c57e0c511a4072526b3d7a1072e7035",
+  "sft_valid_sha256": "9e72813f3b8f996010d6cb7d3372fe63f03807bf7c713597b5fc34f55290f4a4",
+  "dpo_train_sha256": "cab21eab00d07a35909a1a6e58dc4647091ca87a75ff16937226abb9952ed33c"
+}

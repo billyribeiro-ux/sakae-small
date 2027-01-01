@@ -1,0 +1,2065 @@
+{
+  "schema": "sakae-v4-rust-repair-1",
+  "local_date": "2026-12-31",
+  "full_training": false,
+  "deployment": false,
+  "local": {
+    "release_sha256": "b552f4191380d1cb6d805a1699be16c1322192c14a755fc3d52286eb3a998a38",
+    "size_bytes": 84516059,
+    "members": 1000,
+    "locked_files": 498,
+    "release_lock": "2698c9d0bb0d30d3a98869e5bf0c95b219d8593fca1ab7b66dac194f22b82bb7",
+    "content_changes_since_second_preflight": [
+      "pipeline/v4_rust_guidance.py",
+      "rlvr_grpo_v3.py",
+      "tests/test_v4_rust_repair.py"
+    ],
+    "content_changes_since_first_preflight": [
+      "V4_PLAN.md",
+      "evals/sakae_stack_100_grader.py",
+      "pipeline/v4_host_smoke.py",
+      "pipeline/v4_preflight.py",
+      "pipeline/v4_rust_coverage.py",
+      "pipeline/v4_rust_guidance.py",
+      "pipeline/v4_rust_probe.py",
+      "pipeline/v4_smoke_relay.py",
+      "reports/v4_rust_coverage.json",
+      "rlvr_grpo_v3.py",
+      "tests/test_v4_rust_repair.py"
+    ],
+    "reproducible": true,
+    "processor_exact": true,
+    "token_report": {
+      "receipt": "8a9b81af9d4925bccc84f5e20160fe166c3a78fab3da037542a78d228b42aa3b",
+      "tokenizer": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+      "train": {
+        "rows": 5143,
+        "filtered": 0,
+        "images": 323,
+        "max_length": 22356,
+        "min_labels": 15,
+        "above_20k": 160
+      },
+      "valid": {
+        "rows": 547,
+        "filtered": 0,
+        "images": 5,
+        "max_length": 15447,
+        "min_labels": 32,
+        "above_20k": 0
+      },
+      "dpo": {
+        "pairs": 1881,
+        "max_length": 4622
+      },
+      "host_probes": {
+        "train": {
+          "id": "pattern_b1cf69eb39f7b2abff73",
+          "length": 22356
+        },
+        "vision": {
+          "id": "forge_design_vlm_sft::ent_sft_train_vlm_build_collab_workspace_541",
+          "length": 15255
+        },
+        "dpo": {
+          "id": "dpo_mined_b9681635c0bb8a36",
+          "length": 4622
+        }
+      },
+      "image_positions_verified": 328,
+      "rlvr": {
+        "count": 192,
+        "max_length": 1419
+      },
+      "stack": {
+        "count": 100,
+        "max_length": 13135
+      },
+      "bench": {
+        "count": 200,
+        "max_length": 777
+      },
+      "visual": {
+        "count": 6,
+        "max_length": 64
+      },
+      "transfer": {
+        "count": 6,
+        "max_length": 102
+      },
+      "stress": {
+        "stress_20k_attachment_read": 20397,
+        "stress_20k_direct_drizzle_todo": 20402,
+        "stress_20k_post_plan_go_continue": 20490
+      }
+    },
+    "tests": {
+      "checksD": "17 passed in 1.46s",
+      "packedD": "168 passed in 103.87s",
+      "currentD": "185 passed in 103.23s"
+    },
+    "redteam": "Red-Team Agentic Gate self-test: gold=14/14 PASS, negative=14/14 FAIL",
+    "broader_workspace": "2 failed, 201 passed, 1 skipped in 111.80s (0:01:51)",
+    "legacy": [
+      "______________ TestSakaePipeline.test_redteam_p0_p1_remediations _______________",
+      "_____ TestSakaePipeline.test_v2_sft_corpus_and_sab70_alignment_invariants ______",
+      "SKIPPED [1] test_pipeline.py:289: local v10 data or Qwen3.5-9B snapshot not present"
+    ],
+    "compiler_base": {
+      "schema": "sakae-v4-exhaustive-e2e-audit-v1",
+      "passed": true,
+      "receipt": "05109a71dd39f1f7b51b270a55627c8d485a3b0d10325a2499a7f6aa5129557c",
+      "v4_sft_rust_live_cargo_tests": "307/307 (307 unit tests passed)",
+      "v4_sft_wasm32_live_checks": "64/64",
+      "ts71_ast_blocks_verified": "1782/1782 (0 errors)",
+      "ui_repair_preferences": 17,
+      "dpo_pairs_verified": "1829/1829",
+      "dpo_chosen_svelte564_0warn": "488/488",
+      "dpo_rejected_svelte564_compiled": "281/281",
+      "dpo_chosen_rust_live_cargo_tests": "144/144 (170 unit tests passed)",
+      "ship_auditor_contract_verified": "516/516",
+      "elapsed_sec": 10.2
+    },
+    "worker_image": "sha256:f726e8c202281bfecfd278a713f7b8dec7251a5f89734c0b832c8e30dfe54233",
+    "rust_old_negative_control": [
+      [
+        "rlvr3_rs_01_axum_sem",
+        "False",
+        "cargo_test_failed"
+      ],
+      [
+        "rlvr3_rs_02_jwt12",
+        "True",
+        "cargo_test_ok"
+      ],
+      [
+        "rlvr3_rs_03_argon2_garde",
+        "True",
+        "cargo_test_ok"
+      ],
+      [
+        "rlvr3_rs_04_tokio_tsrs",
+        "True",
+        "cargo_test_ok"
+      ],
+      [
+        "rlvr3_rs_05_axum_sem",
+        "True",
+        "cargo_test_ok"
+      ],
+      [
+        "rlvr3_rs_06_jwt12",
+        "True",
+        "cargo_test_ok"
+      ],
+      [
+        "rlvr3_rs_07_argon2_garde",
+        "True",
+        "cargo_test_ok"
+      ],
+      [
+        "rlvr3_rs_08_tokio_tsrs",
+        "True",
+        "cargo_test_ok"
+      ],
+      [
+        "rlvr3_rs_09_axum_sem",
+        "True",
+        "cargo_test_ok"
+      ],
+      [
+        "rlvr3_rs_10_jwt12",
+        "True",
+        "cargo_test_ok"
+      ],
+      [
+        "rlvr3_rs_11_argon2_garde",
+        "True",
+        "cargo_test_ok"
+      ],
+      [
+        "rlvr3_rs_12_tokio_tsrs",
+        "True",
+        "cargo_test_ok"
+      ],
+      [
+        "rlvr3_rs_13_axum_sem",
+        "True",
+        "cargo_test_ok"
+      ],
+      [
+        "rlvr3_rs_14_jwt12",
+        "True",
+        "cargo_test_ok"
+      ],
+      [
+        "rlvr3_rs_15_argon2_garde",
+        "True",
+        "cargo_test_ok"
+      ],
+      [
+        "rlvr3_rs_16_tokio_tsrs",
+        "True",
+        "cargo_test_ok"
+      ],
+      [
+        "rlvr3_rs_17_axum_sem",
+        "True",
+        "cargo_test_ok"
+      ],
+      [
+        "rlvr3_rs_18_jwt12",
+        "True",
+        "cargo_test_ok"
+      ],
+      [
+        "rlvr3_rs_19_argon2_garde",
+        "True",
+        "cargo_test_ok"
+      ],
+      [
+        "rlvr3_rs_20_tokio_tsrs",
+        "True",
+        "cargo_test_ok"
+      ],
+      [
+        "rlvr3_rs_21_axum_sem",
+        "True",
+        "cargo_test_ok"
+      ],
+      [
+        "rlvr3_rs_22_jwt12",
+        "True",
+        "cargo_test_ok"
+      ],
+      [
+        "rlvr3_rs_23_argon2_garde",
+        "True",
+        "cargo_test_ok"
+      ],
+      [
+        "rlvr3_rs_24_tokio_tsrs",
+        "True",
+        "cargo_test_ok"
+      ],
+      [
+        "rlvr3_rs_25_axum_sem",
+        "True",
+        "cargo_test_ok"
+      ],
+      [
+        "rlvr3_rs_26_jwt12",
+        "True",
+        "cargo_test_ok"
+      ],
+      [
+        "rlvr3_rs_27_argon2_garde",
+        "True",
+        "cargo_test_ok"
+      ],
+      [
+        "rlvr3_rs_28_tokio_tsrs",
+        "True",
+        "cargo_test_ok"
+      ],
+      [
+        "rlvr3_rs_29_axum_sem",
+        "True",
+        "cargo_test_ok"
+      ],
+      [
+        "rlvr3_rs_30_jwt12",
+        "True",
+        "cargo_test_ok"
+      ],
+      [
+        "rlvr3_rs_31_argon2_garde",
+        "True",
+        "cargo_test_ok"
+      ],
+      [
+        "rlvr3_rs_32_tokio_tsrs",
+        "True",
+        "cargo_test_ok"
+      ]
+    ],
+    "rust_execution_checks": {
+      "cargo_test_ok": 32,
+      "incomplete_rust_contract": 32,
+      "untested_rust_entrypoint": 32
+    },
+    "docker": [
+      "rlvr3_rs_01_axum_sem True cargo_test_ok [] 0.9",
+      "early_release rlvr3_rs_01_axum_sem False upload_contract_failed ['A slot was released before the asynchronous write completed.'] 0.9",
+      "wrong_rejection rlvr3_rs_01_axum_sem False upload_contract_failed ['A concurrent request must receive HTTP 429.'] 0.9",
+      "failed_increment rlvr3_rs_01_axum_sem False upload_contract_failed ['A failed write changed the count.'] 0.9",
+      "success_not_counted rlvr3_rs_01_axum_sem False upload_contract_failed ['Increment an existing count once, on success only.'] 0.9",
+      "leak rlvr3_rs_01_axum_sem False upload_contract_failed ['The semaphore did not recover capacity.'] 0.9",
+      "compile rlvr3_rs_01_axum_sem False cargo_test_failed ['error[E0599]: no associated function or constant named `invalid_constructor` found for struct `jiff::Timestamp` in the current scope'] 0.5",
+      "missing_own_tests rlvr3_rs_01_axum_sem False missing_required_tests ['Include a test of the requested production behavior with an assertion.'] 0.4",
+      "incorrect_status rlvr3_rs_01_axum_sem False upload_contract_failed ['A successful retry must return 204.'] 0.9",
+      "unrelated_test rlvr3_rs_01_axum_sem False upload_contract_failed ['Increment an existing count once, on success only.'] 0.9",
+      "Rust checks passed",
+      "rlvr3_wasm_14_lerp_buf True numeric_witness_passed [] 4.8",
+      "rlvr3_wasm_14_lerp_buf False numeric_regression [] 4.7",
+      "rlvr3_wasm_14_lerp_buf False missing_wasm_api [] 4.3",
+      "rlvr3_wasm_19_clamp_rms True numeric_witness_passed [] 4.4",
+      "rlvr3_wasm_19_clamp_rms False numeric_regression [] 4.4",
+      "rlvr3_wasm_19_clamp_rms False missing_wasm_api [] 4.3",
+      "rlvr3_wasm_23_clamp_rms True numeric_witness_passed [] 4.4",
+      "rlvr3_wasm_23_clamp_rms False numeric_regression [] 4.6",
+      "rlvr3_wasm_23_clamp_rms False missing_wasm_api [] 4.9",
+      "rlvr3_wasm_25_dot_prod True numeric_witness_passed [] 5.0",
+      "rlvr3_wasm_25_dot_prod False numeric_regression [] 5.0",
+      "rlvr3_wasm_25_dot_prod False missing_wasm_api [] 4.9",
+      "rlvr3_wasm_27_clamp_rms True numeric_witness_passed [] 5.1",
+      "rlvr3_wasm_27_clamp_rms False numeric_regression [] 5.2",
+      "rlvr3_wasm_27_clamp_rms False missing_wasm_api [] 5.0",
+      "rlvr3_wasm_29_dot_prod True numeric_witness_passed [] 5.2",
+      "rlvr3_wasm_29_dot_prod False numeric_regression [] 5.2",
+      "rlvr3_wasm_29_dot_prod False missing_wasm_api [] 5.0",
+      "rlvr3_wasm_30_lerp_buf True numeric_witness_passed [] 5.2",
+      "rlvr3_wasm_30_lerp_buf False numeric_regression [] 5.3",
+      "rlvr3_wasm_30_lerp_buf False missing_wasm_api [] 5.2",
+      "rlvr3_wasm_32_moving_avg True numeric_witness_passed [] 5.3",
+      "rlvr3_wasm_32_moving_avg False numeric_regression [] 5.2",
+      "rlvr3_wasm_32_moving_avg False missing_wasm_api [] 5.0",
+      "Paired WASM checks passed"
+    ],
+    "protocol": [
+      "protocol simulation passed --smoke-only",
+      "protocol simulation passed --train",
+      "Diagnostic repair replay passed with scripted drafts",
+      "Writable root refused before any compile"
+    ],
+    "macos_numeric": {
+      "passed": true,
+      "bindings": [
+        "advance_w14",
+        "peak_w19",
+        "ac_rms_w23",
+        "cosine_w25",
+        "stereo_rms_w27",
+        "squared_length_w29",
+        "camera_w30",
+        "circular_w32"
+      ],
+      "bank": "dec2ac01c18e292e9885ea5a18b9b28230de6d14f26eaf09c4409848490e1275",
+      "source": "4982037553ab3e667847e2f6f70d679be07fff145fe5bd088c8a3d8fa01cfc8f",
+      "native": 72,
+      "wasm": 72,
+      "active": "f948e269100660bc7ceb33e0727fa0cb430cda72cb485856e26c18abff27c8e8",
+      "contracts": "c453afe4c9d8ed1f5de221eb140a04a15df7e03e366308e36cfd4703bc4fa0fb",
+      "partial": [],
+      "secondary": [
+        "rlvr3_wasm_14_lerp_buf",
+        "rlvr3_wasm_19_clamp_rms",
+        "rlvr3_wasm_23_clamp_rms",
+        "rlvr3_wasm_25_dot_prod",
+        "rlvr3_wasm_27_clamp_rms",
+        "rlvr3_wasm_29_dot_prod",
+        "rlvr3_wasm_30_lerp_buf",
+        "rlvr3_wasm_32_moving_avg"
+      ],
+      "binary": "dbf66517bcf35ce035d045b8ebe5842e72c5c8313eabf23336838b1a2935f6dd"
+    },
+    "linux_numeric": {
+      "passed": true,
+      "bindings": [
+        "advance_w14",
+        "peak_w19",
+        "ac_rms_w23",
+        "cosine_w25",
+        "stereo_rms_w27",
+        "squared_length_w29",
+        "camera_w30",
+        "circular_w32"
+      ],
+      "bank": "dec2ac01c18e292e9885ea5a18b9b28230de6d14f26eaf09c4409848490e1275",
+      "source": "4982037553ab3e667847e2f6f70d679be07fff145fe5bd088c8a3d8fa01cfc8f",
+      "native": 72,
+      "wasm": 72,
+      "active": "f948e269100660bc7ceb33e0727fa0cb430cda72cb485856e26c18abff27c8e8",
+      "contracts": "c453afe4c9d8ed1f5de221eb140a04a15df7e03e366308e36cfd4703bc4fa0fb",
+      "partial": [],
+      "secondary": [
+        "rlvr3_wasm_14_lerp_buf",
+        "rlvr3_wasm_19_clamp_rms",
+        "rlvr3_wasm_23_clamp_rms",
+        "rlvr3_wasm_25_dot_prod",
+        "rlvr3_wasm_27_clamp_rms",
+        "rlvr3_wasm_29_dot_prod",
+        "rlvr3_wasm_30_lerp_buf",
+        "rlvr3_wasm_32_moving_avg"
+      ],
+      "binary": "3584f076dbdcef7910b215d8c4fe1bf92323fecbe67de8329fb0a0f910e02846"
+    },
+    "active_app": {
+      "passed": true,
+      "receipt": "8a9b81af9d4925bccc84f5e20160fe166c3a78fab3da037542a78d228b42aa3b",
+      "lock": "34dc4ac282da8a9a96c51551da7d645882590d17d712ce4a633a1727cd8865f8",
+      "chromium": "161.0.8219.4",
+      "gallery": 10,
+      "results": [
+        {
+          "width": 320,
+          "reducedMotion": "no-preference",
+          "trace": 1,
+          "overflow": false,
+          "violations": [],
+          "errors": []
+        },
+        {
+          "width": 320,
+          "reducedMotion": "reduce",
+          "trace": 0,
+          "overflow": false,
+          "violations": [],
+          "errors": []
+        },
+        {
+          "width": 390,
+          "reducedMotion": "no-preference",
+          "trace": 1,
+          "overflow": false,
+          "violations": [],
+          "errors": []
+        },
+        {
+          "width": 390,
+          "reducedMotion": "reduce",
+          "trace": 0,
+          "overflow": false,
+          "violations": [],
+          "errors": []
+        },
+        {
+          "width": 768,
+          "reducedMotion": "no-preference",
+          "trace": 1,
+          "overflow": false,
+          "violations": [],
+          "errors": []
+        },
+        {
+          "width": 768,
+          "reducedMotion": "reduce",
+          "trace": 0,
+          "overflow": false,
+          "violations": [],
+          "errors": []
+        },
+        {
+          "width": 1440,
+          "reducedMotion": "no-preference",
+          "trace": 1,
+          "overflow": false,
+          "violations": [],
+          "errors": []
+        },
+        {
+          "width": 1440,
+          "reducedMotion": "reduce",
+          "trace": 0,
+          "overflow": false,
+          "violations": [],
+          "errors": []
+        }
+      ]
+    },
+    "backend": {
+      "shipping": {
+        "patched": 256,
+        "caught": 256
+      },
+      "wgsl": [
+        {
+          "browser": "chromium",
+          "version": "161.0.8219.4",
+          "checked": 256,
+          "detected": 256,
+          "worst": 0.00022397333353652016,
+          "worstPlain": 1.5291312926990486e-07,
+          "minBroken": 0.10546875,
+          "adapter": "google",
+          "architecture": "swiftshader",
+          "samples": 67
+        },
+        {
+          "browser": "webkit",
+          "version": "27.2",
+          "checked": 256,
+          "detected": 256,
+          "worst": 2.384185793236071e-07,
+          "worstPlain": 1.5291312926990486e-07,
+          "minBroken": 0.10546875,
+          "adapter": "apple",
+          "architecture": "apple",
+          "samples": 67
+        }
+      ],
+      "postgres": {
+        "checked": 189,
+        "controls": 189,
+        "rollbacks": 189,
+        "races": 189,
+        "tenant": 189,
+        "stale": 189,
+        "denied": 189,
+        "engine": "postgres (PostgreSQL) 18.7"
+      },
+      "axum": {
+        "correct": 256,
+        "controls": 256,
+        "requests": 3584
+      }
+    },
+    "repeated_browser_reports": {
+      "v4_scroll": true,
+      "v4_integrations": true,
+      "v4_routes": true,
+      "v4_studio": true
+    },
+    "workshop_frame_differences": {
+      "changes": [
+        [
+          "Reef",
+          1280,
+          {
+            "draws": [
+              43,
+              44
+            ]
+          }
+        ],
+        [
+          "Orbit",
+          1280,
+          {
+            "draws": [
+              30,
+              33
+            ]
+          }
+        ]
+      ],
+      "different_images": {
+        "workshop-Orbit-1280.png": {
+          "size": [
+            1280,
+            800
+          ],
+          "box": [
+            356,
+            123,
+            925,
+            597
+          ],
+          "pixels": 11011
+        },
+        "workshop-Orbit-390.png": {
+          "size": [
+            390,
+            800
+          ],
+          "box": [
+            108,
+            37,
+            282,
+            182
+          ],
+          "pixels": 2440
+        },
+        "workshop-Reef-1280.png": {
+          "size": [
+            1280,
+            800
+          ],
+          "box": [
+            440,
+            289,
+            864,
+            629
+          ],
+          "pixels": 92957
+        },
+        "workshop-Reef-390.png": {
+          "size": [
+            390,
+            800
+          ],
+          "box": [
+            48,
+            224,
+            357,
+            461
+          ],
+          "pixels": 47409
+        }
+      }
+    },
+    "workshop_cases": {
+      "engine": 24,
+      "server": 15,
+      "systems": 18,
+      "web": 42
+    },
+    "architecture": {
+      "probes": {
+        "caught": 1440,
+        "layout": 236,
+        "probes": 41524,
+        "service": 619,
+        "spatial": 585
+      },
+      "focus": {
+        "errors": [],
+        "focus": 215,
+        "interrupted": 69,
+        "remounted": 146
+      },
+      "reviews": 136,
+      "layouts": {
+        "chromium": 1883,
+        "firefox": 1883,
+        "webkit": 1883
+      }
+    },
+    "training_bank_rust_prompt_count": 32,
+    "rust_external_http_oracle_count": 1
+  },
+  "first_release_sha256": "9694615d275b8ccda14671fc4ef287e05dd56c0d7da7162797687107e9678fd1",
+  "comparator_interrupted_after_retries": [
+    {
+      "id": "rlvr3_rs_01_axum_sem",
+      "kind": "build",
+      "temperature": 0.55,
+      "rewards": [
+        -0.6,
+        -0.45,
+        -0.45,
+        -0.683,
+        -0.45,
+        -1.0,
+        -1.0,
+        -0.6
+      ],
+      "reasons": [
+        "cargo_test_failed",
+        "cargo_test_failed",
+        "cargo_test_failed",
+        "cargo_test_failed",
+        "cargo_test_failed",
+        "missing_rust_block",
+        "missing_rust_block",
+        "cargo_test_failed"
+      ],
+      "passed": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "diagnostics": [
+        [
+          "error[E0433]: cannot find module or crate `futures` in this scope",
+          "error[E0277]: `Result<OwnedSemaphorePermit, TryAcquireError>` is not a future",
+          "error[E0599]: no method named `into_response` found for struct `http::Response<T>` in the current scope",
+          "error[E0599]: no method named `fetch_add` found for struct `dashmap::mapref::one::RefMut<'_, String, u64>` in the current scope"
+        ],
+        [
+          "error: second test attribute is supplied, consider removing or changing the order of your test attributes",
+          "error: second test attribute is supplied, consider removing or changing the order of your test attributes",
+          "error[E0599]: no method named `into_response` found for tuple `(http::StatusCode, &str)` in the current scope",
+          "error[E0369]: cannot add `{integer}` to `dashmap::mapref::one::Ref<'_, String, u64>`"
+        ],
+        [
+          "error[E0308]: mismatched types",
+          "error[E0308]: mismatched types",
+          "error[E0308]: mismatched types",
+          "error[E0599]: no method named `into_data` found for struct `Body` in the current scope"
+        ],
+        [
+          "error[E0433]: cannot find `map` in `dashmap`",
+          "error[E0308]: mismatched types",
+          "error[E0277]: the trait bound `fn(Path<String>, Bytes, State<_>) -> _ {handle_upload}: Handler<_, _>` is not satisfied",
+          "error[E0308]: mismatched types"
+        ],
+        [
+          "error[E0423]: cannot find value `write` in this scope",
+          "error[E0599]: no method named `into_response` found for tuple `(http::StatusCode, Body)` in the current scope",
+          "error[E0599]: no method named `into_response` found for tuple `(http::StatusCode, Body)` in the current scope",
+          "error[E0599]: no method named `to_rfc3339` found for struct `jiff::Timestamp` in the current scope"
+        ],
+        [],
+        [],
+        [
+          "error[E0308]: mismatched types",
+          "error[E0599]: no method named `to_rfc3339` found for struct `jiff::Timestamp` in the current scope",
+          "error[E0308]: mismatched types"
+        ]
+      ],
+      "tokens": [
+        1601,
+        1158,
+        1181,
+        1139,
+        1872,
+        2048,
+        2048,
+        1471
+      ],
+      "thinking": false,
+      "ended": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        true
+      ],
+      "answer_sha256": [
+        "6b08b3ba217c7cfd469ed45c2930046557b30099bca2f48368d21c47093461a6",
+        "11b2a80ad11dddfd94ccccef6031b0138902392f748a410daac9843a5989ec82",
+        "e039422ca55bd8fdcc395abc22f580e9436ff7a3e512f94e32a7fa88f43ce78b",
+        "93df5487675801ad6b32636da384391e95e3a727ed18ddd1fbad8f203425ed33",
+        "c09ce0978b16298349be6c59fd2fcd676404dfde59f1b94ca3a5d083f5e33fa5",
+        "87b90a94c450d46e9c79f1ebdf76a10d70ff938b98828fb47297405b1537b202",
+        "69d1b2f0db9715eaf073c7c26c79e24a97ec88beb97e7e9d31e41a60fba1e532",
+        "a7e84b17d2a0a0df59973bc2ac70ae18383588f7876679290cee5e514eed7400"
+      ],
+      "original_indexes": null,
+      "nonconstant": true
+    },
+    {
+      "id": "rlvr3_rs_01_axum_sem",
+      "kind": "revision",
+      "temperature": 0.35,
+      "rewards": [
+        -0.6,
+        -0.45,
+        -0.45,
+        -0.533,
+        -0.45,
+        -0.6,
+        -0.6,
+        -0.6
+      ],
+      "reasons": [
+        "cargo_test_failed",
+        "cargo_test_failed",
+        "cargo_test_failed",
+        "cargo_test_failed",
+        "cargo_test_failed",
+        "cargo_test_failed",
+        "cargo_test_failed",
+        "cargo_test_failed"
+      ],
+      "passed": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "diagnostics": [
+        [
+          "error[E0433]: cannot find module or crate `futures` in this scope",
+          "error[E0277]: `Result<OwnedSemaphorePermit, TryAcquireError>` is not a future",
+          "error[E0599]: no method named `into_response` found for struct `http::Response<T>` in the current scope",
+          "error[E0599]: no method named `fetch_add` found for struct `dashmap::mapref::one::RefMut<'_, String, u64>` in the current scope"
+        ],
+        [
+          "error[E0599]: no method named `into_response` found for struct `http::StatusCode` in the current scope",
+          "error[E0599]: no method named `into_response` found for struct `http::StatusCode` in the current scope",
+          "error[E0599]: no method named `into_response` found for struct `http::StatusCode` in the current scope",
+          "error[E0308]: mismatched types"
+        ],
+        [
+          "error[E0308]: mismatched types",
+          "error[E0308]: mismatched types",
+          "error[E0599]: no method named `get` found for struct `dashmap::mapref::multiple::RefMulti<'_, String, u64>` in the current scope",
+          "error[E0308]: mismatched types"
+        ],
+        [
+          "error[E0433]: cannot find `map` in `dashmap`",
+          "error[E0308]: mismatched types",
+          "error[E0277]: the trait bound `fn(Path<String>, Bytes, State<_>) -> _ {handle_upload}: Handler<_, _>` is not satisfied",
+          "error[E0308]: mismatched types"
+        ],
+        [
+          "error[E0423]: cannot find value `write` in this scope",
+          "error[E0599]: no method named `into_response` found for tuple `(http::StatusCode, Body)` in the current scope",
+          "error[E0599]: no method named `into_response` found for tuple `(http::StatusCode, Body)` in the current scope",
+          "error[E0599]: no method named `to_rfc3339` found for struct `jiff::Timestamp` in the current scope"
+        ],
+        [
+          "error[E0423]: cannot find value `write` in this scope",
+          "error[E0404]: expected trait, found type alias `Writer`"
+        ],
+        [
+          "error[E0433]: cannot find `EntryOp` in `entry`",
+          "error[E0308]: mismatched types",
+          "error[E0599]: no method named `to_rfc3339` found for struct `jiff::Timestamp` in the current scope",
+          "error[E0277]: the trait bound `fn(Path<String>, Bytes, State<_>) -> _ {handle_upload}: Handler<_, _>` is not satisfied"
+        ],
+        [
+          "error[E0308]: mismatched types",
+          "error[E0599]: no method named `to_rfc3339` found for struct `jiff::Timestamp` in the current scope",
+          "error[E0308]: mismatched types",
+          "error[E0308]: mismatched types"
+        ]
+      ],
+      "tokens": [
+        1917,
+        1565,
+        1245,
+        1292,
+        2444,
+        1239,
+        1111,
+        1526
+      ],
+      "thinking": false,
+      "ended": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "answer_sha256": [
+        "0b0e89a84714e8f68dd5d9797038168d5bc23d301e05e572146bb3e37f5bc5b9",
+        "a03a4d0c7d10a7d42221bd160b90f08cdc3ed70a09bf8d2900c6dd92587f0a62",
+        "c5117b2da30584f5a48f1401b787ba54868cae413ddce1c2905554bc2cd8c358",
+        "1d8c48f999f1a5612bbd4eaa25450fda3c58322f76836c74ffe6cd3fba940938",
+        "8522a17c61fcf72110064e56e0ecc7fa2fb40bba2113eb1eac6949d6763ea267",
+        "28697ca59d09ade5f18a5a86ce4208556ffabb004b081017ad40ffdfb083de51",
+        "9dd6a8e7871f2154eb868325b1c355fbeecda60b1f935b39d16a905b7d2282d4",
+        "eede0c2faf0ebf776022f3feb28c3f91b07b3a6ffd56e7368eade662a3900baf"
+      ],
+      "original_indexes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "nonconstant": true
+    }
+  ],
+  "second_release_preflight_only_sha256": "698d60f1a52f9b893928698df702905b350387e77e5231283f820eff17d266f6",
+  "compiler": "local per-answer offline Docker via SSH",
+  "native_bwrap": "missing; user namespaces unavailable",
+  "prior_guidance_sha256": "774b0957af5c10a7cc2e206d11650db6cfdcf6e0b9467c6e4c59626b9390e83e",
+  "prior_guidance_records": [
+    {
+      "id": "rlvr3_rs_01_axum_sem",
+      "kind": "build",
+      "temperature": 0.55,
+      "rewards": [
+        -0.45,
+        -0.45,
+        -0.45,
+        -0.45,
+        -0.45,
+        -0.6,
+        -0.45,
+        -0.45
+      ],
+      "reasons": [
+        "cargo_test_failed",
+        "cargo_test_failed",
+        "cargo_test_failed",
+        "cargo_test_failed",
+        "cargo_test_failed",
+        "cargo_test_failed",
+        "cargo_test_failed",
+        "cargo_test_failed"
+      ],
+      "passed": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "diagnostics": [
+        [
+          "error[E0609]: no field `0` on type `String`",
+          "error[E0599]: no method named `get_mut` found for struct `dashmap::mapref::one::RefMut<'_, String, u64>` in the current scope",
+          "error[E0369]: binary operation `==` cannot be applied to type `Response<Body>`",
+          "error[E0369]: binary operation `==` cannot be applied to type `Response<Body>`"
+        ],
+        [
+          "error[E0369]: binary operation `==` cannot be applied to type `Response<Body>`",
+          "error[E0369]: binary operation `==` cannot be applied to type `Response<Body>`",
+          "error[E0061]: this method takes 1 argument but 0 arguments were supplied",
+          "error[E0599]: no method named `is_empty` found for enum `Option<T>` in the current scope"
+        ],
+        [
+          "error[E0369]: binary operation `==` cannot be applied to type `Response<Body>`",
+          "error[E0369]: binary operation `==` cannot be applied to type `Response<Body>`",
+          "error[E0369]: binary operation `==` cannot be applied to type `Response<Body>`"
+        ],
+        [
+          "error[E0308]: mismatched types",
+          "error[E0599]: no method named `status` found for struct `Router<S>` in the current scope",
+          "error[E0599]: no method named `status` found for struct `Router<S>` in the current scope"
+        ],
+        [
+          "error[E0308]: mismatched types",
+          "error[E0308]: mismatched types",
+          "error[E0061]: this method takes 1 argument but 0 arguments were supplied",
+          "error[E0433]: cannot find type `Request` in this scope"
+        ],
+        [
+          "error[E0599]: no method named `get_mut` found for struct `dashmap::mapref::one::Ref<'_, String, u64>` in the current scope"
+        ],
+        [
+          "error[E0308]: mismatched types",
+          "error[E0308]: mismatched types",
+          "error[E0618]: expected function, found `Router`"
+        ],
+        [
+          "error[E0308]: mismatched types",
+          "error[E0433]: cannot find type `Request` in this scope",
+          "error[E0433]: cannot find type `Request` in this scope"
+        ]
+      ],
+      "tokens": [
+        898,
+        711,
+        753,
+        701,
+        794,
+        735,
+        821,
+        768
+      ],
+      "thinking": false,
+      "ended": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "answer_sha256": [
+        "46d820b304eacddd5858651adcdd7806c5f4edba8c67f1feee8a6f7c4b2b1d4e",
+        "6a1245aa97dc59ddc327169b3f313427ae7d4247e19e7b9822780114576f024b",
+        "7f2ff4ed2a960a445423a54a6b31dc3cb021c8577fb4e3e19d7e2068a5731fca",
+        "a5d828db7e09f3b8e6263a4cf5fb142a76d412e72bf8aae4986e91e996ea0f2d",
+        "93a2d67f6bba234b153d277219a42713ec346afb33014c81b761ad9981b971e3",
+        "0c4a3e49efc9767a00e25acb441eda5da0d1d15f52a8bb9b18388c6c61d01328",
+        "969a502365339af85cc604f3518eef43f4cbd097f8904ce33c8dd9ac9ae26684",
+        "27a1fefcecf030c1ae4d1f6cf567da702de90ec6b28380ae6cfd634459681ca5"
+      ],
+      "original_indexes": null,
+      "nonconstant": true
+    },
+    {
+      "id": "rlvr3_rs_01_axum_sem",
+      "kind": "revision",
+      "temperature": 0.35,
+      "rewards": [
+        -0.45,
+        -0.45,
+        -0.45,
+        -0.45,
+        -0.45,
+        -0.45,
+        -0.45,
+        -0.45
+      ],
+      "reasons": [
+        "cargo_test_failed",
+        "cargo_test_failed",
+        "cargo_test_failed",
+        "cargo_test_failed",
+        "cargo_test_failed",
+        "cargo_test_failed",
+        "cargo_test_failed",
+        "cargo_test_failed"
+      ],
+      "passed": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "diagnostics": [
+        [
+          "error[E0609]: no field `0` on type `String`",
+          "error[E0599]: no method named `get_mut` found for struct `dashmap::mapref::one::RefMut<'_, String, u64>` in the current scope",
+          "error[E0599]: no method named `get` found for struct `dashmap::mapref::one::Ref<'_, String, u64>` in the current scope",
+          "error[E0382]: use of moved value: `router`"
+        ],
+        [
+          "error[E0061]: this method takes 1 argument but 0 arguments were supplied",
+          "error[E0599]: no method named `is_empty` found for enum `Option<T>` in the current scope"
+        ],
+        [
+          "error[E0382]: use of moved value: `router`",
+          "error[E0382]: use of moved value: `router`",
+          "error[E0382]: use of moved value: `router`"
+        ],
+        [
+          "error[E0308]: mismatched types",
+          "error[E0599]: no method named `status` found for struct `Router<S>` in the current scope",
+          "error[E0599]: no method named `status` found for struct `Router<S>` in the current scope",
+          "error[E0308]: mismatched types"
+        ],
+        [
+          "error[E0308]: mismatched types",
+          "error[E0308]: mismatched types",
+          "error[E0061]: this method takes 1 argument but 0 arguments were supplied",
+          "error[E0599]: no method named `call` found for struct `Oneshot<S, Req>` in the current scope"
+        ],
+        [
+          "error[E0308]: mismatched types",
+          "error[E0599]: no method named `get` found for struct `dashmap::mapref::one::Ref<'_, String, u64>` in the current scope"
+        ],
+        [
+          "error[E0369]: cannot add `{integer}` to `dashmap::mapref::one::Ref<'_, String, u64>`",
+          "error[E0308]: mismatched types",
+          "error[E0618]: expected function, found `Router`"
+        ],
+        [
+          "error[E0308]: mismatched types",
+          "error[E0369]: binary operation `==` cannot be applied to type `Response<Body>`",
+          "error[E0369]: binary operation `==` cannot be applied to type `Response<Body>`",
+          "error[E0308]: mismatched types"
+        ]
+      ],
+      "tokens": [
+        1125,
+        723,
+        1039,
+        968,
+        880,
+        1033,
+        878,
+        1030
+      ],
+      "thinking": false,
+      "ended": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "answer_sha256": [
+        "df17d0bc8cdb5a674e39bee7fd3b8853260af074ed9d1fd304b41f59b938be63",
+        "9c864f23630a316db8978b2c1ba2e258cce834cb603f7ba080a8ce755b5a557c",
+        "a31e51baede9e20a19168b0442be745cf30115f9285bfcc1e73500b3062cbb18",
+        "f986394a41ed8fbb5c464e85d0975cdb25ad9fef21b38ba759f9e16931535337",
+        "9555524d2bbb7d75f469de0a965850151aaae7b2489462847bb7a190454f6aea",
+        "cf099226d8505ebe27872e7ddcd7079668a51b8d7db49eacfe432d629d5a8d07",
+        "f6d9ef5e7b61f3c3e584426cd6ece28b397a3d51dc9c70520dcb11b794253616",
+        "c394d0fe7a5e3e67c820d779a134a9cfa8bf83c7c6256a2df4595666fbd860b4"
+      ],
+      "original_indexes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "nonconstant": false
+    },
+    {
+      "id": "rlvr3_rs_01_axum_sem",
+      "kind": "bug_fix",
+      "temperature": 0.4,
+      "rewards": [
+        -0.15,
+        -0.45,
+        -0.45,
+        -0.45,
+        -0.35,
+        -0.45,
+        -0.45,
+        -0.45
+      ],
+      "reasons": [
+        "ineffective_repair_regression",
+        "cargo_test_failed",
+        "cargo_test_failed",
+        "cargo_test_failed",
+        "upload_contract_failed",
+        "cargo_test_failed",
+        "cargo_test_failed",
+        "cargo_test_failed"
+      ],
+      "passed": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "diagnostics": [
+        [
+          "Ensure the added test inside #[cfg(test)] mod tests compiles and fails promptly on the original faulty router."
+        ],
+        [
+          "error[E0308]: mismatched types"
+        ],
+        [
+          "error[E0382]: use of moved value: `app`",
+          "error[E0382]: use of moved value: `req1`",
+          "error[E0382]: use of moved value: `app`",
+          "error[E0382]: use of moved value: `req2`"
+        ],
+        [
+          "error[E0382]: use of moved value: `channel`"
+        ],
+        [
+          "The independent HTTP contract failed. Check channel, body, state and ordering."
+        ],
+        [
+          "error[E0308]: mismatched types",
+          "error[E0599]: no method named `state` found for struct `Router<S>` in the current scope"
+        ],
+        [
+          "error[E0382]: use of moved value: `channel`",
+          "error[E0308]: mismatched types"
+        ],
+        [
+          "error[E0308]: mismatched types"
+        ]
+      ],
+      "tokens": [
+        1037,
+        1646,
+        941,
+        786,
+        852,
+        981,
+        919,
+        850
+      ],
+      "thinking": false,
+      "ended": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "answer_sha256": [
+        "eae3512a00a240e292d790c568f7b0fd7548624f17fd4ae7ee145145484add88",
+        "0964bc9a207791797e832100dedaa99ee5a9fc89bc3c4ad99577b454b270387c",
+        "9b89f6df649f2bd8735516914a96b9ee4826dbd82f84750597a3caa6b0789044",
+        "102d1cb4af0c12e2c8e34c956804b71a18bb56a20c758c71fae33e3358cedf89",
+        "f6fe6ce668eefa16bb56cae1bea7a826875153c5c7a31e5e3f2338a0333d4c97",
+        "047d5e404372fd166b6693c84ff7f8a0b5f365c6eb4c279a4c954b90f839fa78",
+        "4419535a2d76d6adbd47bb416c261fab3af241b6bc7c78b4e2d66538a7b94758",
+        "3ca2c2bc625b7569a7fea967c22cc502edaf07acff38ba753dbccb8cc4247b97"
+      ],
+      "original_indexes": null,
+      "nonconstant": true
+    }
+  ],
+  "gpu_dry_runs": [
+    {
+      "dry_run_ok": true,
+      "train_rows": 5143,
+      "valid_rows": 547,
+      "grad_accum": 16,
+      "train_mod_grad_accum": 7,
+      "vlm_images_resolved": 328,
+      "density_adjusted_rows": 0,
+      "batch_conflicts": {
+        "exposures": 7714,
+        "width": 16,
+        "before": 0,
+        "after": 0,
+        "tail_rows": 2571,
+        "original_tail_edges": 0,
+        "tail_edges": 0,
+        "core_rows": 5143,
+        "tail_outside_core": 0
+      },
+      "selection_rows": 424,
+      "image_root": "data/sakae_mini_v4_ready/vlm_images",
+      "filtered_contaminated_rust_rows": 0,
+      "filtered_poisoned_reactivity_rows": 0
+    },
+    {
+      "schema": "sakae-v4-dpo-dry-run",
+      "dry_run_ok": true,
+      "num_pairs": 1881,
+      "bad_pairs": 0,
+      "categories": {
+        "xml_tool_hygiene": 262,
+        "ship_auditor_contrastive": 570,
+        "rust_2024_canon": 144,
+        "component_edit": 17,
+        "svelte5_sk37_canon": 471,
+        "webgpu_motion": 175,
+        "drizzle_write": 18,
+        "axum_http": 224
+      },
+      "sha256": "7fee2d970bea957148bbb7b4adfaa44ac9722118df42015d7188e03b6623917b",
+      "density_adjusted_pairs": 0,
+      "batch_conflicts": {
+        "exposures": 1881,
+        "width": 16,
+        "before": 37,
+        "after": 0
+      },
+      "tokenized_pairs": 1881,
+      "max_length": 4622,
+      "config": {
+        "beta": 0.1,
+        "anchor_nll_weight": 0.1,
+        "lr": 1.5e-05,
+        "grad_accum": 16,
+        "epochs": 1.0,
+        "max_seq_len": 20480
+      }
+    },
+    {
+      "schema": "sakae-rlvr-dapo-v3-dry-run",
+      "bank_sha256": "f948e269100660bc7ceb33e0727fa0cb430cda72cb485856e26c18abff27c8e8",
+      "dry_run_ok": true,
+      "num_prompts": 192,
+      "browser_grounded_audits": 32,
+      "numeric_witnesses": 32,
+      "tracks": [
+        "agentic_grounding",
+        "rust_2024",
+        "ship_auditor",
+        "sk35_ts",
+        "svelte5",
+        "wasm32"
+      ],
+      "first_6_scheduled_tracks": [
+        "agentic_grounding",
+        "rust_2024",
+        "ship_auditor",
+        "sk35_ts",
+        "svelte5",
+        "wasm32"
+      ],
+      "frozen_bench_leaks": [],
+      "xml_malformed_penalty": -2.0,
+      "clean_pr_fp_penalty": -1.5,
+      "config": {
+        "group_size": 8,
+        "max_steps": 64,
+        "save_every": 8,
+        "eps_low": 0.2,
+        "eps_high": 0.28,
+        "kl_beta": 0.04,
+        "max_kl_ema": 0.012,
+        "lr": 2.5e-06
+      }
+    }
+  ],
+  "verified_model_files": 420,
+  "verified_snapshots": 5,
+  "guided": {
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+    "receipt": "8a9b81af9d4925bccc84f5e20160fe166c3a78fab3da037542a78d228b42aa3b",
+    "rank": 64,
+    "alpha": 128,
+    "probes": {
+      "train": {
+        "id": "pattern_b1cf69eb39f7b2abff73",
+        "length": 22356
+      },
+      "vision": {
+        "id": "forge_design_vlm_sft::ent_sft_train_vlm_build_collab_workspace_541",
+        "length": 15255
+      },
+      "dpo": {
+        "id": "dpo_mined_b9681635c0bb8a36",
+        "length": 4622
+      }
+    },
+    "bank": "f948e269100660bc7ceb33e0727fa0cb430cda72cb485856e26c18abff27c8e8",
+    "compiler": "external-docker",
+    "torch_version": "2.16.0+cu132",
+    "cuda": "13.2",
+    "device_bytes": 85094825984,
+    "train": {
+      "loss": 0.046686846762895584,
+      "norm": 2.356522798538208,
+      "tokens": 22356
+    },
+    "vision": {
+      "loss": 0.9486061334609985,
+      "norm": 2.1539549827575684,
+      "tokens": 15255
+    },
+    "preference": {
+      "loss": 0.6964924931526184,
+      "norm": 15.139387130737305
+    },
+    "attempts": [
+      {
+        "id": "rlvr3_rs_01_axum_sem",
+        "kind": "build",
+        "temperature": 0.55,
+        "rewards": [
+          -0.45,
+          -0.6,
+          -0.45,
+          -0.45,
+          -0.45,
+          -1.0,
+          -0.45,
+          -0.45
+        ],
+        "reasons": [
+          "cargo_test_failed",
+          "cargo_test_failed",
+          "cargo_test_failed",
+          "cargo_test_failed",
+          "cargo_test_failed",
+          "missing_rust_block",
+          "cargo_test_failed",
+          "cargo_test_failed"
+        ],
+        "passed": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "diagnostics": [
+          [
+            "error[E0308]: mismatched types",
+            "error[E0599]: no method named `get` found for struct `dashmap::mapref::one::Ref<'_, String, u64>` in the current scope"
+          ],
+          [
+            "error[E0599]: no method named `is_none` found for enum `Result<T, E>` in the current scope",
+            "error[E0308]: mismatched types"
+          ],
+          [
+            "error[E0596]: cannot borrow `count` as mutable, as it is not declared as mutable"
+          ],
+          [
+            "error[E0308]: mismatched types",
+            "error[E0308]: mismatched types",
+            "error[E0308]: mismatched types",
+            "error[E0308]: mismatched types"
+          ],
+          [
+            "error[E0308]: mismatched types",
+            "error[E0308]: mismatched types",
+            "error[E0433]: cannot find type `Request` in this scope",
+            "error[E0433]: cannot find type `Body` in this scope"
+          ],
+          [],
+          [
+            "error[E0609]: no field `0` on type `String`",
+            "error[E0308]: mismatched types",
+            "error[E0308]: mismatched types",
+            "error[E0599]: no method named `status` found for struct `Router<S>` in the current scope"
+          ],
+          [
+            "error[E0614]: type `u64` cannot be dereferenced",
+            "error[E0308]: mismatched types",
+            "error[E0308]: mismatched types"
+          ]
+        ],
+        "tokens": [
+          1392,
+          651,
+          717,
+          994,
+          707,
+          2048,
+          690,
+          679
+        ],
+        "thinking": false,
+        "ended": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true
+        ],
+        "answer_sha256": [
+          "dfbfeb77984a888ce0981487fbb0862321414e3bd924e00190e9dc01d302e4b4",
+          "da563b60c8141e35c9b3866cda246b9d632a8d35f6515ec744a8174024382f5b",
+          "033b693370b5170f0adf96bf1d4252b450959ed1fa011c0a8a44ea15fdc405f7",
+          "90b96826353a0c173bd25ab65e0a0d6d0c62046599cb3a5b1ce71c8e84c3f5d7",
+          "dfb23174abce837076af02d3d279bd75aa42f06cdf1e8a456a1c7765b30af9c9",
+          "224c12085cd77f8c7cd3d6127cd301877422fe2797d5439e4b52178a6da1d86d",
+          "109e3c0fe6c0a6bd3ee48304914bfd410d59c152a444376c214465b1b581bc98",
+          "b8c6a6a4433d3a4901570102c522904d3b6c376c1b834cf08521fb56307531bd"
+        ],
+        "original_indexes": null,
+        "nonconstant": true
+      },
+      {
+        "id": "rlvr3_rs_01_axum_sem",
+        "kind": "revision",
+        "temperature": 0.35,
+        "rewards": [
+          -0.45,
+          -0.6,
+          -0.45,
+          -0.45,
+          -0.45,
+          -0.45,
+          -0.45,
+          -0.45
+        ],
+        "reasons": [
+          "cargo_test_failed",
+          "cargo_test_failed",
+          "cargo_test_failed",
+          "cargo_test_failed",
+          "cargo_test_failed",
+          "cargo_test_failed",
+          "cargo_test_failed",
+          "cargo_test_failed"
+        ],
+        "passed": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "diagnostics": [
+          [
+            "error[E0382]: use of moved value: `channel`",
+            "error[E0596]: cannot borrow `count` as mutable, as it is not declared as mutable",
+            "error[E0599]: no method named `status` found for struct `Router<S>` in the current scope",
+            "error[E0599]: no method named `get` found for struct `dashmap::mapref::one::Ref<'_, String, u64>` in the current scope"
+          ],
+          [
+            "error[E0308]: mismatched types",
+            "error[E0308]: mismatched types"
+          ],
+          [
+            "error[E0596]: cannot borrow `count` as mutable, as it is not declared as mutable"
+          ],
+          [
+            "error[E0308]: mismatched types",
+            "error[E0308]: mismatched types",
+            "error[E0308]: mismatched types",
+            "error[E0308]: mismatched types"
+          ],
+          [
+            "error[E0308]: mismatched types",
+            "error[E0308]: mismatched types",
+            "error[E0433]: cannot find type `Request` in this scope",
+            "error[E0433]: cannot find type `Body` in this scope"
+          ],
+          [
+            "error[E0609]: no field `0` on type `String`",
+            "error[E0308]: mismatched types"
+          ],
+          [
+            "error[E0599]: no method named `into_inner` found for struct `String` in the current scope",
+            "error[E0308]: mismatched types",
+            "error[E0599]: no method named `status` found for struct `Router<S>` in the current scope",
+            "error[E0599]: no method named `status` found for struct `Router<S>` in the current scope"
+          ],
+          [
+            "error[E0614]: type `u64` cannot be dereferenced",
+            "error[E0308]: mismatched types"
+          ]
+        ],
+        "tokens": [
+          695,
+          864,
+          695,
+          984,
+          718,
+          656,
+          678,
+          721
+        ],
+        "thinking": false,
+        "ended": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "answer_sha256": [
+          "da243d16173a686f991b1a1edaf3a015d0013d376ea20b5f146a1bbfa7976753",
+          "c3f9a54b26fe40bef95924aa5f317296e84358d6f550e57afd457f8aae32888e",
+          "cdc7cf27ba3ab7c93a60cbfaa0419e8578589568fe7bed9b72b9f78b90a7e0df",
+          "ec0042be5e11b7c811a2c9cf996bcb99b3d8270d5a83d867a76c575220049c9a",
+          "14b3a1473901fdae7192eaf7e17d499a177950f5da7023ae55a4f44afc1d45a5",
+          "9d9bc5ffb4c472f158be6982458ff97382d7e8b373f88b724012c95a3d490c53",
+          "d22f64a93aecbe784a7fd235e0a376b566116f4b3952aa2e49d74d9e81080106",
+          "2c8f076df15a32cb232d3ff6a4d5339008424a8d18a488e11e035e67f2b7c085"
+        ],
+        "original_indexes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "nonconstant": true
+      },
+      {
+        "id": "rlvr3_rs_01_axum_sem",
+        "kind": "bug_fix",
+        "temperature": 0.4,
+        "rewards": [
+          -0.45,
+          -0.45,
+          -0.45,
+          -0.6,
+          -0.45,
+          -0.45,
+          -0.45,
+          -0.45
+        ],
+        "reasons": [
+          "cargo_test_failed",
+          "cargo_test_failed",
+          "cargo_test_failed",
+          "cargo_test_failed",
+          "cargo_test_failed",
+          "cargo_test_failed",
+          "cargo_test_failed",
+          "cargo_test_failed"
+        ],
+        "passed": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "diagnostics": [
+          [
+            "error[E0308]: mismatched types"
+          ],
+          [
+            "error[E0433]: cannot find type `Request` in this scope",
+            "error[E0433]: cannot find type `Body` in this scope",
+            "error[E0599]: no method named `oneshot` found for struct `Router<S>` in the current scope",
+            "error[E0433]: cannot find type `Request` in this scope"
+          ],
+          [
+            "error[E0308]: mismatched types"
+          ],
+          [
+            "error[E0433]: cannot find type `Request` in this scope",
+            "error[E0433]: cannot find type `Body` in this scope",
+            "error[E0433]: cannot find type `Request` in this scope",
+            "error[E0433]: cannot find type `Body` in this scope"
+          ],
+          [
+            "error[E0382]: use of moved value: `channel`"
+          ],
+          [
+            "error[E0596]: cannot borrow `count` as mutable, as it is not declared as mutable",
+            "error[E0599]: no method named `oneshot` found for struct `Router<S>` in the current scope",
+            "error[E0599]: no method named `oneshot` found for struct `Router<S>` in the current scope",
+            "error[E0599]: no method named `oneshot` found for struct `Router<S>` in the current scope"
+          ],
+          [
+            "error[E0382]: use of moved value: `channel`",
+            "error[E0308]: mismatched types"
+          ],
+          [
+            "error[E0599]: no method named `oneshot` found for struct `Router<S>` in the current scope",
+            "error[E0599]: no method named `oneshot` found for struct `Router<S>` in the current scope",
+            "error[E0599]: no method named `oneshot` found for struct `Router<S>` in the current scope"
+          ]
+        ],
+        "tokens": [
+          1139,
+          1653,
+          948,
+          805,
+          836,
+          803,
+          849,
+          1108
+        ],
+        "thinking": false,
+        "ended": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "answer_sha256": [
+          "522f3a14b399713ad7ce5221b97da36189d8075fab78792a07a6f85810797c82",
+          "825a19a0656d727feeb121a1703eb190a001b4848fbb357146805ed6d6105e72",
+          "fffc53f5adb2ae70a69e2fa5beb942c39b849a2bedb0b98c6511e7b74229311c",
+          "327f842a6fb4669ce3dc134cd9a43b5d5e821b2a23f44215ac649648088ab207",
+          "79fdb53928f82b0b439b07c56f7e147067fedf2f6d706d60a568c19db616f067",
+          "b6dd29c87444a194da993696af6a24459cfc2c01bf6f1779c2bca7678167674b",
+          "2f0b5988b2cf7817bbee9cf9c0177188cb2c914c1bd54f522b2c08f20d670fe1",
+          "7f0424352c3f6439dae479e8ead098205fe049f53164832dae53bad1973df116"
+        ],
+        "original_indexes": null,
+        "nonconstant": true
+      },
+      {
+        "id": "rlvr3_rs_01_axum_sem",
+        "kind": "bug_revision",
+        "temperature": 0.35,
+        "rewards": [
+          -0.45,
+          -0.45,
+          -0.45,
+          -0.45,
+          -0.45,
+          -0.45,
+          -0.45,
+          -0.45
+        ],
+        "reasons": [
+          "cargo_test_failed",
+          "cargo_test_failed",
+          "cargo_test_failed",
+          "cargo_test_failed",
+          "cargo_test_failed",
+          "cargo_test_failed",
+          "cargo_test_failed",
+          "cargo_test_failed"
+        ],
+        "passed": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "diagnostics": [
+          [
+            "error[E0308]: mismatched types"
+          ],
+          [
+            "error[E0599]: no method named `get` found for struct `dashmap::mapref::one::Ref<'_, String, u64>` in the current scope",
+            "error[E0599]: no method named `get` found for struct `dashmap::mapref::one::Ref<'_, String, u64>` in the current scope",
+            "error[E0599]: no method named `get` found for struct `dashmap::mapref::one::Ref<'_, String, u64>` in the current scope",
+            "error[E0599]: no method named `get` found for struct `dashmap::mapref::one::Ref<'_, String, u64>` in the current scope"
+          ],
+          [
+            "error[E0308]: mismatched types"
+          ],
+          [
+            "error[E0382]: borrow of moved value: `app`"
+          ],
+          [
+            "error[E0382]: use of moved value: `channel`"
+          ],
+          [
+            "error[E0596]: cannot borrow `count` as mutable, as it is not declared as mutable",
+            "error[E0599]: no method named `oneshot` found for struct `Router<S>` in the current scope",
+            "error[E0599]: no method named `oneshot` found for struct `Router<S>` in the current scope",
+            "error[E0599]: no method named `oneshot` found for struct `Router<S>` in the current scope"
+          ],
+          [
+            "error[E0382]: use of moved value: `channel`",
+            "error[E0308]: mismatched types"
+          ],
+          [
+            "error[E0599]: no method named `oneshot` found for struct `Router<S>` in the current scope",
+            "error[E0599]: no method named `oneshot` found for struct `Router<S>` in the current scope",
+            "error[E0599]: no method named `oneshot` found for struct `Router<S>` in the current scope"
+          ]
+        ],
+        "tokens": [
+          1139,
+          1667,
+          948,
+          850,
+          836,
+          801,
+          848,
+          906
+        ],
+        "thinking": false,
+        "ended": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "answer_sha256": [
+          "522f3a14b399713ad7ce5221b97da36189d8075fab78792a07a6f85810797c82",
+          "fd209039acceb034d8661e72b56a2326037460483f52a102a5e2ad6b7f0486be",
+          "fffc53f5adb2ae70a69e2fa5beb942c39b849a2bedb0b98c6511e7b74229311c",
+          "e44b3096452605a59c4e13fb7236048d25dc83445462e50e7323d4d2d4fd0c06",
+          "79fdb53928f82b0b439b07c56f7e147067fedf2f6d706d60a568c19db616f067",
+          "1cf727f31fe28367adb5b6d4a43a24a8fe4634223a77adb0ab77645be93ba8b0",
+          "b94c8e580be9f583ac8907f4f613b37b7875d915382e43307c18e476450dcf51",
+          "5c6612bd741d7b457c33596b1e192825c56e757cea5e3f68efe9b5ee623c6cb5"
+        ],
+        "original_indexes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "nonconstant": false
+      },
+      {
+        "id": "rlvr3_rs_01_axum_sem",
+        "kind": "shared_repair",
+        "temperature": 0.4,
+        "rewards": [
+          -0.45,
+          -0.45,
+          -0.45,
+          -0.45,
+          -0.45,
+          -0.45,
+          -0.6,
+          -0.45
+        ],
+        "reasons": [
+          "cargo_test_failed",
+          "cargo_test_failed",
+          "cargo_test_failed",
+          "cargo_test_failed",
+          "cargo_test_failed",
+          "cargo_test_failed",
+          "cargo_test_failed",
+          "cargo_test_failed"
+        ],
+        "passed": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "diagnostics": [
+          [
+            "error[E0382]: use of moved value: `channel`",
+            "error[E0596]: cannot borrow `count` as mutable, as it is not declared as mutable",
+            "error[E0599]: no method named `get` found for struct `dashmap::mapref::one::Ref<'_, String, u64>` in the current scope"
+          ],
+          [
+            "error[E0382]: use of moved value: `channel`",
+            "error[E0596]: cannot borrow `count` as mutable, as it is not declared as mutable",
+            "error[E0599]: no method named `call` found for struct `IntoMakeService<S>` in the current scope",
+            "error[E0599]: no method named `call` found for struct `IntoMakeService<S>` in the current scope"
+          ],
+          [
+            "error[E0382]: use of moved value: `channel`",
+            "error[E0596]: cannot borrow `count` as mutable, as it is not declared as mutable",
+            "error[E0599]: no method named `status` found for struct `Router<S>` in the current scope",
+            "error[E0599]: no method named `status` found for struct `Router<S>` in the current scope"
+          ],
+          [
+            "error[E0382]: use of moved value: `channel`",
+            "error[E0596]: cannot borrow `count` as mutable, as it is not declared as mutable",
+            "error[E0599]: no method named `get` found for struct `dashmap::mapref::one::Ref<'_, String, u64>` in the current scope"
+          ],
+          [
+            "error[E0382]: use of moved value: `channel`",
+            "error[E0596]: cannot borrow `count` as mutable, as it is not declared as mutable",
+            "error[E0599]: no method named `get` found for struct `dashmap::mapref::one::Ref<'_, String, u64>` in the current scope"
+          ],
+          [
+            "error[E0382]: use of moved value: `channel`",
+            "error[E0596]: cannot borrow `count` as mutable, as it is not declared as mutable",
+            "error[E0599]: no method named `status` found for struct `Router<S>` in the current scope",
+            "error[E0599]: no method named `get` found for struct `dashmap::mapref::one::Ref<'_, String, u64>` in the current scope"
+          ],
+          [
+            "error[E0382]: use of moved value: `channel`",
+            "error[E0596]: cannot borrow `count` as mutable, as it is not declared as mutable",
+            "error[E0624]: method `into_inner` is private",
+            "error[E0599]: no method named `get` found for struct `dashmap::mapref::one::Ref<'_, String, u64>` in the current scope"
+          ],
+          [
+            "error[E0382]: use of moved value: `channel`",
+            "error[E0596]: cannot borrow `count` as mutable, as it is not declared as mutable",
+            "error[E0599]: no method named `status` found for struct `Router<S>` in the current scope",
+            "error[E0599]: no method named `get` found for struct `dashmap::mapref::one::Ref<'_, String, u64>` in the current scope"
+          ]
+        ],
+        "tokens": [
+          813,
+          790,
+          756,
+          676,
+          652,
+          696,
+          675,
+          702
+        ],
+        "thinking": false,
+        "ended": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "answer_sha256": [
+          "3fc845961d68c31808344639c4ebe72a39449fe23a4262245ae2753b31e18f50",
+          "63d43245566db8a0746b61b326cf53763cbf8aafa8fa03f588c060607d5c1dbd",
+          "f0c464a30dd97b247c017e11a2c3a061a549cdd04c8b7bbe4ddfcfda137bfbb0",
+          "f8cdf12a1f8af67bd25eea92786a6126738e1bed9ce827086a7266cda3f354bc",
+          "67e2c4db10e86b50b1eaa09f68ef0b0fb611c4769235d5c07192eb6038763802",
+          "a4e5ab7295f4d480c6ab3fbe92697b2bb551aa81586a37a794a154274d1f9550",
+          "9531a5cfc62d978aa1eb7548953a18bf854a121fc8f1d5786cfc8cc74cafb60e",
+          "e4585401f9ff77f0618f2f46368ac7c54960c36ef17741dd190e8e264cf87eb2"
+        ],
+        "original_indexes": null,
+        "nonconstant": true
+      }
+    ],
+    "acceptance": {
+      "build": {
+        "first_pass": 0,
+        "recovered": 0,
+        "after_retry": 0,
+        "count": 8
+      },
+      "bug_fix": {
+        "first_pass": 0,
+        "recovered": 0,
+        "after_retry": 0,
+        "count": 8
+      }
+    },
+    "generation": {
+      "id": "rlvr3_rs_01_axum_sem",
+      "kind": "shared_repair",
+      "temperature": 0.4,
+      "rewards": [
+        -0.45,
+        -0.45,
+        -0.45,
+        -0.45,
+        -0.45,
+        -0.45,
+        -0.6,
+        -0.45
+      ],
+      "reasons": [
+        "cargo_test_failed",
+        "cargo_test_failed",
+        "cargo_test_failed",
+        "cargo_test_failed",
+        "cargo_test_failed",
+        "cargo_test_failed",
+        "cargo_test_failed",
+        "cargo_test_failed"
+      ],
+      "passed": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "diagnostics": [
+        [
+          "error[E0382]: use of moved value: `channel`",
+          "error[E0596]: cannot borrow `count` as mutable, as it is not declared as mutable",
+          "error[E0599]: no method named `get` found for struct `dashmap::mapref::one::Ref<'_, String, u64>` in the current scope"
+        ],
+        [
+          "error[E0382]: use of moved value: `channel`",
+          "error[E0596]: cannot borrow `count` as mutable, as it is not declared as mutable",
+          "error[E0599]: no method named `call` found for struct `IntoMakeService<S>` in the current scope",
+          "error[E0599]: no method named `call` found for struct `IntoMakeService<S>` in the current scope"
+        ],
+        [
+          "error[E0382]: use of moved value: `channel`",
+          "error[E0596]: cannot borrow `count` as mutable, as it is not declared as mutable",
+          "error[E0599]: no method named `status` found for struct `Router<S>` in the current scope",
+          "error[E0599]: no method named `status` found for struct `Router<S>` in the current scope"
+        ],
+        [
+          "error[E0382]: use of moved value: `channel`",
+          "error[E0596]: cannot borrow `count` as mutable, as it is not declared as mutable",
+          "error[E0599]: no method named `get` found for struct `dashmap::mapref::one::Ref<'_, String, u64>` in the current scope"
+        ],
+        [
+          "error[E0382]: use of moved value: `channel`",
+          "error[E0596]: cannot borrow `count` as mutable, as it is not declared as mutable",
+          "error[E0599]: no method named `get` found for struct `dashmap::mapref::one::Ref<'_, String, u64>` in the current scope"
+        ],
+        [
+          "error[E0382]: use of moved value: `channel`",
+          "error[E0596]: cannot borrow `count` as mutable, as it is not declared as mutable",
+          "error[E0599]: no method named `status` found for struct `Router<S>` in the current scope",
+          "error[E0599]: no method named `get` found for struct `dashmap::mapref::one::Ref<'_, String, u64>` in the current scope"
+        ],
+        [
+          "error[E0382]: use of moved value: `channel`",
+          "error[E0596]: cannot borrow `count` as mutable, as it is not declared as mutable",
+          "error[E0624]: method `into_inner` is private",
+          "error[E0599]: no method named `get` found for struct `dashmap::mapref::one::Ref<'_, String, u64>` in the current scope"
+        ],
+        [
+          "error[E0382]: use of moved value: `channel`",
+          "error[E0596]: cannot borrow `count` as mutable, as it is not declared as mutable",
+          "error[E0599]: no method named `status` found for struct `Router<S>` in the current scope",
+          "error[E0599]: no method named `get` found for struct `dashmap::mapref::one::Ref<'_, String, u64>` in the current scope"
+        ]
+      ],
+      "tokens": [
+        813,
+        790,
+        756,
+        676,
+        652,
+        696,
+        675,
+        702
+      ],
+      "thinking": false,
+      "ended": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "answer_sha256": [
+        "3fc845961d68c31808344639c4ebe72a39449fe23a4262245ae2753b31e18f50",
+        "63d43245566db8a0746b61b326cf53763cbf8aafa8fa03f588c060607d5c1dbd",
+        "f0c464a30dd97b247c017e11a2c3a061a549cdd04c8b7bbe4ddfcfda137bfbb0",
+        "f8cdf12a1f8af67bd25eea92786a6126738e1bed9ce827086a7266cda3f354bc",
+        "67e2c4db10e86b50b1eaa09f68ef0b0fb611c4769235d5c07192eb6038763802",
+        "a4e5ab7295f4d480c6ab3fbe92697b2bb551aa81586a37a794a154274d1f9550",
+        "9531a5cfc62d978aa1eb7548953a18bf854a121fc8f1d5786cfc8cc74cafb60e",
+        "e4585401f9ff77f0618f2f46368ac7c54960c36ef17741dd190e8e264cf87eb2"
+      ],
+      "original_indexes": null,
+      "nonconstant": true
+    },
+    "repair_source_index": 0,
+    "positive_update_group": false,
+    "behavior_passed": false,
+    "peak_allocated_bytes": 34889786368,
+    "peak_reserved_bytes": 37199282176,
+    "passed": false,
+    "temporary_adapter_removed": true
+  },
+  "guided_exit_code": 1,
+  "independently_recounted": {
+    "build": {
+      "first": 0,
+      "recovered": 0,
+      "after": 0
+    },
+    "bug_fix": {
+      "first": 0,
+      "recovered": 0,
+      "after": 0
+    }
+  },
+  "scope": "One training-bank task, repeated draws. Not an unseen benchmark.",
+  "provider": {
+    "secure_cloud_gpus": 1,
+    "quoted_usd_per_hour": 2.19,
+    "termination_confirmed": true,
+    "start_utc": "2027-01-01T03:47:27.342608+00:00",
+    "end_utc": "2027-01-01T04:20:07.842668+00:00",
+    "elapsed_seconds": 1960,
+    "time_estimate_usd": 1.1923,
+    "billing": {
+      "rows": 0,
+      "checked_utc": "2027-01-01T04:24:28.440217+00:00",
+      "amounts": []
+    }
+  },
+  "selected_log_sha256": "b48f863e7ed978c6d1aa9544436f5987dc0e1738a34e0f1e894e7e8b80d970be"
+}

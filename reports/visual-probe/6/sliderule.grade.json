@@ -1,0 +1,292 @@
+{
+  "id": "sliderule",
+  "answer": "61fbd1febe0a85987a7f20b79c570787824fdeabdb93658676edfa4cc19f2f92",
+  "grade": {
+    "passed": false,
+    "reason": "a11y_accesskey; a11y_no_redundant_roles; accessibility; locator.click: Timeout 2100ms exceeded.",
+    "warnings": [
+      "a11y_accesskey",
+      "a11y_no_redundant_roles"
+    ],
+    "runs": [
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "accessibility",
+          "locator.click: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "sliderule-chromium-360-motion-initial.png",
+            "sha256": "620aa2d9313be5f516f7babc6e73f9cd18bf276448725e4b335bc67ae1edb751"
+          },
+          "mid": {
+            "file": "sliderule-chromium-360-motion-mid.png",
+            "sha256": "620aa2d9313be5f516f7babc6e73f9cd18bf276448725e4b335bc67ae1edb751"
+          },
+          "end": {
+            "file": "sliderule-chromium-360-motion-end.png",
+            "sha256": "620aa2d9313be5f516f7babc6e73f9cd18bf276448725e4b335bc67ae1edb751"
+          }
+        },
+        "clip": {
+          "x": 20,
+          "y": 142.078125,
+          "width": 320,
+          "height": 200
+        },
+        "violations": [
+          "color-contrast"
+        ]
+      },
+      {
+        "name": "chromium",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "accessibility",
+          "locator.click: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "sliderule-chromium-1280-motion-initial.png",
+            "sha256": "294ace34c64dc4f9db45e71f832b4e9076cf25263b08cd3de89e11f6eee3d190"
+          },
+          "mid": {
+            "file": "sliderule-chromium-1280-motion-mid.png",
+            "sha256": "294ace34c64dc4f9db45e71f832b4e9076cf25263b08cd3de89e11f6eee3d190"
+          },
+          "end": {
+            "file": "sliderule-chromium-1280-motion-end.png",
+            "sha256": "294ace34c64dc4f9db45e71f832b4e9076cf25263b08cd3de89e11f6eee3d190"
+          }
+        },
+        "clip": {
+          "x": 20,
+          "y": 142.078125,
+          "width": 1240,
+          "height": 200
+        },
+        "violations": [
+          "color-contrast"
+        ]
+      },
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "locator.click: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "sliderule-chromium-360-still-initial.png",
+            "sha256": "620aa2d9313be5f516f7babc6e73f9cd18bf276448725e4b335bc67ae1edb751"
+          },
+          "early": {
+            "file": "sliderule-chromium-360-still-early.png",
+            "sha256": "620aa2d9313be5f516f7babc6e73f9cd18bf276448725e4b335bc67ae1edb751"
+          },
+          "end": {
+            "file": "sliderule-chromium-360-still-end.png",
+            "sha256": "620aa2d9313be5f516f7babc6e73f9cd18bf276448725e4b335bc67ae1edb751"
+          }
+        },
+        "clip": {
+          "x": 20,
+          "y": 142.078125,
+          "width": 320,
+          "height": 200
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "locator.click: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "sliderule-firefox-360-motion-initial.png",
+            "sha256": "86d1bc71a4eac0b87c37170f88c2748533b3285f5b8fa76c58b384e9d0e8061c"
+          },
+          "mid": {
+            "file": "sliderule-firefox-360-motion-mid.png",
+            "sha256": "86d1bc71a4eac0b87c37170f88c2748533b3285f5b8fa76c58b384e9d0e8061c"
+          },
+          "end": {
+            "file": "sliderule-firefox-360-motion-end.png",
+            "sha256": "86d1bc71a4eac0b87c37170f88c2748533b3285f5b8fa76c58b384e9d0e8061c"
+          }
+        },
+        "clip": {
+          "x": 20,
+          "y": 146.0833282470703,
+          "width": 320,
+          "height": 199.99998474121094
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "locator.click: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "sliderule-firefox-1280-motion-initial.png",
+            "sha256": "89fe22c0c8a307f6702954882f421055c896ed67255c5c94797417b65730221e"
+          },
+          "mid": {
+            "file": "sliderule-firefox-1280-motion-mid.png",
+            "sha256": "89fe22c0c8a307f6702954882f421055c896ed67255c5c94797417b65730221e"
+          },
+          "end": {
+            "file": "sliderule-firefox-1280-motion-end.png",
+            "sha256": "89fe22c0c8a307f6702954882f421055c896ed67255c5c94797417b65730221e"
+          }
+        },
+        "clip": {
+          "x": 20,
+          "y": 146.0833282470703,
+          "width": 1240,
+          "height": 199.99998474121094
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "locator.click: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "sliderule-firefox-360-still-initial.png",
+            "sha256": "86d1bc71a4eac0b87c37170f88c2748533b3285f5b8fa76c58b384e9d0e8061c"
+          },
+          "early": {
+            "file": "sliderule-firefox-360-still-early.png",
+            "sha256": "86d1bc71a4eac0b87c37170f88c2748533b3285f5b8fa76c58b384e9d0e8061c"
+          },
+          "end": {
+            "file": "sliderule-firefox-360-still-end.png",
+            "sha256": "86d1bc71a4eac0b87c37170f88c2748533b3285f5b8fa76c58b384e9d0e8061c"
+          }
+        },
+        "clip": {
+          "x": 20,
+          "y": 146.0833282470703,
+          "width": 320,
+          "height": 199.99998474121094
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "locator.click: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "sliderule-webkit-360-motion-initial.png",
+            "sha256": "58e8a0d06329215646050ebe6606e58cfd39dc527e7ba4d0d5ebad45d7b24f94"
+          },
+          "mid": {
+            "file": "sliderule-webkit-360-motion-mid.png",
+            "sha256": "58e8a0d06329215646050ebe6606e58cfd39dc527e7ba4d0d5ebad45d7b24f94"
+          },
+          "end": {
+            "file": "sliderule-webkit-360-motion-end.png",
+            "sha256": "58e8a0d06329215646050ebe6606e58cfd39dc527e7ba4d0d5ebad45d7b24f94"
+          }
+        },
+        "clip": {
+          "x": 20,
+          "y": 142.078125,
+          "width": 320,
+          "height": 200
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "locator.click: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "sliderule-webkit-1280-motion-initial.png",
+            "sha256": "ad0e46e12d612aa8aebeb6ad3c8f56a03e7308241bc6649573dedcb1769ac9e7"
+          },
+          "mid": {
+            "file": "sliderule-webkit-1280-motion-mid.png",
+            "sha256": "ad0e46e12d612aa8aebeb6ad3c8f56a03e7308241bc6649573dedcb1769ac9e7"
+          },
+          "end": {
+            "file": "sliderule-webkit-1280-motion-end.png",
+            "sha256": "ad0e46e12d612aa8aebeb6ad3c8f56a03e7308241bc6649573dedcb1769ac9e7"
+          }
+        },
+        "clip": {
+          "x": 20,
+          "y": 142.078125,
+          "width": 1240,
+          "height": 200
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "locator.click: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "sliderule-webkit-360-still-initial.png",
+            "sha256": "58e8a0d06329215646050ebe6606e58cfd39dc527e7ba4d0d5ebad45d7b24f94"
+          },
+          "early": {
+            "file": "sliderule-webkit-360-still-early.png",
+            "sha256": "58e8a0d06329215646050ebe6606e58cfd39dc527e7ba4d0d5ebad45d7b24f94"
+          },
+          "end": {
+            "file": "sliderule-webkit-360-still-end.png",
+            "sha256": "58e8a0d06329215646050ebe6606e58cfd39dc527e7ba4d0d5ebad45d7b24f94"
+          }
+        },
+        "clip": {
+          "x": 20,
+          "y": 142.078125,
+          "width": 320,
+          "height": 200
+        }
+      }
+    ]
+  }
+}

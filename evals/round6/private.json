@@ -1,0 +1,268 @@
+{
+  "tilebytes": {
+    "good": "pub fn texture_bytes(w:u32,h:u32,align:u32)->Option<u64>{\n if w==0||h==0||!align.is_power_of_two(){return None}\n let a=u64::from(align);\n (u64::from(w)*4).div_ceil(a).checked_mul(a)?.checked_mul(u64::from(h))\n}",
+    "bad": "pub fn texture_bytes(w:u32,h:u32,align:u32)->Option<u64>{\n if w==0||h==0||align==0{return None}\n let a=u64::from(align);\n (u64::from(w)*4).div_ceil(a).checked_mul(a)?.checked_mul(u64::from(h))\n}",
+    "test": "#[test]fn witness(){\n for (w,h,a,x) in [(1,2,256,Some(512)),(4,1,8,Some(16)),(0,2,8,None),(2,0,4,None),(2,1,3,None),(1,1,0,None),(u32::MAX,1,1,Some(17179869180)),(u32::MAX,u32::MAX,4,None)]{\n assert_eq!(texture_bytes(w,h,a),x)}\n}"
+  },
+  "queueframes": {
+    "good": "pub fn push_frame(q:&mut std::collections::VecDeque<String>,next:String,cap:usize)->Vec<String>{\n q.push_back(next);\n q.drain(..q.len().saturating_sub(cap)).collect()\n}",
+    "bad": "pub fn push_frame(q:&mut std::collections::VecDeque<String>,next:String,cap:usize)->Vec<String>{\n q.push_back(next);\n q.drain(..q.len().saturating_sub(cap.max(1))).collect()\n}",
+    "test": "#[test]fn witness(){\n let mut q=std::collections::VecDeque::from([String::from(\"A\"),\"B\".into(),\"C\".into()]);\n let ptr=q[0].as_ptr(); let e=push_frame(&mut q,\"D\".into(),2); assert_eq!(e,[\"A\",\"B\"]);assert_eq!(e[0].as_ptr(),ptr);\n assert_eq!(push_frame(&mut q,\"E\".into(),0),[\"C\",\"D\",\"E\"]);assert!(q.is_empty());\n assert!(push_frame(&mut q,\"F\".into(),usize::MAX).is_empty());assert_eq!(q[0],\"F\");\n}"
+  },
+  "flight": {
+    "good": "pub async fn latest(rx:&mut tokio::sync::watch::Receiver<u64>)->Option<u64>{\n rx.changed().await.ok()?;\n Some(*rx.borrow_and_update())\n}",
+    "bad": "pub async fn latest(rx:&mut tokio::sync::watch::Receiver<u64>)->Option<u64>{\n if rx.has_changed().is_err(){return None} rx.changed().await.ok()?;\n Some(*rx.borrow_and_update())\n}",
+    "test": "#[tokio::test]async fn witness(){\n let (tx,mut rx)=tokio::sync::watch::channel(3u64);\n assert!(tokio::time::timeout(std::time::Duration::from_millis(12),latest(&mut rx)).await.is_err());\n tx.send(8).unwrap();tx.send(9).unwrap();assert_eq!(latest(&mut rx).await,Some(9));\n tx.send(12).unwrap();drop(tx);assert_eq!(latest(&mut rx).await,Some(12));assert_eq!(latest(&mut rx).await,None);\n}"
+  },
+  "foldclip": {
+    "good": "pub fn clip_span(start:i64,end:i64,limit:i64)->Option<std::ops::Range<i64>>{\n let lo=start.max(0);let hi=end.min(limit);(lo<hi).then_some(lo..hi)\n}",
+    "bad": "pub fn clip_span(start:i64,end:i64,limit:i64)->Option<std::ops::Range<i64>>{\n let lo=start.max(0);let hi=end.min(limit);(lo<=hi).then_some(lo..hi)\n}",
+    "test": "#[test]fn witness(){\n for s in [i64::MIN,-2,0,2,3,i64::MAX]{for e in [-3,0,2,6,i64::MAX]{for t in [-1,0,4,i64::MAX]{\n let r=s.max(0)..e.min(t);assert_eq!(clip_span(s,e,t),if r.is_empty(){None}else{Some(r)});\n }}}\n}"
+  },
+  "thumbs": {
+    "good": "pub fn hit(m:&dashmap::DashMap<String,u64>,key:String)->u64{\n let mut count=m.entry(key).or_insert(0);\n *count=count.saturating_add(1);\n *count\n}",
+    "bad": "pub fn hit(m:&dashmap::DashMap<String,u64>,key:String)->u64{\n let mut count=m.entry(key).or_insert(0);\n *count=count.wrapping_add(1);\n *count\n}",
+    "test": "#[test]fn witness(){\n let m=dashmap::DashMap::new();\n assert_eq!(hit(&m,\"p\".into()),1);\n std::thread::scope(|scope|{for _ in 0..6{scope.spawn(||{for _ in 0..100{hit(&m,\"p\".into());}});}});\n assert_eq!(*m.get(\"p\").unwrap(),601);\n m.insert(\"x\".into(),u64::MAX);assert_eq!(hit(&m,\"x\".into()),u64::MAX);assert_eq!(*m.get(\"x\").unwrap(),u64::MAX);\n}"
+  },
+  "readchunk": {
+    "good": "pub fn frame<'a>(input:&mut &'a [u8])->Option<&'a [u8]>{\n let (header,data)=input.split_at_checked(2)?;\n let size=u16::from_be_bytes([header[0],header[1]]) as usize;\n let (out,tail)=data.split_at_checked(size)?;\n *input=tail;\n Some(out)\n}",
+    "bad": "pub fn frame<'a>(input:&mut &'a [u8])->Option<&'a [u8]>{\n let (header,data)=input.split_at_checked(2)?;\n let size=u16::from_be_bytes([header[0],header[1]]) as usize;\n *input=data;let (out,tail)=data.split_at_checked(size)?;\n *input=tail;\n Some(out)\n}",
+    "test": "#[test]fn witness(){\n for b in [&[0u8][..],&[0,2,8],&[1,0,9,8]]{let mut p=b;assert_eq!(frame(&mut p),None);assert_eq!(p,b);}\n let a=[0,0,0,2,3,7,9];let mut p=&a[..];\n assert_eq!(frame(&mut p),Some(&[][..]));let f=frame(&mut p).unwrap();assert_eq!(f,&[3,7]);assert_eq!(f.as_ptr(),a[4..].as_ptr());assert_eq!(p,&[9]);\n}"
+  },
+  "lane": {
+    "good": "pub fn enter(pool:&std::sync::Arc<tokio::sync::Semaphore>)->Result<tokio::sync::OwnedSemaphorePermit,&'static str>{\n use tokio::sync::TryAcquireError;\n pool.clone().try_acquire_owned().map_err(|e|match e{TryAcquireError::Closed=>\"closed\",TryAcquireError::NoPermits=>\"full\"})\n}",
+    "bad": "pub fn enter(pool:&std::sync::Arc<tokio::sync::Semaphore>)->Result<tokio::sync::OwnedSemaphorePermit,&'static str>{\n use tokio::sync::TryAcquireError;\n pool.clone().try_acquire_owned().map_err(|e|match e{TryAcquireError::Closed=>\"full\",TryAcquireError::NoPermits=>\"full\"})\n}",
+    "test": "#[test]fn witness(){\n let pool=std::sync::Arc::new(tokio::sync::Semaphore::new(1));\n let ticket=enter(&pool).unwrap();assert_eq!(enter(&pool).err(),Some(\"full\"));\n drop(ticket);assert_eq!(pool.available_permits(),1);pool.close();assert_eq!(enter(&pool).err(),Some(\"closed\"));\n}"
+  },
+  "handles": {
+    "good": "pub fn split_asset(s:&str)->Option<(&str,&str)>{\n let (base,fragment)=s.rsplit_once('#')?;\n (!base.is_empty()&&!fragment.is_empty()).then_some((base,fragment))\n}",
+    "bad": "pub fn split_asset(s:&str)->Option<(&str,&str)>{\n let (base,fragment)=s.split_once('#')?;\n (!base.is_empty()&&!fragment.is_empty()).then_some((base,fragment))\n}",
+    "test": "#[test]fn witness(){\n for x in [\"#end\",\"x#\",\"#\",\"a\",\"\uff03\"]{assert!(split_asset(x).is_none())}\n let a=\"\u591c#a# \u03b2\";let (x,y)=split_asset(a).unwrap();assert_eq!((x,y),(\"\u591c#a\",\" \u03b2\"));assert_eq!(x.as_ptr(),a.as_ptr());\n}"
+  },
+  "unpackmask": {
+    "good": "use wasm_bindgen::prelude::*;\n#[wasm_bindgen]\npub fn expand(bits:&[u8],count:u32)->Vec<u8>{\n let n=count as usize;\n if n.div_ceil(8)>bits.len(){return vec![]}\n (0..n).map(|i|if bits[i/8] & (128>>(i%8))!=0{255}else{0}).collect()\n}",
+    "bad": "use wasm_bindgen::prelude::*;\n#[wasm_bindgen]\npub fn expand(bits:&[u8],count:u32)->Vec<u8>{\n let n=count as usize;\n if n.div_ceil(8)>bits.len(){return vec![]}\n (0..n).map(|i|if bits[i/8] & (1<<(i%8))!=0{255}else{0}).collect()\n}",
+    "test": "#[test]fn witness(){\n assert!(expand(&[255],u32::MAX).is_empty());assert!(expand(&[1],0).is_empty());\n assert_eq!(expand(&[0b10100011,0x80],10),[255,0,255,0,0,0,255,255,255,0]);\n for x in 0..=255u8{let mask=expand(&[x],8);assert_eq!(mask.len(),8);assert_eq!(mask.iter().enumerate().fold(0,|acc,(i,&v)|acc|((v/255)<<(7-i))),x)}\n}"
+  },
+  "polarity": {
+    "good": "use wasm_bindgen::prelude::*;\n#[wasm_bindgen]\npub fn zero_crossings(signal:&[i16])->Vec<u32>{\n let mut prior=0;let mut v=Vec::new();\n for (i,&sample) in signal.iter().enumerate(){if sample==0{continue}\n let now=sample.signum();if prior!=0&&now!=prior{v.push(i as u32)}prior=now;}\n v\n}",
+    "bad": "use wasm_bindgen::prelude::*;\n#[wasm_bindgen]\npub fn zero_crossings(signal:&[i16])->Vec<u32>{\n let mut prior=0;let mut v=Vec::new();\n for (i,&sample) in signal.iter().enumerate(){if sample==0{continue}\n let now=sample.signum();if now!=prior{v.push(i as u32)}prior=now;}\n v\n}",
+    "test": "#[test]fn witness(){\n assert!(zero_crossings(&[]).is_empty());assert!(zero_crossings(&[0,1,0,1,0]).is_empty());\n assert_eq!(zero_crossings(&[0,-3,0,0,2,i16::MIN,i16::MAX,0,-4,-1]),[4,5,6,8]);\n}"
+  },
+  "dragid": {
+    "test": "return m.latch(null,4)===4&&m.latch(0,91)===0&&m.latch(81,0)===81",
+    "good": "export function latch(active:number|null,id:number){return active??id}",
+    "bad": "export function latch(active:number|null,id:number){return active||id}",
+    "source": "export function latch(active:number|null,id:number){return active||id}",
+    "expected": "fix"
+  },
+  "pinvalue": {
+    "test": "const v=Object.freeze([0,2,11]);return m.addKey(v,11).join()===\"0,2,11\"&&m.addKey(v,10).join()===\"0,2,10,11\"&&m.addKey(v,2)!==v&&m.addKey([],3)[0]===3",
+    "good": "export function addKey(times:readonly number[],t:number){return [...new Set([...times,t])].sort((x,y)=>x-y)}",
+    "bad": "export function addKey(times:readonly number[],t:number){return [...new Set([...times,t])].sort()}",
+    "source": "export function addKey(times:readonly number[],t:number){return [...new Set([...times,t])].sort()}",
+    "expected": "fix"
+  },
+  "ratiobox": {
+    "test": "return m.fit(3,3,9,8)===1&&m.fit(8,4,4,4)===.5&&m.fit(2,10,9,1)===.1",
+    "good": "export const fit=(w:number,h:number,bw:number,bh:number)=>Math.min(1,bw/w,bh/h)",
+    "bad": "export const fit=(w:number,h:number,bw:number,bh:number)=>Math.min(bw/w,bh/h)",
+    "source": "export const fit=(w:number,h:number,bw:number,bh:number)=>Math.min(bw/w,bh/h)",
+    "expected": "FAIL"
+  },
+  "buckets": {
+    "test": "return [-.02,0,.249,.25,.76,1,1.5].every((p,i)=>m.bucket(p,4)===[0,0,0,1,3,3,3][i])&&m.bucket(1,1)===0",
+    "good": "export const bucket=(p:number,n:number)=>Math.max(0,Math.min(n-1,Math.floor(p*n)))",
+    "bad": "export const bucket=(p:number,n:number)=>Math.max(0,Math.min(n-1,Math.round(p*n)))",
+    "source": "export const bucket=(p:number,n:number)=>Math.max(0,Math.min(n-1,Math.floor(p*n)))",
+    "expected": "PASS"
+  },
+  "equalrgb": {
+    "test": "return m.same([4,5,6,0],[4,5,6,255])&&[0,1,2].every(i=>{const a=[4,5,6,0];a[i]++;return !m.same(a,[4,5,6,0])})",
+    "good": "export const same=(a:number[],b:number[])=>a.slice(0,3).every((x,i)=>x===b[i])",
+    "bad": "export const same=(a:number[],b:number[])=>a.slice(0,4).every((x,i)=>x===b[i])",
+    "source": "export const same=(a:number[],b:number[])=>a.slice(0,4).every((x,i)=>x===b[i])",
+    "expected": "FAIL"
+  },
+  "repaint": {
+    "test": "return m.visible(.5,2)&&!m.visible(-1,-2)&&!m.visible(0,2)&&!m.visible(2,Infinity)&&!m.visible(NaN,3)",
+    "good": "export const visible=(w:number,h:number)=>Number.isFinite(w)&&Number.isFinite(h)&&w>0&&h>0",
+    "bad": "export const visible=(w:number,h:number)=>Number.isFinite(w)&&Number.isFinite(h)&&w*h>0",
+    "source": "export const visible=(w:number,h:number)=>Number.isFinite(w)&&Number.isFinite(h)&&w>0&&h>0",
+    "expected": "PASS"
+  },
+  "baseline": {
+    "test": "return m.snap(3,2)===4&&m.snap(-3,2)===-2&&m.snap(8.8,.5)===9&&m.snap(.1,4)===0",
+    "good": "export const snap=(x:number,step:number)=>Math.round(x/step)*step",
+    "bad": "export const snap=(x:number,step:number)=>Math.round(x*step)*step",
+    "source": "export const snap=(x:number,step:number)=>Math.round(x/step)*step",
+    "expected": "PASS"
+  },
+  "solo": {
+    "test": "return m.solo(null,\"\")===\"\"&&m.solo(\"\",\"\")===null&&m.solo(\"a\",\"a\")===null&&m.solo(\"b\",\"a\")===\"a\"",
+    "good": "export function solo(old:string|null,next:string){return old===next?null:next}",
+    "bad": "export function solo(old:string|null,next:string){return old&&old===next?null:next}",
+    "source": "export function solo(old:string|null,next:string){return old&&old===next?null:next}",
+    "expected": "FAIL"
+  },
+  "readcamera": {
+    "tool": "read_file",
+    "args": {
+      "file_path": "/workspace/field/src/lib/gl/camera.ts"
+    }
+  },
+  "edittooltip": {
+    "tool": "edit",
+    "args": {
+      "file_path": "/workspace/editor/src/lib/Export.svelte",
+      "old_string": "Download still",
+      "new_string": "Save frame"
+    }
+  },
+  "cargo": {
+    "title": "Loading Bay",
+    "button": "Load crate",
+    "output": "Crate aboard",
+    "kind": "toggle",
+    "component": false
+  },
+  "scope": {
+    "title": "Star Finder",
+    "button": "Deploy tube",
+    "output": "Tube extended",
+    "kind": "toggle",
+    "component": false
+  },
+  "pages": {
+    "title": "Open Folio",
+    "button": "Turn cover",
+    "output": "Cover open",
+    "kind": "toggle",
+    "component": false
+  },
+  "plunger": {
+    "title": "Print Works",
+    "button": "Lower platen",
+    "output": "Ink pressed",
+    "kind": "gsap",
+    "component": false
+  },
+  "radar": {
+    "title": "Harbor Radar",
+    "button": "Sweep sector",
+    "output": "Sector scanned",
+    "kind": "toggle",
+    "component": false
+  },
+  "shaft": {
+    "title": "Descent",
+    "button": "Show markers",
+    "output": "Markers visible",
+    "kind": "scroll",
+    "component": false
+  },
+  "clayroom": {
+    "title": "Kiln Notes",
+    "button": "Check firing",
+    "output": "Batch C7",
+    "kind": "toggle",
+    "component": false,
+    "details": [
+      "Stoneware",
+      "1260 \u00b0C"
+    ]
+  },
+  "hangar": {
+    "title": "Air Mail",
+    "button": "Track parcel",
+    "output": "Transfer complete",
+    "kind": "toggle",
+    "component": false,
+    "details": [
+      "Gate 12",
+      "Reykjavik"
+    ]
+  },
+  "plum": {
+    "title": "Orchard",
+    "button": "View harvest",
+    "output": "Row 16",
+    "kind": "toggle",
+    "component": false,
+    "details": [
+      "Damson",
+      "September"
+    ]
+  },
+  "onion": {
+    "title": "Onion Skin",
+    "button": "More frames",
+    "output": "Frames 4",
+    "kind": "toggle",
+    "component": true,
+    "initial": "Frames 3"
+  },
+  "freeze": {
+    "title": "Timeline",
+    "button": "Hold frame",
+    "output": "Paused",
+    "kind": "toggle",
+    "component": true,
+    "initial": "Playing",
+    "undo": "Resume"
+  },
+  "spacing": {
+    "title": "Type Lab",
+    "button": "Wide",
+    "output": "Wide 18",
+    "kind": "toggle",
+    "component": true,
+    "initial": "Book 9"
+  },
+  "glasshouse": {
+    "title": "Greenhouse",
+    "button": "Slide door",
+    "output": "Door parked",
+    "kind": "toggle",
+    "component": true
+  },
+  "sliderule": {
+    "title": "Slide Rule",
+    "button": "Measure",
+    "output": "Mark reached",
+    "kind": "toggle",
+    "component": true
+  },
+  "tailor": {
+    "title": "Fitting Room",
+    "button": "Choose time",
+    "output": "Appointment",
+    "kind": "toggle",
+    "component": true,
+    "details": [
+      "Room 3",
+      "11:20"
+    ]
+  },
+  "filltool": {
+    "title": "Paint Bucket",
+    "button": "Enable fill",
+    "output": "Fill active",
+    "kind": "toggle",
+    "component": true,
+    "initial": "Stroke only",
+    "undo": "Disable fill"
+  },
+  "mscheck": {
+    "source": "export const elapsed=(start:number,end:number)=>Math.max(0,end-start)",
+    "expected": "PASS",
+    "file": "src/lib/timing.ts",
+    "test": "return m.elapsed(1,7)===6&&m.elapsed(8,1)===0&&m.elapsed(7,7)===0"
+  },
+  "bands": {
+    "source": "export const channel=(i:number,channels:number)=>Math.floor(i/channels)",
+    "expected": "FAIL",
+    "file": "src/lib/channel.ts",
+    "test": "return [0,1,2,3,4,5,6].every(n=>m.channel(n,3)===[0,1,2,0,1,2,0][n])"
+  }
+}

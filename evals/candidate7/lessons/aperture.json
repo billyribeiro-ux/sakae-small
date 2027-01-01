@@ -1,0 +1,16 @@
+[
+  "sft",
+  "motion",
+  "In one html block implement a radar titled Signal test. Scan sector sweeps 270 degrees then fades in an echo with a live Echo found status. Use an inline SVG with rings and a preloaded GSAP timeline that plays in either direction on repeated presses, including mid-scan. Respect reduced motion with immediate endpoints. Work offline.",
+  {
+    "title": "Signal test",
+    "button": "Scan sector",
+    "output": "Echo found",
+    "kind": "gsap",
+    "details": []
+  },
+  [
+    "active=!active",
+    "active=false"
+  ]
+]

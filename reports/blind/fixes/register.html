@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Haute Presse</title>
+<style>
+*{box-sizing:border-box}
+body,h1,p,figure{margin:0}
+button{font:inherit;color:inherit;cursor:pointer;min-height:48px;padding:.7rem 1.6rem;border:0}
+button:focus-visible{outline:2px solid currentColor;outline-offset:-5px}
+body{background:#f6eccf;color:#211f19;font:bold 14px/1.2 Arial,sans-serif}
+main{height:100svh;min-height:470px;max-width:1060px;margin:auto;padding:4vmin;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:3vh}
+header,footer{display:flex;justify-content:space-between;align-items:center;letter-spacing:.08em;border-block:2px solid;padding:.7rem 0}
+h1{font:900 clamp(2.2rem,min(14vw,14vh),9rem)/.94 Helvetica,Arial,sans-serif;letter-spacing:-.051em;text-align:center;white-space:nowrap}
+svg{width:100%;height:100%;min-height:0}
+use{mix-blend-mode:multiply}
+button{color:#fff8e7;background:#191a27;font-weight:700;text-transform:uppercase}
+</style>
+</head>
+<body>
+<main>
+<header><b>ATELIER 11</b><span>2 / 2 &nbsp; SERIGRAPHIE</span></header>
+<h1>Haute Presse</h1>
+<svg viewBox="0 0 700 400" role="img" aria-label="A vermilion and cobalt sun reflected in strips of water">
+  <defs>
+    <g id="plate">
+      <path d="M182 195A168 168 0 0 1 518 195Z"/>
+      <path d="M138 211H562L540 236H160ZM185 250H515L478 272H222ZM238 286H462L428 305H272ZM284 319H416L387 335H313ZM319 348H381L362 359H338Z"/>
+      <circle cx="132" cy="92" r="18"/><circle cx="568" cy="92" r="18"/>
+    </g>
+  </defs>
+  <path d="M0 23H47M23 0V47M653 23H700M677 0V47M0 377H47M23 353V400M653 377H700M677 353V400" stroke="currentColor" stroke-width="3"/>
+  <use href="#plate" fill="#ff5021"/><use href="#plate" fill="#3656f8"/>
+</svg>
+<footer><output>Offset</output><button aria-pressed="false" data-start="Offset" data-end="In register">Register</button></footer>
+</main>
+<script>
+const DURATION = 650;
+const sheets = document.querySelectorAll('use');
+function draw(t) {
+  const gap = 1 - t;
+  sheets[0].setAttribute('transform', 'translate(' + -77*gap + ' ' + 18*gap + ')');
+  sheets[1].setAttribute('transform', 'translate(' + 77*gap + ' ' + -18*gap + ')');
+}
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+const button = document.querySelector('button'), status = document.querySelector('output');
+let value = 0, target = 0, raf = 0;
+function settle() {
+  cancelAnimationFrame(raf);
+  value = target;
+  draw(value);
+  status.textContent = target ? button.dataset.end : button.dataset.start;
+}
+function reverse() {
+  target = 1 - target;
+  button.setAttribute('aria-pressed', String(Boolean(target)));
+  cancelAnimationFrame(raf);
+  if (reduce.matches) return settle();
+  const from = value, start = performance.now();
+  const span = DURATION * Math.abs(target - from);
+  status.textContent = '…';
+  function tick(now) {
+    if (!span || now >= start + span) return settle();
+    const t = Math.max(0, (now - start) / span);
+    value = from + (target - from) * (1 - (1-t)**3);
+    draw(value);
+    raf = requestAnimationFrame(tick);
+  }
+  raf = requestAnimationFrame(tick);
+}
+button.addEventListener('click', reverse);
+reduce.addEventListener('change', settle);
+settle();
+</script>
+</body>
+</html>

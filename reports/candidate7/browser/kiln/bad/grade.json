@@ -1,0 +1,210 @@
+{
+  "grade": {
+    "passed": false,
+    "reason": "dismiss; focus restoration; reopen",
+    "runs": [
+      {
+        "errors": [],
+        "frames": {
+          "end": {
+            "file": "craft7_kiln-chromium-360-motion-end.png",
+            "sha256": "c001f842a0d8f3af5e50ef113fa80bb265dd1ee4632a945e22871e7e5f0c5b2c"
+          },
+          "initial": {
+            "file": "craft7_kiln-chromium-360-motion-initial.png",
+            "sha256": "68b7d6051ae0e4c4644b73372e2fb020cfdbdcc531f04a2e64fa43eff64eda5c"
+          }
+        },
+        "issues": [
+          "dismiss",
+          "focus restoration",
+          "reopen"
+        ],
+        "name": "chromium",
+        "network": [],
+        "reduced": false,
+        "violations": [],
+        "width": 360
+      },
+      {
+        "errors": [],
+        "frames": {
+          "end": {
+            "file": "craft7_kiln-chromium-1280-motion-end.png",
+            "sha256": "0c06651a88fccfe2b738110626d166ace1bd128e086970f206596c74873c3df9"
+          },
+          "initial": {
+            "file": "craft7_kiln-chromium-1280-motion-initial.png",
+            "sha256": "6c202be48eb5339040efdf48a7df94ec3a5f31a3a8694ae3d140e59e10661104"
+          }
+        },
+        "issues": [
+          "dismiss",
+          "focus restoration",
+          "reopen"
+        ],
+        "name": "chromium",
+        "network": [],
+        "reduced": false,
+        "violations": [],
+        "width": 1280
+      },
+      {
+        "errors": [],
+        "frames": {
+          "end": {
+            "file": "craft7_kiln-chromium-360-still-end.png",
+            "sha256": "c001f842a0d8f3af5e50ef113fa80bb265dd1ee4632a945e22871e7e5f0c5b2c"
+          },
+          "initial": {
+            "file": "craft7_kiln-chromium-360-still-initial.png",
+            "sha256": "68b7d6051ae0e4c4644b73372e2fb020cfdbdcc531f04a2e64fa43eff64eda5c"
+          }
+        },
+        "issues": [
+          "dismiss",
+          "focus restoration",
+          "reopen"
+        ],
+        "name": "chromium",
+        "network": [],
+        "reduced": true,
+        "width": 360
+      },
+      {
+        "errors": [],
+        "frames": {
+          "end": {
+            "file": "craft7_kiln-firefox-360-motion-end.png",
+            "sha256": "8ab2cfaba4ff37b804f8c790dbedbe08d7a4e028c4a6080e35e461ef8dc658fd"
+          },
+          "initial": {
+            "file": "craft7_kiln-firefox-360-motion-initial.png",
+            "sha256": "0ddc160a1dc2bb70e2c7c505f982802d9b07ce722661cea56461db426be563b5"
+          }
+        },
+        "issues": [
+          "dismiss",
+          "focus restoration",
+          "reopen"
+        ],
+        "name": "firefox",
+        "network": [],
+        "reduced": false,
+        "width": 360
+      },
+      {
+        "errors": [],
+        "frames": {
+          "end": {
+            "file": "craft7_kiln-firefox-1280-motion-end.png",
+            "sha256": "c9f0a3257b81121e5c6848b563398ce02d3d4d250ad4d84000777bd041694ef2"
+          },
+          "initial": {
+            "file": "craft7_kiln-firefox-1280-motion-initial.png",
+            "sha256": "ee3888c5bd8b781727b339911fa347b360ce62ff26d63d2e82072058363e05b5"
+          }
+        },
+        "issues": [
+          "dismiss",
+          "focus restoration",
+          "reopen"
+        ],
+        "name": "firefox",
+        "network": [],
+        "reduced": false,
+        "width": 1280
+      },
+      {
+        "errors": [],
+        "frames": {
+          "end": {
+            "file": "craft7_kiln-firefox-360-still-end.png",
+            "sha256": "8ab2cfaba4ff37b804f8c790dbedbe08d7a4e028c4a6080e35e461ef8dc658fd"
+          },
+          "initial": {
+            "file": "craft7_kiln-firefox-360-still-initial.png",
+            "sha256": "0ddc160a1dc2bb70e2c7c505f982802d9b07ce722661cea56461db426be563b5"
+          }
+        },
+        "issues": [
+          "dismiss",
+          "focus restoration",
+          "reopen"
+        ],
+        "name": "firefox",
+        "network": [],
+        "reduced": true,
+        "width": 360
+      },
+      {
+        "errors": [],
+        "frames": {
+          "end": {
+            "file": "craft7_kiln-webkit-360-motion-end.png",
+            "sha256": "29172ee1d9f0316dbfc5c9e038fb1d1494b1dae4504377628048dd74c6056bde"
+          },
+          "initial": {
+            "file": "craft7_kiln-webkit-360-motion-initial.png",
+            "sha256": "98c6ac79af11b7cec1fa1d85fc619703b8fe1374123ad9ed77945ddcc7b98d8f"
+          }
+        },
+        "issues": [
+          "dismiss",
+          "focus restoration",
+          "reopen"
+        ],
+        "name": "webkit",
+        "network": [],
+        "reduced": false,
+        "width": 360
+      },
+      {
+        "errors": [],
+        "frames": {
+          "end": {
+            "file": "craft7_kiln-webkit-1280-motion-end.png",
+            "sha256": "ffa7aeeb6e404678d7969c1b17374530311ebb1afd96ea9f129ceeb8c05b351e"
+          },
+          "initial": {
+            "file": "craft7_kiln-webkit-1280-motion-initial.png",
+            "sha256": "50de8e6fdaf8626e03639f8366dffebbaf1cae33476ab07f2d68ea7040081e83"
+          }
+        },
+        "issues": [
+          "dismiss",
+          "focus restoration",
+          "reopen"
+        ],
+        "name": "webkit",
+        "network": [],
+        "reduced": false,
+        "width": 1280
+      },
+      {
+        "errors": [],
+        "frames": {
+          "end": {
+            "file": "craft7_kiln-webkit-360-still-end.png",
+            "sha256": "29172ee1d9f0316dbfc5c9e038fb1d1494b1dae4504377628048dd74c6056bde"
+          },
+          "initial": {
+            "file": "craft7_kiln-webkit-360-still-initial.png",
+            "sha256": "98c6ac79af11b7cec1fa1d85fc619703b8fe1374123ad9ed77945ddcc7b98d8f"
+          }
+        },
+        "issues": [
+          "dismiss",
+          "focus restoration",
+          "reopen"
+        ],
+        "name": "webkit",
+        "network": [],
+        "reduced": true,
+        "width": 360
+      }
+    ],
+    "warnings": []
+  },
+  "inputs": "1d06a3850da7b986cd02ff630de05eadfa3bdcdbdc1175f83b2d5d9f1d02cce7"
+}

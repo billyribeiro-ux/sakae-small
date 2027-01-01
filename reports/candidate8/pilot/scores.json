@@ -1,0 +1,1049 @@
+{
+  "plan": "4e4cad6bbf6664b2e8324411adb2679d584d7ee59354482ca3086025063028ef",
+  "fit": "07f26e10bc0ff9576e153f7c7f083a257d2dc40d4f9db8b5539905e142e9eb2c",
+  "results": {
+    "base": {
+      "scores": {
+        "seedling": {
+          "passed": false,
+          "issues": [
+            "initial color-contrast",
+            "live GSAP tween",
+            "activation",
+            "end color-contrast",
+            "reverse tween",
+            "interruption state",
+            "return drift",
+            "mid no intermediate frame",
+            "interruption drift",
+            "control missing",
+            "missing frames",
+            "motion coverage"
+          ],
+          "frames": 39,
+          "runs": 9,
+          "metrics": [
+            {
+              "travel": 0.008912037037037038,
+              "drift": 0.034930555555555555,
+              "mid": 0.0,
+              "returning": 0.02587962962962963,
+              "recovery": 0.02587962962962963
+            },
+            {
+              "travel": 0.008912037037037038,
+              "drift": 0.034930555555555555,
+              "mid": 0.0,
+              "returning": 0.02587962962962963,
+              "recovery": 0.02587962962962963
+            },
+            {
+              "travel": 0.009050925925925926,
+              "drift": 0.039375,
+              "mid": 0.0,
+              "returning": 0.029988425925925925,
+              "recovery": 0.029988425925925925
+            },
+            {
+              "travel": 0.009050925925925926,
+              "drift": 0.039375,
+              "mid": 0.0,
+              "returning": 0.029988425925925925,
+              "recovery": 0.029988425925925925
+            },
+            {
+              "travel": 0.010902777777777779,
+              "drift": 0.02466435185185185,
+              "mid": 0.0,
+              "returning": 0.02466435185185185,
+              "recovery": 0.032928240740740744
+            },
+            {
+              "travel": 0.010902777777777779,
+              "drift": 0.02466435185185185,
+              "mid": 0.0,
+              "returning": 0.02466435185185185,
+              "recovery": 0.032928240740740744
+            }
+          ],
+          "grade_hash": "912f1047382273728797e7d65ecb3f92677259f8ae14924a489f939b04d73afc",
+          "track": "motion",
+          "response": "4af2e62baefb5c04f513c20cad82102388d4bf2bc4658b61d60e275b42c505fc",
+          "tokens": 2095,
+          "finish": "stop"
+        },
+        "stapler": {
+          "passed": false,
+          "issues": [
+            "Cannot assign to read only property 'rotation' of object '#<Mesh>'",
+            "idle draw",
+            "early announcement",
+            "static artwork",
+            "mid no intermediate frame",
+            "returning no intermediate frame",
+            "reduced endpoint",
+            "activation"
+          ],
+          "frames": 16,
+          "runs": 3,
+          "metrics": [
+            {
+              "travel": 0.0,
+              "drift": 0.0,
+              "mid": 0.0,
+              "returning": 0.0,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.0,
+              "drift": 0.0,
+              "mid": 0.0,
+              "returning": 0.0,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.046350308641975306,
+              "drift": 0.0,
+              "snap": 0.0
+            }
+          ],
+          "grade_hash": "61783105c9829420aa55971fb3b7d2741dfe40639b843036cb090e96bf14c4b3",
+          "track": "3d",
+          "response": "3a4fb9854ed2e08094864c73b845955046a5a0e0feb6c7045e865e08635718cc",
+          "tokens": 1666,
+          "finish": "stop"
+        },
+        "sled": {
+          "passed": false,
+          "issues": [
+            "locator.click: Timeout 2100ms exceeded.",
+            "motion coverage",
+            "static artwork"
+          ],
+          "frames": 36,
+          "runs": 9,
+          "metrics": [
+            {
+              "travel": 0.0,
+              "drift": 0.0,
+              "snap": 0.0
+            },
+            {
+              "travel": 0.0,
+              "drift": 0.0,
+              "snap": 0.0
+            },
+            {
+              "travel": 0.0,
+              "drift": 0.0,
+              "snap": 0.0
+            }
+          ],
+          "grade_hash": "83ad2479d58b5c1726a7cf8499e077e71b725b24c0e4a4e662002b3599b401fa",
+          "track": "motion",
+          "response": "439720a8d07d69c68c90f36d5b12bc79d9cb561e30723a9cbec46fb319de979c",
+          "tokens": 2004,
+          "finish": "stop"
+        },
+        "safe": {
+          "passed": false,
+          "issues": [
+            "live GSAP tween",
+            "activation",
+            "idle draw",
+            "locator.click: Timeout 2100ms exceeded.",
+            "motion coverage",
+            "reduced endpoint"
+          ],
+          "frames": 9,
+          "runs": 3,
+          "metrics": [],
+          "grade_hash": "54c103dd7e511e0e011718c5d00dd8be60cd54bfa6bd8e3d2a4bd6aacf9ea663",
+          "track": "3d",
+          "response": "00d293306638514700000f7dba4902c4a2f213d75170b1b4b43531dcbd84ff97",
+          "tokens": 2111,
+          "finish": "stop"
+        },
+        "beacon": {
+          "passed": false,
+          "issues": [
+            "live GSAP tween",
+            "reverse tween",
+            "return state",
+            "static artwork",
+            "reduced endpoint",
+            "return drift",
+            "late reduced motion"
+          ],
+          "frames": 48,
+          "runs": 9,
+          "metrics": [
+            {
+              "travel": 0.0,
+              "drift": 0.0,
+              "mid": 0.2861342592592593,
+              "returning": 0.28422453703703704,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.0,
+              "drift": 0.0,
+              "mid": 0.2862152777777778,
+              "returning": 0.28423611111111113,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.0,
+              "drift": 0.27042824074074073,
+              "snap": 0.2511226851851852
+            },
+            {
+              "travel": 0.009907407407407408,
+              "drift": 0.009907407407407408,
+              "mid": 0.27393518518518517,
+              "returning": 0.2833101851851852,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.009907407407407408,
+              "drift": 0.009907407407407408,
+              "mid": 0.272037037037037,
+              "returning": 0.2830787037037037,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.009907407407407408,
+              "drift": 0.2634490740740741,
+              "snap": 0.21947916666666667
+            },
+            {
+              "travel": 0.0,
+              "drift": 0.0,
+              "mid": 0.2746875,
+              "returning": 0.28271990740740743,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.0,
+              "drift": 0.0,
+              "mid": 0.2743287037037037,
+              "returning": 0.28271990740740743,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.0,
+              "drift": 0.25981481481481483,
+              "snap": 0.22440972222222222
+            }
+          ],
+          "grade_hash": "d1fd075d7f7292e04f28e66f960165261f50910cbdb7e9469b61828f0aa7de37",
+          "track": "motion",
+          "response": "ec93daf7acdb2d1d9dcd8b0982f57689a3a7efd1b3dd8546438ae17c4b129a94",
+          "tokens": 2134,
+          "finish": "stop"
+        },
+        "chess": {
+          "passed": false,
+          "issues": [
+            "idle draw",
+            "activation",
+            "unfinished tween",
+            "locator.click: Timeout 2100ms exceeded.",
+            "motion coverage",
+            "reduced endpoint",
+            "reduced tween"
+          ],
+          "frames": 9,
+          "runs": 3,
+          "metrics": [],
+          "grade_hash": "845f9648cc2c25a8dc6f23f3964d117683e7ef168a281f3e3535740faf05a17c",
+          "track": "3d",
+          "response": "e7f3db44d8624fefb690b804c178c11bd81ca16af21ba7d3a67296b266b5459b",
+          "tokens": 1847,
+          "finish": "stop"
+        },
+        "parcel": {
+          "passed": false,
+          "issues": [
+            "early announcement",
+            "return drift",
+            "reduced tween",
+            "late reduced motion",
+            "interruption drift"
+          ],
+          "frames": 48,
+          "runs": 9,
+          "metrics": [
+            {
+              "travel": 0.07358796296296297,
+              "drift": 0.009328703703703704,
+              "mid": 0.03935185185185185,
+              "returning": 0.038969907407407404,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.07358796296296297,
+              "drift": 0.009328703703703704,
+              "mid": 0.039074074074074074,
+              "returning": 0.038969907407407404,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.07358796296296297,
+              "drift": 0.0680324074074074,
+              "snap": 0.06395833333333334
+            },
+            {
+              "travel": 0.07465277777777778,
+              "drift": 0.009664351851851851,
+              "mid": 0.03314814814814815,
+              "returning": 0.03498842592592592,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.07465277777777778,
+              "drift": 0.009664351851851851,
+              "mid": 0.03550925925925926,
+              "returning": 0.03498842592592592,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.07465277777777778,
+              "drift": 0.06862268518518519,
+              "snap": 0.06462962962962963
+            },
+            {
+              "travel": 0.07686342592592593,
+              "drift": 0.0,
+              "mid": 0.036550925925925924,
+              "returning": 0.051423611111111114,
+              "recovery": 0.011342592592592593
+            },
+            {
+              "travel": 0.07686342592592593,
+              "drift": 0.0,
+              "mid": 0.03777777777777778,
+              "returning": 0.051215277777777776,
+              "recovery": 0.011342592592592593
+            },
+            {
+              "travel": 0.07686342592592593,
+              "drift": 0.0587962962962963,
+              "snap": 0.06516203703703703
+            }
+          ],
+          "grade_hash": "35204c3941c43bafc947ef82bdaa8ab1d7737f132cc5368d82abbdefd9d16036",
+          "track": "motion",
+          "response": "3a378e70c9a4148c4ccf0014abc1c02551da9e353d88e25d022e08c78fcaf135",
+          "tokens": 2510,
+          "finish": "stop"
+        },
+        "mic": {
+          "passed": false,
+          "issues": [
+            "initial color-contrast",
+            "idle draw",
+            "end color-contrast",
+            "reduced endpoint",
+            "reduced tween",
+            "return state",
+            "return drift",
+            "late reduced motion"
+          ],
+          "frames": 16,
+          "runs": 3,
+          "metrics": [
+            {
+              "travel": 0.019969135802469135,
+              "drift": 0.0,
+              "mid": 0.007878086419753086,
+              "returning": 0.006442901234567902,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.019969135802469135,
+              "drift": 0.0,
+              "mid": 0.005756172839506172,
+              "returning": 0.006442901234567902,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.019969135802469135,
+              "drift": 0.02070216049382716,
+              "snap": 0.01989969135802469
+            }
+          ],
+          "grade_hash": "1a93085517ffb3739bb3df4ca142fc099c10acc9f009e3529882b4db203d98be",
+          "track": "3d",
+          "response": "3b05ff83757bb166d4143b7d72ba3ba7ba49d1385dc15906de46aefa31c90375",
+          "tokens": 1708,
+          "finish": "stop"
+        }
+      },
+      "summary": {
+        "passed": 0,
+        "frames": 221,
+        "runs": 48,
+        "tokens": 16075,
+        "motion": 0,
+        "3d": 0,
+        "cutoffs": 0
+      },
+      "adapter": null
+    },
+    "prior": {
+      "scores": {
+        "seedling": {
+          "passed": false,
+          "issues": [
+            "incomplete or missing fence"
+          ],
+          "frames": 0,
+          "runs": 0,
+          "metrics": [],
+          "grade_hash": "27ef5c994c870dbc8116b80d14658872c9b80a8e68ad39354f89b6b9f019c9fa",
+          "track": "motion",
+          "response": "8a0e9ba1816a6f529dfe66cfb63bb9292a2da4d1a9c4c0eb62e44e2730a53d72",
+          "tokens": 3072,
+          "finish": "length"
+        },
+        "stapler": {
+          "passed": false,
+          "issues": [
+            "incomplete or missing fence"
+          ],
+          "frames": 0,
+          "runs": 0,
+          "metrics": [],
+          "grade_hash": "e3f7a0e11fbf58bccda97b0e4725e314fc1a658ff8bfdaada52fa14b6ab78128",
+          "track": "3d",
+          "response": "cfa813fe5e8622c2a7b6b2d17af6c733bf6c87f7433f33e18dea82117f292b04",
+          "tokens": 3072,
+          "finish": "length"
+        },
+        "sled": {
+          "passed": false,
+          "issues": [
+            "incomplete or missing fence"
+          ],
+          "frames": 0,
+          "runs": 0,
+          "metrics": [],
+          "grade_hash": "dbfcad268d630212f77ff9d43e70290bdf62d2806f92fba31b569659cc7c7578",
+          "track": "motion",
+          "response": "7fe17e013aedd42641a607b862f0f5127799b218e8e5e8bd648f5100377d8b8b",
+          "tokens": 3072,
+          "finish": "length"
+        },
+        "safe": {
+          "passed": false,
+          "issues": [
+            "missing ) after argument list",
+            "perspective draw",
+            "live GSAP tween",
+            "activation",
+            "no redraw",
+            "reverse tween",
+            "interruption state",
+            "static artwork",
+            "mid no intermediate frame",
+            "returning no intermediate frame",
+            "reduced endpoint"
+          ],
+          "frames": 16,
+          "runs": 3,
+          "metrics": [
+            {
+              "travel": 0.0,
+              "drift": 0.0,
+              "mid": 0.0,
+              "returning": 0.0,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.0,
+              "drift": 0.0,
+              "mid": 0.0,
+              "returning": 0.0,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.0,
+              "drift": 0.0,
+              "snap": 0.0
+            }
+          ],
+          "grade_hash": "cb67a1274a292dc6fedf3d8f221f8c65ddeaa66b9647d887001c59c0d48feba1",
+          "track": "3d",
+          "response": "ebd824897d85c0d4937e5b76622ecf3e3afe25bbe5bb9fdd475ff94a65775b0c",
+          "tokens": 1168,
+          "finish": "stop"
+        },
+        "beacon": {
+          "passed": false,
+          "issues": [
+            "incomplete or missing fence"
+          ],
+          "frames": 0,
+          "runs": 0,
+          "metrics": [],
+          "grade_hash": "7a09a9fd98eb6e4a4e48752484a888ca93d35752e8f22149396c3a663a038e5c",
+          "track": "motion",
+          "response": "2ed5f47a56086ee84c36d64e56435bda81d9ed6e64386042978b0a48552e3ca1",
+          "tokens": 3072,
+          "finish": "length"
+        },
+        "chess": {
+          "passed": false,
+          "issues": [
+            "horizontal overflow"
+          ],
+          "frames": 16,
+          "runs": 3,
+          "metrics": [
+            {
+              "travel": 0.006285564844123403,
+              "drift": 0.0,
+              "mid": 0.0024078132186240294,
+              "returning": 0.00426552678804931,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.006172669175836911,
+              "drift": 0.0,
+              "mid": 0.0021964437478615025,
+              "returning": 0.003783070827032814,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.006285564844123403,
+              "drift": 0.0,
+              "snap": 0.0
+            }
+          ],
+          "grade_hash": "7c4cede7feeae28237c6355283fec2374d85f658e308ab65f45cfce15604f361",
+          "track": "3d",
+          "response": "5db23d3a23872c97597231c8a04201d6bbf7a87fbadd058519bf2f09381edfdc",
+          "tokens": 1069,
+          "finish": "stop"
+        },
+        "parcel": {
+          "passed": false,
+          "issues": [
+            "horizontal overflow",
+            "return drift"
+          ],
+          "frames": 48,
+          "runs": 9,
+          "metrics": [
+            {
+              "travel": 0.10617690058479533,
+              "drift": 0.11630421539961014,
+              "mid": 0.09997867933723197,
+              "returning": 0.054063109161793375,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.108003300330033,
+              "drift": 0.12211221122112212,
+              "mid": 0.10423542354235424,
+              "returning": 0.055308030803080305,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.10617690058479533,
+              "drift": 0.11630421539961014,
+              "snap": 0.0
+            },
+            {
+              "travel": 0.10582663255360623,
+              "drift": 0.11903021442495126,
+              "mid": 0.10622258771929824,
+              "returning": 0.05072794834307992,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.10771452145214522,
+              "drift": 0.12112211221122113,
+              "mid": 0.11001100110011001,
+              "returning": 0.0500962596259626,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.10582663255360623,
+              "drift": 0.11903021442495126,
+              "snap": 0.0
+            },
+            {
+              "travel": 0.10600938109161794,
+              "drift": 0.11899975633528265,
+              "mid": 0.10751705653021443,
+              "returning": 0.05039290935672515,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.10771452145214522,
+              "drift": 0.12097084708470847,
+              "mid": 0.10653190319031904,
+              "returning": 0.04903740374037404,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.10600938109161794,
+              "drift": 0.11899975633528265,
+              "snap": 0.0
+            }
+          ],
+          "grade_hash": "50ea8ba32ce1ccf486d076ebe63a8b6ae54a0feae2ec174dc2790ecfaffbbbd8",
+          "track": "motion",
+          "response": "40da4e5641e99a03594a843e322b3a79fcd5a55788bc289c61d77be45b129906",
+          "tokens": 1422,
+          "finish": "stop"
+        },
+        "mic": {
+          "passed": false,
+          "issues": [
+            "activation",
+            "interruption state",
+            "return drift",
+            "reduced endpoint"
+          ],
+          "frames": 16,
+          "runs": 3,
+          "metrics": [
+            {
+              "travel": 0.0031510898872754442,
+              "drift": 0.0003248546275541695,
+              "mid": 0.0016242731377708475,
+              "returning": 0.0025501088263002306,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.0035528120713305897,
+              "drift": 0.0006344307270233196,
+              "mid": 0.0018689986282578875,
+              "returning": 0.0030864197530864196,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.0031510898872754442,
+              "drift": 0.0003248546275541695,
+              "snap": 0.0
+            }
+          ],
+          "grade_hash": "e3207362f266b6a1fa50e7039ef61b5c34969f3568d95eacbc8cb45da40b3725",
+          "track": "3d",
+          "response": "6900f9b9a165b2bbb9862fe9eb8320cbbb5f7039977b9442a9c1e9174db74b08",
+          "tokens": 1200,
+          "finish": "stop"
+        }
+      },
+      "summary": {
+        "passed": 0,
+        "frames": 96,
+        "runs": 18,
+        "tokens": 17147,
+        "motion": 0,
+        "3d": 0,
+        "cutoffs": 4
+      },
+      "adapter": "9abc9cbded9db96b8daa32def5a21341d25170804b7fae09b272168f9c1cc8ba"
+    },
+    "current": {
+      "scores": {
+        "seedling": {
+          "passed": false,
+          "issues": [
+            "initial color-contrast",
+            "end color-contrast",
+            "return state",
+            "return drift"
+          ],
+          "frames": 48,
+          "runs": 9,
+          "metrics": [
+            {
+              "travel": 0.011959876543209876,
+              "drift": 0.0,
+              "mid": 0.007391975308641975,
+              "returning": 0.00738425925925926,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.012006172839506174,
+              "drift": 0.0,
+              "mid": 0.007345679012345679,
+              "returning": 0.007469135802469135,
+              "recovery": 4.6296296296296294e-05
+            },
+            {
+              "travel": 0.011959876543209876,
+              "drift": 0.011959876543209876,
+              "snap": 0.0
+            },
+            {
+              "travel": 0.023792943361188486,
+              "drift": 0.0,
+              "mid": 0.007079851439182916,
+              "returning": 0.009656453110492107,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.023792943361188486,
+              "drift": 0.0,
+              "mid": 0.006963788300835654,
+              "returning": 0.00954812751470133,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.023792943361188486,
+              "drift": 0.023792943361188486,
+              "snap": 0.0
+            },
+            {
+              "travel": 0.011728395061728396,
+              "drift": 0.0,
+              "mid": 0.006913580246913581,
+              "returning": 0.0070524691358024695,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.011728395061728396,
+              "drift": 0.0,
+              "mid": 0.006990740740740741,
+              "returning": 0.0070524691358024695,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.011728395061728396,
+              "drift": 0.011728395061728396,
+              "snap": 0.0
+            }
+          ],
+          "grade_hash": "46f2b5b8f7d96b6f26c4cc0ee9f3641783a48f89f747f309b0853d39b1f9ccab",
+          "track": "motion",
+          "response": "185ce81778b14ea7d285e7af6113eceb231955c1ffbf9e833ed1d2298ec3c7b1",
+          "tokens": 1614,
+          "finish": "stop"
+        },
+        "stapler": {
+          "passed": false,
+          "issues": [
+            "perspective draw",
+            "live GSAP tween",
+            "early announcement",
+            "no redraw",
+            "return state",
+            "static artwork",
+            "mid no intermediate frame",
+            "returning no intermediate frame"
+          ],
+          "frames": 16,
+          "runs": 3,
+          "metrics": [
+            {
+              "travel": 0.0,
+              "drift": 0.0,
+              "mid": 0.0,
+              "returning": 0.0,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.0,
+              "drift": 0.0,
+              "mid": 0.0,
+              "returning": 0.0,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.0,
+              "drift": 0.0,
+              "snap": 0.0
+            }
+          ],
+          "grade_hash": "e141ec4d90bb082fe4208ffef80379880a984050e4b023f84605d3287d3276ac",
+          "track": "3d",
+          "response": "61b0081f8a42b1f8974faf3ba8e2a4f75d392f9057e3c7b06ce7f47a9422e7ad",
+          "tokens": 1359,
+          "finish": "stop"
+        },
+        "sled": {
+          "passed": false,
+          "issues": [
+            "activation",
+            "locator.click: Timeout 2100ms exceeded.",
+            "motion coverage",
+            "return state",
+            "return drift"
+          ],
+          "frames": 30,
+          "runs": 9,
+          "metrics": [
+            {
+              "travel": 0.008523376771833562,
+              "drift": 0.008523376771833562,
+              "snap": 0.0
+            },
+            {
+              "travel": 0.008459076360310928,
+              "drift": 0.008459076360310928,
+              "snap": 0.0
+            },
+            {
+              "travel": 0.008437642889803384,
+              "drift": 0.008437642889803384,
+              "snap": 0.0
+            }
+          ],
+          "grade_hash": "f9ac3a019bfe0ccb916f790caa895f29b178e938c8e8b41f2024ee478cfea2be",
+          "track": "motion",
+          "response": "b1a21019ee5c5f6b08cbc8645679a7f61f99cf16e10fa3be50dd74dfb65acff8",
+          "tokens": 1603,
+          "finish": "stop"
+        },
+        "safe": {
+          "passed": false,
+          "issues": [
+            "tween.to is not a function",
+            "idle draw",
+            "live GSAP tween",
+            "activation",
+            "reverse tween",
+            "interruption state",
+            "static artwork",
+            "mid no intermediate frame",
+            "returning no intermediate frame",
+            "reduced endpoint"
+          ],
+          "frames": 16,
+          "runs": 3,
+          "metrics": [
+            {
+              "travel": 0.0,
+              "drift": 0.0,
+              "mid": 0.0,
+              "returning": 0.0,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.0,
+              "drift": 0.0,
+              "mid": 0.0,
+              "returning": 0.0,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.0,
+              "drift": 0.0,
+              "snap": 0.0
+            }
+          ],
+          "grade_hash": "aa9b98234977eb4e64431869d37a3c2a75e8459f1adce55edd092c348c143ce9",
+          "track": "3d",
+          "response": "85767e69132cf26adff82be0badb07b1b4d841d16dfd352343bbcdeaee49d39e",
+          "tokens": 1841,
+          "finish": "stop"
+        },
+        "beacon": {
+          "passed": false,
+          "issues": [
+            "live GSAP tween",
+            "early announcement",
+            "locator.click: Timeout 2100ms exceeded.",
+            "motion coverage",
+            "return state",
+            "static artwork"
+          ],
+          "frames": 30,
+          "runs": 9,
+          "metrics": [
+            {
+              "travel": 0.0,
+              "drift": 0.0,
+              "snap": 0.0
+            },
+            {
+              "travel": 0.0,
+              "drift": 0.0,
+              "snap": 0.0
+            },
+            {
+              "travel": 0.0,
+              "drift": 0.0,
+              "snap": 0.0
+            }
+          ],
+          "grade_hash": "866083dbc324e38147b1759d8974b4486a967c65aae310c8b3deaf30739edd73",
+          "track": "motion",
+          "response": "73d9eab3b01f1578ab9027a1f36c444aaa894ca46af30644f74491b215add302",
+          "tokens": 1467,
+          "finish": "stop"
+        },
+        "chess": {
+          "passed": false,
+          "issues": [
+            "reverse tween",
+            "return state",
+            "static artwork",
+            "mid no intermediate frame",
+            "returning no intermediate frame",
+            "no redraw"
+          ],
+          "frames": 16,
+          "runs": 3,
+          "metrics": [
+            {
+              "travel": 0.0,
+              "drift": 0.0,
+              "mid": 0.0,
+              "returning": 0.0,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.0,
+              "drift": 0.0,
+              "mid": 0.0,
+              "returning": 0.0,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.0,
+              "drift": 0.0,
+              "snap": 0.0
+            }
+          ],
+          "grade_hash": "84c7dac40522d9f337c2bfbce231dd3f830246fbef4b2c2209f28359d8a64095",
+          "track": "3d",
+          "response": "655ad64d4c314b5854fc6578247d924a06c557ee3993e48d75cc7ad0f2fbbb0a",
+          "tokens": 1782,
+          "finish": "stop"
+        },
+        "parcel": {
+          "passed": false,
+          "issues": [
+            "end color-contrast",
+            "returning no intermediate frame"
+          ],
+          "frames": 48,
+          "runs": 9,
+          "metrics": [
+            {
+              "travel": 0.04979861111111111,
+              "drift": 0.0,
+              "mid": 0.03152777777777778,
+              "returning": 0.0002916666666666667,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.04979861111111111,
+              "drift": 0.0,
+              "mid": 0.03140277777777778,
+              "returning": 0.0,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.04979861111111111,
+              "drift": 0.0,
+              "snap": 0.0
+            },
+            {
+              "travel": 0.05919660261765525,
+              "drift": 0.0,
+              "mid": 0.025981620718462824,
+              "returning": 0.010178223336118073,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.05919660261765525,
+              "drift": 0.0,
+              "mid": 0.025981620718462824,
+              "returning": 0.010178223336118073,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.05919660261765525,
+              "drift": 0.0,
+              "snap": 0.0
+            },
+            {
+              "travel": 0.0495,
+              "drift": 0.0,
+              "mid": 0.023444444444444445,
+              "returning": 0.0,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.0495,
+              "drift": 0.0,
+              "mid": 0.024791666666666667,
+              "returning": 0.0,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.0495,
+              "drift": 0.0,
+              "snap": 0.0
+            }
+          ],
+          "grade_hash": "7a0cc27fc6efa30e58993a1faabef78d98d98551342743a37fee36b33287de1d",
+          "track": "motion",
+          "response": "ba323f3b03b7951b3a20adf89c15cdbba71a4d30e24edc3afe9dd56996bbfccd",
+          "tokens": 1876,
+          "finish": "stop"
+        },
+        "mic": {
+          "passed": false,
+          "issues": [
+            "initial color-contrast",
+            "early announcement",
+            "unfinished tween",
+            "end color-contrast",
+            "no redraw",
+            "static artwork",
+            "mid no intermediate frame",
+            "returning no intermediate frame",
+            "reduced tween"
+          ],
+          "frames": 16,
+          "runs": 3,
+          "metrics": [
+            {
+              "travel": 0.0,
+              "drift": 0.0,
+              "mid": 0.0,
+              "returning": 0.0,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.0,
+              "drift": 0.0,
+              "mid": 0.0,
+              "returning": 0.0,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.0,
+              "drift": 0.0,
+              "snap": 0.0
+            }
+          ],
+          "grade_hash": "fd15ff0d76ef2c756fe4639cd2cdc33f149104467daec22cd2d2b9ac5078a88e",
+          "track": "3d",
+          "response": "1cd2a18cce8688349f7a6d29aad31dc050c2d47329695a87ed0f08f1dedbc478",
+          "tokens": 1573,
+          "finish": "stop"
+        }
+      },
+      "summary": {
+        "passed": 0,
+        "frames": 220,
+        "runs": 48,
+        "tokens": 13115,
+        "motion": 0,
+        "3d": 0,
+        "cutoffs": 0
+      },
+      "adapter": "b6a4d12f8f855a0b2fd3c6f0058e14711fb9db496fce9456b4323006928c309e"
+    }
+  }
+}

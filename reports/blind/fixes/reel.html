@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Film Vault</title>
+<style>
+*{box-sizing:border-box}
+body,h1,p,figure{margin:0}
+button{font:inherit;color:inherit;cursor:pointer;min-height:48px;padding:.7rem 1.6rem;border:0}
+button:focus-visible{outline:2px solid currentColor;outline-offset:-5px}
+body{background:#161815;color:#e8eae0;font:15px ui-monospace,monospace}
+main{min-height:470px;height:100svh;display:flex;flex-direction:column;justify-content:space-between;padding:6vmin 0}
+header,footer{display:flex;align-items:center;justify-content:space-between;margin:0 6vw;gap:1rem;font-size:13px;letter-spacing:.12em}
+h1{font:italic clamp(54px,12vw,17vh)/1 Georgia,serif;margin-left:6vw;letter-spacing:-.06em}
+svg{display:block;width:100%;max-height:49svh}
+output{font-weight:bold;color:#d9fd82}
+button{background:#d9fd82;color:#171912;border-radius:4rem;font-weight:bold;font-size:1rem}
+</style>
+</head>
+<body>
+<main>
+<header>VAULT &nbsp; / &nbsp; 35 MM <span>ROLL &nbsp; 09</span></header>
+<h1>Film Vault</h1>
+<svg viewBox="0 0 900 350" role="img" aria-label="A sequence of four solar eclipse negatives feeds into a film gate">
+  <defs>
+    <pattern id="perf" width="36" height="26" patternUnits="userSpaceOnUse"><rect x="9" width="18" height="18" rx="4" fill="#d9fd82"/></pattern>
+    <linearGradient id="dusk" x2=".36" y2="1"><stop stop-color="#ca3c15"/><stop offset="1" stop-color="#ffd57a"/></linearGradient>
+    <g id="negative">
+      <rect width="195" height="170" rx="3" fill="url(#dusk)"/>
+      <circle cx="98" cy="77" r="54" fill="#fff6b0"/>
+      <path d="M0 123L30 113 120 140 195 98V170H0" fill="#26261d"/>
+    </g>
+  </defs>
+  <g stroke="#a4a49b" fill="none" stroke-width="4"><path d="M350 38V14H550V38M350 312V336H550V312"/><path d="M0 50H900M0 300H900" stroke-dasharray="8 11"/></g>
+  <g id="strip" transform="translate(-666 0)">
+    <rect y="52" width="900" height="246" rx="8" fill="#d9fd82"/>
+    <rect x="4" y="56" width="892" height="238" rx="4" fill="#151713"/>
+    <path d="M8 77H892M8 285H892" stroke="url(#perf)" stroke-width="24"/>
+    <g transform="translate(22 89)">
+      <g transform="translate(0 0)"><use href="#negative"/><circle cx="55" cy="77" r="52" fill="#251d1a"/></g>
+      <g transform="translate(220 0)"><use href="#negative"/><circle cx="76.5" cy="77" r="52" fill="#251d1a"/></g>
+      <g transform="translate(440 0)"><use href="#negative"/><circle cx="98" cy="77" r="52" fill="#251d1a"/></g>
+      <g transform="translate(660 0)"><use href="#negative"/><circle cx="129" cy="77" r="52" fill="#251d1a"/></g>
+    </g>
+  </g>
+</svg>
+<footer><button aria-pressed="false">Thread</button><output>Parked</output></footer>
+</main>
+<script>
+const button = document.querySelector('button');
+const status = document.querySelector('output');
+const strip = document.querySelector('#strip');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+let threaded = false;
+const feed = gsap.to(strip,{attr:{transform:'translate(0 0)'},duration:.65,
+  ease:'power2.inOut',paused:true,
+  onComplete:()=>status.textContent='Threaded',
+  onReverseComplete:()=>status.textContent='Parked'});
+function move() {
+  if (reduce.matches) {
+    feed.pause().progress(threaded ? 1 : 0);
+    status.textContent = threaded ? 'Threaded' : 'Parked';
+    return;
+  }
+  status.textContent = '…';
+  if (threaded) feed.play(); else feed.reverse();
+}
+button.addEventListener('click',()=>{
+  threaded = !threaded;
+  button.setAttribute('aria-pressed',String(threaded));
+  move();
+});
+reduce.addEventListener('change',move);
+</script>
+</body>
+</html>

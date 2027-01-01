@@ -1,0 +1,33 @@
+{
+  "source": "3c0e3f48301514b8a401e478e54a65dbbdf0e03689dcaab6e2f0713b5aeba2fa",
+  "sft": {
+    "rows": 5215,
+    "markers": {
+      "dashmap": 52,
+      "dialog_showModal": 5,
+      "gsap_calls": 11,
+      "json_verdict_ESCALATE": 107,
+      "json_verdict_FAIL": 595,
+      "json_verdict_PASS": 563,
+      "reduced_motion": 301,
+      "rust_block": 993,
+      "semaphore": 30,
+      "svelte_block": 628,
+      "svelte_current_click": 655,
+      "svelte_legacy_click": 1,
+      "three_import": 66,
+      "wasm_bindgen": 134
+    }
+  },
+  "added": {
+    "rows": 16,
+    "markers": {
+      "json_verdict_FAIL": 2,
+      "reduced_motion": 2,
+      "rust_block": 8,
+      "semaphore": 1,
+      "svelte_block": 2,
+      "three_import": 1
+    }
+  }
+}

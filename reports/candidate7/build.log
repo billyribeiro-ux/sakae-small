@@ -1,0 +1,4 @@
+Validation and frozen prompt separation passed
+DPO independent scan {'comparisons': 1813560, 'edges': 0, 'flagged': 0}
+SFT 5264 valid 547 preferences 1905 core 5264
+Verified visual successor 5f6633469008ba98d155404e83c3412b85dd7b0693a84e44ac30cd12cadde3dc

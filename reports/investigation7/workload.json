@@ -1,0 +1,181 @@
+{
+  "sakae_mini_v3_google_clean": {
+    "original": {
+      "exposures": 3442,
+      "tokens": 7229651,
+      "supervised": 3362797,
+      "peak": 15489,
+      "sum_squared_lengths": 38340123529
+    },
+    "scheduled": {
+      "exposures": 3442,
+      "tokens": 7229651,
+      "supervised": 3362797,
+      "peak": 15489,
+      "sum_squared_lengths": 38340123529
+    },
+    "validation": {
+      "exposures": 496,
+      "tokens": 1042723,
+      "supervised": 374538,
+      "peak": 15447,
+      "sum_squared_lengths": 4663124777
+    },
+    "updates": 216,
+    "instruct": {
+      "exposures": 1987,
+      "tokens": 2860734,
+      "supervised": 1652095,
+      "peak": 10282,
+      "sum_squared_lengths": 8925627816,
+      "unique": 1987,
+      "token_share": 0.3956946192838354,
+      "label_share": 0.49128597414592673,
+      "step_weight_share": 0.4776717505039868
+    }
+  },
+  "sakae_mini_v4_candidate7": {
+    "original": {
+      "exposures": 5264,
+      "tokens": 8706798,
+      "supervised": 2959522,
+      "peak": 22356,
+      "sum_squared_lengths": 86146244510
+    },
+    "scheduled": {
+      "exposures": 7896,
+      "tokens": 13228820,
+      "supervised": 4461799,
+      "peak": 22356,
+      "sum_squared_lengths": 132017562618
+    },
+    "validation": {
+      "exposures": 547,
+      "tokens": 1055046,
+      "supervised": 382523,
+      "peak": 15447,
+      "sum_squared_lengths": 4658067558
+    },
+    "updates": 494,
+    "long_20k": {
+      "exposures": 245,
+      "tokens": 5290505,
+      "supervised": 54805,
+      "peak": 22356,
+      "sum_squared_lengths": 114260170701,
+      "unique": 160,
+      "token_share": 0.3999226688397,
+      "label_share": 0.012283162016038822,
+      "step_weight_share": 0.017514137120994606
+    },
+    "new_supervised": {
+      "exposures": 18,
+      "tokens": 12965,
+      "supervised": 11472,
+      "peak": 988,
+      "sum_squared_lengths": 10040717,
+      "unique": 12,
+      "token_share": 0.0009800571781912522,
+      "label_share": 0.0025711601979380963,
+      "step_weight_share": 0.0031690799092781467
+    },
+    "html_fences": {
+      "exposures": 26,
+      "tokens": 33444,
+      "supervised": 30661,
+      "peak": 2149,
+      "sum_squared_lengths": 49620406,
+      "unique": 17,
+      "token_share": 0.002528116642300674,
+      "label_share": 0.006871891808662828,
+      "step_weight_share": 0.0064005211585706654
+    },
+    "instruct": {
+      "exposures": 7224,
+      "tokens": 11354643,
+      "supervised": 3345291,
+      "peak": 22356,
+      "sum_squared_lengths": 118855644851,
+      "unique": 4811,
+      "token_share": 0.8583262150365641,
+      "label_share": 0.7497628198849836,
+      "step_weight_share": 0.8375285781014843
+    },
+    "dpo": {
+      "xml_tool_hygiene": {
+        "pairs": 262,
+        "tokens": 835866,
+        "repeated_prompt": 508284,
+        "answer_tokens": 327582
+      },
+      "ship_auditor_contrastive": {
+        "pairs": 586,
+        "tokens": 692097,
+        "repeated_prompt": 374992,
+        "answer_tokens": 317105
+      },
+      "rust_2024_canon": {
+        "pairs": 144,
+        "tokens": 269082,
+        "repeated_prompt": 222780,
+        "answer_tokens": 46302
+      },
+      "component_edit": {
+        "pairs": 17,
+        "tokens": 31340,
+        "repeated_prompt": 28130,
+        "answer_tokens": 3210
+      },
+      "svelte5_sk37_canon": {
+        "pairs": 471,
+        "tokens": 1031965,
+        "repeated_prompt": 701008,
+        "answer_tokens": 330957
+      },
+      "webgpu_motion": {
+        "pairs": 175,
+        "tokens": 100844,
+        "repeated_prompt": 48130,
+        "answer_tokens": 52714
+      },
+      "drizzle_write": {
+        "pairs": 18,
+        "tokens": 9924,
+        "repeated_prompt": 5182,
+        "answer_tokens": 4742
+      },
+      "axum_http": {
+        "pairs": 224,
+        "tokens": 130751,
+        "repeated_prompt": 76188,
+        "answer_tokens": 54563
+      },
+      "visual_interaction": {
+        "pairs": 8,
+        "tokens": 18743,
+        "repeated_prompt": 1650,
+        "answer_tokens": 17093
+      }
+    },
+    "dpo_order": {
+      "layout": {
+        "exposures": 1905,
+        "width": 16,
+        "before": 31,
+        "after": 0
+      },
+      "final_pair_id": "pattern_bd15047fed9161bc58ef",
+      "final_pair_category": "axum_http",
+      "visual_batches": [
+        1,
+        28,
+        39,
+        49,
+        78,
+        93,
+        110,
+        119
+      ]
+    }
+  }
+}

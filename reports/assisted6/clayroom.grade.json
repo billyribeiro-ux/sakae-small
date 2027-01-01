@@ -1,0 +1,190 @@
+{
+  "id": "clayroom",
+  "answer": "8821716e6d0313f73bc1b3b3c4665a9c6e23d19c767f97a5f2ea92ffd9b8e95c",
+  "grade": {
+    "passed": false,
+    "reason": "external request; named modal; locator.evaluate: Timeout 2100ms exceeded.",
+    "warnings": [],
+    "runs": [
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [
+          "https://firstpass.invalid"
+        ],
+        "frames": {
+          "initial": {
+            "file": "clayroom-chromium-360-motion-initial.png",
+            "sha256": "00e17bdfb31a942a33dabbc5000b8679866f4b7bd9cda54d438762665fc86f79"
+          }
+        },
+        "violations": []
+      },
+      {
+        "name": "chromium",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [
+          "https://firstpass.invalid"
+        ],
+        "frames": {
+          "initial": {
+            "file": "clayroom-chromium-1280-motion-initial.png",
+            "sha256": "b50da5cfc93ed56a42d71ba7d9bc6da122235df558088e60faf073ccb42c1d2a"
+          }
+        },
+        "violations": []
+      },
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [
+          "https://firstpass.invalid"
+        ],
+        "frames": {
+          "initial": {
+            "file": "clayroom-chromium-360-still-initial.png",
+            "sha256": "00e17bdfb31a942a33dabbc5000b8679866f4b7bd9cda54d438762665fc86f79"
+          }
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [
+          "https://firstpass.invalid",
+          "https://firstpass.invalid"
+        ],
+        "frames": {
+          "initial": {
+            "file": "clayroom-firefox-360-motion-initial.png",
+            "sha256": "8750a891cb6dca308862c11a61c67537f163647a3897e8566b9782a4bd283593"
+          }
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [
+          "https://firstpass.invalid",
+          "https://firstpass.invalid"
+        ],
+        "frames": {
+          "initial": {
+            "file": "clayroom-firefox-1280-motion-initial.png",
+            "sha256": "96c1ec4acc4fa5eaba0a6c663b30995219524a5db2968d2b83fe7f9ebe9ff84f"
+          }
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [
+          "https://firstpass.invalid",
+          "https://firstpass.invalid"
+        ],
+        "frames": {
+          "initial": {
+            "file": "clayroom-firefox-360-still-initial.png",
+            "sha256": "8750a891cb6dca308862c11a61c67537f163647a3897e8566b9782a4bd283593"
+          }
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [
+          "https://firstpass.invalid",
+          "https://firstpass.invalid"
+        ],
+        "frames": {
+          "initial": {
+            "file": "clayroom-webkit-360-motion-initial.png",
+            "sha256": "d55ff1111ba6bc7ca01cf80aa4d8552f15dd7af9788b94d27a8746a2bf64d9b4"
+          }
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [
+          "https://firstpass.invalid",
+          "https://firstpass.invalid"
+        ],
+        "frames": {
+          "initial": {
+            "file": "clayroom-webkit-1280-motion-initial.png",
+            "sha256": "634b2f0ac1dfb1c8afb79642665e621f98088c83a5e4103af81ef11189be6a74"
+          }
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [
+          "https://firstpass.invalid",
+          "https://firstpass.invalid"
+        ],
+        "frames": {
+          "initial": {
+            "file": "clayroom-webkit-360-still-initial.png",
+            "sha256": "d55ff1111ba6bc7ca01cf80aa4d8552f15dd7af9788b94d27a8746a2bf64d9b4"
+          }
+        }
+      }
+    ]
+  }
+}

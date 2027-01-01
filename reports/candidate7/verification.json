@@ -1,0 +1,313 @@
+{
+  "browser": {
+    "abacus": {
+      "row": "5d134658304e06023e9d928b9eb0d439e66ba99a788a70f2d5fdfe4cdd057c35",
+      "tests": {
+        "bad": {
+          "frames": 14,
+          "grade": "0cf6ca9e8bc2c9779063873cef2fd53b1b834530227f34f25c7fce3aae83344d",
+          "passed": false,
+          "reason": "activation; interruption state; reduced endpoint",
+          "runs": 3
+        },
+        "good": {
+          "frames": 14,
+          "grade": "0060163af6aa8de76fbf9a87af7933264d6bd1d879746995e60df936702beb42",
+          "passed": true,
+          "reason": "behavior_verified",
+          "runs": 3
+        }
+      }
+    },
+    "aperture": {
+      "row": "3efa5922b81f230c284ee5b679843821f74002c884104748d296288c376634bc",
+      "tests": {
+        "bad": {
+          "frames": 42,
+          "grade": "5d0b62c988f9fa30dddb07a56838ae2f29763ee84ec1ffdeb1c633a5922f14ee",
+          "passed": false,
+          "reason": "live GSAP tween; activation; interruption state; reduced endpoint",
+          "runs": 9
+        },
+        "good": {
+          "frames": 42,
+          "grade": "ba9830ae590798692150539d4f782d5703e6afe2654950d9f5391a1250180360",
+          "passed": true,
+          "reason": "behavior_verified",
+          "runs": 9
+        }
+      }
+    },
+    "brew": {
+      "row": "9f21a63d4349a81e93f05b757a7637821bc9e46d4731fd63a00121745c2f5596",
+      "tests": {
+        "bad": {
+          "frames": 18,
+          "grade": "074bbb1fa517d6bd7135ac9dc554bbd111ff85436138af66902b8d823e2de3ed",
+          "passed": false,
+          "reason": "update; live status",
+          "runs": 9
+        },
+        "good": {
+          "frames": 18,
+          "grade": "7ef84e4b6a9ad2137c802c8f5ec8e5d4780cdd78382f79c638dedab26fd790e2",
+          "passed": true,
+          "reason": "behavior_verified",
+          "runs": 9
+        }
+      }
+    },
+    "courier": {
+      "row": "d928467ae980cbe2b8a8ef6fade7634651bb25a61edb601ccadd1f7595805e1c",
+      "tests": {
+        "bad": {
+          "frames": 42,
+          "grade": "a3692ce2391e91bdb3f9d0b30c72e6bcd8ad0d0b747c4e9cdcc5c4ff68efd5d6",
+          "passed": false,
+          "reason": "return state",
+          "runs": 9
+        },
+        "good": {
+          "frames": 42,
+          "grade": "80f96280ab642e0f12c95f4dad591f64d49b9813aef97a7a1d3067e034f9a538",
+          "passed": true,
+          "reason": "behavior_verified",
+          "runs": 9
+        }
+      }
+    },
+    "eclipse": {
+      "row": "7374e8736c4bdd91ef2ff0e0986ab3e62e09b436a7a567b3753a68be5fd3e3a9",
+      "tests": {
+        "bad": {
+          "frames": 9,
+          "grade": "fbacc4a6c3744c320014fdc97b92aa61593f18b052f73919bf3fcff0ec657a19",
+          "passed": false,
+          "reason": "named modal; locator.evaluate: Timeout 2100ms exceeded.",
+          "runs": 9
+        },
+        "good": {
+          "frames": 18,
+          "grade": "9a72691a43400a5c28936a51d03c6e15eca8b9d4d39d58daf051c9970dc89bfa",
+          "passed": true,
+          "reason": "behavior_verified",
+          "runs": 9
+        }
+      }
+    },
+    "gig": {
+      "row": "ca73a3ba39f5fb39688a55ef94b66cdb2d7ec095746f09cae395b191a8352009",
+      "tests": {
+        "bad": {
+          "frames": 18,
+          "grade": "fb6df4355e701e41e9fade5e336bf58e04c76b8847d18239ed015056d9dcd358",
+          "passed": false,
+          "reason": "reopen",
+          "runs": 9
+        },
+        "good": {
+          "frames": 18,
+          "grade": "e72fab38bc344e3b0664df83552bb4341d1f901fe23a081bf05a97c264402a76",
+          "passed": true,
+          "reason": "behavior_verified",
+          "runs": 9
+        }
+      }
+    },
+    "kiln": {
+      "row": "8e07f14c46613679cb84bfebf26ed436ab2145eae7086af48d8230356adb4f3f",
+      "tests": {
+        "bad": {
+          "frames": 18,
+          "grade": "387aa04f9fb8bd22444bfd68159da031d2b317fc7c75a4c8c68bc5650b341a7e",
+          "passed": false,
+          "reason": "dismiss; focus restoration; reopen",
+          "runs": 9
+        },
+        "good": {
+          "frames": 18,
+          "grade": "fc733f0d2ab8dac0732c488996a57517e545bfff2a9aabe06f3f31f474986c26",
+          "passed": true,
+          "reason": "behavior_verified",
+          "runs": 9
+        }
+      }
+    },
+    "lens": {
+      "row": "a8348a1bbb7db6101ba56edc0491dd8248b0fdc100d77c791caef8b080eb1965",
+      "tests": {
+        "bad": {
+          "frames": 18,
+          "grade": "d6b3b19c7d7dd062726b0499813a93fcf530a79977491560bc82f1e7d2901ebc",
+          "passed": false,
+          "reason": "update; live status",
+          "runs": 9
+        },
+        "good": {
+          "frames": 18,
+          "grade": "11612e4e2cb4fb6f5fd6daa54ecc89b527ee72b62d134768b94530f53ef4dcff",
+          "passed": true,
+          "reason": "behavior_verified",
+          "runs": 9
+        }
+      }
+    },
+    "lift": {
+      "row": "47cb77b7baeedf44fe560001d72c0e2f9ed8df8649c1802cf8c1b171812bcfc3",
+      "tests": {
+        "bad": {
+          "frames": 42,
+          "grade": "e30e128f8a281bfd282db246aa5dfe10f7eb22b336e8ab423e73ed248da5d05e",
+          "passed": false,
+          "reason": "live GSAP tween",
+          "runs": 9
+        },
+        "good": {
+          "frames": 42,
+          "grade": "11a98ab7259cdc7eb6a5b9781512ea3b0b61278597bef97c829eb385a790e214",
+          "passed": true,
+          "reason": "behavior_verified",
+          "runs": 9
+        }
+      }
+    },
+    "press": {
+      "row": "ad6402467f1ccb2c7fe451b96275851f26b54d18c5d8298eeb7222d64bf38816",
+      "tests": {
+        "bad": {
+          "frames": 18,
+          "grade": "1a6c09f072c7ca5bcbcfef56982d467821af4af77dee5417ccb3ab3c76b030cd",
+          "passed": false,
+          "reason": "update; live status; cancellation",
+          "runs": 9
+        },
+        "good": {
+          "frames": 18,
+          "grade": "7ded24ddd3172cfc6c15f6e30298c8558c63a89d46531b8139aed94974924a98",
+          "passed": true,
+          "reason": "behavior_verified",
+          "runs": 9
+        }
+      }
+    },
+    "pressing": {
+      "row": "fff0544caedfe80c04c718600c37012f2543e77b4aebe2ff8bf5768171bc1bc5",
+      "tests": {
+        "bad": {
+          "frames": 14,
+          "grade": "d3ea90baa33cce68767d8273230260ce56d3c94325e9d68c374425f4a89d9671",
+          "passed": false,
+          "reason": "endpoint drift",
+          "runs": 3
+        },
+        "good": {
+          "frames": 14,
+          "grade": "50a6a0d8757db95e28a21ac0cdf1376f5b1aa287f4f9639ac0906fa02ebe03c8",
+          "passed": true,
+          "reason": "behavior_verified",
+          "runs": 3
+        }
+      }
+    },
+    "pulse": {
+      "row": "b2af49892349ea6ea946f8c09f6c69d211d7d2c56d86d459bb59aac006d85cdf",
+      "tests": {
+        "bad": {
+          "frames": 18,
+          "grade": "0c5ce121af095c5c6d1e908f88e7b321437a9cd567eb5707910afb499b7016ee",
+          "passed": false,
+          "reason": "cancellation",
+          "runs": 9
+        },
+        "good": {
+          "frames": 18,
+          "grade": "db9848160fbc9794b456c4fa3fe331417d23a4fbc46e0413e8e796fb30fba86e",
+          "passed": true,
+          "reason": "behavior_verified",
+          "runs": 9
+        }
+      }
+    },
+    "queue": {
+      "row": "36edd2c294f45090c5042c676666198db97eee8c1022f21ff8af1b1e034f88ac",
+      "tests": {
+        "bad": {
+          "frames": 18,
+          "grade": "1c406e478b427504d50eec331540b6a1e2b799405754fc2fe3a583096901c6d0",
+          "passed": false,
+          "reason": "cancellation",
+          "runs": 9
+        },
+        "good": {
+          "frames": 18,
+          "grade": "4ecf7adbb315c9f2dd076dec91cc063fbbea1df123bbc5e77207293d8f2fbca9",
+          "passed": true,
+          "reason": "behavior_verified",
+          "runs": 9
+        }
+      }
+    },
+    "seed": {
+      "row": "b6f58de3d0b723e4b36b23aeeaef809f9b1df1da4b84537698d0778b167c0545",
+      "tests": {
+        "bad": {
+          "frames": 18,
+          "grade": "6fb3c19c2c6487c0f936356f58c6c23bf593ccb9a085d7f2733049137250590d",
+          "passed": false,
+          "reason": "focus restoration; reopen",
+          "runs": 9
+        },
+        "good": {
+          "frames": 18,
+          "grade": "0dd47809d441d4ea796d087a665349f464f1ec1f0a51f63bbbb94a162756f967",
+          "passed": true,
+          "reason": "behavior_verified",
+          "runs": 9
+        }
+      }
+    },
+    "sundial": {
+      "row": "b4c98be75509684ba7bc6a4f779bfff08b91eccf0da3de6fdb143122bd522351",
+      "tests": {
+        "bad": {
+          "frames": 14,
+          "grade": "ea44cd63639da172eedb8e8bb33d4b8fa05c1828f6053e248c05c57815240d22",
+          "passed": false,
+          "reason": "return state",
+          "runs": 3
+        },
+        "good": {
+          "frames": 14,
+          "grade": "c3975730a191bc03ee1b3749f39ae87ddbce8f3994d4fd387f1926bef754533f",
+          "passed": true,
+          "reason": "behavior_verified",
+          "runs": 3
+        }
+      }
+    },
+    "zip": {
+      "row": "7458957d6d46798c5c7f9381db9778d5e785e3ba3df33dadb5c6a61acda7e33f",
+      "tests": {
+        "bad": {
+          "frames": 42,
+          "grade": "756fa560e7bea1d2adaed6eb03bcdb4abda1e7eec1985b5ae876906e3d9152ed",
+          "passed": false,
+          "reason": "return state",
+          "runs": 9
+        },
+        "good": {
+          "frames": 42,
+          "grade": "e48102b0e5c8420c59514b9710a569cce073ed06d22cf357342205b710e89ad1",
+          "passed": true,
+          "reason": "behavior_verified",
+          "runs": 9
+        }
+      }
+    }
+  },
+  "dpo": "5fe8c5446de2f69f71ab834766cb974a324f5f31eb2b356caa0568968b793c62",
+  "earlier": "83a39737ed9f6be36ca5336d123d7ebe7408c181cb9b4520ee9baa417b99c365",
+  "parent": "ddaa42176efc4a6553918b2a4da88e710d298cc8923142f470602603a4829ca0",
+  "screen": "b18c36969ced7d914cac368980d21bfb5bc3d21d3a2ef61a609c4bbdd9900088",
+  "sft": "844e6a7dbfc07bed9d4aca9b69626742bf9edba88119ed408a0488a8f34f9d7b"
+}

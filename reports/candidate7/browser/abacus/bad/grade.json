@@ -1,0 +1,143 @@
+{
+  "grade": {
+    "passed": false,
+    "reason": "activation; interruption state; reduced endpoint",
+    "runs": [
+      {
+        "clip": {
+          "height": 209.4375,
+          "width": 345.59375,
+          "x": 7.203125,
+          "y": 68
+        },
+        "errors": [],
+        "frames": {
+          "back": {
+            "file": "craft7_abacus-chromium-360-motion-back.png",
+            "sha256": "672fc7cc82bb13f6a5754462b906ae6b9f886d562e61f62a6457ad9ead20a401"
+          },
+          "end": {
+            "file": "craft7_abacus-chromium-360-motion-end.png",
+            "sha256": "672fc7cc82bb13f6a5754462b906ae6b9f886d562e61f62a6457ad9ead20a401"
+          },
+          "initial": {
+            "file": "craft7_abacus-chromium-360-motion-initial.png",
+            "sha256": "672fc7cc82bb13f6a5754462b906ae6b9f886d562e61f62a6457ad9ead20a401"
+          },
+          "mid": {
+            "file": "craft7_abacus-chromium-360-motion-mid.png",
+            "sha256": "672fc7cc82bb13f6a5754462b906ae6b9f886d562e61f62a6457ad9ead20a401"
+          },
+          "recovered": {
+            "file": "craft7_abacus-chromium-360-motion-recovered.png",
+            "sha256": "672fc7cc82bb13f6a5754462b906ae6b9f886d562e61f62a6457ad9ead20a401"
+          }
+        },
+        "gl": {
+          "draws": 44,
+          "instances": 0,
+          "matrices": 22,
+          "perspective": 1
+        },
+        "issues": [
+          "activation",
+          "interruption state"
+        ],
+        "name": "chromium",
+        "network": [],
+        "reduced": false,
+        "violations": [],
+        "width": 360
+      },
+      {
+        "clip": {
+          "height": 392.59375,
+          "width": 647.796875,
+          "x": 316.09375,
+          "y": 137
+        },
+        "errors": [],
+        "frames": {
+          "back": {
+            "file": "craft7_abacus-chromium-1280-motion-back.png",
+            "sha256": "f31d45732adbe1e952a1960f58546131983367aa64f9ea9ba9ee3d8e1a4a35c0"
+          },
+          "end": {
+            "file": "craft7_abacus-chromium-1280-motion-end.png",
+            "sha256": "f31d45732adbe1e952a1960f58546131983367aa64f9ea9ba9ee3d8e1a4a35c0"
+          },
+          "initial": {
+            "file": "craft7_abacus-chromium-1280-motion-initial.png",
+            "sha256": "f31d45732adbe1e952a1960f58546131983367aa64f9ea9ba9ee3d8e1a4a35c0"
+          },
+          "mid": {
+            "file": "craft7_abacus-chromium-1280-motion-mid.png",
+            "sha256": "f31d45732adbe1e952a1960f58546131983367aa64f9ea9ba9ee3d8e1a4a35c0"
+          },
+          "recovered": {
+            "file": "craft7_abacus-chromium-1280-motion-recovered.png",
+            "sha256": "f31d45732adbe1e952a1960f58546131983367aa64f9ea9ba9ee3d8e1a4a35c0"
+          }
+        },
+        "gl": {
+          "draws": 44,
+          "instances": 0,
+          "matrices": 22,
+          "perspective": 1
+        },
+        "issues": [
+          "activation",
+          "interruption state"
+        ],
+        "name": "chromium",
+        "network": [],
+        "reduced": false,
+        "violations": [],
+        "width": 1280
+      },
+      {
+        "clip": {
+          "height": 209.4375,
+          "width": 345.59375,
+          "x": 7.203125,
+          "y": 68
+        },
+        "errors": [],
+        "frames": {
+          "back": {
+            "file": "craft7_abacus-chromium-360-still-back.png",
+            "sha256": "672fc7cc82bb13f6a5754462b906ae6b9f886d562e61f62a6457ad9ead20a401"
+          },
+          "early": {
+            "file": "craft7_abacus-chromium-360-still-early.png",
+            "sha256": "672fc7cc82bb13f6a5754462b906ae6b9f886d562e61f62a6457ad9ead20a401"
+          },
+          "end": {
+            "file": "craft7_abacus-chromium-360-still-end.png",
+            "sha256": "672fc7cc82bb13f6a5754462b906ae6b9f886d562e61f62a6457ad9ead20a401"
+          },
+          "initial": {
+            "file": "craft7_abacus-chromium-360-still-initial.png",
+            "sha256": "672fc7cc82bb13f6a5754462b906ae6b9f886d562e61f62a6457ad9ead20a401"
+          }
+        },
+        "gl": {
+          "draws": 44,
+          "instances": 0,
+          "matrices": 22,
+          "perspective": 1
+        },
+        "issues": [
+          "reduced endpoint",
+          "activation"
+        ],
+        "name": "chromium",
+        "network": [],
+        "reduced": true,
+        "width": 360
+      }
+    ],
+    "warnings": []
+  },
+  "inputs": "e555b581f3d1b1d22f06e94b05d675422434cd0a18428b19bb04a71b16e74eb4"
+}

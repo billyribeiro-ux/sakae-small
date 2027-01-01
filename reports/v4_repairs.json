@@ -1,0 +1,10 @@
+{
+  "receipt": "05109a71dd39f1f7b51b270a55627c8d485a3b0d10325a2499a7f6aa5129557c",
+  "applied": 6,
+  "svelte": 3,
+  "delete_handlers": 1,
+  "rust_patches": 2,
+  "rust_tests": 4,
+  "expected_panics": 2,
+  "passed": true
+}

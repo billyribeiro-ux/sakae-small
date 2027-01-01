@@ -1,0 +1,18 @@
+[
+  "sft",
+  "svelte",
+  "Build a compact order list in Svelte 5. Put Seed library above the Pine, Larch and Cedar orders. Send next removes the head of the queue. Provide one level of undo with the species in its label, e.g. Undo Pine. Announce “3 orders waiting” initially and update it on both actions. Key by species and return a svelte block.",
+  {
+    "title": "Seed library",
+    "button": "Send next",
+    "output": "2 orders waiting",
+    "kind": "toggle",
+    "details": [],
+    "initial": "3 orders waiting",
+    "undo": "Undo Pine"
+  },
+  [
+    "entries.unshift(last)",
+    "entries.push()"
+  ]
+]

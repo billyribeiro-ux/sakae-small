@@ -1,0 +1,37 @@
+{
+  "scope": "Five matched Jan 1 pods, 18:00Z through 21:20Z",
+  "pod_count": 5,
+  "total_usd": 4.0238729832926765,
+  "matched": {
+    "a100_setup": {
+      "gpuAmount": 0.05282827466726303,
+      "cpuAmount": 0,
+      "diskAmount": 0,
+      "totalAmount": 0.05282827466726303
+    },
+    "baseline_and_replay": {
+      "gpuAmount": 2.587595947086811,
+      "cpuAmount": 0,
+      "diskAmount": 0.008564814925193787,
+      "totalAmount": 2.596160762012005
+    },
+    "smoke_transfer": {
+      "gpuAmount": 0.432988464133814,
+      "cpuAmount": 0,
+      "diskAmount": 0.002037036931142211,
+      "totalAmount": 0.4350255010649562
+    },
+    "smoke_setup": {
+      "gpuAmount": 0.035424064844846725,
+      "cpuAmount": 0,
+      "diskAmount": 0,
+      "totalAmount": 0.035424064844846725
+    },
+    "smoke_completed": {
+      "gpuAmount": 0.9013788253068924,
+      "cpuAmount": 0,
+      "diskAmount": 0.0030555553967133164,
+      "totalAmount": 0.9044343807036057
+    }
+  }
+}

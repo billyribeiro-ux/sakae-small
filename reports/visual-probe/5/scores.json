@@ -1,0 +1,165 @@
+{
+  "round": 5,
+  "known_tasks": true,
+  "training": false,
+  "first_pass": false,
+  "attempts": 1,
+  "protocol": "d9076de2432c2eb5e76ca94dfa6170151a37965f445bd8df9626a40516bf5e0d",
+  "run": {
+    "count": 16,
+    "plan": "d9076de2432c2eb5e76ca94dfa6170151a37965f445bd8df9626a40516bf5e0d",
+    "seconds": 150.93884141699527,
+    "peak": 21288599436,
+    "device": "Apple M3 Ultra"
+  },
+  "total": 16,
+  "passed": 0,
+  "tracks": {
+    "3d": [
+      0,
+      4
+    ],
+    "motion": [
+      0,
+      4
+    ],
+    "layout": [
+      0,
+      4
+    ],
+    "svelte": [
+      0,
+      4
+    ]
+  },
+  "decisions": {
+    "beacon": {
+      "track": "3d",
+      "passed": false,
+      "reason": "interruption state; return state; reduced endpoint; activation",
+      "answer": "3027b9d2c49b619b05a7394e9c0a4c0f304e671bd840a332ae802450a91d003f",
+      "grade": "acb982f39ff657b517b95282751fad0d240148b753928df5805161cc3a35e406",
+      "frames": 14
+    },
+    "rail": {
+      "track": "3d",
+      "passed": false,
+      "reason": "return state; reduced endpoint; activation",
+      "answer": "5e99879a3b47314f9f05a6567d3da31e9f289240d0d156a194c4c6efc60b6396",
+      "grade": "2f136149c19184a612566e7af6d49e9ff187672336e9608ea3377eee2118d399",
+      "frames": 14
+    },
+    "vault": {
+      "track": "3d",
+      "passed": false,
+      "reason": "locator.click: Timeout 2100ms exceeded.; reduced endpoint; activation; perspective draw",
+      "answer": "e5115dd78820b848ea65d7c338c13c9b0fe26b45b94c02faadccf215b1629545",
+      "grade": "1ad6149a151d94b38e7853d1fa4a2ef67213721e40c7722aa2d6a80806ed02b7",
+      "frames": 9
+    },
+    "gauge": {
+      "track": "motion",
+      "passed": false,
+      "reason": "locator.click: Timeout 2100ms exceeded.",
+      "answer": "d82d0e54513f6fd3cd91e19b17ea767771ebbd8cffd1d113040e52e2254b8ab9",
+      "grade": "f80795ffc27ab1ad6b84209af539275d9c89d89aede61fa3544f53d3e4dbdd0b",
+      "frames": 27
+    },
+    "turbine": {
+      "track": "motion",
+      "passed": false,
+      "reason": "Cannot set properties of undefined (setting 'onComplete'); horizontal overflow; endpoint visible initially; return state; activation; interruption state; reduced endpoint; can't access property \"onComplete\", tween.events is undefined; undefined is not an object (evaluating 'tween.events.onComplete = () => {\n                    isRotated = false;\n                    currentRotat",
+      "answer": "69f0c5ecbaa76b684f22a641ad3a7999f86ad55edcbf74b43b826da679508060",
+      "grade": "df4c9957007f5135eb0da597e45576635b1a2d95dbb9c97f5d93f9f387cb47d1",
+      "frames": 42
+    },
+    "terrain": {
+      "track": "motion",
+      "passed": false,
+      "reason": "page.screenshot: Clipped area is either empty or outside the resulting image",
+      "answer": "4dac99a3f791a7d1790a45dc492b82b4c193d73e9e0274ce9db18615b9ab4d5f",
+      "grade": "7cc07a8468d97f2ec16281db092da6d0a9d024541b03d624b71bd98a049cb83b",
+      "frames": 0
+    },
+    "stacks": {
+      "track": "layout",
+      "passed": false,
+      "reason": "named modal; locator.evaluate: Timeout 2100ms exceeded.",
+      "answer": "ecb66400ca7691f98b8f7cf7ea4d80239e677344df181238514b64aa65d6d93b",
+      "grade": "7727ade631149a7dcbe74e4a4d23e14339454088581ad85ff0eb31dcbdbd38a0",
+      "frames": 9
+    },
+    "textile": {
+      "track": "layout",
+      "passed": false,
+      "reason": "accessibility; named modal; locator.evaluate: Timeout 2100ms exceeded.",
+      "answer": "e8195edbfe5442b0886608c8ccc9a751afdf447733d6b93d67511e415c6f14aa",
+      "grade": "c331a0597c1ea52b2f4e0cf5820c9a510eba459373f3ea8d625d5d64eea16c2c",
+      "frames": 9
+    },
+    "isles": {
+      "track": "layout",
+      "passed": false,
+      "reason": "named modal; locator.evaluate: Timeout 2100ms exceeded.",
+      "answer": "b8956d4e715a369d94e5795698c3d2c7f6e2eb8eff925240130e00713dbc9895",
+      "grade": "07bc8639a7b15a13b7a6ef7a13121b127df2845ae17bce83ac30a2f3219aba62",
+      "frames": 9
+    },
+    "magnify": {
+      "track": "svelte",
+      "passed": false,
+      "reason": "event_directive_deprecated; accessibility; initial value; update; locator.innerText: Timeout 2100ms exceeded.",
+      "answer": "a2aefeead169e8bb130256944e16a33d0a9d5e95549adf6ca0ea1f9ddbb38431",
+      "grade": "9136a533e81898162391a94864e2e7874aada6e5f3a89c8822b746e4a62ddfbb",
+      "frames": 18
+    },
+    "silence": {
+      "track": "svelte",
+      "passed": false,
+      "reason": "compile: Cannot assign to constant\nhttps://svelte.dev/e/constant_assignment",
+      "answer": "64a394c72d639d69ffadc8eeaa60862fe055829307b32772fd45d45ac1debbe8",
+      "grade": "dcf0ad2d6f6103ccdab4625150ecf9464ac4693049456f8e41ac922f213d6f4a",
+      "frames": 0
+    },
+    "sorter": {
+      "track": "svelte",
+      "passed": false,
+      "reason": "css_unused_selector; initial value; update; locator.innerText: Timeout 2100ms exceeded.",
+      "answer": "380ad13bb25771eb442ceb1fa190f8d4cde9faabeb650edf3b8112bc69876925",
+      "grade": "70634afbe7ced593b87f533c098dc6a69508b7d26e8c96756504c0962d606c4a",
+      "frames": 18
+    },
+    "steps3": {
+      "track": "3d",
+      "passed": false,
+      "reason": "non_reactive_update; css_unused_selector; Cannot read properties of undefined (reading 'play'); locator.boundingBox: Timeout 2100ms exceeded.; Cannot read properties of undefined (reading 'progress')",
+      "answer": "8259ac24124750d9a07eb04ed61b501f4288742cf8db4923c59e338aa35b0db1",
+      "grade": "88c23e9081ff67993ffccffddf0609682534f4fbcc1c4eda7c23de872614e34c",
+      "frames": 0
+    },
+    "zipper": {
+      "track": "motion",
+      "passed": false,
+      "reason": "event_directive_deprecated; activation; interruption state; locator.click: Timeout 2100ms exceeded.",
+      "answer": "3fa96c0fbeed44bbc64f49259478c8808562377d4fbce0d85c84d4d248f92842",
+      "grade": "3e32b64df43521224546906262fb3cd8cb668fef8fc9cf204e153be19a985fb7",
+      "frames": 39
+    },
+    "watchroom": {
+      "track": "layout",
+      "passed": false,
+      "reason": "event_directive_deprecated; css_unused_selector; dialog focus",
+      "answer": "7107bbb1f8c728b23a110aafe157a315c97ea1fc87de6dac76370190d3664d71",
+      "grade": "8e16d9cc20a999fdd2349090b8e2b61c72400db9d7e8261f4b0fa8c9d3335db5",
+      "frames": 18
+    },
+    "snapline": {
+      "track": "svelte",
+      "passed": false,
+      "reason": "control missing",
+      "answer": "5c6c1f719d5612a201f27760cf264ffb3164bf6c89b3de13194bc4b47df5250f",
+      "grade": "3a47e5d67dc11a6d35147759216efa048e5f16c9ecf31ae23d539c000e663524",
+      "frames": 9
+    }
+  }
+}

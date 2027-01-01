@@ -1,0 +1,40 @@
+{
+  "schema": "sakae-mini-v2_2-champion-receipt-v1",
+  "generated_at_utc": "2026-12-29T00:25:31Z",
+  "train_rows": 3616,
+  "train_mod_16": 0,
+  "opt_steps_1ep_ga16": 226,
+  "valid_rows": 537,
+  "cleaned_v2_base_rows": 3730,
+  "surgical_rows_added": {
+    "pack_a_auditor": 88,
+    "pack_b_rust2024_cargo_test": 165,
+    "pack_c_svelte5_tsc_mig": 96,
+    "pack_d_grounding_scaffold": 48,
+    "total": 397
+  },
+  "cleanup_stats": {
+    "rewritten_lock_safe": 321,
+    "masked_turn0_empty_think": 22,
+    "dropped_sakae_lock": 78,
+    "dropped_tc_no_schema": 59,
+    "dropped_valid_overlap": 10,
+    "dropped_exact_prompt_dups": 503
+  },
+  "dropped_v2_vlm_svelte_warn": 107,
+  "mode_counts": {
+    "instruct": 2048,
+    "think": 1568
+  },
+  "auditor_verdict_counts": {
+    "FAIL": 404,
+    "PASS": 377,
+    "ESCALATE": 112
+  },
+  "vlm_png_count": 142,
+  "sha256": {
+    "sft_train.jsonl": "87d5841d5fdd57c01fb2ba189c231a434c10813878d92622c796a438c54dd2bb",
+    "sft_valid.jsonl": "9e72813f3b8f996010d6cb7d3372fe63f03807bf7c713597b5fc34f55290f4a4"
+  },
+  "elapsed_sec": 127.87
+}

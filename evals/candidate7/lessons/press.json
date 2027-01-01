@@ -1,0 +1,18 @@
+[
+  "sft",
+  "svelte",
+  "Make a single Svelte 5 component in a svelte fence for Print bench. Each batch holds twelve sheets. Begin at 0 sheets. Add batch and Remove batch change the live count and a six-slot slanted rack. Disable at the limits. Use runes, a warm paper palette and native controls.",
+  {
+    "title": "Print bench",
+    "button": "Add batch",
+    "output": "12 sheets",
+    "kind": "toggle",
+    "details": [],
+    "initial": "0 sheets",
+    "undo": "Remove batch"
+  },
+  [
+    "queued++",
+    "queued += 2"
+  ]
+]

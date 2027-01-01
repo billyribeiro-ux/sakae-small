@@ -1,0 +1,7 @@
+allowBuilds:
+  esbuild: true
+  workerd: false
+minimumReleaseAgeExclude:
+  - '@sveltejs/adapter-node@6.0.9'
+  - '@sveltejs/adapter-server@0.3.0'
+  - '@sveltejs/kit@3.7.1'

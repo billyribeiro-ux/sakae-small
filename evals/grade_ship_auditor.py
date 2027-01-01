@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Canonical Dec 10, 2026 Ship-Auditor response validator and SAB70_v2 grader.
 
-Self-contained inside `/Users/billyribeiro/sakae-small/evals/` with zero dependency
+Self-contained inside `/Users/billyribeiro/sakae-mini/evals/` with zero dependency
 on deleted external repositories. Enforces the exact 5-key JSON contract:
   - verdict: "PASS" | "FAIL" | "ESCALATE"
   - escalation_reason: None | one of VALID_ESCALATION_REASONS

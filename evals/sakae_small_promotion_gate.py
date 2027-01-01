@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Fail-closed Wave-4 Full-Suite Promotion Gate for Sakae Small (9B).
 
-Modeled on /Users/billyribeiro/sakae/evals/promotion_gate_v2.py, enforcing:
+Modeled on /Users/billyribeiro/sakae-max/evals/promotion_gate_v2.py, enforcing:
   1. SAKAE_LOCK.json presence and exact SHA-256 verification.
   2. Valid checkpoint_slot (sft_anchor / divpo_ep0_25..ep1_00) and gamma ({0.40..1.00}).
   3. Sampling lock: min_p == 0.0 strictly in both thinking and instruct profiles.
@@ -27,7 +27,7 @@ from typing import Any
 sys.dont_write_bytecode = True
 
 DEFAULT_SAKAE_LOCK_PATH = Path(__file__).resolve().parent.parent / "SAKAE_LOCK_2026_12_14.json"
-EXPECTED_SAKAE_LOCK_SHA256 = "e4bc6cbdd5e2939916295f4f25a7a2c340c1efd2e6211da95858cbcc5226cea7"
+EXPECTED_SAKAE_LOCK_SHA256 = "3d91c980a363286960e56c2a0425db68410b58a1e8edda23c3b0106b3b7a5fed"
 SAKAE_LOCK_LEGACY_PATH = Path(__file__).resolve().parent.parent / "SAKAE_LOCK.json"
 EXPECTED_SAKAE_LOCK_LEGACY_SHA256 = "5efeb97280074ac1262340514a16a046d7b54b8cb815f72a445aebfc34d497d2"
 SAKAE_LOCK_2026_12_10_PATH = Path(__file__).resolve().parent.parent / "SAKAE_LOCK_2026_12_10.json"

@@ -1,0 +1,8 @@
+{
+  "id": "flight",
+  "answer": "d1aad4c5c270109292920dc82b701527c7a803e246bf12a0e05ed1cf224a047a",
+  "grade": {
+    "passed": false,
+    "reason": "single_rust_block_required"
+  }
+}

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Open Folio</title>
+<style>
+*{box-sizing:border-box}
+body{background:var(--base);color:var(--ink);font:16px/1.55 system-ui;margin:0}
+main{max-width:1220px;margin:auto;padding:clamp(16px,4vw,56px)}
+header,footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header,output{font:700 .8rem/1.35 ui-monospace,monospace;letter-spacing:.06em}
+header{text-transform:uppercase;border-bottom:1px solid;padding-bottom:1em}
+h1{font:var(--weight,600) clamp(2.6rem,7.2vw,6.7rem)/1 var(--font,system-ui);letter-spacing:-.058em;margin:.26em 0}
+section{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr);gap:4vw;align-items:center;padding:22px 0}
+p{max-width:35ch;margin:1.1rem 0 1.7rem}
+button{background:var(--ink);color:var(--base);font:700 1rem system-ui;cursor:pointer;border:0;border-radius:var(--radius,0);padding:14px 22px}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:5px}
+svg,canvas{display:block;width:100%}
+canvas{height:clamp(290px,49vw,570px)}
+figure{margin:0}
+dialog{border:1px solid var(--ink);background:var(--base);color:var(--ink);padding:clamp(21px,4vw,42px);width:min(90vw,29rem)}
+dialog::backdrop{background:#111b22ba}
+h2{font:500 2.3rem/1.1 var(--font,system-ui);margin:10px 0}
+@media(prefers-reduced-motion:no-preference){dialog[open]{animation:arrive .18s ease-out}@keyframes arrive{from{opacity:0;transform:translateY(10px)}}}
+@media(max-width:740px){
+ section{grid-template-columns:minmax(0,1fr);gap:14px;padding-top:18px}
+ figure{grid-row:1}
+ canvas{height:min(85vw,43svh)}
+ svg{max-height:42svh}
+ p{margin:.55em 0 1em}
+ footer{gap:9px}
+}
+:root{--base:#e1e6d8;--ink:#4a1918;--weight:400;--font:Georgia}
+canvas{background:#d3d9c6}
+</style></head>
+<body>
+<main>
+<header><strong>Monograph</strong><span>Specimen 12</span></header>
+<section>
+<article><h1>Open Folio</h1><p>Lift the linen cover on its spine to reveal the first page.</p>
+<footer><button type="button" aria-pressed="false">Turn cover</button><output></output></footer></article>
+<figure><canvas aria-label="Lift the linen cover on its spine to reveal the first page."></canvas></figure>
+</section>
+</main>
+
+<script type="module">
+const control=document.querySelector('main button');
+const status=document.querySelector('output');
+import * as T from 'three';
+const canvas=document.querySelector('canvas');
+const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:true});
+const scene=new T.Scene(),camera=new T.PerspectiveCamera(35,1,.1,70);
+const key=new T.DirectionalLight(0xffedd4,2.45);
+key.position.set(-4,6,5);
+const rim=new T.DirectionalLight(0xc9f0fd,1.75);
+rim.position.set(4,4,-5);
+scene.add(key,rim,new T.HemisphereLight(0xffffff,0x8386ad,1.65));
+function part(shape,color,x,y,z,roughness=.57,metalness=.08){
+ const surface=new T.MeshStandardMaterial({color,roughness,metalness});
+ const m=new T.Mesh(shape,surface);
+ m.position.set(x,y,z);
+ scene.add(m);
+ return m;
+}
+function box(w,h,d,...args){return part(new T.BoxGeometry(w,h,d),...args)}
+function tube(r,h,...args){return part(new T.CylinderGeometry(r,r,h,48),...args)}
+camera.position.set(1.26,6.94,4.04);camera.lookAt(0,.53,0);
+box(2.1,.1,3.21,0x9d2e22,1.03,.01,0);
+box(2.03,.36,3.09,0xffefc6,1.018,.24,0);
+box(.15,.53,3.26,0x322022,-.08,.21,0);
+for(let j=0;j<6;j++)box(j===5?.85:1.46,.012,.023,0x6d6354,j===5?.747:1.05,.42,-.21+.15*j);
+const hinge=new T.Group();hinge.position.set(0,.5,0);scene.add(hinge);
+hinge.add(box(2.14,.10,3.23,0xba3325,1.06,0,0));
+hinge.add(box(.09,.12,3.23,0x401a16,.17,0,0));
+for(let j=0;j<3;j++)hinge.add(box(1.23,.017,.063,0xf3d288,1.12,.056,-.93+.12*j));
+function draw(t){hinge.rotation.z=t*3.04;renderer.render(scene,camera)}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+const state={f:0};
+let expanded=false;
+const motion=window.gsap.to(state,{f:1,duration:.6,ease:"power1.inOut",paused:true,onUpdate:()=>draw(state.f)});
+draw(0);
+function setPosition(){
+ if(reduce.matches){motion.pause().progress(+expanded);draw(+expanded)}
+ else if(expanded)motion.play();
+ else motion.reverse();
+}
+reduce.addEventListener('change',setPosition);
+control.addEventListener('click',()=>{
+ expanded=!expanded;
+ control.setAttribute('aria-pressed',String(expanded));
+ status.value=expanded?'Cover open':'At rest';
+ setPosition();
+});
+const resize=new ResizeObserver(()=>{
+ const w=canvas.clientWidth,h=canvas.clientHeight;
+ if(!w||!h)return;
+ camera.aspect=w/h;
+ camera.zoom=Math.min(1,camera.aspect);
+ camera.updateProjectionMatrix();
+ renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+ renderer.setSize(w,h,false);
+ draw(state.f);
+});
+resize.observe(canvas);
+addEventListener('pagehide',ev=>{
+ if(ev.persisted)return;
+ resize.disconnect();
+ motion.kill();
+ scene.traverse(obj=>{if(obj.isMesh){obj.material.dispose();obj.geometry.dispose()}});
+ renderer.dispose();
+});
+</script>
+</body></html>

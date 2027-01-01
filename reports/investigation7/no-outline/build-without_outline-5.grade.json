@@ -1,0 +1,9 @@
+{
+  "reward": -0.45,
+  "passed": false,
+  "reason": "cargo_test_failed",
+  "diagnostics": [
+    "error[E0404] L25:18: expected trait, found struct `axum::extract::State` — not a trait"
+  ],
+  "id": "bc97c055f7b0394171db20dc29fe37aaf0de14e539efc929d8bc1596e0d11b9f"
+}

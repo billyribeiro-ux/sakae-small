@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Casework</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui}
+:root{--paper:#edf1f4;--ink:#102654}
+main{max-width:1450px;margin:auto;padding:clamp(16px,4vw,70px)}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header,small,output,figcaption{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.07em}
+header{padding-bottom:16px;border-bottom:1px solid currentColor}
+section{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:center;gap:4vw;padding:3vw 0}
+h1{font-size:clamp(2.25rem,6.9vw,7rem);line-height:1.03;letter-spacing:-.045em;font-weight:500;margin:.23em 0;text-wrap:balance}
+p{max-width:33ch;margin:1.4em 0}
+figure{margin:0;min-width:0;position:relative}
+canvas,svg{width:100%;display:block}
+canvas{height:min(50vw,620px)}
+figcaption{padding:.65em 0;display:flex;justify-content:space-between}
+button{padding:.9rem 1.4rem;background:var(--ink);color:var(--paper);border:0;font:600 1rem system-ui;cursor:pointer;min-height:46px}
+button:focus-visible{outline:3px solid currentColor;outline-offset:5px;outline-color:var(--ink)}
+output{display:block;min-height:1.5em;margin-top:1em}
+@media(max-width:760px){section{grid-template-columns:1fr;gap:16px}figure{grid-row:1}canvas{height:min(88vw,40svh)}svg{max-height:40svh}p{margin:.65em 0 1em}figcaption{font-size:10px}}
+h1{font-weight:800}figure{background:#dbe4ee}figcaption{padding-left:1em}
+</style>
+</head><body>
+<main>
+<header><strong>WORKSHOP / 03</strong><span>Casework</span></header>
+<section>
+<article>
+<h1>Casework</h1>
+<p>A cobalt enamel chest on a maple bench. Pull the top drawer forward to inspect the fittings.</p>
+<button type="button" aria-pressed="false">Draw</button>
+<output></output>
+</article>
+<figure><canvas aria-label="Model 03 • powder-coated steel" role="img"></canvas><figcaption>Model 03 • powder-coated steel</figcaption></figure>
+</section></main>
+<script type="module">
+const action=document.querySelector('button')
+const message=document.querySelector('output')
+const reduce=matchMedia('(prefers-reduced-motion: reduce)')
+let on=false
+function toggle(){
+  on=!on
+  action.setAttribute('aria-pressed',String(on))
+  message.textContent=on?'Drawer out':''
+  return on?1:0
+}
+
+import * as T from 'three'
+const canvas=document.querySelector('canvas')
+const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:true})
+renderer.toneMapping=T.ACESFilmicToneMapping
+renderer.toneMappingExposure=1.14
+const world=new T.Scene()
+const camera=new T.PerspectiveCamera(37,1,.1,85)
+const sun=new T.DirectionalLight(0xffebd8,3.1)
+sun.position.set(-3,6,4)
+const edge=new T.DirectionalLight(0xd3e5ff,2.4)
+edge.position.set(3,2,-4)
+world.add(sun,edge,new T.HemisphereLight(0xfff2de,0x7186aa,1.5))
+function solid(group,geo,color,x,y,z,metalness=.15){
+  const m=new T.Mesh(geo,new T.MeshStandardMaterial({color,metalness,roughness:.43}))
+  m.position.set(x,y,z)
+  group.add(m)
+  return m
+}
+function box(group,w,h,d,color,x,y,z,metalness){
+  return solid(group,new T.BoxGeometry(w,h,d),color,x,y,z,metalness)
+}
+
+const view=new T.Vector3(4.8,3.85,8.2)
+box(world,5.2,.3,3.8,0x985e38,0,-1.52,.24)
+for(let i=0;i<9;i++)box(world,5.16,.045,.402,0xcd9363,0,-1.36,i*.42-1.44)
+box(world,3.65,2.52,1.89,0x0b2984,0,-.06,0)
+box(world,3.73,.16,1.98,0x1458c5,0,1.23,0)
+box(world,3.34,2.26,.06,0x071737,0,-.09,.972)
+const drawers=[- .84,-.09,.66].map((y,i)=>{
+  const part=new T.Group()
+  part.position.y=y
+  world.add(part)
+  box(part,3.27,.67,.13,0x1552c4,0,0,1.07,.34)
+  box(part,1.33,.078,.24,0xe4eeff,0,.09,1.15,.68)
+  box(part,3.06,.12,1.48,0x15366b,0,-.24,.3)
+  for(const x of [-1.55,1.55])box(part,.12,.58,1.48,0x35539b,x,0,.3)
+  return part
+})
+function pose(t){drawers[2].position.z=t*1.35}
+
+let p=0,frame
+function paint(u){
+  p=u
+  const t=u*u*(3-2*u)
+  pose(t)
+  renderer.render(world,camera)
+}
+function resize(){
+  const w=canvas.clientWidth,h=canvas.clientHeight
+  if(!w||!h)return
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1,2))
+  renderer.setSize(w,h,false)
+  camera.aspect=w/h
+  camera.position.copy(view).multiplyScalar(1/Math.min(camera.aspect,1))
+  camera.lookAt(0,0,0)
+  camera.updateProjectionMatrix()
+  paint(p)
+}
+const observer=new ResizeObserver(resize)
+observer.observe(canvas)
+function stop(){
+  if(frame!==undefined) cancelAnimationFrame(frame)
+  frame=undefined
+}
+function seek(goal){
+  stop()
+  if(reduce.matches||p===goal){paint(goal);return}
+  const initial=p, start=performance.now(), direction=Math.sign(goal-p)
+  function advance(now){
+    const u=initial+direction*Math.max(0,now-start)/600
+    const finished=direction>0?u>=goal:u<=goal
+    paint(finished?goal:u)
+    frame=finished?undefined:requestAnimationFrame(advance)
+  }
+  frame=requestAnimationFrame(advance)
+}
+function settle(){stop();paint(Number(on))}
+action.addEventListener('click',()=>seek(toggle()))
+reduce.addEventListener('change',settle)
+resize()
+window.addEventListener('pagehide',event=>{
+  if(event.persisted)return
+  stop()
+  observer.disconnect()
+  reduce.removeEventListener('change',settle)
+  world.traverse(node=>{node.geometry?.dispose();node.material?.dispose()})
+  renderer.dispose()
+})
+
+</script></body></html>

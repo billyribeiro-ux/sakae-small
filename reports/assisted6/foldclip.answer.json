@@ -1,0 +1,11 @@
+{
+  "id": "foldclip",
+  "request": "81ff3145505659caada535ddfd1b2eef923e6903d97c429e19c282549efb9ac9",
+  "prompt": "477e0ed59b076157b9f552b6829aea3d81fed6e88939035d778800e02ec43b87",
+  "input_tokens": 906,
+  "response": "76a25bd993f478bfab26fc0b0d6c27b4a16f939bcabe275614d48f85a71f2736",
+  "tokens": 119,
+  "sequence": "299fe7204a233c06434428e606a06128b6ad00564e2f48205e66a58a2325208b",
+  "finish": "stop",
+  "text": "```rust\npub fn clip_span(start: i64, end: i64, limit: i64) -> Option<std::ops::Range<i64>> {\n    if start >= end {\n        return None;\n    }\n    if limit <= 0 {\n        return None;\n    }\n    let new_start = start.max(0);\n    let new_end = end.min(limit);\n    if new_start >= new_end {\n        return None;\n    }\n    Some(new_start..new_end)\n}\n```"
+}

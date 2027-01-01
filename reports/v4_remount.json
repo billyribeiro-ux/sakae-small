@@ -1,0 +1,579 @@
+{
+  "inputs": {
+    "driver": "72fa758355c80344a15475c273f51622e6b97383d7cf69c0cb5c4df0687c4755",
+    "sources": {
+      "pipeline/v4_engine_units.py": "7245e58caeccbc934138675194f859d79f70dab92a3f78bb186b06ccf43d8fb7",
+      "pipeline/v4_workshop/probes/entry.ts": "c2ebc069541dee04f5246792509916b740deb0cd27f8c8198daf20d361afc657",
+      "pipeline/v4_workshop/probes/server.mjs": "7dd1dd224ae40e1172c5093f7ec9232769e431d1e7484320fc98f8dab326978e",
+      "pipeline/v4_workshop/probes/views.cjs": "7b52dbd1ac4033ff73549814338ce5f58e61d76dfa33f9a0206ca4b890da3e03",
+      "pipeline/v4_workshop/server/Digest.ts": "a1b95985f7ff60a2a3935a6023190677bd91ca82b6f814b8b0d96fe557ec7925",
+      "pipeline/v4_workshop/server/Discard.ts": "c35deab462cb1c26390bba82961567ce7bf8bacd68208275e0e199247e4b3d16",
+      "pipeline/v4_workshop/server/Publish.ts": "a1cfcc6f4c76cd57fc0d3e5a7add11570e747d80a764b9ae5896a4db66b5458d",
+      "pipeline/v4_workshop/server/Reserve.ts": "ee00e94f14236d9644df831c84c4ecac213af571767d6d8e7f2e0c6151c7e0c0",
+      "pipeline/v4_workshop/server/Title.ts": "048deeba3698fdb3811d94980c98604ccb96102def9d46c215252e5c5e942978",
+      "pipeline/v4_workshop/server/connection.ts": "8ac78c4d4090130fc15a177f566fbcfd14aa4f2ad0fcdc839b31db8e23753957",
+      "pipeline/v4_workshop/systems/batches.rs": "2a1c6ceff25e9065da1c8e51e5ce87c87c725d1a1d8d0da3758a2202a9624185",
+      "pipeline/v4_workshop/systems/queue.rs": "2eeb78b05d30472073ea829784ef544078615beea91f8af8a11c8a06a86b853b",
+      "pipeline/v4_workshop/systems/resume.rs": "7238d6edaf2cb7fd43e806a200242b32883c4b5e12442bff1ae694e3f142790f",
+      "pipeline/v4_workshop/systems/ring.rs": "5d3b1f78c8f3fc84d43cd47e14d0df51b3fe2ea99e3ae07457bb5bb20d3cde16",
+      "pipeline/v4_workshop/systems/spring.rs": "fc8adcf1aa715a9e22a0c7ec10288c818142bae82be2819b2d5fd845bc08464e",
+      "pipeline/v4_workshop/systems/surface.rs": "d3c56b8b2dedd0cd64b17279c50f56066f4d094c02d0556b540be95fbad3bc1c",
+      "pipeline/v4_workshop/ui/Beacon.svelte": "fbc212728686f3e5b35b6872c8efab65d672654694b906c07799b682e9834485",
+      "pipeline/v4_workshop/ui/Contact.svelte": "204050baeba40eb53e1c02a194201b794dd7807cb6d2b6314d09f78d586c0933",
+      "pipeline/v4_workshop/ui/Mineral.svelte": "3c752f2fe14ca462d8941ed9148bfb45f738809b197f01c65fb9e5553dc9ee19",
+      "pipeline/v4_workshop/ui/Passage.svelte": "47d48c8481d98acd333d34abe7bfb2486b1554d29a4d3f52c0a788afc8460449",
+      "pipeline/v4_workshop/ui/Reef.svelte": "7512cca67080c0269d0daaff5f4263a6d49b68a42fee03408b53d0e549fdd2e4",
+      "pipeline/v4_workshop/ui/Ribbon.svelte": "5e1ca43fe94237c608824190f4573ecde090e2e3a855dcb175685a40bb760a07",
+      "pipeline/v4_workshop_cases.py": "4a93deb72be42035fd5958551c480822eb35c5f89b69953ea44a3517c8739db5",
+      "pipeline/v4_workshop_gate.py": "fdabb3b7268bf04a5b2d044e02cdce24278f9d3ee8220c12126fd0393c813c91",
+      "runtime/references/Orbit.svelte": "d9d5179f9219cb7934536f42a827a5c3d85d437f7737db6599bdfa8e9fab9651",
+      "toolchains/v4/study/pnpm-lock.yaml": "7938b012272b7eeac26e6fc36be50fc0445c48c8a1c66bef699f35dd2268d932",
+      "toolchains/v4/web/pnpm-lock.yaml": "34dc4ac282da8a9a96c51551da7d645882590d17d712ce4a633a1727cd8865f8"
+    },
+    "suite": "c3bf7b6f88b0152243e56ffcc7776c469c31ffff7f6e24b2b400e8b1b3c9a97d",
+    "workshop": "7a7377d8e90e1cf84be1f936be820620ccfa9acc9706d13bc3fff52ff551d74d"
+  },
+  "records": [
+    {
+      "children": 0,
+      "contextReleased": 1,
+      "created": {
+        "Buffer": 5,
+        "Framebuffer": 3,
+        "Program": 1,
+        "Renderbuffer": 0,
+        "Shader": 2,
+        "Texture": 5,
+        "VertexArray": 1
+      },
+      "draws": 11,
+      "errors": [],
+      "fallback": false,
+      "iteration": 0,
+      "late": 0,
+      "mode": "normal",
+      "name": "Reef",
+      "objectsAtLoss": 7,
+      "outstanding": {
+        "Buffer": 0,
+        "Framebuffer": 0,
+        "Program": 0,
+        "Renderbuffer": 0,
+        "Shader": 0,
+        "Texture": 0,
+        "VertexArray": 0
+      }
+    },
+    {
+      "children": 0,
+      "contextReleased": 1,
+      "created": {
+        "Buffer": 5,
+        "Framebuffer": 3,
+        "Program": 1,
+        "Renderbuffer": 0,
+        "Shader": 2,
+        "Texture": 5,
+        "VertexArray": 1
+      },
+      "draws": 11,
+      "errors": [],
+      "fallback": false,
+      "iteration": 1,
+      "late": 0,
+      "mode": "normal",
+      "name": "Reef",
+      "objectsAtLoss": 7,
+      "outstanding": {
+        "Buffer": 0,
+        "Framebuffer": 0,
+        "Program": 0,
+        "Renderbuffer": 0,
+        "Shader": 0,
+        "Texture": 0,
+        "VertexArray": 0
+      }
+    },
+    {
+      "children": 0,
+      "contextReleased": 1,
+      "created": {
+        "Buffer": 5,
+        "Framebuffer": 3,
+        "Program": 1,
+        "Renderbuffer": 0,
+        "Shader": 2,
+        "Texture": 5,
+        "VertexArray": 1
+      },
+      "draws": 11,
+      "errors": [],
+      "fallback": false,
+      "iteration": 2,
+      "late": 0,
+      "mode": "normal",
+      "name": "Reef",
+      "objectsAtLoss": 7,
+      "outstanding": {
+        "Buffer": 0,
+        "Framebuffer": 0,
+        "Program": 0,
+        "Renderbuffer": 0,
+        "Shader": 0,
+        "Texture": 0,
+        "VertexArray": 0
+      }
+    },
+    {
+      "children": 0,
+      "contextReleased": 1,
+      "created": {
+        "Buffer": 5,
+        "Framebuffer": 3,
+        "Program": 1,
+        "Renderbuffer": 0,
+        "Shader": 2,
+        "Texture": 5,
+        "VertexArray": 1
+      },
+      "draws": 11,
+      "errors": [],
+      "fallback": false,
+      "iteration": 3,
+      "late": 0,
+      "mode": "normal",
+      "name": "Reef",
+      "objectsAtLoss": 7,
+      "outstanding": {
+        "Buffer": 0,
+        "Framebuffer": 0,
+        "Program": 0,
+        "Renderbuffer": 0,
+        "Shader": 0,
+        "Texture": 0,
+        "VertexArray": 0
+      }
+    },
+    {
+      "children": 0,
+      "contextReleased": 1,
+      "created": {
+        "Buffer": 5,
+        "Framebuffer": 3,
+        "Program": 1,
+        "Renderbuffer": 0,
+        "Shader": 2,
+        "Texture": 5,
+        "VertexArray": 1
+      },
+      "draws": 11,
+      "errors": [],
+      "fallback": false,
+      "iteration": 4,
+      "late": 0,
+      "mode": "normal",
+      "name": "Reef",
+      "objectsAtLoss": 7,
+      "outstanding": {
+        "Buffer": 0,
+        "Framebuffer": 0,
+        "Program": 0,
+        "Renderbuffer": 0,
+        "Shader": 0,
+        "Texture": 0,
+        "VertexArray": 0
+      }
+    },
+    {
+      "children": 0,
+      "contextReleased": 0,
+      "created": {
+        "Buffer": 0,
+        "Framebuffer": 0,
+        "Program": 1,
+        "Renderbuffer": 0,
+        "Shader": 2,
+        "Texture": 0,
+        "VertexArray": 0
+      },
+      "draws": 6,
+      "errors": [],
+      "fallback": false,
+      "iteration": 0,
+      "late": 0,
+      "mode": "normal",
+      "name": "Orbit",
+      "objectsAtLoss": 0,
+      "outstanding": {
+        "Buffer": 0,
+        "Framebuffer": 0,
+        "Program": 0,
+        "Renderbuffer": 0,
+        "Shader": 0,
+        "Texture": 0,
+        "VertexArray": 0
+      }
+    },
+    {
+      "children": 0,
+      "contextReleased": 0,
+      "created": {
+        "Buffer": 0,
+        "Framebuffer": 0,
+        "Program": 1,
+        "Renderbuffer": 0,
+        "Shader": 2,
+        "Texture": 0,
+        "VertexArray": 0
+      },
+      "draws": 11,
+      "errors": [],
+      "fallback": false,
+      "iteration": 1,
+      "late": 0,
+      "mode": "normal",
+      "name": "Orbit",
+      "objectsAtLoss": 0,
+      "outstanding": {
+        "Buffer": 0,
+        "Framebuffer": 0,
+        "Program": 0,
+        "Renderbuffer": 0,
+        "Shader": 0,
+        "Texture": 0,
+        "VertexArray": 0
+      }
+    },
+    {
+      "children": 0,
+      "contextReleased": 0,
+      "created": {
+        "Buffer": 0,
+        "Framebuffer": 0,
+        "Program": 1,
+        "Renderbuffer": 0,
+        "Shader": 2,
+        "Texture": 0,
+        "VertexArray": 0
+      },
+      "draws": 10,
+      "errors": [],
+      "fallback": false,
+      "iteration": 2,
+      "late": 0,
+      "mode": "normal",
+      "name": "Orbit",
+      "objectsAtLoss": 0,
+      "outstanding": {
+        "Buffer": 0,
+        "Framebuffer": 0,
+        "Program": 0,
+        "Renderbuffer": 0,
+        "Shader": 0,
+        "Texture": 0,
+        "VertexArray": 0
+      }
+    },
+    {
+      "children": 0,
+      "contextReleased": 0,
+      "created": {
+        "Buffer": 0,
+        "Framebuffer": 0,
+        "Program": 1,
+        "Renderbuffer": 0,
+        "Shader": 2,
+        "Texture": 0,
+        "VertexArray": 0
+      },
+      "draws": 10,
+      "errors": [],
+      "fallback": false,
+      "iteration": 3,
+      "late": 0,
+      "mode": "normal",
+      "name": "Orbit",
+      "objectsAtLoss": 0,
+      "outstanding": {
+        "Buffer": 0,
+        "Framebuffer": 0,
+        "Program": 0,
+        "Renderbuffer": 0,
+        "Shader": 0,
+        "Texture": 0,
+        "VertexArray": 0
+      }
+    },
+    {
+      "children": 0,
+      "contextReleased": 0,
+      "created": {
+        "Buffer": 0,
+        "Framebuffer": 0,
+        "Program": 1,
+        "Renderbuffer": 0,
+        "Shader": 2,
+        "Texture": 0,
+        "VertexArray": 0
+      },
+      "draws": 10,
+      "errors": [],
+      "fallback": false,
+      "iteration": 4,
+      "late": 0,
+      "mode": "normal",
+      "name": "Orbit",
+      "objectsAtLoss": 0,
+      "outstanding": {
+        "Buffer": 0,
+        "Framebuffer": 0,
+        "Program": 0,
+        "Renderbuffer": 0,
+        "Shader": 0,
+        "Texture": 0,
+        "VertexArray": 0
+      }
+    },
+    {
+      "children": 0,
+      "contextReleased": 0,
+      "created": {
+        "Buffer": 8,
+        "Framebuffer": 2,
+        "Program": 2,
+        "Renderbuffer": 2,
+        "Shader": 4,
+        "Texture": 2,
+        "VertexArray": 2
+      },
+      "draws": 4,
+      "errors": [],
+      "fallback": false,
+      "iteration": 0,
+      "late": 0,
+      "mode": "normal",
+      "name": "Mineral",
+      "objectsAtLoss": 0,
+      "outstanding": {
+        "Buffer": 0,
+        "Framebuffer": 0,
+        "Program": 0,
+        "Renderbuffer": 0,
+        "Shader": 0,
+        "Texture": 0,
+        "VertexArray": 0
+      }
+    },
+    {
+      "children": 0,
+      "contextReleased": 0,
+      "created": {
+        "Buffer": 8,
+        "Framebuffer": 2,
+        "Program": 2,
+        "Renderbuffer": 2,
+        "Shader": 4,
+        "Texture": 2,
+        "VertexArray": 2
+      },
+      "draws": 4,
+      "errors": [],
+      "fallback": false,
+      "iteration": 1,
+      "late": 0,
+      "mode": "normal",
+      "name": "Mineral",
+      "objectsAtLoss": 0,
+      "outstanding": {
+        "Buffer": 0,
+        "Framebuffer": 0,
+        "Program": 0,
+        "Renderbuffer": 0,
+        "Shader": 0,
+        "Texture": 0,
+        "VertexArray": 0
+      }
+    },
+    {
+      "children": 0,
+      "contextReleased": 0,
+      "created": {
+        "Buffer": 8,
+        "Framebuffer": 2,
+        "Program": 2,
+        "Renderbuffer": 2,
+        "Shader": 4,
+        "Texture": 2,
+        "VertexArray": 2
+      },
+      "draws": 4,
+      "errors": [],
+      "fallback": false,
+      "iteration": 2,
+      "late": 0,
+      "mode": "normal",
+      "name": "Mineral",
+      "objectsAtLoss": 0,
+      "outstanding": {
+        "Buffer": 0,
+        "Framebuffer": 0,
+        "Program": 0,
+        "Renderbuffer": 0,
+        "Shader": 0,
+        "Texture": 0,
+        "VertexArray": 0
+      }
+    },
+    {
+      "children": 0,
+      "contextReleased": 0,
+      "created": {
+        "Buffer": 8,
+        "Framebuffer": 2,
+        "Program": 2,
+        "Renderbuffer": 2,
+        "Shader": 4,
+        "Texture": 2,
+        "VertexArray": 2
+      },
+      "draws": 4,
+      "errors": [],
+      "fallback": false,
+      "iteration": 3,
+      "late": 0,
+      "mode": "normal",
+      "name": "Mineral",
+      "objectsAtLoss": 0,
+      "outstanding": {
+        "Buffer": 0,
+        "Framebuffer": 0,
+        "Program": 0,
+        "Renderbuffer": 0,
+        "Shader": 0,
+        "Texture": 0,
+        "VertexArray": 0
+      }
+    },
+    {
+      "children": 0,
+      "contextReleased": 0,
+      "created": {
+        "Buffer": 8,
+        "Framebuffer": 2,
+        "Program": 2,
+        "Renderbuffer": 2,
+        "Shader": 4,
+        "Texture": 2,
+        "VertexArray": 2
+      },
+      "draws": 4,
+      "errors": [],
+      "fallback": false,
+      "iteration": 4,
+      "late": 0,
+      "mode": "normal",
+      "name": "Mineral",
+      "objectsAtLoss": 0,
+      "outstanding": {
+        "Buffer": 0,
+        "Framebuffer": 0,
+        "Program": 0,
+        "Renderbuffer": 0,
+        "Shader": 0,
+        "Texture": 0,
+        "VertexArray": 0
+      }
+    },
+    {
+      "children": 0,
+      "contextReleased": 0,
+      "created": {
+        "Buffer": 0,
+        "Framebuffer": 0,
+        "Program": 0,
+        "Renderbuffer": 0,
+        "Shader": 0,
+        "Texture": 0,
+        "VertexArray": 0
+      },
+      "draws": 0,
+      "errors": [],
+      "fallback": true,
+      "iteration": 0,
+      "late": 0,
+      "mode": "unavailable",
+      "name": "Reef",
+      "objectsAtLoss": 0,
+      "outstanding": {
+        "Buffer": 0,
+        "Framebuffer": 0,
+        "Program": 0,
+        "Renderbuffer": 0,
+        "Shader": 0,
+        "Texture": 0,
+        "VertexArray": 0
+      }
+    },
+    {
+      "children": 0,
+      "contextReleased": 0,
+      "created": {
+        "Buffer": 0,
+        "Framebuffer": 0,
+        "Program": 0,
+        "Renderbuffer": 0,
+        "Shader": 0,
+        "Texture": 0,
+        "VertexArray": 0
+      },
+      "draws": 0,
+      "errors": [],
+      "fallback": true,
+      "iteration": 0,
+      "late": 0,
+      "mode": "unavailable",
+      "name": "Orbit",
+      "objectsAtLoss": 0,
+      "outstanding": {
+        "Buffer": 0,
+        "Framebuffer": 0,
+        "Program": 0,
+        "Renderbuffer": 0,
+        "Shader": 0,
+        "Texture": 0,
+        "VertexArray": 0
+      }
+    },
+    {
+      "children": 0,
+      "contextReleased": 0,
+      "created": {
+        "Buffer": 0,
+        "Framebuffer": 0,
+        "Program": 1,
+        "Renderbuffer": 0,
+        "Shader": 1,
+        "Texture": 0,
+        "VertexArray": 0
+      },
+      "draws": 0,
+      "errors": [],
+      "fallback": true,
+      "iteration": 0,
+      "late": 0,
+      "mode": "shader",
+      "name": "Orbit",
+      "objectsAtLoss": 0,
+      "outstanding": {
+        "Buffer": 0,
+        "Framebuffer": 0,
+        "Program": 0,
+        "Renderbuffer": 0,
+        "Shader": 0,
+        "Texture": 0,
+        "VertexArray": 0
+      }
+    }
+  ],
+  "version": "161.0.8219.4"
+}

@@ -1,0 +1,2322 @@
+{
+  "method": "Exploratory new reference after observing failures. No training updates. Shared task template.",
+  "source": "d9d5179f9219cb7934536f42a827a5c3d85d437f7737db6599bdfa8e9fab9651",
+  "raw": "7bd819bb781b2bb19e7f493bfab30c98288a96f7affaf8eb6e183ee728acdedc",
+  "screenshots": {
+    "orbit-390-poster.png": "951024d074f5b03ccca67b517aa1284ea2fae5b2e0a1bd907efb66d5d02b7196",
+    "orbit-390.png": "46ccffe5f697fa1de23c89b0026b0ddcea667e1ec2239917446b3050a8c17ac5",
+    "orbit-1440-poster.png": "b800dcb35fdf9215557ea9c7717d1b405eece2fc1fc7f38e725aba4e2d19beaa",
+    "orbit-1440.png": "1ad690396710d6025df327420561a9f06f46791476b0dde96a580dfc8a063062"
+  },
+  "cases": [
+    {
+      "id": "v4s_gpu_03_svelte5_webgl_canvas",
+      "frozen": false,
+      "reason": "tsc_syntax_error",
+      "webgl": false,
+      "both": false,
+      "exact_copy": false,
+      "requested_name_present": true
+    },
+    {
+      "id": "v4s_gpu_08_svelte5_webgl_canvas",
+      "frozen": false,
+      "reason": "tsc_syntax_error",
+      "webgl": false,
+      "both": false,
+      "exact_copy": false,
+      "requested_name_present": true
+    },
+    {
+      "id": "v4s_gpu_13_svelte5_webgl_canvas",
+      "frozen": false,
+      "reason": "svelte_compile_error",
+      "webgl": false,
+      "both": false,
+      "exact_copy": false,
+      "requested_name_present": true
+    },
+    {
+      "id": "v4s_gpu_18_svelte5_webgl_canvas",
+      "frozen": false,
+      "reason": "svelte_warnings:element_invalid_self_closing_tag",
+      "webgl": false,
+      "both": false,
+      "exact_copy": false,
+      "requested_name_present": true
+    },
+    {
+      "id": "v4s_gpu_23_svelte5_webgl_canvas",
+      "frozen": false,
+      "reason": "svelte_compile_error",
+      "webgl": false,
+      "both": false,
+      "exact_copy": false,
+      "requested_name_present": true
+    }
+  ],
+  "browser": {
+    "chromium": "161.0.8219.4",
+    "rows": [
+      {
+        "stage": "control",
+        "id": "ok",
+        "views": [
+          {
+            "width": 1440,
+            "reduced": false,
+            "ok": true,
+            "leaks": [],
+            "reducedActivity": false,
+            "baseline": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "graphics": {
+              "requested": [],
+              "available": [],
+              "compileFailures": [],
+              "linkFailures": [],
+              "draws": 0,
+              "validDraws": 0,
+              "pixelVariation": false,
+              "visibleCanvas": false,
+              "poster": false
+            },
+            "before": {
+              "elements": 1,
+              "text": 1,
+              "overflow": 0,
+              "animations": 0,
+              "buttons": 1
+            },
+            "resources": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "clicked": true,
+            "after": {
+              "elements": 1,
+              "text": 1,
+              "overflow": 0,
+              "animations": 0,
+              "buttons": 1
+            },
+            "onAction": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "cleanup": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "empty": true,
+            "errors": [],
+            "denied": []
+          },
+          {
+            "width": 1440,
+            "reduced": true,
+            "ok": true,
+            "leaks": [],
+            "reducedActivity": false,
+            "baseline": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "graphics": {
+              "requested": [],
+              "available": [],
+              "compileFailures": [],
+              "linkFailures": [],
+              "draws": 0,
+              "validDraws": 0,
+              "pixelVariation": false,
+              "visibleCanvas": false,
+              "poster": false
+            },
+            "before": {
+              "elements": 1,
+              "text": 1,
+              "overflow": 0,
+              "animations": 0,
+              "buttons": 1
+            },
+            "resources": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "clicked": true,
+            "after": {
+              "elements": 1,
+              "text": 1,
+              "overflow": 0,
+              "animations": 0,
+              "buttons": 1
+            },
+            "onAction": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "cleanup": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "empty": true,
+            "errors": [],
+            "denied": []
+          },
+          {
+            "width": 390,
+            "reduced": false,
+            "ok": true,
+            "leaks": [],
+            "reducedActivity": false,
+            "baseline": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "graphics": {
+              "requested": [],
+              "available": [],
+              "compileFailures": [],
+              "linkFailures": [],
+              "draws": 0,
+              "validDraws": 0,
+              "pixelVariation": false,
+              "visibleCanvas": false,
+              "poster": false
+            },
+            "before": {
+              "elements": 1,
+              "text": 1,
+              "overflow": 0,
+              "animations": 0,
+              "buttons": 1
+            },
+            "resources": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "clicked": true,
+            "after": {
+              "elements": 1,
+              "text": 1,
+              "overflow": 0,
+              "animations": 0,
+              "buttons": 1
+            },
+            "onAction": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "cleanup": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "empty": true,
+            "errors": [],
+            "denied": []
+          },
+          {
+            "width": 390,
+            "reduced": true,
+            "ok": true,
+            "leaks": [],
+            "reducedActivity": false,
+            "baseline": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "graphics": {
+              "requested": [],
+              "available": [],
+              "compileFailures": [],
+              "linkFailures": [],
+              "draws": 0,
+              "validDraws": 0,
+              "pixelVariation": false,
+              "visibleCanvas": false,
+              "poster": false
+            },
+            "before": {
+              "elements": 1,
+              "text": 1,
+              "overflow": 0,
+              "animations": 0,
+              "buttons": 1
+            },
+            "resources": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "clicked": true,
+            "after": {
+              "elements": 1,
+              "text": 1,
+              "overflow": 0,
+              "animations": 0,
+              "buttons": 1
+            },
+            "onAction": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "cleanup": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "empty": true,
+            "errors": [],
+            "denied": []
+          }
+        ],
+        "warnings": [],
+        "status": "smoke_pass"
+      },
+      {
+        "stage": "control",
+        "id": "overflow",
+        "views": [
+          {
+            "width": 1440,
+            "reduced": false,
+            "ok": false,
+            "leaks": [],
+            "reducedActivity": false,
+            "baseline": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "graphics": {
+              "requested": [],
+              "available": [],
+              "compileFailures": [],
+              "linkFailures": [],
+              "draws": 0,
+              "validDraws": 0,
+              "pixelVariation": false,
+              "visibleCanvas": false,
+              "poster": false
+            },
+            "before": {
+              "elements": 1,
+              "text": 8,
+              "overflow": 1060,
+              "animations": 0,
+              "buttons": 0
+            },
+            "resources": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "clicked": false,
+            "after": {
+              "elements": 1,
+              "text": 8,
+              "overflow": 1060,
+              "animations": 0,
+              "buttons": 0
+            },
+            "onAction": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "cleanup": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "empty": true,
+            "errors": [],
+            "denied": []
+          },
+          {
+            "width": 1440,
+            "reduced": true,
+            "ok": false,
+            "leaks": [],
+            "reducedActivity": false,
+            "baseline": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "graphics": {
+              "requested": [],
+              "available": [],
+              "compileFailures": [],
+              "linkFailures": [],
+              "draws": 0,
+              "validDraws": 0,
+              "pixelVariation": false,
+              "visibleCanvas": false,
+              "poster": false
+            },
+            "before": {
+              "elements": 1,
+              "text": 8,
+              "overflow": 1060,
+              "animations": 0,
+              "buttons": 0
+            },
+            "resources": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "clicked": false,
+            "after": {
+              "elements": 1,
+              "text": 8,
+              "overflow": 1060,
+              "animations": 0,
+              "buttons": 0
+            },
+            "onAction": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "cleanup": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "empty": true,
+            "errors": [],
+            "denied": []
+          },
+          {
+            "width": 390,
+            "reduced": false,
+            "ok": false,
+            "leaks": [],
+            "reducedActivity": false,
+            "baseline": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "graphics": {
+              "requested": [],
+              "available": [],
+              "compileFailures": [],
+              "linkFailures": [],
+              "draws": 0,
+              "validDraws": 0,
+              "pixelVariation": false,
+              "visibleCanvas": false,
+              "poster": false
+            },
+            "before": {
+              "elements": 1,
+              "text": 8,
+              "overflow": 2110,
+              "animations": 0,
+              "buttons": 0
+            },
+            "resources": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "clicked": false,
+            "after": {
+              "elements": 1,
+              "text": 8,
+              "overflow": 2110,
+              "animations": 0,
+              "buttons": 0
+            },
+            "onAction": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "cleanup": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "empty": true,
+            "errors": [],
+            "denied": []
+          },
+          {
+            "width": 390,
+            "reduced": true,
+            "ok": false,
+            "leaks": [],
+            "reducedActivity": false,
+            "baseline": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "graphics": {
+              "requested": [],
+              "available": [],
+              "compileFailures": [],
+              "linkFailures": [],
+              "draws": 0,
+              "validDraws": 0,
+              "pixelVariation": false,
+              "visibleCanvas": false,
+              "poster": false
+            },
+            "before": {
+              "elements": 1,
+              "text": 8,
+              "overflow": 2110,
+              "animations": 0,
+              "buttons": 0
+            },
+            "resources": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "clicked": false,
+            "after": {
+              "elements": 1,
+              "text": 8,
+              "overflow": 2110,
+              "animations": 0,
+              "buttons": 0
+            },
+            "onAction": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "cleanup": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "empty": true,
+            "errors": [],
+            "denied": []
+          }
+        ],
+        "warnings": [],
+        "status": "smoke_failed"
+      },
+      {
+        "stage": "control",
+        "id": "broken",
+        "views": [
+          {
+            "width": 1440,
+            "reduced": false,
+            "ok": false,
+            "leaks": [],
+            "reducedActivity": false,
+            "baseline": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "graphics": {
+              "requested": [],
+              "available": [],
+              "compileFailures": [],
+              "linkFailures": [],
+              "draws": 0,
+              "validDraws": 0,
+              "pixelVariation": false,
+              "visibleCanvas": false,
+              "poster": false
+            },
+            "before": {
+              "elements": 1,
+              "text": 8,
+              "overflow": 0,
+              "animations": 0,
+              "buttons": 1
+            },
+            "resources": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "clicked": true,
+            "after": {
+              "elements": 1,
+              "text": 8,
+              "overflow": 0,
+              "animations": 0,
+              "buttons": 1
+            },
+            "onAction": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "cleanup": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "empty": true,
+            "errors": [
+              "broken"
+            ],
+            "denied": []
+          },
+          {
+            "width": 1440,
+            "reduced": true,
+            "ok": false,
+            "leaks": [],
+            "reducedActivity": false,
+            "baseline": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "graphics": {
+              "requested": [],
+              "available": [],
+              "compileFailures": [],
+              "linkFailures": [],
+              "draws": 0,
+              "validDraws": 0,
+              "pixelVariation": false,
+              "visibleCanvas": false,
+              "poster": false
+            },
+            "before": {
+              "elements": 1,
+              "text": 8,
+              "overflow": 0,
+              "animations": 0,
+              "buttons": 1
+            },
+            "resources": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "clicked": true,
+            "after": {
+              "elements": 1,
+              "text": 8,
+              "overflow": 0,
+              "animations": 0,
+              "buttons": 1
+            },
+            "onAction": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "cleanup": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "empty": true,
+            "errors": [
+              "broken"
+            ],
+            "denied": []
+          },
+          {
+            "width": 390,
+            "reduced": false,
+            "ok": false,
+            "leaks": [],
+            "reducedActivity": false,
+            "baseline": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "graphics": {
+              "requested": [],
+              "available": [],
+              "compileFailures": [],
+              "linkFailures": [],
+              "draws": 0,
+              "validDraws": 0,
+              "pixelVariation": false,
+              "visibleCanvas": false,
+              "poster": false
+            },
+            "before": {
+              "elements": 1,
+              "text": 8,
+              "overflow": 0,
+              "animations": 0,
+              "buttons": 1
+            },
+            "resources": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "clicked": true,
+            "after": {
+              "elements": 1,
+              "text": 8,
+              "overflow": 0,
+              "animations": 0,
+              "buttons": 1
+            },
+            "onAction": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "cleanup": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "empty": true,
+            "errors": [
+              "broken"
+            ],
+            "denied": []
+          },
+          {
+            "width": 390,
+            "reduced": true,
+            "ok": false,
+            "leaks": [],
+            "reducedActivity": false,
+            "baseline": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "graphics": {
+              "requested": [],
+              "available": [],
+              "compileFailures": [],
+              "linkFailures": [],
+              "draws": 0,
+              "validDraws": 0,
+              "pixelVariation": false,
+              "visibleCanvas": false,
+              "poster": false
+            },
+            "before": {
+              "elements": 1,
+              "text": 8,
+              "overflow": 0,
+              "animations": 0,
+              "buttons": 1
+            },
+            "resources": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "clicked": true,
+            "after": {
+              "elements": 1,
+              "text": 8,
+              "overflow": 0,
+              "animations": 0,
+              "buttons": 1
+            },
+            "onAction": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "cleanup": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "empty": true,
+            "errors": [
+              "broken"
+            ],
+            "denied": []
+          }
+        ],
+        "warnings": [],
+        "status": "smoke_failed"
+      },
+      {
+        "stage": "control",
+        "id": "compile",
+        "views": [],
+        "status": "compile_failed",
+        "error": "block_unclosed"
+      },
+      {
+        "stage": "control",
+        "id": "invalid_import",
+        "views": [
+          {
+            "width": 1440,
+            "reduced": false,
+            "ok": false,
+            "leaks": [],
+            "reducedActivity": false,
+            "baseline": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "errors": [
+              "page.evaluate: SyntaxError: The requested module '/dep9' does not provide an export named 'nonexistent'"
+            ],
+            "denied": []
+          },
+          {
+            "width": 1440,
+            "reduced": true,
+            "ok": false,
+            "leaks": [],
+            "reducedActivity": false,
+            "baseline": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "errors": [
+              "page.evaluate: SyntaxError: The requested module '/dep9' does not provide an export named 'nonexistent'"
+            ],
+            "denied": []
+          },
+          {
+            "width": 390,
+            "reduced": false,
+            "ok": false,
+            "leaks": [],
+            "reducedActivity": false,
+            "baseline": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "errors": [
+              "page.evaluate: SyntaxError: The requested module '/dep9' does not provide an export named 'nonexistent'"
+            ],
+            "denied": []
+          },
+          {
+            "width": 390,
+            "reduced": true,
+            "ok": false,
+            "leaks": [],
+            "reducedActivity": false,
+            "baseline": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "errors": [
+              "page.evaluate: SyntaxError: The requested module '/dep9' does not provide an export named 'nonexistent'"
+            ],
+            "denied": []
+          }
+        ],
+        "warnings": [],
+        "status": "smoke_failed"
+      },
+      {
+        "stage": "control",
+        "id": "motion",
+        "views": [
+          {
+            "width": 1440,
+            "reduced": false,
+            "ok": true,
+            "leaks": [],
+            "reducedActivity": false,
+            "baseline": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "graphics": {
+              "requested": [],
+              "available": [],
+              "compileFailures": [],
+              "linkFailures": [],
+              "draws": 0,
+              "validDraws": 0,
+              "pixelVariation": false,
+              "visibleCanvas": false,
+              "poster": false
+            },
+            "before": {
+              "elements": 1,
+              "text": 15,
+              "overflow": 0,
+              "animations": 1,
+              "buttons": 0
+            },
+            "resources": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 1
+            },
+            "clicked": false,
+            "after": {
+              "elements": 1,
+              "text": 15,
+              "overflow": 0,
+              "animations": 1,
+              "buttons": 0
+            },
+            "onAction": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 1
+            },
+            "cleanup": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "empty": true,
+            "errors": [],
+            "denied": []
+          },
+          {
+            "width": 1440,
+            "reduced": true,
+            "ok": false,
+            "leaks": [],
+            "reducedActivity": true,
+            "baseline": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "graphics": {
+              "requested": [],
+              "available": [],
+              "compileFailures": [],
+              "linkFailures": [],
+              "draws": 0,
+              "validDraws": 0,
+              "pixelVariation": false,
+              "visibleCanvas": false,
+              "poster": false
+            },
+            "before": {
+              "elements": 1,
+              "text": 15,
+              "overflow": 0,
+              "animations": 1,
+              "buttons": 0
+            },
+            "resources": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 1
+            },
+            "clicked": false,
+            "after": {
+              "elements": 1,
+              "text": 15,
+              "overflow": 0,
+              "animations": 1,
+              "buttons": 0
+            },
+            "onAction": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 1
+            },
+            "cleanup": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "empty": true,
+            "errors": [],
+            "denied": []
+          },
+          {
+            "width": 390,
+            "reduced": false,
+            "ok": true,
+            "leaks": [],
+            "reducedActivity": false,
+            "baseline": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "graphics": {
+              "requested": [],
+              "available": [],
+              "compileFailures": [],
+              "linkFailures": [],
+              "draws": 0,
+              "validDraws": 0,
+              "pixelVariation": false,
+              "visibleCanvas": false,
+              "poster": false
+            },
+            "before": {
+              "elements": 1,
+              "text": 15,
+              "overflow": 0,
+              "animations": 1,
+              "buttons": 0
+            },
+            "resources": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 1
+            },
+            "clicked": false,
+            "after": {
+              "elements": 1,
+              "text": 15,
+              "overflow": 0,
+              "animations": 1,
+              "buttons": 0
+            },
+            "onAction": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 1
+            },
+            "cleanup": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "empty": true,
+            "errors": [],
+            "denied": []
+          },
+          {
+            "width": 390,
+            "reduced": true,
+            "ok": false,
+            "leaks": [],
+            "reducedActivity": true,
+            "baseline": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "graphics": {
+              "requested": [],
+              "available": [],
+              "compileFailures": [],
+              "linkFailures": [],
+              "draws": 0,
+              "validDraws": 0,
+              "pixelVariation": false,
+              "visibleCanvas": false,
+              "poster": false
+            },
+            "before": {
+              "elements": 1,
+              "text": 15,
+              "overflow": 0,
+              "animations": 1,
+              "buttons": 0
+            },
+            "resources": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 1
+            },
+            "clicked": false,
+            "after": {
+              "elements": 1,
+              "text": 15,
+              "overflow": 0,
+              "animations": 1,
+              "buttons": 0
+            },
+            "onAction": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 1
+            },
+            "cleanup": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "empty": true,
+            "errors": [],
+            "denied": []
+          }
+        ],
+        "warnings": [],
+        "status": "smoke_failed"
+      },
+      {
+        "stage": "control",
+        "id": "webgl",
+        "views": [
+          {
+            "width": 1440,
+            "reduced": false,
+            "ok": true,
+            "leaks": [],
+            "reducedActivity": false,
+            "baseline": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "graphics": {
+              "requested": [
+                "webgl2"
+              ],
+              "available": [
+                "webgl2"
+              ],
+              "compileFailures": [],
+              "linkFailures": [],
+              "draws": 1,
+              "validDraws": 1,
+              "pixelVariation": true,
+              "visibleCanvas": true,
+              "poster": false
+            },
+            "before": {
+              "elements": 1,
+              "text": 0,
+              "overflow": 0,
+              "animations": 0,
+              "buttons": 0
+            },
+            "resources": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "clicked": false,
+            "after": {
+              "elements": 1,
+              "text": 0,
+              "overflow": 0,
+              "animations": 0,
+              "buttons": 0
+            },
+            "onAction": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "cleanup": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "empty": true,
+            "errors": [],
+            "denied": []
+          },
+          {
+            "width": 1440,
+            "reduced": true,
+            "ok": true,
+            "leaks": [],
+            "reducedActivity": false,
+            "baseline": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "graphics": {
+              "requested": [],
+              "available": [],
+              "compileFailures": [],
+              "linkFailures": [],
+              "draws": 0,
+              "validDraws": 0,
+              "pixelVariation": false,
+              "visibleCanvas": false,
+              "poster": true
+            },
+            "before": {
+              "elements": 1,
+              "text": 0,
+              "overflow": 0,
+              "animations": 0,
+              "buttons": 0
+            },
+            "resources": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "clicked": false,
+            "after": {
+              "elements": 1,
+              "text": 0,
+              "overflow": 0,
+              "animations": 0,
+              "buttons": 0
+            },
+            "onAction": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "cleanup": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "empty": true,
+            "errors": [],
+            "denied": []
+          },
+          {
+            "width": 390,
+            "reduced": false,
+            "ok": true,
+            "leaks": [],
+            "reducedActivity": false,
+            "baseline": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "graphics": {
+              "requested": [
+                "webgl2"
+              ],
+              "available": [
+                "webgl2"
+              ],
+              "compileFailures": [],
+              "linkFailures": [],
+              "draws": 1,
+              "validDraws": 1,
+              "pixelVariation": true,
+              "visibleCanvas": true,
+              "poster": false
+            },
+            "before": {
+              "elements": 1,
+              "text": 0,
+              "overflow": 0,
+              "animations": 0,
+              "buttons": 0
+            },
+            "resources": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "clicked": false,
+            "after": {
+              "elements": 1,
+              "text": 0,
+              "overflow": 0,
+              "animations": 0,
+              "buttons": 0
+            },
+            "onAction": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "cleanup": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "empty": true,
+            "errors": [],
+            "denied": []
+          },
+          {
+            "width": 390,
+            "reduced": true,
+            "ok": true,
+            "leaks": [],
+            "reducedActivity": false,
+            "baseline": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "graphics": {
+              "requested": [],
+              "available": [],
+              "compileFailures": [],
+              "linkFailures": [],
+              "draws": 0,
+              "validDraws": 0,
+              "pixelVariation": false,
+              "visibleCanvas": false,
+              "poster": true
+            },
+            "before": {
+              "elements": 1,
+              "text": 0,
+              "overflow": 0,
+              "animations": 0,
+              "buttons": 0
+            },
+            "resources": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "clicked": false,
+            "after": {
+              "elements": 1,
+              "text": 0,
+              "overflow": 0,
+              "animations": 0,
+              "buttons": 0
+            },
+            "onAction": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "cleanup": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "empty": true,
+            "errors": [],
+            "denied": []
+          }
+        ],
+        "warnings": [],
+        "status": "smoke_pass"
+      },
+      {
+        "stage": "orbit",
+        "id": "reference",
+        "response": "d9d5179f9219cb7934536f42a827a5c3d85d437f7737db6599bdfa8e9fab9651",
+        "views": [
+          {
+            "width": 1440,
+            "reduced": false,
+            "ok": true,
+            "leaks": [],
+            "reducedActivity": false,
+            "baseline": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "graphics": {
+              "requested": [
+                "webgl2"
+              ],
+              "available": [
+                "webgl2"
+              ],
+              "compileFailures": [],
+              "linkFailures": [],
+              "draws": 2,
+              "validDraws": 2,
+              "pixelVariation": true,
+              "visibleCanvas": true,
+              "poster": false
+            },
+            "before": {
+              "elements": 7,
+              "text": 35,
+              "overflow": 0,
+              "animations": 0,
+              "buttons": 1
+            },
+            "resources": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "clicked": true,
+            "after": {
+              "elements": 7,
+              "text": 36,
+              "overflow": 0,
+              "animations": 0,
+              "buttons": 1
+            },
+            "pauseResumeAndPreferenceChange": true,
+            "onAction": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "cleanup": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "empty": true,
+            "errors": [],
+            "denied": []
+          },
+          {
+            "width": 1440,
+            "reduced": true,
+            "ok": true,
+            "leaks": [],
+            "reducedActivity": false,
+            "baseline": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "graphics": {
+              "requested": [],
+              "available": [],
+              "compileFailures": [],
+              "linkFailures": [],
+              "draws": 0,
+              "validDraws": 0,
+              "pixelVariation": false,
+              "visibleCanvas": false,
+              "poster": true
+            },
+            "before": {
+              "elements": 6,
+              "text": 29,
+              "overflow": 0,
+              "animations": 0,
+              "buttons": 0
+            },
+            "resources": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "clicked": false,
+            "after": {
+              "elements": 6,
+              "text": 29,
+              "overflow": 0,
+              "animations": 0,
+              "buttons": 0
+            },
+            "onAction": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "cleanup": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "empty": true,
+            "errors": [],
+            "denied": []
+          },
+          {
+            "width": 390,
+            "reduced": false,
+            "ok": true,
+            "leaks": [],
+            "reducedActivity": false,
+            "baseline": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "graphics": {
+              "requested": [
+                "webgl2"
+              ],
+              "available": [
+                "webgl2"
+              ],
+              "compileFailures": [],
+              "linkFailures": [],
+              "draws": 3,
+              "validDraws": 3,
+              "pixelVariation": true,
+              "visibleCanvas": true,
+              "poster": false
+            },
+            "before": {
+              "elements": 7,
+              "text": 35,
+              "overflow": 0,
+              "animations": 0,
+              "buttons": 1
+            },
+            "resources": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "clicked": true,
+            "after": {
+              "elements": 7,
+              "text": 36,
+              "overflow": 0,
+              "animations": 0,
+              "buttons": 1
+            },
+            "pauseResumeAndPreferenceChange": true,
+            "onAction": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "cleanup": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "empty": true,
+            "errors": [],
+            "denied": []
+          },
+          {
+            "width": 390,
+            "reduced": true,
+            "ok": true,
+            "leaks": [],
+            "reducedActivity": false,
+            "baseline": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "graphics": {
+              "requested": [],
+              "available": [],
+              "compileFailures": [],
+              "linkFailures": [],
+              "draws": 0,
+              "validDraws": 0,
+              "pixelVariation": false,
+              "visibleCanvas": false,
+              "poster": true
+            },
+            "before": {
+              "elements": 6,
+              "text": 29,
+              "overflow": 0,
+              "animations": 0,
+              "buttons": 0
+            },
+            "resources": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "clicked": false,
+            "after": {
+              "elements": 6,
+              "text": 29,
+              "overflow": 0,
+              "animations": 0,
+              "buttons": 0
+            },
+            "onAction": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "cleanup": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "empty": true,
+            "errors": [],
+            "denied": []
+          }
+        ],
+        "warnings": [],
+        "status": "smoke_pass"
+      },
+      {
+        "stage": "orbit-replay",
+        "id": "v4s_gpu_03_svelte5_webgl_canvas",
+        "response": "fa721933d116638e78e3e47cd74e0ead754c978d8cbcfb588ce3a6614a4f65b8",
+        "views": [
+          {
+            "width": 1440,
+            "reduced": false,
+            "ok": false,
+            "leaks": [],
+            "reducedActivity": false,
+            "baseline": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "graphics": {
+              "requested": [
+                "webgl2"
+              ],
+              "available": [
+                "webgl2"
+              ],
+              "compileFailures": [],
+              "linkFailures": [],
+              "draws": 0,
+              "validDraws": 0,
+              "pixelVariation": false,
+              "visibleCanvas": false,
+              "poster": true
+            },
+            "before": {
+              "elements": 6,
+              "text": 30,
+              "overflow": 0,
+              "animations": 0,
+              "buttons": 0
+            },
+            "resources": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "clicked": false,
+            "after": {
+              "elements": 6,
+              "text": 30,
+              "overflow": 0,
+              "animations": 0,
+              "buttons": 0
+            },
+            "onAction": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "cleanup": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "empty": true,
+            "errors": [
+              "phase is not defined"
+            ],
+            "denied": []
+          },
+          {
+            "width": 1440,
+            "reduced": true,
+            "ok": true,
+            "leaks": [],
+            "reducedActivity": false,
+            "baseline": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "graphics": {
+              "requested": [],
+              "available": [],
+              "compileFailures": [],
+              "linkFailures": [],
+              "draws": 0,
+              "validDraws": 0,
+              "pixelVariation": false,
+              "visibleCanvas": false,
+              "poster": true
+            },
+            "before": {
+              "elements": 6,
+              "text": 30,
+              "overflow": 0,
+              "animations": 0,
+              "buttons": 0
+            },
+            "resources": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "clicked": false,
+            "after": {
+              "elements": 6,
+              "text": 30,
+              "overflow": 0,
+              "animations": 0,
+              "buttons": 0
+            },
+            "onAction": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "cleanup": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "empty": true,
+            "errors": [],
+            "denied": []
+          },
+          {
+            "width": 390,
+            "reduced": false,
+            "ok": false,
+            "leaks": [],
+            "reducedActivity": false,
+            "baseline": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "graphics": {
+              "requested": [
+                "webgl2"
+              ],
+              "available": [
+                "webgl2"
+              ],
+              "compileFailures": [],
+              "linkFailures": [],
+              "draws": 0,
+              "validDraws": 0,
+              "pixelVariation": false,
+              "visibleCanvas": false,
+              "poster": true
+            },
+            "before": {
+              "elements": 6,
+              "text": 30,
+              "overflow": 0,
+              "animations": 0,
+              "buttons": 0
+            },
+            "resources": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "clicked": false,
+            "after": {
+              "elements": 6,
+              "text": 30,
+              "overflow": 0,
+              "animations": 0,
+              "buttons": 0
+            },
+            "onAction": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "cleanup": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "empty": true,
+            "errors": [
+              "phase is not defined"
+            ],
+            "denied": []
+          },
+          {
+            "width": 390,
+            "reduced": true,
+            "ok": true,
+            "leaks": [],
+            "reducedActivity": false,
+            "baseline": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "graphics": {
+              "requested": [],
+              "available": [],
+              "compileFailures": [],
+              "linkFailures": [],
+              "draws": 0,
+              "validDraws": 0,
+              "pixelVariation": false,
+              "visibleCanvas": false,
+              "poster": true
+            },
+            "before": {
+              "elements": 6,
+              "text": 30,
+              "overflow": 0,
+              "animations": 0,
+              "buttons": 0
+            },
+            "resources": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "clicked": false,
+            "after": {
+              "elements": 6,
+              "text": 30,
+              "overflow": 0,
+              "animations": 0,
+              "buttons": 0
+            },
+            "onAction": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "cleanup": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "empty": true,
+            "errors": [],
+            "denied": []
+          }
+        ],
+        "warnings": [],
+        "status": "smoke_failed"
+      },
+      {
+        "stage": "orbit-replay",
+        "id": "v4s_gpu_08_svelte5_webgl_canvas",
+        "response": "1a9e785935824b48b5d065d7e0a14bbd6d2cefe770dfb3905891ef6a0cefc064",
+        "views": [
+          {
+            "width": 1440,
+            "reduced": false,
+            "ok": true,
+            "leaks": [],
+            "reducedActivity": false,
+            "baseline": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "graphics": {
+              "requested": [
+                "webgl2"
+              ],
+              "available": [
+                "webgl2"
+              ],
+              "compileFailures": [],
+              "linkFailures": [],
+              "draws": 0,
+              "validDraws": 0,
+              "pixelVariation": false,
+              "visibleCanvas": true,
+              "poster": true
+            },
+            "before": {
+              "elements": 7,
+              "text": 30,
+              "overflow": 0,
+              "animations": 0,
+              "buttons": 0
+            },
+            "resources": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "clicked": false,
+            "after": {
+              "elements": 7,
+              "text": 30,
+              "overflow": 0,
+              "animations": 0,
+              "buttons": 0
+            },
+            "onAction": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "cleanup": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "empty": true,
+            "errors": [],
+            "denied": []
+          },
+          {
+            "width": 1440,
+            "reduced": true,
+            "ok": true,
+            "leaks": [],
+            "reducedActivity": false,
+            "baseline": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "graphics": {
+              "requested": [
+                "webgl2"
+              ],
+              "available": [
+                "webgl2"
+              ],
+              "compileFailures": [],
+              "linkFailures": [],
+              "draws": 0,
+              "validDraws": 0,
+              "pixelVariation": false,
+              "visibleCanvas": true,
+              "poster": true
+            },
+            "before": {
+              "elements": 7,
+              "text": 30,
+              "overflow": 0,
+              "animations": 0,
+              "buttons": 0
+            },
+            "resources": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "clicked": false,
+            "after": {
+              "elements": 7,
+              "text": 30,
+              "overflow": 0,
+              "animations": 0,
+              "buttons": 0
+            },
+            "onAction": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "cleanup": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "empty": true,
+            "errors": [],
+            "denied": []
+          },
+          {
+            "width": 390,
+            "reduced": false,
+            "ok": true,
+            "leaks": [],
+            "reducedActivity": false,
+            "baseline": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "graphics": {
+              "requested": [
+                "webgl2"
+              ],
+              "available": [
+                "webgl2"
+              ],
+              "compileFailures": [],
+              "linkFailures": [],
+              "draws": 0,
+              "validDraws": 0,
+              "pixelVariation": false,
+              "visibleCanvas": true,
+              "poster": true
+            },
+            "before": {
+              "elements": 7,
+              "text": 30,
+              "overflow": 0,
+              "animations": 0,
+              "buttons": 0
+            },
+            "resources": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "clicked": false,
+            "after": {
+              "elements": 7,
+              "text": 30,
+              "overflow": 0,
+              "animations": 0,
+              "buttons": 0
+            },
+            "onAction": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "cleanup": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "empty": true,
+            "errors": [],
+            "denied": []
+          },
+          {
+            "width": 390,
+            "reduced": true,
+            "ok": true,
+            "leaks": [],
+            "reducedActivity": false,
+            "baseline": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "graphics": {
+              "requested": [
+                "webgl2"
+              ],
+              "available": [
+                "webgl2"
+              ],
+              "compileFailures": [],
+              "linkFailures": [],
+              "draws": 0,
+              "validDraws": 0,
+              "pixelVariation": false,
+              "visibleCanvas": true,
+              "poster": true
+            },
+            "before": {
+              "elements": 7,
+              "text": 30,
+              "overflow": 0,
+              "animations": 0,
+              "buttons": 0
+            },
+            "resources": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "clicked": false,
+            "after": {
+              "elements": 7,
+              "text": 30,
+              "overflow": 0,
+              "animations": 0,
+              "buttons": 0
+            },
+            "onAction": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "cleanup": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "empty": true,
+            "errors": [],
+            "denied": []
+          }
+        ],
+        "warnings": [],
+        "status": "smoke_pass"
+      },
+      {
+        "stage": "orbit-replay",
+        "id": "v4s_gpu_13_svelte5_webgl_canvas",
+        "response": "f3801eb2c071ff4fff4f48b8ac3ad03fbcc63baea8bc34dd2d6818eedae7ff1d",
+        "views": [],
+        "status": "compile_failed",
+        "error": "bindable_invalid_location"
+      },
+      {
+        "stage": "orbit-replay",
+        "id": "v4s_gpu_18_svelte5_webgl_canvas",
+        "response": "18afd62dc561385d8d73268a0ee13add61f9f55dee6271f4185596c727d5fa98",
+        "views": [
+          {
+            "width": 1440,
+            "reduced": false,
+            "ok": true,
+            "leaks": [],
+            "reducedActivity": false,
+            "baseline": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "graphics": {
+              "requested": [
+                "webgl2"
+              ],
+              "available": [
+                "webgl2"
+              ],
+              "compileFailures": [],
+              "linkFailures": [],
+              "draws": 0,
+              "validDraws": 0,
+              "pixelVariation": false,
+              "visibleCanvas": true,
+              "poster": true
+            },
+            "before": {
+              "elements": 8,
+              "text": 33,
+              "overflow": 0,
+              "animations": 0,
+              "buttons": 1
+            },
+            "resources": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "clicked": true,
+            "after": {
+              "elements": 8,
+              "text": 34,
+              "overflow": 0,
+              "animations": 0,
+              "buttons": 1
+            },
+            "onAction": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "cleanup": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "empty": true,
+            "errors": [],
+            "denied": []
+          },
+          {
+            "width": 1440,
+            "reduced": true,
+            "ok": true,
+            "leaks": [],
+            "reducedActivity": false,
+            "baseline": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "graphics": {
+              "requested": [
+                "webgl2"
+              ],
+              "available": [
+                "webgl2"
+              ],
+              "compileFailures": [],
+              "linkFailures": [],
+              "draws": 0,
+              "validDraws": 0,
+              "pixelVariation": false,
+              "visibleCanvas": true,
+              "poster": true
+            },
+            "before": {
+              "elements": 8,
+              "text": 33,
+              "overflow": 0,
+              "animations": 0,
+              "buttons": 1
+            },
+            "resources": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "clicked": true,
+            "after": {
+              "elements": 8,
+              "text": 34,
+              "overflow": 0,
+              "animations": 0,
+              "buttons": 1
+            },
+            "onAction": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "cleanup": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "empty": true,
+            "errors": [],
+            "denied": []
+          },
+          {
+            "width": 390,
+            "reduced": false,
+            "ok": true,
+            "leaks": [],
+            "reducedActivity": false,
+            "baseline": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "graphics": {
+              "requested": [
+                "webgl2"
+              ],
+              "available": [
+                "webgl2"
+              ],
+              "compileFailures": [],
+              "linkFailures": [],
+              "draws": 0,
+              "validDraws": 0,
+              "pixelVariation": false,
+              "visibleCanvas": true,
+              "poster": true
+            },
+            "before": {
+              "elements": 8,
+              "text": 33,
+              "overflow": 0,
+              "animations": 0,
+              "buttons": 1
+            },
+            "resources": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "clicked": true,
+            "after": {
+              "elements": 8,
+              "text": 34,
+              "overflow": 0,
+              "animations": 0,
+              "buttons": 1
+            },
+            "onAction": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "cleanup": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "empty": true,
+            "errors": [],
+            "denied": []
+          },
+          {
+            "width": 390,
+            "reduced": true,
+            "ok": true,
+            "leaks": [],
+            "reducedActivity": false,
+            "baseline": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "graphics": {
+              "requested": [
+                "webgl2"
+              ],
+              "available": [
+                "webgl2"
+              ],
+              "compileFailures": [],
+              "linkFailures": [],
+              "draws": 0,
+              "validDraws": 0,
+              "pixelVariation": false,
+              "visibleCanvas": true,
+              "poster": true
+            },
+            "before": {
+              "elements": 8,
+              "text": 33,
+              "overflow": 0,
+              "animations": 0,
+              "buttons": 1
+            },
+            "resources": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "clicked": true,
+            "after": {
+              "elements": 8,
+              "text": 34,
+              "overflow": 0,
+              "animations": 0,
+              "buttons": 1
+            },
+            "onAction": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "cleanup": {
+              "triggers": 0,
+              "tweens": 0,
+              "dom": 0
+            },
+            "empty": true,
+            "errors": [],
+            "denied": []
+          }
+        ],
+        "warnings": [
+          "element_invalid_self_closing_tag"
+        ],
+        "status": "smoke_pass"
+      },
+      {
+        "stage": "orbit-replay",
+        "id": "v4s_gpu_23_svelte5_webgl_canvas",
+        "response": "592ba52d8d8903939b70a5f799d57faa924f318d3faedf361d9f882a12cd4bdb",
+        "views": [],
+        "status": "compile_failed",
+        "error": "attribute_duplicate"
+      }
+    ]
+  }
+}

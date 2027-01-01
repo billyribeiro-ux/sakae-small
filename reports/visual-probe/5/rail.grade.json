@@ -1,0 +1,143 @@
+{
+  "id": "rail",
+  "answer": "5e99879a3b47314f9f05a6567d3da31e9f289240d0d156a194c4c6efc60b6396",
+  "grade": {
+    "passed": false,
+    "reason": "return state; reduced endpoint; activation",
+    "warnings": [],
+    "runs": [
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "return state"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "rail-chromium-360-motion-initial.png",
+            "sha256": "cbfd0fe3eeaac7e705c4fd3209dc406934530bf3ed4e94515b8599f554275fcd"
+          },
+          "mid": {
+            "file": "rail-chromium-360-motion-mid.png",
+            "sha256": "bec11da9a8cc3d4d8a58e43275944c8990a51a2d0def3796be8192cc92ed96f5"
+          },
+          "end": {
+            "file": "rail-chromium-360-motion-end.png",
+            "sha256": "7f2ecb5a7d11e6c4aca993b05e2ec009d4e1ebbaab32907bb24ba1c41aed7609"
+          },
+          "recovered": {
+            "file": "rail-chromium-360-motion-recovered.png",
+            "sha256": "a6577cef4f7248e4633b7eb4a0db7a3fb46e677614aac85d338208feb41fc1d9"
+          },
+          "back": {
+            "file": "rail-chromium-360-motion-back.png",
+            "sha256": "a6577cef4f7248e4633b7eb4a0db7a3fb46e677614aac85d338208feb41fc1d9"
+          }
+        },
+        "clip": {
+          "x": 0,
+          "y": 0,
+          "width": 360,
+          "height": 820
+        },
+        "violations": [],
+        "gl": {
+          "draws": 1748,
+          "instances": 0,
+          "matrices": 18,
+          "perspective": 1
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "return state"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "rail-chromium-1280-motion-initial.png",
+            "sha256": "84bc5b43185a03ad55bab920d1cfe3eef5b6b5583ff58a15eed08ebd6d36daf0"
+          },
+          "mid": {
+            "file": "rail-chromium-1280-motion-mid.png",
+            "sha256": "cca05c6c1008179463903905ca9337c28bfb3aed2bee4111afa09ae010b5dfb3"
+          },
+          "end": {
+            "file": "rail-chromium-1280-motion-end.png",
+            "sha256": "0783a3d06cb9aef55e6db67e484e4c86f96cc1cce580424932691e1f0822c84a"
+          },
+          "recovered": {
+            "file": "rail-chromium-1280-motion-recovered.png",
+            "sha256": "ae7dfc5312053a802ae7608fa058a882125af6baf11faa87895545753989cfb2"
+          },
+          "back": {
+            "file": "rail-chromium-1280-motion-back.png",
+            "sha256": "ae7dfc5312053a802ae7608fa058a882125af6baf11faa87895545753989cfb2"
+          }
+        },
+        "clip": {
+          "x": 0,
+          "y": 0,
+          "width": 1280,
+          "height": 820
+        },
+        "violations": [],
+        "gl": {
+          "draws": 1710,
+          "instances": 0,
+          "matrices": 18,
+          "perspective": 1
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "reduced endpoint",
+          "activation",
+          "return state"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "rail-chromium-360-still-initial.png",
+            "sha256": "cbfd0fe3eeaac7e705c4fd3209dc406934530bf3ed4e94515b8599f554275fcd"
+          },
+          "early": {
+            "file": "rail-chromium-360-still-early.png",
+            "sha256": "bec11da9a8cc3d4d8a58e43275944c8990a51a2d0def3796be8192cc92ed96f5"
+          },
+          "end": {
+            "file": "rail-chromium-360-still-end.png",
+            "sha256": "bec11da9a8cc3d4d8a58e43275944c8990a51a2d0def3796be8192cc92ed96f5"
+          },
+          "back": {
+            "file": "rail-chromium-360-still-back.png",
+            "sha256": "8b8ecc091d754609cbc11b7ed703acb6f5fc25ea026e4889e96ccd38f62be01d"
+          }
+        },
+        "clip": {
+          "x": 0,
+          "y": 0,
+          "width": 360,
+          "height": 820
+        },
+        "gl": {
+          "draws": 1159,
+          "instances": 0,
+          "matrices": 18,
+          "perspective": 1
+        }
+      }
+    ]
+  }
+}

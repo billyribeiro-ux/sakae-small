@@ -1,0 +1,58 @@
+{
+  "files": {
+    "evals/stackprobe/probe.py": "19639d21a806c0060d763b0341faa3bf1fb9efe25d38bc71a0d371b09926b640",
+    "evals/stackprobe/web.cjs": "d6e147374d423fb2e8e1b84245df9e56fd8deb9853417b17b010754bc81ea6d9",
+    "evals/stackprobe/controls.py": "aadf6e26ede60ef5946a4c6afc6373e186b1ec5bfe5cc8fe00c372dd064372f3",
+    "evals/firstpass/infer.py": "2bd9ecdd642984e2181e1651783cd768f4f21e0360d9e09972007ba59c439c23",
+    "evals/firstpass/visual.py": "fbcf9ae2e9424ab252c66484eb69ba4aa611979f05ee995d29abc7703f32179a",
+    "evals/blind/lock.json": "b95640b6087fb59cc5528cdc11644cc386b8bfbb781a38599a39fcbd3d246bca",
+    "data/sakae_mini_v4_ready/V4_APEX_CORPUS_RECEIPT.json": "d69c9c667b3681224baa4c69afab704db3a54bea27409e50e471b7eb44d8028c"
+  },
+  "controls": "3bdc4b52bc0a14695784c4d8cbba4fd1a5bada604d97157da3a4c72caa90dbb6",
+  "briefs": "38dd806e1e0caa0a9af093aec48f6584c1e6f420c4f6fed2b09743142d7ea5ed",
+  "runner": "2bd9ecdd642984e2181e1651783cd768f4f21e0360d9e09972007ba59c439c23",
+  "overlap": {
+    "counts": {
+      "other_new": 6,
+      "sft_train": 5215,
+      "sft_train_targets": 5215,
+      "sft_valid": 547,
+      "sft_valid_targets": 547,
+      "dpo_v4_train": 1881,
+      "dpo_v4_train_targets": 1881,
+      "rejections": 1881,
+      "rlvr_v4_prompts": 192,
+      "frozen": 300,
+      "open": 12,
+      "long": 3
+    },
+    "highest": 0.3698630136986301,
+    "nearest": {
+      "fan": [
+        0.3235294117647059,
+        "other_new#2"
+      ],
+      "liftgate": [
+        0.3698630136986301,
+        "other_new#3"
+      ],
+      "tasting": [
+        0.3698630136986301,
+        "other_new#2"
+      ],
+      "hold": [
+        0.35526315789473684,
+        "other_new#3"
+      ],
+      "borders": [
+        0.27044025157232704,
+        "other_new#6"
+      ],
+      "dwell": [
+        0.27044025157232704,
+        "other_new#5"
+      ]
+    }
+  },
+  "prior_max": 0.05142857142857143
+}

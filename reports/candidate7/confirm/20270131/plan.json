@@ -1,0 +1,27 @@
+{
+  "seed": 20270131,
+  "arms": {
+    "existing": ""
+  },
+  "tasks": {
+    "build": 0.55,
+    "bug_fix": 0.4
+  },
+  "cap": 2048,
+  "group": 8,
+  "top_k": 20,
+  "top_p": 0.95,
+  "training": false,
+  "training_bank": true,
+  "first_pass": false,
+  "retries": 0,
+  "worker": "sha256:8a26881bb4355f918a144ced4eb4e972aa5210bce96e1fc53b881940a03014a9",
+  "weights": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "code": "fb6b3e4b36e49aa73d89ffa0a6b854c98a8fb0af4c33126dbabe20a584cb3318",
+  "bank": "f948e269100660bc7ceb33e0727fa0cb430cda72cb485856e26c18abff27c8e8",
+  "guidance": "e2f001b392a20ee94da4467fee9ed078a1317628d144bcbab2e739a642474699",
+  "cases": {
+    "build": "ad2d1e98e38ee05b74fc59734f9aff3ed8fdf39a002d28f98ca0cdce343b579a",
+    "bug_fix": "c9efd739b044853697a5452e9787e2c25aa710de3117bc7c31efd2ae6eb8b5b4"
+  }
+}

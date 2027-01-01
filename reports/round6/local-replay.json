@@ -1,0 +1,55 @@
+{
+  "config": {
+    "profile": "mlx_bf16",
+    "panel": "separate_replay",
+    "score": false,
+    "snapshot": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+    "params": {
+      "temp": 0.6,
+      "top_p": 0.95,
+      "top_k": 20,
+      "min_p": 0.0
+    },
+    "seed": 20270104,
+    "repeat": {
+      "repetition_penalty": 1.04,
+      "repetition_context_size": 256
+    },
+    "cap": 24576,
+    "requests": "5b640da44a9ba3f48eaf494f68e612aafa98e5737779d3cfff4fe51ede935fd2",
+    "source": "cf3e74d0b6024784dd9b8c9e7d97d50dd684f2e0d98761930ae27953c3bff633",
+    "earlier": "b6b3e3008506eacb883ec53db685d44bf6a637f68537bb564cee638379f431e6",
+    "cache_control": "f08258132d458389683849599bba30cafb45fd4e54d1974110811ebad3943084",
+    "system": false,
+    "examples": false,
+    "feedback": false
+  },
+  "device": "Apple M3 Ultra",
+  "run": {
+    "count": 2,
+    "elapsed": 374.7806277500058,
+    "peak": 18764523580
+  },
+  "decisions": {
+    "deadlines": {
+      "passed": false,
+      "track": "rust_build",
+      "answer": "4fcb3d52b9a97abb74d237535807b9fc895bf54f2267c207adeca10dbfa65228",
+      "grade": "cbf67f6952c77820c20781d765ea46aef8ddc00e2df5933e9e01d1e3a4fba173",
+      "reason": "compile",
+      "finish": "stop",
+      "tokens": 14207
+    },
+    "detach": {
+      "passed": false,
+      "track": "rust_build",
+      "answer": "27e7d9f5c6f645d7d96f678723eebda9263fb318d349e1f02308fc9a0deefd04",
+      "grade": "8a743df215389f586f03ee45b6365ce561432a0d29f98c40987481bd5f75faa0",
+      "reason": "compile",
+      "finish": "stop",
+      "tokens": 6564
+    }
+  },
+  "passed": 0,
+  "total": 2
+}

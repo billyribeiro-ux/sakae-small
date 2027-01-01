@@ -1,0 +1,53 @@
+{
+  "id": "steps3",
+  "answer": "8259ac24124750d9a07eb04ed61b501f4288742cf8db4923c59e338aa35b0db1",
+  "grade": {
+    "passed": false,
+    "reason": "non_reactive_update; css_unused_selector; Cannot read properties of undefined (reading 'play'); locator.boundingBox: Timeout 2100ms exceeded.; Cannot read properties of undefined (reading 'progress')",
+    "warnings": [
+      "non_reactive_update",
+      "css_unused_selector"
+    ],
+    "runs": [
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "locator.boundingBox: Timeout 2100ms exceeded."
+        ],
+        "errors": [
+          "Cannot read properties of undefined (reading 'play')"
+        ],
+        "network": [],
+        "frames": {}
+      },
+      {
+        "name": "chromium",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "locator.boundingBox: Timeout 2100ms exceeded."
+        ],
+        "errors": [
+          "Cannot read properties of undefined (reading 'play')"
+        ],
+        "network": [],
+        "frames": {}
+      },
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "locator.boundingBox: Timeout 2100ms exceeded."
+        ],
+        "errors": [
+          "Cannot read properties of undefined (reading 'progress')"
+        ],
+        "network": [],
+        "frames": {}
+      }
+    ]
+  }
+}

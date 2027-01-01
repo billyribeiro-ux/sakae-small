@@ -1,0 +1,785 @@
+{
+  "inputs": "8754850ce629f0e757276de805eb778ba450b787830fbea08ee4c23faa38258e",
+  "tests": {
+    "False": {
+      "grade": {
+        "passed": true,
+        "reason": "behavior_verified",
+        "runs": [
+          {
+            "clip": {
+              "height": 328,
+              "width": 328,
+              "x": 16,
+              "y": 241.5
+            },
+            "errors": [],
+            "frames": {
+              "back": {
+                "file": "interaction_sail-chromium-360-motion-back.png",
+                "sha256": "c4497eba88275b878f8008e77f37b7b9ee1c4c56aa74e38abf80af17620005df"
+              },
+              "end": {
+                "file": "interaction_sail-chromium-360-motion-end.png",
+                "sha256": "e72c98d65f8739165b0d3c430c53be82b622e5afb6821750b4d266c5af0ca2f3"
+              },
+              "half": {
+                "file": "interaction_sail-chromium-360-motion-half.png",
+                "sha256": "a2677b9f7dcac116e73ab7a70b512da8c25e2f51c1837a51f3bd895e4092d206"
+              },
+              "initial": {
+                "file": "interaction_sail-chromium-360-motion-initial.png",
+                "sha256": "a68b35af945c346e1ecf86e5b60d7d23cca43291444727dd6d41a9b556bbe333"
+              },
+              "start": {
+                "file": "interaction_sail-chromium-360-motion-start.png",
+                "sha256": "c4497eba88275b878f8008e77f37b7b9ee1c4c56aa74e38abf80af17620005df"
+              }
+            },
+            "issues": [],
+            "name": "chromium",
+            "network": [],
+            "pixel_change": {
+              "change": 0.060409,
+              "drift": 0.0,
+              "progress": 0.041363,
+              "remaining": 0.038509
+            },
+            "reduced": false,
+            "violations": [],
+            "width": 360
+          },
+          {
+            "clip": {
+              "height": 434.59375,
+              "width": 1110.40625,
+              "x": 84.796875,
+              "y": 219.90625
+            },
+            "errors": [],
+            "frames": {
+              "back": {
+                "file": "interaction_sail-chromium-1280-motion-back.png",
+                "sha256": "151bfa03ff8afd3bf8e813f1d1cbf9cffcab24a669951e919b23e1e67e9718b4"
+              },
+              "end": {
+                "file": "interaction_sail-chromium-1280-motion-end.png",
+                "sha256": "a2cf30695cac4a7702197cca6e32dab860f5024645b47dfff9ef0eff17e5fa09"
+              },
+              "half": {
+                "file": "interaction_sail-chromium-1280-motion-half.png",
+                "sha256": "471a1b93e97fb785d9112d9df62808904837c935011b13f9ffcd8190a34a5926"
+              },
+              "initial": {
+                "file": "interaction_sail-chromium-1280-motion-initial.png",
+                "sha256": "c297d105a0f6fd4156c4dd1d84ddfd099e0e753e78b46e54c7315b82fde56939"
+              },
+              "start": {
+                "file": "interaction_sail-chromium-1280-motion-start.png",
+                "sha256": "151bfa03ff8afd3bf8e813f1d1cbf9cffcab24a669951e919b23e1e67e9718b4"
+              }
+            },
+            "issues": [],
+            "name": "chromium",
+            "network": [],
+            "pixel_change": {
+              "change": 0.13752,
+              "drift": 0.0,
+              "progress": 0.087487,
+              "remaining": 0.086997
+            },
+            "reduced": false,
+            "violations": [],
+            "width": 1280
+          },
+          {
+            "clip": {
+              "height": 328,
+              "width": 328,
+              "x": 16,
+              "y": 241.5
+            },
+            "errors": [],
+            "frames": {
+              "back": {
+                "file": "interaction_sail-chromium-360-still-back.png",
+                "sha256": "c4497eba88275b878f8008e77f37b7b9ee1c4c56aa74e38abf80af17620005df"
+              },
+              "end": {
+                "file": "interaction_sail-chromium-360-still-end.png",
+                "sha256": "5318a79f8df24b261d4a873e47b5a5aeac68baf09b2716044816ba8ae92b768a"
+              },
+              "half": {
+                "file": "interaction_sail-chromium-360-still-half.png",
+                "sha256": "a8e73705bb4056e5aea06790c732ea53d8588aa7ef70f6b91b506d16c67d26ef"
+              },
+              "initial": {
+                "file": "interaction_sail-chromium-360-still-initial.png",
+                "sha256": "a68b35af945c346e1ecf86e5b60d7d23cca43291444727dd6d41a9b556bbe333"
+              },
+              "start": {
+                "file": "interaction_sail-chromium-360-still-start.png",
+                "sha256": "c4497eba88275b878f8008e77f37b7b9ee1c4c56aa74e38abf80af17620005df"
+              }
+            },
+            "issues": [],
+            "name": "chromium",
+            "network": [],
+            "pixel_change": {
+              "change": 0.025654,
+              "drift": 0.0,
+              "progress": 0.018051,
+              "remaining": 0.015699
+            },
+            "reduced": true,
+            "width": 360
+          },
+          {
+            "clip": {
+              "height": 328,
+              "width": 328,
+              "x": 16,
+              "y": 241
+            },
+            "errors": [],
+            "frames": {
+              "back": {
+                "file": "interaction_sail-firefox-360-motion-back.png",
+                "sha256": "2b71d728646d278d00d0b93450604f881885196281afdb6e28aff007e4493601"
+              },
+              "end": {
+                "file": "interaction_sail-firefox-360-motion-end.png",
+                "sha256": "dc73eb390e61f3c5a5c6a7db4b8ee0fc0724336f7b4496698d349c535c7bd5ed"
+              },
+              "half": {
+                "file": "interaction_sail-firefox-360-motion-half.png",
+                "sha256": "8f8e40911f5575ca3a746622f97aa6a0e4120d0c02822d47ce22ef7cef894be4"
+              },
+              "initial": {
+                "file": "interaction_sail-firefox-360-motion-initial.png",
+                "sha256": "1978ea483a3870ccadfcc39842d12df1cd5a90bf07d06ee3038e4de45395ce59"
+              },
+              "start": {
+                "file": "interaction_sail-firefox-360-motion-start.png",
+                "sha256": "2b71d728646d278d00d0b93450604f881885196281afdb6e28aff007e4493601"
+              }
+            },
+            "issues": [],
+            "name": "firefox",
+            "network": [],
+            "pixel_change": {
+              "change": 0.093137,
+              "drift": 0.0,
+              "progress": 0.05327,
+              "remaining": 0.063337
+            },
+            "reduced": false,
+            "width": 360
+          },
+          {
+            "clip": {
+              "height": 434.6000061035156,
+              "width": 1110.4000701904297,
+              "x": 84.80000305175781,
+              "y": 218.89999389648438
+            },
+            "errors": [],
+            "frames": {
+              "back": {
+                "file": "interaction_sail-firefox-1280-motion-back.png",
+                "sha256": "5cebcbb3f94164e6ea573fa9f776d4bc52d2320d58446695b7bdd4b5a3ecc7b8"
+              },
+              "end": {
+                "file": "interaction_sail-firefox-1280-motion-end.png",
+                "sha256": "cf015fd49e53619c702885f23b6a5b9643118c0ae5d30e4e8a7671670238f627"
+              },
+              "half": {
+                "file": "interaction_sail-firefox-1280-motion-half.png",
+                "sha256": "c0a94ff6b90c66fef89268645e5475fcfa2168c14abdce9b018aeb73c4aafbde"
+              },
+              "initial": {
+                "file": "interaction_sail-firefox-1280-motion-initial.png",
+                "sha256": "8a86a5f69f09e8103f6208b330ee958d2d83cd76202fa45a775a71e3ab0498a7"
+              },
+              "start": {
+                "file": "interaction_sail-firefox-1280-motion-start.png",
+                "sha256": "5cebcbb3f94164e6ea573fa9f776d4bc52d2320d58446695b7bdd4b5a3ecc7b8"
+              }
+            },
+            "issues": [],
+            "name": "firefox",
+            "network": [],
+            "pixel_change": {
+              "change": 0.14623,
+              "drift": 0.0,
+              "progress": 0.104343,
+              "remaining": 0.100992
+            },
+            "reduced": false,
+            "width": 1280
+          },
+          {
+            "clip": {
+              "height": 328,
+              "width": 328,
+              "x": 16,
+              "y": 241
+            },
+            "errors": [],
+            "frames": {
+              "back": {
+                "file": "interaction_sail-firefox-360-still-back.png",
+                "sha256": "2b71d728646d278d00d0b93450604f881885196281afdb6e28aff007e4493601"
+              },
+              "end": {
+                "file": "interaction_sail-firefox-360-still-end.png",
+                "sha256": "96c47a631f57d0f771236bf4330d67c79cf3e8c5092f2b0f75f021177637f1f3"
+              },
+              "half": {
+                "file": "interaction_sail-firefox-360-still-half.png",
+                "sha256": "b7421c54e057dc53e7f592d696f5cdc7059bdabd12ad573cd5da277ba16ecaab"
+              },
+              "initial": {
+                "file": "interaction_sail-firefox-360-still-initial.png",
+                "sha256": "1978ea483a3870ccadfcc39842d12df1cd5a90bf07d06ee3038e4de45395ce59"
+              },
+              "start": {
+                "file": "interaction_sail-firefox-360-still-start.png",
+                "sha256": "2b71d728646d278d00d0b93450604f881885196281afdb6e28aff007e4493601"
+              }
+            },
+            "issues": [],
+            "name": "firefox",
+            "network": [],
+            "pixel_change": {
+              "change": 0.06435,
+              "drift": 0.0,
+              "progress": 0.03098,
+              "remaining": 0.04588
+            },
+            "reduced": true,
+            "width": 360
+          },
+          {
+            "clip": {
+              "height": 328,
+              "width": 328,
+              "x": 16,
+              "y": 241.484375
+            },
+            "errors": [],
+            "frames": {
+              "back": {
+                "file": "interaction_sail-webkit-360-motion-back.png",
+                "sha256": "ab29e5e25020920aacb31093528e1935b2cb07d7cddea5e629bace81bd0126b2"
+              },
+              "end": {
+                "file": "interaction_sail-webkit-360-motion-end.png",
+                "sha256": "696fa86edb378f36b3943a17f9ad9a3d470890249a48b3672c2b034da550bfb4"
+              },
+              "half": {
+                "file": "interaction_sail-webkit-360-motion-half.png",
+                "sha256": "78fb2457a2d7692cbf8ff02323ce4207a9b049313da4a837256720ff902938da"
+              },
+              "initial": {
+                "file": "interaction_sail-webkit-360-motion-initial.png",
+                "sha256": "d5ea9d60526940710e0c15ff736b535820930186469aecf25e040871a22fc953"
+              },
+              "start": {
+                "file": "interaction_sail-webkit-360-motion-start.png",
+                "sha256": "ab29e5e25020920aacb31093528e1935b2cb07d7cddea5e629bace81bd0126b2"
+              }
+            },
+            "issues": [],
+            "name": "webkit",
+            "network": [],
+            "pixel_change": {
+              "change": 0.060687,
+              "drift": 0.0,
+              "progress": 0.041679,
+              "remaining": 0.03877
+            },
+            "reduced": false,
+            "width": 360
+          },
+          {
+            "clip": {
+              "height": 434.59375,
+              "width": 1110.40625,
+              "x": 84.796875,
+              "y": 219.890625
+            },
+            "errors": [],
+            "frames": {
+              "back": {
+                "file": "interaction_sail-webkit-1280-motion-back.png",
+                "sha256": "7419d3d0f26de4c62c460b976001ebc5392c383ff13c939bac3d844291c85fff"
+              },
+              "end": {
+                "file": "interaction_sail-webkit-1280-motion-end.png",
+                "sha256": "e040218ec75e029fe1ff64661cf8b615df9e5cf939e1a04c286c7489f3e7197b"
+              },
+              "half": {
+                "file": "interaction_sail-webkit-1280-motion-half.png",
+                "sha256": "cffeb2ceb8b2d51f3ec4928ee3421f1ea598654eca4d4d72776fb97db869a360"
+              },
+              "initial": {
+                "file": "interaction_sail-webkit-1280-motion-initial.png",
+                "sha256": "0e9961192eaedbe295c51e7bf1f48889a4450aad9b54d3ac33c0097648f2c9d3"
+              },
+              "start": {
+                "file": "interaction_sail-webkit-1280-motion-start.png",
+                "sha256": "7419d3d0f26de4c62c460b976001ebc5392c383ff13c939bac3d844291c85fff"
+              }
+            },
+            "issues": [],
+            "name": "webkit",
+            "network": [],
+            "pixel_change": {
+              "change": 0.137196,
+              "drift": 0.0,
+              "progress": 0.087346,
+              "remaining": 0.087093
+            },
+            "reduced": false,
+            "width": 1280
+          },
+          {
+            "clip": {
+              "height": 328,
+              "width": 328,
+              "x": 16,
+              "y": 241.484375
+            },
+            "errors": [],
+            "frames": {
+              "back": {
+                "file": "interaction_sail-webkit-360-still-back.png",
+                "sha256": "ab29e5e25020920aacb31093528e1935b2cb07d7cddea5e629bace81bd0126b2"
+              },
+              "end": {
+                "file": "interaction_sail-webkit-360-still-end.png",
+                "sha256": "3a4ffb7949cd8d751235a5c1cbdb4be47d090a2d35879c900ff5c3b24f27c7be"
+              },
+              "half": {
+                "file": "interaction_sail-webkit-360-still-half.png",
+                "sha256": "a3b0cc25474c9021cc2a34e1daf1a4b2b3c2c3459c28e39171943c203e5f23ef"
+              },
+              "initial": {
+                "file": "interaction_sail-webkit-360-still-initial.png",
+                "sha256": "d5ea9d60526940710e0c15ff736b535820930186469aecf25e040871a22fc953"
+              },
+              "start": {
+                "file": "interaction_sail-webkit-360-still-start.png",
+                "sha256": "ab29e5e25020920aacb31093528e1935b2cb07d7cddea5e629bace81bd0126b2"
+              }
+            },
+            "issues": [],
+            "name": "webkit",
+            "network": [],
+            "pixel_change": {
+              "change": 0.025989,
+              "drift": 0.0,
+              "progress": 0.018348,
+              "remaining": 0.016545
+            },
+            "reduced": true,
+            "width": 360
+          }
+        ],
+        "warnings": []
+      },
+      "source": "6460eb412c10df927c0973f8cead307e91d70a31cf1e2191d8f97864accad3b1"
+    },
+    "True": {
+      "grade": {
+        "passed": true,
+        "reason": "behavior_verified",
+        "runs": [
+          {
+            "clip": {
+              "height": 328,
+              "width": 328,
+              "x": 16,
+              "y": 241.5
+            },
+            "errors": [],
+            "frames": {
+              "back": {
+                "file": "interaction_sail-chromium-360-motion-back.png",
+                "sha256": "c4497eba88275b878f8008e77f37b7b9ee1c4c56aa74e38abf80af17620005df"
+              },
+              "end": {
+                "file": "interaction_sail-chromium-360-motion-end.png",
+                "sha256": "4f9e8baa8d5da5e1f66b3430144a2ad1419e97efba9e1870c2d578f9d3efe928"
+              },
+              "half": {
+                "file": "interaction_sail-chromium-360-motion-half.png",
+                "sha256": "cd6ce9635ebf1c0594d9fa2d1edaaf1d12127f9d07b156debbf5a14bd5cf6219"
+              },
+              "initial": {
+                "file": "interaction_sail-chromium-360-motion-initial.png",
+                "sha256": "a68b35af945c346e1ecf86e5b60d7d23cca43291444727dd6d41a9b556bbe333"
+              },
+              "start": {
+                "file": "interaction_sail-chromium-360-motion-start.png",
+                "sha256": "c4497eba88275b878f8008e77f37b7b9ee1c4c56aa74e38abf80af17620005df"
+              }
+            },
+            "issues": [],
+            "name": "chromium",
+            "network": [],
+            "pixel_change": {
+              "change": 0.081425,
+              "drift": 0.0,
+              "progress": 0.072232,
+              "remaining": 0.069992
+            },
+            "reduced": false,
+            "violations": [],
+            "width": 360
+          },
+          {
+            "clip": {
+              "height": 434.59375,
+              "width": 1110.40625,
+              "x": 84.796875,
+              "y": 219.90625
+            },
+            "errors": [],
+            "frames": {
+              "back": {
+                "file": "interaction_sail-chromium-1280-motion-back.png",
+                "sha256": "151bfa03ff8afd3bf8e813f1d1cbf9cffcab24a669951e919b23e1e67e9718b4"
+              },
+              "end": {
+                "file": "interaction_sail-chromium-1280-motion-end.png",
+                "sha256": "4805b84154d5d488bc5894aee7ea7dc07729219711ad41b47262b6a410fd9360"
+              },
+              "half": {
+                "file": "interaction_sail-chromium-1280-motion-half.png",
+                "sha256": "17c458e008a12963c4bcb022f0704fd5cbda38576accc87fc259a08646300dfc"
+              },
+              "initial": {
+                "file": "interaction_sail-chromium-1280-motion-initial.png",
+                "sha256": "c297d105a0f6fd4156c4dd1d84ddfd099e0e753e78b46e54c7315b82fde56939"
+              },
+              "start": {
+                "file": "interaction_sail-chromium-1280-motion-start.png",
+                "sha256": "151bfa03ff8afd3bf8e813f1d1cbf9cffcab24a669951e919b23e1e67e9718b4"
+              }
+            },
+            "issues": [],
+            "name": "chromium",
+            "network": [],
+            "pixel_change": {
+              "change": 0.178497,
+              "drift": 0.0,
+              "progress": 0.147563,
+              "remaining": 0.148242
+            },
+            "reduced": false,
+            "violations": [],
+            "width": 1280
+          },
+          {
+            "clip": {
+              "height": 328,
+              "width": 328,
+              "x": 16,
+              "y": 241.5
+            },
+            "errors": [],
+            "frames": {
+              "back": {
+                "file": "interaction_sail-chromium-360-still-back.png",
+                "sha256": "c4497eba88275b878f8008e77f37b7b9ee1c4c56aa74e38abf80af17620005df"
+              },
+              "end": {
+                "file": "interaction_sail-chromium-360-still-end.png",
+                "sha256": "3c63d79c39b057bf3fb828b6c15e503766b0467e7a063c0b14275ad94a3e93ba"
+              },
+              "half": {
+                "file": "interaction_sail-chromium-360-still-half.png",
+                "sha256": "5e380a2e31238609e15d7db91b70a1a7fbef3631351621c212ab6ca34a3450c6"
+              },
+              "initial": {
+                "file": "interaction_sail-chromium-360-still-initial.png",
+                "sha256": "a68b35af945c346e1ecf86e5b60d7d23cca43291444727dd6d41a9b556bbe333"
+              },
+              "start": {
+                "file": "interaction_sail-chromium-360-still-start.png",
+                "sha256": "c4497eba88275b878f8008e77f37b7b9ee1c4c56aa74e38abf80af17620005df"
+              }
+            },
+            "issues": [],
+            "name": "chromium",
+            "network": [],
+            "pixel_change": {
+              "change": 0.05169,
+              "drift": 0.0,
+              "progress": 0.052508,
+              "remaining": 0.051773
+            },
+            "reduced": true,
+            "width": 360
+          },
+          {
+            "clip": {
+              "height": 328,
+              "width": 328,
+              "x": 16,
+              "y": 241
+            },
+            "errors": [],
+            "frames": {
+              "back": {
+                "file": "interaction_sail-firefox-360-motion-back.png",
+                "sha256": "2b71d728646d278d00d0b93450604f881885196281afdb6e28aff007e4493601"
+              },
+              "end": {
+                "file": "interaction_sail-firefox-360-motion-end.png",
+                "sha256": "5fb4864fedf07b9d5075d651005605894f151764f6d3842223bbd463e23f128e"
+              },
+              "half": {
+                "file": "interaction_sail-firefox-360-motion-half.png",
+                "sha256": "8bad0b4fed86e1dc14fc6cb5519cd7aca43c508c5f57390813d623409bff9626"
+              },
+              "initial": {
+                "file": "interaction_sail-firefox-360-motion-initial.png",
+                "sha256": "1978ea483a3870ccadfcc39842d12df1cd5a90bf07d06ee3038e4de45395ce59"
+              },
+              "start": {
+                "file": "interaction_sail-firefox-360-motion-start.png",
+                "sha256": "2b71d728646d278d00d0b93450604f881885196281afdb6e28aff007e4493601"
+              }
+            },
+            "issues": [],
+            "name": "firefox",
+            "network": [],
+            "pixel_change": {
+              "change": 0.114329,
+              "drift": 0.0,
+              "progress": 0.08491,
+              "remaining": 0.095209
+            },
+            "reduced": false,
+            "width": 360
+          },
+          {
+            "clip": {
+              "height": 434.6000061035156,
+              "width": 1110.4000701904297,
+              "x": 84.80000305175781,
+              "y": 218.89999389648438
+            },
+            "errors": [],
+            "frames": {
+              "back": {
+                "file": "interaction_sail-firefox-1280-motion-back.png",
+                "sha256": "5cebcbb3f94164e6ea573fa9f776d4bc52d2320d58446695b7bdd4b5a3ecc7b8"
+              },
+              "end": {
+                "file": "interaction_sail-firefox-1280-motion-end.png",
+                "sha256": "75321192ea98db223d0fc720d0cf2a166fa069f01f972041287f3f4ada3b482c"
+              },
+              "half": {
+                "file": "interaction_sail-firefox-1280-motion-half.png",
+                "sha256": "369793c4fe175596c5d6d1413a232d4271923c8f08a1cca3e4dcbec03b58b643"
+              },
+              "initial": {
+                "file": "interaction_sail-firefox-1280-motion-initial.png",
+                "sha256": "8a86a5f69f09e8103f6208b330ee958d2d83cd76202fa45a775a71e3ab0498a7"
+              },
+              "start": {
+                "file": "interaction_sail-firefox-1280-motion-start.png",
+                "sha256": "5cebcbb3f94164e6ea573fa9f776d4bc52d2320d58446695b7bdd4b5a3ecc7b8"
+              }
+            },
+            "issues": [],
+            "name": "firefox",
+            "network": [],
+            "pixel_change": {
+              "change": 0.18855,
+              "drift": 0.0,
+              "progress": 0.166469,
+              "remaining": 0.162403
+            },
+            "reduced": false,
+            "width": 1280
+          },
+          {
+            "clip": {
+              "height": 328,
+              "width": 328,
+              "x": 16,
+              "y": 241
+            },
+            "errors": [],
+            "frames": {
+              "back": {
+                "file": "interaction_sail-firefox-360-still-back.png",
+                "sha256": "2b71d728646d278d00d0b93450604f881885196281afdb6e28aff007e4493601"
+              },
+              "end": {
+                "file": "interaction_sail-firefox-360-still-end.png",
+                "sha256": "c6e1e8295f49d4d71c7f757acc68300d998deb9d4144c4662abe7157c789d3e8"
+              },
+              "half": {
+                "file": "interaction_sail-firefox-360-still-half.png",
+                "sha256": "049cad152c905a2bc3452aade75abbdc4ee80c8716307f7697aef5e4b348464d"
+              },
+              "initial": {
+                "file": "interaction_sail-firefox-360-still-initial.png",
+                "sha256": "1978ea483a3870ccadfcc39842d12df1cd5a90bf07d06ee3038e4de45395ce59"
+              },
+              "start": {
+                "file": "interaction_sail-firefox-360-still-start.png",
+                "sha256": "2b71d728646d278d00d0b93450604f881885196281afdb6e28aff007e4493601"
+              }
+            },
+            "issues": [],
+            "name": "firefox",
+            "network": [],
+            "pixel_change": {
+              "change": 0.09046,
+              "drift": 0.0,
+              "progress": 0.067129,
+              "remaining": 0.082893
+            },
+            "reduced": true,
+            "width": 360
+          },
+          {
+            "clip": {
+              "height": 328,
+              "width": 328,
+              "x": 16,
+              "y": 241.484375
+            },
+            "errors": [],
+            "frames": {
+              "back": {
+                "file": "interaction_sail-webkit-360-motion-back.png",
+                "sha256": "ab29e5e25020920aacb31093528e1935b2cb07d7cddea5e629bace81bd0126b2"
+              },
+              "end": {
+                "file": "interaction_sail-webkit-360-motion-end.png",
+                "sha256": "13be950a3733eea08642558d8a8da905b802999fcdb2605e000dad1be5770ead"
+              },
+              "half": {
+                "file": "interaction_sail-webkit-360-motion-half.png",
+                "sha256": "15894191b88cc15161c043a2d838f1f1d82c0ab8e2a6b23b6033ba9f7c4c81f4"
+              },
+              "initial": {
+                "file": "interaction_sail-webkit-360-motion-initial.png",
+                "sha256": "d5ea9d60526940710e0c15ff736b535820930186469aecf25e040871a22fc953"
+              },
+              "start": {
+                "file": "interaction_sail-webkit-360-motion-start.png",
+                "sha256": "ab29e5e25020920aacb31093528e1935b2cb07d7cddea5e629bace81bd0126b2"
+              }
+            },
+            "issues": [],
+            "name": "webkit",
+            "network": [],
+            "pixel_change": {
+              "change": 0.081722,
+              "drift": 0.0,
+              "progress": 0.072594,
+              "remaining": 0.07028
+            },
+            "reduced": false,
+            "width": 360
+          },
+          {
+            "clip": {
+              "height": 434.59375,
+              "width": 1110.40625,
+              "x": 84.796875,
+              "y": 219.890625
+            },
+            "errors": [],
+            "frames": {
+              "back": {
+                "file": "interaction_sail-webkit-1280-motion-back.png",
+                "sha256": "7419d3d0f26de4c62c460b976001ebc5392c383ff13c939bac3d844291c85fff"
+              },
+              "end": {
+                "file": "interaction_sail-webkit-1280-motion-end.png",
+                "sha256": "93b2e7d21faedf7723e4be72268ecc7fa8677353cbdce176d1476802884bf2ff"
+              },
+              "half": {
+                "file": "interaction_sail-webkit-1280-motion-half.png",
+                "sha256": "0c432db86f812fa25ed52c877bde56718d967ea8e1ff3bf8ce5534d0a94189a5"
+              },
+              "initial": {
+                "file": "interaction_sail-webkit-1280-motion-initial.png",
+                "sha256": "0e9961192eaedbe295c51e7bf1f48889a4450aad9b54d3ac33c0097648f2c9d3"
+              },
+              "start": {
+                "file": "interaction_sail-webkit-1280-motion-start.png",
+                "sha256": "7419d3d0f26de4c62c460b976001ebc5392c383ff13c939bac3d844291c85fff"
+              }
+            },
+            "issues": [],
+            "name": "webkit",
+            "network": [],
+            "pixel_change": {
+              "change": 0.178221,
+              "drift": 0.0,
+              "progress": 0.147418,
+              "remaining": 0.148346
+            },
+            "reduced": false,
+            "width": 1280
+          },
+          {
+            "clip": {
+              "height": 328,
+              "width": 328,
+              "x": 16,
+              "y": 241.484375
+            },
+            "errors": [],
+            "frames": {
+              "back": {
+                "file": "interaction_sail-webkit-360-still-back.png",
+                "sha256": "ab29e5e25020920aacb31093528e1935b2cb07d7cddea5e629bace81bd0126b2"
+              },
+              "end": {
+                "file": "interaction_sail-webkit-360-still-end.png",
+                "sha256": "dc4651b46872fdbd9b76252fca1725e2817b10269ccaf03d1fc4e4730e0f7c4a"
+              },
+              "half": {
+                "file": "interaction_sail-webkit-360-still-half.png",
+                "sha256": "83d6cded111576bce582482efe97d8254e2332d83095dcddc4f5b4d152493047"
+              },
+              "initial": {
+                "file": "interaction_sail-webkit-360-still-initial.png",
+                "sha256": "d5ea9d60526940710e0c15ff736b535820930186469aecf25e040871a22fc953"
+              },
+              "start": {
+                "file": "interaction_sail-webkit-360-still-start.png",
+                "sha256": "ab29e5e25020920aacb31093528e1935b2cb07d7cddea5e629bace81bd0126b2"
+              }
+            },
+            "issues": [],
+            "name": "webkit",
+            "network": [],
+            "pixel_change": {
+              "change": 0.05248,
+              "drift": 0.0,
+              "progress": 0.053419,
+              "remaining": 0.053196
+            },
+            "reduced": true,
+            "width": 360
+          }
+        ],
+        "warnings": []
+      },
+      "source": "5dac601a929eb9482796d45241f3c2ef51688d21db496b7d13cb1a68193dae7d"
+    }
+  }
+}

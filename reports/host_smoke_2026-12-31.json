@@ -1,0 +1,1129 @@
+{
+  "schema": 1,
+  "local_date": "2026-12-31",
+  "purpose": "Disposable pretraining smoke only",
+  "bundle": {
+    "sha256": "ef8d290c69609cec31c2f8e88f1ddb20602c6e5a8a48c6fea6c080f2320fe7a3",
+    "bytes": 84496563,
+    "members": 992,
+    "release_paths": 490,
+    "duplicate_matched": true,
+    "release_sha256": "acfe27733a1fcd3e6815cb6d319afb649e1f527c5f57f8ef6dd8e54171cbb3d9",
+    "receipt": "8a9b81af9d4925bccc84f5e20160fe166c3a78fab3da037542a78d228b42aa3b"
+  },
+  "full_training_started": false,
+  "promoted": false,
+  "ready_for_unattended_training": false,
+  "data": {
+    "receipt": "8a9b81af9d4925bccc84f5e20160fe166c3a78fab3da037542a78d228b42aa3b",
+    "tokenizer": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+    "train": {
+      "rows": 5143,
+      "filtered": 0,
+      "images": 323,
+      "max_length": 22356,
+      "min_labels": 15,
+      "above_20k": 160
+    },
+    "valid": {
+      "rows": 547,
+      "filtered": 0,
+      "images": 5,
+      "max_length": 15447,
+      "min_labels": 32,
+      "above_20k": 0
+    },
+    "dpo": {
+      "pairs": 1881,
+      "max_length": 4622
+    },
+    "host_probes": {
+      "train": {
+        "id": "pattern_b1cf69eb39f7b2abff73",
+        "length": 22356
+      },
+      "vision": {
+        "id": "forge_design_vlm_sft::ent_sft_train_vlm_build_collab_workspace_541",
+        "length": 15255
+      },
+      "dpo": {
+        "id": "dpo_mined_b9681635c0bb8a36",
+        "length": 4622
+      }
+    },
+    "image_positions_verified": 328,
+    "rlvr": {
+      "count": 192,
+      "max_length": 1419
+    },
+    "stack": {
+      "count": 100,
+      "max_length": 13135
+    },
+    "bench": {
+      "count": 200,
+      "max_length": 777
+    },
+    "visual": {
+      "count": 6,
+      "max_length": 64
+    },
+    "transfer": {
+      "count": 6,
+      "max_length": 102
+    },
+    "stress": {
+      "stress_20k_attachment_read": 20397,
+      "stress_20k_direct_drizzle_todo": 20402,
+      "stress_20k_post_plan_go_continue": 20490
+    }
+  },
+  "preference_pair_checks": {
+    "schema": "sakae-v4-dpo-dry-run",
+    "dry_run_ok": true,
+    "num_pairs": 1881,
+    "bad_pairs": 0,
+    "categories": {
+      "xml_tool_hygiene": 262,
+      "ship_auditor_contrastive": 570,
+      "rust_2024_canon": 144,
+      "component_edit": 17,
+      "svelte5_sk37_canon": 471,
+      "webgpu_motion": 175,
+      "drizzle_write": 18,
+      "axum_http": 224
+    },
+    "sha256": "7fee2d970bea957148bbb7b4adfaa44ac9722118df42015d7188e03b6623917b",
+    "density_adjusted_pairs": 0,
+    "batch_conflicts": {
+      "exposures": 1881,
+      "width": 16,
+      "before": 37,
+      "after": 0
+    },
+    "tokenized_pairs": 1881,
+    "max_length": 4622,
+    "config": {
+      "beta": 0.1,
+      "anchor_nll_weight": 0.1,
+      "lr": 1.5e-05,
+      "grad_accum": 16,
+      "epochs": 1.0,
+      "max_seq_len": 20480
+    }
+  },
+  "scheduled_rollouts": {
+    "schema": "sakae-rlvr-dapo-v3-dry-run",
+    "bank_sha256": "f948e269100660bc7ceb33e0727fa0cb430cda72cb485856e26c18abff27c8e8",
+    "dry_run_ok": true,
+    "num_prompts": 192,
+    "browser_grounded_audits": 32,
+    "numeric_witnesses": 32,
+    "tracks": [
+      "agentic_grounding",
+      "rust_2024",
+      "ship_auditor",
+      "sk35_ts",
+      "svelte5",
+      "wasm32"
+    ],
+    "first_6_scheduled_tracks": [
+      "agentic_grounding",
+      "rust_2024",
+      "ship_auditor",
+      "sk35_ts",
+      "svelte5",
+      "wasm32"
+    ],
+    "frozen_bench_leaks": [],
+    "xml_malformed_penalty": -2.0,
+    "clean_pr_fp_penalty": -1.5,
+    "config": {
+      "group_size": 8,
+      "max_steps": 64,
+      "save_every": 8,
+      "eps_low": 0.2,
+      "eps_high": 0.28,
+      "kl_beta": 0.04,
+      "max_kl_ema": 0.012,
+      "lr": 2.5e-06
+    }
+  },
+  "sft_plan": {
+    "dry_run_ok": true,
+    "train_rows": 5143,
+    "valid_rows": 547,
+    "grad_accum": 16,
+    "train_mod_grad_accum": 7,
+    "vlm_images_resolved": 328,
+    "density_adjusted_rows": 0,
+    "batch_conflicts": {
+      "exposures": 7714,
+      "width": 16,
+      "before": 0,
+      "after": 0,
+      "tail_rows": 2571,
+      "original_tail_edges": 0,
+      "tail_edges": 0,
+      "core_rows": 5143,
+      "tail_outside_core": 0
+    },
+    "selection_rows": 424,
+    "image_root": "data/sakae_mini_v4_ready/vlm_images",
+    "filtered_contaminated_rust_rows": 0,
+    "filtered_poisoned_reactivity_rows": 0
+  },
+  "unit_tests": {
+    "local": 147,
+    "graders": 21,
+    "packaged": 151,
+    "counts_overlap": true,
+    "redteam_gold": 14,
+    "redteam_negative_rejected": 14
+  },
+  "legacy_eval_sweep": {
+    "passed": 33,
+    "missing_session_fixture_failure": 1,
+    "absent_eval44_bundle_skip": 1
+  },
+  "source_replay": {
+    "schema": "sakae-v4-exhaustive-e2e-audit-v1",
+    "passed": true,
+    "receipt": "05109a71dd39f1f7b51b270a55627c8d485a3b0d10325a2499a7f6aa5129557c",
+    "v4_sft_rust_live_cargo_tests": "307/307 (307 unit tests passed)",
+    "v4_sft_wasm32_live_checks": "64/64",
+    "ts71_ast_blocks_verified": "1782/1782 (0 errors)",
+    "ui_repair_preferences": 17,
+    "dpo_pairs_verified": "1829/1829",
+    "dpo_chosen_svelte564_0warn": "488/488",
+    "dpo_rejected_svelte564_compiled": "281/281",
+    "dpo_chosen_rust_live_cargo_tests": "144/144 (170 unit tests passed)",
+    "ship_auditor_contract_verified": "516/516",
+    "elapsed_sec": 40.3
+  },
+  "inherited_checks": 635,
+  "quarantined_source_rows": 1,
+  "ui": {
+    "app": {
+      "passed": true,
+      "receipt": "8a9b81af9d4925bccc84f5e20160fe166c3a78fab3da037542a78d228b42aa3b",
+      "lock": "34dc4ac282da8a9a96c51551da7d645882590d17d712ce4a633a1727cd8865f8",
+      "chromium": "161.0.8219.4",
+      "gallery": 10,
+      "results": [
+        {
+          "width": 320,
+          "reducedMotion": "no-preference",
+          "trace": 1,
+          "overflow": false,
+          "violations": [],
+          "errors": []
+        },
+        {
+          "width": 320,
+          "reducedMotion": "reduce",
+          "trace": 0,
+          "overflow": false,
+          "violations": [],
+          "errors": []
+        },
+        {
+          "width": 390,
+          "reducedMotion": "no-preference",
+          "trace": 1,
+          "overflow": false,
+          "violations": [],
+          "errors": []
+        },
+        {
+          "width": 390,
+          "reducedMotion": "reduce",
+          "trace": 0,
+          "overflow": false,
+          "violations": [],
+          "errors": []
+        },
+        {
+          "width": 768,
+          "reducedMotion": "no-preference",
+          "trace": 1,
+          "overflow": false,
+          "violations": [],
+          "errors": []
+        },
+        {
+          "width": 768,
+          "reducedMotion": "reduce",
+          "trace": 0,
+          "overflow": false,
+          "violations": [],
+          "errors": []
+        },
+        {
+          "width": 1440,
+          "reducedMotion": "no-preference",
+          "trace": 1,
+          "overflow": false,
+          "violations": [],
+          "errors": []
+        },
+        {
+          "width": 1440,
+          "reducedMotion": "reduce",
+          "trace": 0,
+          "overflow": false,
+          "violations": [],
+          "errors": []
+        }
+      ]
+    },
+    "matches_previous_png": {
+      "rail-1440.png": "62bb895603af33b310179efe17d1188321bef33aa7ac494f849963df76d7c352",
+      "rail-320.png": "44df4aed56506b25b27bf643e4c03ab64f3e192b8132ea972a67f815f4f1f13d",
+      "rail-768.png": "cac80537fba2c759a38f628cf2b1e863107d736b8e6a10bad97ac58bea4bae68",
+      "rail-390.png": "fef16127a95936476000b445cdc4613b4cf75574c64caae5e9e50268abac02f3"
+    },
+    "layouts": {
+      "chromium": {
+        "engine": "161.0.8219.4",
+        "cases": 1883,
+        "errors": [],
+        "runs": [
+          {
+            "type": "scenes",
+            "width": 320,
+            "font": 16,
+            "count": 215,
+            "problems": {}
+          },
+          {
+            "type": "scenes",
+            "width": 390,
+            "font": 16,
+            "count": 215,
+            "problems": {}
+          },
+          {
+            "type": "scenes",
+            "width": 768,
+            "font": 16,
+            "count": 215,
+            "problems": {}
+          },
+          {
+            "type": "scenes",
+            "width": 900,
+            "font": 16,
+            "count": 215,
+            "problems": {}
+          },
+          {
+            "type": "scenes",
+            "width": 1440,
+            "font": 16,
+            "count": 215,
+            "problems": {}
+          },
+          {
+            "type": "scenes",
+            "width": 320,
+            "font": 20,
+            "count": 215,
+            "problems": {}
+          },
+          {
+            "type": "scenes",
+            "width": 900,
+            "font": 20,
+            "count": 215,
+            "problems": {}
+          },
+          {
+            "type": "panels",
+            "width": 320,
+            "font": 16,
+            "count": 54,
+            "problems": {}
+          },
+          {
+            "type": "panels",
+            "width": 390,
+            "font": 16,
+            "count": 54,
+            "problems": {}
+          },
+          {
+            "type": "panels",
+            "width": 768,
+            "font": 16,
+            "count": 54,
+            "problems": {}
+          },
+          {
+            "type": "panels",
+            "width": 900,
+            "font": 16,
+            "count": 54,
+            "problems": {}
+          },
+          {
+            "type": "panels",
+            "width": 1440,
+            "font": 16,
+            "count": 54,
+            "problems": {}
+          },
+          {
+            "type": "panels",
+            "width": 320,
+            "font": 20,
+            "count": 54,
+            "problems": {}
+          },
+          {
+            "type": "panels",
+            "width": 900,
+            "font": 20,
+            "count": 54,
+            "problems": {}
+          }
+        ]
+      },
+      "webkit": {
+        "engine": "27.2",
+        "cases": 1883,
+        "errors": [],
+        "runs": [
+          {
+            "type": "scenes",
+            "width": 320,
+            "font": 16,
+            "count": 215,
+            "problems": {}
+          },
+          {
+            "type": "scenes",
+            "width": 390,
+            "font": 16,
+            "count": 215,
+            "problems": {}
+          },
+          {
+            "type": "scenes",
+            "width": 768,
+            "font": 16,
+            "count": 215,
+            "problems": {}
+          },
+          {
+            "type": "scenes",
+            "width": 900,
+            "font": 16,
+            "count": 215,
+            "problems": {}
+          },
+          {
+            "type": "scenes",
+            "width": 1440,
+            "font": 16,
+            "count": 215,
+            "problems": {}
+          },
+          {
+            "type": "scenes",
+            "width": 320,
+            "font": 20,
+            "count": 215,
+            "problems": {}
+          },
+          {
+            "type": "scenes",
+            "width": 900,
+            "font": 20,
+            "count": 215,
+            "problems": {}
+          },
+          {
+            "type": "panels",
+            "width": 320,
+            "font": 16,
+            "count": 54,
+            "problems": {}
+          },
+          {
+            "type": "panels",
+            "width": 390,
+            "font": 16,
+            "count": 54,
+            "problems": {}
+          },
+          {
+            "type": "panels",
+            "width": 768,
+            "font": 16,
+            "count": 54,
+            "problems": {}
+          },
+          {
+            "type": "panels",
+            "width": 900,
+            "font": 16,
+            "count": 54,
+            "problems": {}
+          },
+          {
+            "type": "panels",
+            "width": 1440,
+            "font": 16,
+            "count": 54,
+            "problems": {}
+          },
+          {
+            "type": "panels",
+            "width": 320,
+            "font": 20,
+            "count": 54,
+            "problems": {}
+          },
+          {
+            "type": "panels",
+            "width": 900,
+            "font": 20,
+            "count": 54,
+            "problems": {}
+          }
+        ]
+      },
+      "firefox": {
+        "engine": "162.0.1",
+        "cases": 1883,
+        "errors": [],
+        "runs": [
+          {
+            "type": "scenes",
+            "width": 320,
+            "font": 16,
+            "count": 215,
+            "problems": {}
+          },
+          {
+            "type": "scenes",
+            "width": 390,
+            "font": 16,
+            "count": 215,
+            "problems": {}
+          },
+          {
+            "type": "scenes",
+            "width": 768,
+            "font": 16,
+            "count": 215,
+            "problems": {}
+          },
+          {
+            "type": "scenes",
+            "width": 900,
+            "font": 16,
+            "count": 215,
+            "problems": {}
+          },
+          {
+            "type": "scenes",
+            "width": 1440,
+            "font": 16,
+            "count": 215,
+            "problems": {}
+          },
+          {
+            "type": "scenes",
+            "width": 320,
+            "font": 20,
+            "count": 215,
+            "problems": {}
+          },
+          {
+            "type": "scenes",
+            "width": 900,
+            "font": 20,
+            "count": 215,
+            "problems": {}
+          },
+          {
+            "type": "panels",
+            "width": 320,
+            "font": 16,
+            "count": 54,
+            "problems": {}
+          },
+          {
+            "type": "panels",
+            "width": 390,
+            "font": 16,
+            "count": 54,
+            "problems": {}
+          },
+          {
+            "type": "panels",
+            "width": 768,
+            "font": 16,
+            "count": 54,
+            "problems": {}
+          },
+          {
+            "type": "panels",
+            "width": 900,
+            "font": 16,
+            "count": 54,
+            "problems": {}
+          },
+          {
+            "type": "panels",
+            "width": 1440,
+            "font": 16,
+            "count": 54,
+            "problems": {}
+          },
+          {
+            "type": "panels",
+            "width": 320,
+            "font": 20,
+            "count": 54,
+            "problems": {}
+          },
+          {
+            "type": "panels",
+            "width": 900,
+            "font": 20,
+            "count": 54,
+            "problems": {}
+          }
+        ]
+      }
+    },
+    "interaction_replay": {
+      "panels": 54,
+      "scenes": 215,
+      "retargets": 69,
+      "remounts": 146,
+      "ts_probes": 41524,
+      "caught": 1440,
+      "reviews": 136
+    }
+  },
+  "docker": {
+    "image": "sha256:bca8bd1d379b7ad0638a29a90c8434a670d10c0726d04d8e481904313a92b266",
+    "network": "none",
+    "privileged": false,
+    "compiler_controls": [
+      [
+        "rust_2024",
+        true,
+        "cargo_test_ok"
+      ],
+      [
+        "rust_2024",
+        false,
+        "cargo_test_failed"
+      ],
+      [
+        "wasm32",
+        true,
+        "wasm32_check_ok"
+      ],
+      [
+        "wasm32",
+        false,
+        "wasm32_check_failed"
+      ]
+    ],
+    "numerical": {
+      "passed": true,
+      "bindings": [
+        "advance_w14",
+        "peak_w19",
+        "ac_rms_w23",
+        "cosine_w25",
+        "stereo_rms_w27",
+        "squared_length_w29",
+        "camera_w30",
+        "circular_w32"
+      ],
+      "bank": "dec2ac01c18e292e9885ea5a18b9b28230de6d14f26eaf09c4409848490e1275",
+      "source": "f749afec710ef5c6d5710e1f3da29f8dc2c6fe16124bac820ef1d9d50e41b56f",
+      "native": 72,
+      "wasm": 72,
+      "active": "f948e269100660bc7ceb33e0727fa0cb430cda72cb485856e26c18abff27c8e8",
+      "contracts": "c453afe4c9d8ed1f5de221eb140a04a15df7e03e366308e36cfd4703bc4fa0fb",
+      "partial": [],
+      "secondary": [
+        "rlvr3_wasm_14_lerp_buf",
+        "rlvr3_wasm_19_clamp_rms",
+        "rlvr3_wasm_23_clamp_rms",
+        "rlvr3_wasm_25_dot_prod",
+        "rlvr3_wasm_27_clamp_rms",
+        "rlvr3_wasm_29_dot_prod",
+        "rlvr3_wasm_30_lerp_buf",
+        "rlvr3_wasm_32_moving_avg"
+      ],
+      "binary": "3584f076dbdcef7910b215d8c4fe1bf92323fecbe67de8329fb0a0f910e02846"
+    },
+    "binding_variants": 24
+  },
+  "versions": {
+    "registry_check_utc": "2027-01-01T02:48:42.714434+00:00",
+    "cutoff": "2026-12-31",
+    "policy": "Highest stable non-yanked/non-deprecated release published by cutoff, Node LTS.",
+    "targets": {
+      "npm": 47,
+      "pypi": 20,
+      "cargo": 29,
+      "runtime": 2
+    },
+    "updates": {
+      "jiff": {
+        "version": "1.2.0",
+        "published": "2026-12-31T23:59:05.164126Z",
+        "source": "https://crates.io/api/v1/crates/jiff"
+      },
+      "thiserror": {
+        "version": "2.0.29",
+        "published": "2026-12-31T22:18:06.856192Z",
+        "source": "https://crates.io/api/v1/crates/thiserror"
+      }
+    },
+    "tokenizers": {
+      "registry": "1.0.1",
+      "locked": "0.23.3",
+      "constraint": "transformers 5.27.1 requires >=0.23.1,<0.24"
+    },
+    "uv_bootstrap": "0.13.8",
+    "runtime_scope": "Direct dependency targets and selected compatible runtime. No exhaustive latest-transitive claim."
+  },
+  "verified_model": {
+    "id": "Qwen/Qwen3.5-9B",
+    "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+    "shards": 4,
+    "shard_bytes": 19306310880,
+    "files": 420,
+    "cache_lock": "9aba4cc800d64cac04457fd911985ecfe8b3ae2dcd86d947c5a83ee2247489ac",
+    "trusted_kernel_publisher": true,
+    "fresh_kernel_replay": 407
+  },
+  "first_smoke": {
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+    "receipt": "8a9b81af9d4925bccc84f5e20160fe166c3a78fab3da037542a78d228b42aa3b",
+    "rank": 64,
+    "alpha": 128,
+    "probes": {
+      "train": {
+        "id": "pattern_b1cf69eb39f7b2abff73",
+        "length": 22356
+      },
+      "vision": {
+        "id": "forge_design_vlm_sft::ent_sft_train_vlm_build_collab_workspace_541",
+        "length": 15255
+      },
+      "dpo": {
+        "id": "dpo_mined_b9681635c0bb8a36",
+        "length": 4622
+      }
+    },
+    "bank": "f948e269100660bc7ceb33e0727fa0cb430cda72cb485856e26c18abff27c8e8",
+    "compiler": "external-docker",
+    "torch_version": "2.16.0+cu132",
+    "cuda": "13.2",
+    "device_bytes": 85094825984,
+    "train": {
+      "loss": 0.046686846762895584,
+      "norm": 2.3573172092437744,
+      "tokens": 22356
+    },
+    "vision": {
+      "loss": 0.9486759305000305,
+      "norm": 2.1976683139801025,
+      "tokens": 15255
+    },
+    "preference": {
+      "loss": 0.6964876055717468,
+      "norm": 12.485797882080078
+    },
+    "attempts": [
+      {
+        "id": "rlvr3_rs_01_axum_sem",
+        "rewards": [
+          -1.0,
+          -1.0,
+          -0.767,
+          -1.0,
+          -1.0,
+          -1.0,
+          -0.6,
+          -0.767
+        ],
+        "reasons": [
+          "missing_rust_block",
+          "missing_rust_block",
+          "cargo_test_failed",
+          "missing_rust_block",
+          "missing_rust_block",
+          "missing_rust_block",
+          "cargo_test_failed",
+          "cargo_test_failed"
+        ],
+        "tokens": [
+          2048,
+          2048,
+          2048,
+          2048,
+          2048,
+          2048,
+          2047,
+          2048
+        ],
+        "nonconstant": true
+      }
+    ],
+    "generation": {
+      "id": "rlvr3_rs_01_axum_sem",
+      "rewards": [
+        -1.0,
+        -1.0,
+        -0.767,
+        -1.0,
+        -1.0,
+        -1.0,
+        -0.6,
+        -0.767
+      ],
+      "reasons": [
+        "missing_rust_block",
+        "missing_rust_block",
+        "cargo_test_failed",
+        "missing_rust_block",
+        "missing_rust_block",
+        "missing_rust_block",
+        "cargo_test_failed",
+        "cargo_test_failed"
+      ],
+      "tokens": [
+        2048,
+        2048,
+        2048,
+        2048,
+        2048,
+        2048,
+        2047,
+        2048
+      ],
+      "nonconstant": true
+    },
+    "rl_updates": [
+      {
+        "norm": 0.2816646099090576,
+        "loss": 0.0001204758882522583,
+        "kl": 0.0004700537363280673,
+        "kl_ema": 0.0004700537363280673
+      },
+      {
+        "norm": 0.2884581685066223,
+        "loss": -0.002004586160182953,
+        "kl": 0.0006579267289592969,
+        "kl_ema": 0.0004888410355911902
+      }
+    ],
+    "reference_verified": true,
+    "peak_allocated_bytes": 34889786368,
+    "peak_reserved_bytes": 37199282176,
+    "passed": true,
+    "temporary_adapter_removed": true
+  },
+  "first_bundle_sha256": "9baeb3cfcfc74a8e300a917e2f3830836a838e1a4905704be0b4b9601b5fc50c",
+  "intermediate_attempt": {
+    "sha256": "247ab26c8e00240571ffd844de78928ebae77b1fde757baf30439bd69a8830fb",
+    "stopped_before_model": "The path check rejected shared Hub blobs. The corrected check still verifies every byte."
+  },
+  "vocabulary_check": {
+    "max_token_id": 248069,
+    "config_vocab": 248320,
+    "dims": {
+      "lm_head.weight": [
+        248320,
+        4096
+      ],
+      "model.language_model.embed_tokens.weight": [
+        248320,
+        4096
+      ]
+    },
+    "adapters": [
+      {
+        "tensors": 496,
+        "vocab_change": false
+      },
+      {
+        "tensors": 496,
+        "vocab_change": false
+      }
+    ]
+  },
+  "stack_replay": {
+    "shipping": {
+      "patched": 256,
+      "caught": 256
+    },
+    "wgsl": [
+      {
+        "browser": "chromium",
+        "version": "161.0.8219.4",
+        "checked": 256,
+        "detected": 256,
+        "worst": 0.00022397333353652016,
+        "worstPlain": 1.5291312926990486e-07,
+        "minBroken": 0.10546875,
+        "adapter": "google",
+        "architecture": "swiftshader",
+        "samples": 67
+      },
+      {
+        "browser": "webkit",
+        "version": "27.2",
+        "checked": 256,
+        "detected": 256,
+        "worst": 2.384185793236071e-07,
+        "worstPlain": 1.5291312926990486e-07,
+        "minBroken": 0.10546875,
+        "adapter": "apple",
+        "architecture": "apple",
+        "samples": 67
+      }
+    ],
+    "postgres": {
+      "checked": 189,
+      "controls": 189,
+      "rollbacks": 189,
+      "races": 189,
+      "tenant": 189,
+      "stale": 189,
+      "denied": 189,
+      "engine": "postgres (PostgreSQL) 18.7"
+    },
+    "axum": {
+      "correct": 256,
+      "controls": 256,
+      "requests": 3584
+    }
+  },
+  "review_companions": {
+    "reduced_motion": 16,
+    "animated": 16,
+    "faulty": 16
+  },
+  "gpu_dry_runs_match_after_normalizing_image_root": true,
+  "final_smoke": {
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+    "receipt": "8a9b81af9d4925bccc84f5e20160fe166c3a78fab3da037542a78d228b42aa3b",
+    "rank": 64,
+    "alpha": 128,
+    "probes": {
+      "train": {
+        "id": "pattern_b1cf69eb39f7b2abff73",
+        "length": 22356
+      },
+      "vision": {
+        "id": "forge_design_vlm_sft::ent_sft_train_vlm_build_collab_workspace_541",
+        "length": 15255
+      },
+      "dpo": {
+        "id": "dpo_mined_b9681635c0bb8a36",
+        "length": 4622
+      }
+    },
+    "bank": "f948e269100660bc7ceb33e0727fa0cb430cda72cb485856e26c18abff27c8e8",
+    "compiler": "external-docker",
+    "torch_version": "2.16.0+cu132",
+    "cuda": "13.2",
+    "device_bytes": 85094825984,
+    "train": {
+      "loss": 0.046686846762895584,
+      "norm": 2.352139472961426,
+      "tokens": 22356
+    },
+    "vision": {
+      "loss": 0.9490504860877991,
+      "norm": 2.1892058849334717,
+      "tokens": 15255
+    },
+    "preference": {
+      "loss": 0.6964985728263855,
+      "norm": 14.728902816772461
+    },
+    "attempts": [
+      {
+        "id": "rlvr3_rs_01_axum_sem",
+        "rewards": [
+          -0.45,
+          -0.45,
+          -1.0,
+          -0.45,
+          -1.0,
+          -1.0,
+          -0.533,
+          -1.0
+        ],
+        "reasons": [
+          "cargo_test_failed",
+          "cargo_test_failed",
+          "missing_rust_block",
+          "cargo_test_failed",
+          "missing_rust_block",
+          "missing_rust_block",
+          "cargo_test_failed",
+          "missing_rust_block"
+        ],
+        "tokens": [
+          1282,
+          1126,
+          2048,
+          1808,
+          2048,
+          2048,
+          1147,
+          2048
+        ],
+        "thinking": false,
+        "passed": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "ended": [
+          true,
+          true,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false
+        ],
+        "nonconstant": true
+      }
+    ],
+    "generation": {
+      "id": "rlvr3_rs_01_axum_sem",
+      "rewards": [
+        -0.45,
+        -0.45,
+        -1.0,
+        -0.45,
+        -1.0,
+        -1.0,
+        -0.533,
+        -1.0
+      ],
+      "reasons": [
+        "cargo_test_failed",
+        "cargo_test_failed",
+        "missing_rust_block",
+        "cargo_test_failed",
+        "missing_rust_block",
+        "missing_rust_block",
+        "cargo_test_failed",
+        "missing_rust_block"
+      ],
+      "tokens": [
+        1282,
+        1126,
+        2048,
+        1808,
+        2048,
+        2048,
+        1147,
+        2048
+      ],
+      "thinking": false,
+      "passed": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "ended": [
+        true,
+        true,
+        false,
+        true,
+        false,
+        false,
+        true,
+        false
+      ],
+      "nonconstant": true
+    },
+    "rl_updates": [
+      {
+        "norm": 0.48704373836517334,
+        "loss": 0.2032867893576622,
+        "kl": 0.0006360350082563501,
+        "kl_ema": 0.0006360350082563501
+      },
+      {
+        "norm": 0.43811148405075073,
+        "loss": 0.2000054568052292,
+        "kl": 0.0008886994536360089,
+        "kl_ema": 0.000661301452794316
+      }
+    ],
+    "reference_verified": true,
+    "peak_allocated_bytes": 34889786368,
+    "peak_reserved_bytes": 37199282176,
+    "passed": true,
+    "temporary_adapter_removed": true
+  },
+  "operational_limits": [
+    "The host lacked bubblewrap and unprivileged user namespaces. No production grading or training was attempted.",
+    "Only one Rust task was used for the same-seed comparison. The compiler manifests also changed.",
+    "A compiler pass checks code, static requirements and generated tests. It does not independently establish task correctness.",
+    "No trained V4 checkpoint or matched external comparator was evaluated."
+  ],
+  "host": {
+    "secure_pods": 1,
+    "sku": "A100 SXM 80 GB",
+    "driver": "595.112.07",
+    "image": "runpod/pytorch:3.1.1-cu1320-torch2150-ubuntu2404",
+    "user_namespaces": false,
+    "bubblewrap": false,
+    "exposed_port": "SSH only",
+    "persistent_volume_gb": 0,
+    "start_utc": "2027-01-01T02:40:40.193470+00:00",
+    "termination_confirmed_utc": "2027-01-01T03:08:40.197372+00:00",
+    "elapsed_seconds": 1680,
+    "terminated": true,
+    "api_rechecked": true,
+    "quoted_usd_per_hour": 2.19,
+    "time_estimate_usd": 1.022,
+    "budget_usd": 5,
+    "billing_check": {
+      "rows": 0,
+      "checked_utc": "2027-01-01T03:09:46.732000+00:00",
+      "amounts": []
+    },
+    "warnings": [
+      "Offline mode skipped online kernel trust checks. The Hub reported trustedKernelPublisher=true in an independent query.",
+      "PEFT offline save assumed the vocabulary was unchanged. Independent tensor headers verified the assumption.",
+      "Activation checkpointing disables use_cache during backward passes. Rollout generation explicitly enables it."
+    ]
+  },
+  "replay_sha256": "8ae99e43c22da4519fae1cb5283aa13a63fd6398b6da6ed9d2c47574c59c776a"
+}

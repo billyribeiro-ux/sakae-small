@@ -1,0 +1,11 @@
+{
+  "id": "bands",
+  "request": "ba2855db57e93f35c8307cbf7649cbeea994379868507d8cd6f72d76777a16e0",
+  "prompt": "9e4442af4a1e0c289d99ba93fd30e9e1816e4bd6d420f261d87edb8f007f3469",
+  "input_tokens": 811,
+  "response": "92177c62157c07e66bb5c8855d1ea97b7912156e314af57d03dddccbb940b192",
+  "tokens": 300,
+  "sequence": "b50acaa1a3a969945f9318a74696fd23e83d4f0d14fe4303ff14b8e3552a9621",
+  "finish": "stop",
+  "text": "{\n  \"verdict\": \"FAIL\",\n  \"escalation_reason\": null,\n  \"findings\": [\n    {\n      \"description\": \"Incorrect channel mapping logic for interleaved samples.\",\n      \"evidence\": \"For an interleaved buffer with 2 channels, index 1 corresponds to Channel 1. The formula Math.floor(1/2) evaluates to 0. The correct formula is modulo: i % channels.\"\n    }\n  ],\n  \"patches\": [\n    {\n      \"file\": \"src/lib/channel.ts\",\n      \"search\": \"Math.floor(i/channels)\",\n      \"replace\": \"i % channels\"\n    }\n  ],\n  \"regression_test_patch\": {\n    \"file\": \"src/lib/channel.ts\",\n    \"search\": \"}\",\n    \"replace\": \"}\\n\\n// Regression Test\\nif (channel(1, 2) !== 1) throw new Error('Channel mapping error at index 1');\\nif (channel(2, 4) !== 0) throw new Error('Channel mapping error at index 2');\\nif (channel(0, 1) !== 0) throw new Error('Channel mapping error at index 0');\\nif (channel(10, 3) !== 3) throw new Error('Channel mapping error at index 10');\"\n  }\n}"
+}

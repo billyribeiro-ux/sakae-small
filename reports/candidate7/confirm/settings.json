@@ -1,0 +1,16 @@
+{
+  "seeds": [
+    20270125,
+    20270127,
+    20270129,
+    20270131
+  ],
+  "retry_seed": 20270201,
+  "policy": "015341c9a36416c89c1acfecd2955d1830a9304b7dfde7e0f2d487eb09bb8baf",
+  "wrapper": "b86bda8491d65b03be322b13264e97e6933b340b88a4912726911cf82c446403",
+  "group": 8,
+  "arms": {
+    "existing": ""
+  },
+  "retries": 1
+}

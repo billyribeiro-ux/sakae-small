@@ -1,0 +1,1215 @@
+{
+  "scores": {
+    "valid": {
+      "source": {
+        "detected": 11,
+        "bugs": 31,
+        "false_alarms": 1,
+        "clean": 33
+      }
+    },
+    "b50": {
+      "source": {
+        "detected": 9,
+        "bugs": 25,
+        "false_alarms": 0,
+        "clean": 25
+      },
+      "classifier": {
+        "detected": 5,
+        "bugs": 25,
+        "false_alarms": 0,
+        "clean": 25
+      },
+      "combined": {
+        "detected": 12,
+        "bugs": 25,
+        "false_alarms": 0,
+        "clean": 25
+      }
+    },
+    "sab60": {
+      "source": {
+        "detected": 13,
+        "bugs": 40,
+        "false_alarms": 0,
+        "clean": 20
+      },
+      "classifier": {
+        "detected": 2,
+        "bugs": 40,
+        "false_alarms": 0,
+        "clean": 20
+      },
+      "combined": {
+        "detected": 13,
+        "bugs": 40,
+        "false_alarms": 0,
+        "clean": 20
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "v2_aud_sab_pass_03",
+      "defect": false,
+      "signals": [
+        [
+          "a11y_no_interactive_element_to_noninteractive_role",
+          24
+        ]
+      ]
+    },
+    {
+      "id": "v2_aud_pass_sv_04",
+      "defect": false,
+      "signals": []
+    },
+    {
+      "id": "v4bank_twin_pass_0074",
+      "defect": false,
+      "signals": []
+    },
+    {
+      "id": "v4bank_twin_pass_0041",
+      "defect": false,
+      "signals": []
+    },
+    {
+      "id": "v1_2_aud_rs_pass_ok_axum_delete",
+      "defect": false,
+      "signals": []
+    },
+    {
+      "id": "v2_aud_fail_sv_04",
+      "defect": true,
+      "signals": [
+        [
+          "lifecycle-requestAnimationFrame",
+          4
+        ]
+      ]
+    },
+    {
+      "id": "v8_p1_fail_valid_sk_b004",
+      "defect": true,
+      "signals": []
+    },
+    {
+      "id": "v8_p1_fail_valid_sk_b002",
+      "defect": true,
+      "signals": [
+        [
+          "attribute_invalid_name",
+          26
+        ]
+      ]
+    },
+    {
+      "id": "v8_p1_fail_valid_sk_x001",
+      "defect": true,
+      "signals": [
+        [
+          "constant_assignment",
+          16
+        ]
+      ]
+    },
+    {
+      "id": "v8_p1_pass_valid_2_002",
+      "defect": false,
+      "signals": []
+    },
+    {
+      "id": "v1_2_aud_rs_open_redirect_header",
+      "defect": true,
+      "signals": []
+    },
+    {
+      "id": "v8_p1_fail_valid_sk_b000",
+      "defect": true,
+      "signals": []
+    },
+    {
+      "id": "v1_2_aud_pw_route_hang",
+      "defect": true,
+      "signals": []
+    },
+    {
+      "id": "v8_p1_pass_valid_1_005",
+      "defect": false,
+      "signals": []
+    },
+    {
+      "id": "v8_p1_fail_valid_cdp_b006",
+      "defect": true,
+      "signals": [
+        [
+          "late-wait",
+          6
+        ]
+      ]
+    },
+    {
+      "id": "v8_p1_pass_valid_2_007",
+      "defect": false,
+      "signals": []
+    },
+    {
+      "id": "v8_p1_fail_valid_rs_b006",
+      "defect": true,
+      "signals": []
+    },
+    {
+      "id": "v8_p1_pass_valid_2_001",
+      "defect": false,
+      "signals": []
+    },
+    {
+      "id": "v8_p1_fail_valid_sk_x000",
+      "defect": true,
+      "signals": []
+    },
+    {
+      "id": "v1_2_aud_rs_jwt_str_replace_char",
+      "defect": true,
+      "signals": []
+    },
+    {
+      "id": "v1_2_aud_sv_autofocus_a11y",
+      "defect": true,
+      "signals": []
+    },
+    {
+      "id": "v1_2_aud_sv_pass_ok_data_status_css",
+      "defect": false,
+      "signals": []
+    },
+    {
+      "id": "v1_2_aud_rs_mutex_await_cache_refresh",
+      "defect": true,
+      "signals": [
+        [
+          "guard-across-await",
+          22
+        ]
+      ]
+    },
+    {
+      "id": "v8_p1_pass_valid_1_002",
+      "defect": false,
+      "signals": []
+    },
+    {
+      "id": "v8_p1_fail_valid_cdp_b002",
+      "defect": true,
+      "signals": []
+    },
+    {
+      "id": "v8_p1_fail_valid_sk_x002",
+      "defect": true,
+      "signals": []
+    },
+    {
+      "id": "v8_p1_fail_valid_sk_b001",
+      "defect": true,
+      "signals": [
+        [
+          "state_invalid_placement",
+          6
+        ]
+      ]
+    },
+    {
+      "id": "v2_aud_sab_fail_03",
+      "defect": true,
+      "signals": [
+        [
+          "state_referenced_locally",
+          3
+        ]
+      ]
+    },
+    {
+      "id": "v8_p1_pass_valid_0_007",
+      "defect": false,
+      "signals": []
+    },
+    {
+      "id": "v4bank_twin_pass_0047",
+      "defect": false,
+      "signals": []
+    },
+    {
+      "id": "v4bank_twin_pass_0090",
+      "defect": false,
+      "signals": []
+    },
+    {
+      "id": "v1_2_aud_sv_xss_at_html",
+      "defect": true,
+      "signals": []
+    },
+    {
+      "id": "v8_p1_pass_valid_1_001",
+      "defect": false,
+      "signals": []
+    },
+    {
+      "id": "v1_2_aud_rs_pass_test_unwrap_ok_1",
+      "defect": false,
+      "signals": []
+    },
+    {
+      "id": "v4bank_twin_pass_0004",
+      "defect": false,
+      "signals": []
+    },
+    {
+      "id": "v1_2_aud_rs_pass_ok_secret_eq",
+      "defect": false,
+      "signals": []
+    },
+    {
+      "id": "v8_p1_fail_valid_cdp_b001",
+      "defect": true,
+      "signals": []
+    },
+    {
+      "id": "v1_2_aud_sv_label_not_associated",
+      "defect": true,
+      "signals": []
+    },
+    {
+      "id": "v1_2_aud_rs_chrono_ban_3",
+      "defect": true,
+      "signals": []
+    },
+    {
+      "id": "v8_p1_fail_valid_cdp_x000",
+      "defect": true,
+      "signals": []
+    },
+    {
+      "id": "v1_2_aud_rs_dashmap_deadlock_1",
+      "defect": true,
+      "signals": []
+    },
+    {
+      "id": "v8_p1_fail_valid_cdp_b003",
+      "defect": true,
+      "signals": []
+    },
+    {
+      "id": "v1_2_aud_pw_sleep_login",
+      "defect": true,
+      "signals": [
+        [
+          "fixed-sleep",
+          5
+        ]
+      ]
+    },
+    {
+      "id": "v1_2_aud_sv_const_dollar_state",
+      "defect": true,
+      "signals": [
+        [
+          "dollar_prefix_invalid",
+          2
+        ]
+      ]
+    },
+    {
+      "id": "v1_2_aud_rs_pass_ok_url_https_only",
+      "defect": false,
+      "signals": []
+    },
+    {
+      "id": "v1_2_aud_sv_pass_snippet_render_ok",
+      "defect": false,
+      "signals": []
+    },
+    {
+      "id": "v1_2_aud_rs_unwrap_hdr_org",
+      "defect": true,
+      "signals": [
+        [
+          "rust-panic",
+          5
+        ]
+      ]
+    },
+    {
+      "id": "v1_2_aud_rs_pass_bounded_alloc_clean",
+      "defect": false,
+      "signals": []
+    },
+    {
+      "id": "v4bank_twin_pass_0071",
+      "defect": false,
+      "signals": []
+    },
+    {
+      "id": "v1_2_aud_rs_pass_cookie_hardened_clean",
+      "defect": false,
+      "signals": []
+    },
+    {
+      "id": "v8_p1_pass_valid_2_005",
+      "defect": false,
+      "signals": []
+    },
+    {
+      "id": "v8_p1_pass_valid_0_005",
+      "defect": false,
+      "signals": []
+    },
+    {
+      "id": "v8_p1_pass_valid_0_002",
+      "defect": false,
+      "signals": []
+    },
+    {
+      "id": "v8_p1_fail_valid_rs_x003",
+      "defect": true,
+      "signals": [
+        [
+          "routing-path",
+          43
+        ]
+      ]
+    },
+    {
+      "id": "v4bank_twin_pass_0002",
+      "defect": false,
+      "signals": []
+    },
+    {
+      "id": "v1_2_aud_sv_pass_ok_prerender_meta",
+      "defect": false,
+      "signals": []
+    },
+    {
+      "id": "v1_2_aud_pw_pass_ok_modal_escape",
+      "defect": false,
+      "signals": []
+    },
+    {
+      "id": "v8_p1_pass_valid_2_003",
+      "defect": false,
+      "signals": []
+    },
+    {
+      "id": "v8_p1_fail_valid_cdp_b000",
+      "defect": true,
+      "signals": []
+    },
+    {
+      "id": "v8_p1_fail_valid_rs_b001",
+      "defect": true,
+      "signals": []
+    },
+    {
+      "id": "v1_2_aud_pw_hardcoded_prod_url",
+      "defect": true,
+      "signals": []
+    },
+    {
+      "id": "v4bank_twin_pass_0021",
+      "defect": false,
+      "signals": []
+    },
+    {
+      "id": "v8_p1_pass_valid_2_006",
+      "defect": false,
+      "signals": []
+    },
+    {
+      "id": "v8_p1_pass_valid_0_009",
+      "defect": false,
+      "signals": []
+    },
+    {
+      "id": "b200_aud_sv01_fail",
+      "defect": true,
+      "signals": [
+        [
+          "state_referenced_locally",
+          3
+        ]
+      ],
+      "classifier": false
+    },
+    {
+      "id": "b200_aud_sv01_pass",
+      "defect": false,
+      "signals": [],
+      "classifier": false
+    },
+    {
+      "id": "b200_aud_sv02_fail",
+      "defect": true,
+      "signals": [
+        [
+          "a11y_click_events_have_key_events",
+          4
+        ],
+        [
+          "a11y_no_noninteractive_element_interactions",
+          4
+        ]
+      ],
+      "classifier": false
+    },
+    {
+      "id": "b200_aud_sv02_pass",
+      "defect": false,
+      "signals": [],
+      "classifier": false
+    },
+    {
+      "id": "b200_aud_sv03_fail",
+      "defect": true,
+      "signals": [
+        [
+          "a11y_click_events_have_key_events",
+          4
+        ],
+        [
+          "a11y_no_noninteractive_element_interactions",
+          4
+        ]
+      ],
+      "classifier": false
+    },
+    {
+      "id": "b200_aud_sv03_pass",
+      "defect": false,
+      "signals": [],
+      "classifier": false
+    },
+    {
+      "id": "b200_aud_sv04_fail",
+      "defect": true,
+      "signals": [
+        [
+          "bind_invalid_expression",
+          4
+        ]
+      ],
+      "classifier": false
+    },
+    {
+      "id": "b200_aud_sv04_pass",
+      "defect": false,
+      "signals": [],
+      "classifier": false
+    },
+    {
+      "id": "b200_aud_sv05_fail",
+      "defect": true,
+      "signals": [
+        [
+          "lifecycle-requestAnimationFrame",
+          3
+        ]
+      ],
+      "classifier": false
+    },
+    {
+      "id": "b200_aud_sv05_pass",
+      "defect": false,
+      "signals": [],
+      "classifier": false
+    },
+    {
+      "id": "b200_aud_sv06_fail",
+      "defect": true,
+      "signals": [],
+      "classifier": true
+    },
+    {
+      "id": "b200_aud_sv06_pass",
+      "defect": false,
+      "signals": [],
+      "classifier": false
+    },
+    {
+      "id": "b200_aud_sv07_fail",
+      "defect": true,
+      "signals": [],
+      "classifier": false
+    },
+    {
+      "id": "b200_aud_sv07_pass",
+      "defect": false,
+      "signals": [],
+      "classifier": false
+    },
+    {
+      "id": "b200_aud_sv08_fail",
+      "defect": true,
+      "signals": [],
+      "classifier": false
+    },
+    {
+      "id": "b200_aud_sv08_pass",
+      "defect": false,
+      "signals": [],
+      "classifier": false
+    },
+    {
+      "id": "b200_aud_sv09_fail",
+      "defect": true,
+      "signals": [],
+      "classifier": true
+    },
+    {
+      "id": "b200_aud_sv09_pass",
+      "defect": false,
+      "signals": [],
+      "classifier": false
+    },
+    {
+      "id": "b200_aud_sv10_fail",
+      "defect": true,
+      "signals": [],
+      "classifier": false
+    },
+    {
+      "id": "b200_aud_sv10_pass",
+      "defect": false,
+      "signals": [],
+      "classifier": false
+    },
+    {
+      "id": "b200_aud_rs01_fail",
+      "defect": true,
+      "signals": [],
+      "classifier": false
+    },
+    {
+      "id": "b200_aud_rs01_pass",
+      "defect": false,
+      "signals": [],
+      "classifier": false
+    },
+    {
+      "id": "b200_aud_rs02_fail",
+      "defect": true,
+      "signals": [],
+      "classifier": false
+    },
+    {
+      "id": "b200_aud_rs02_pass",
+      "defect": false,
+      "signals": [],
+      "classifier": false
+    },
+    {
+      "id": "b200_aud_rs03_fail",
+      "defect": true,
+      "signals": [
+        [
+          "route-capture",
+          2
+        ]
+      ],
+      "classifier": false
+    },
+    {
+      "id": "b200_aud_rs03_pass",
+      "defect": false,
+      "signals": [],
+      "classifier": false
+    },
+    {
+      "id": "b200_aud_rs04_fail",
+      "defect": true,
+      "signals": [],
+      "classifier": false
+    },
+    {
+      "id": "b200_aud_rs04_pass",
+      "defect": false,
+      "signals": [],
+      "classifier": false
+    },
+    {
+      "id": "b200_aud_rs05_fail",
+      "defect": true,
+      "signals": [
+        [
+          "rust-panic",
+          2
+        ]
+      ],
+      "classifier": true
+    },
+    {
+      "id": "b200_aud_rs05_pass",
+      "defect": false,
+      "signals": [],
+      "classifier": false
+    },
+    {
+      "id": "b200_aud_rs06_fail",
+      "defect": true,
+      "signals": [],
+      "classifier": false
+    },
+    {
+      "id": "b200_aud_rs06_pass",
+      "defect": false,
+      "signals": [],
+      "classifier": false
+    },
+    {
+      "id": "b200_aud_rs07_fail",
+      "defect": true,
+      "signals": [
+        [
+          "rust-panic",
+          3
+        ]
+      ],
+      "classifier": false
+    },
+    {
+      "id": "b200_aud_rs07_pass",
+      "defect": false,
+      "signals": [],
+      "classifier": false
+    },
+    {
+      "id": "b200_aud_rs08_fail",
+      "defect": true,
+      "signals": [],
+      "classifier": false
+    },
+    {
+      "id": "b200_aud_rs08_pass",
+      "defect": false,
+      "signals": [],
+      "classifier": false
+    },
+    {
+      "id": "b200_aud_cdp01_fail",
+      "defect": true,
+      "signals": [
+        [
+          "fixed-sleep",
+          3
+        ]
+      ],
+      "classifier": true
+    },
+    {
+      "id": "b200_aud_cdp01_pass",
+      "defect": false,
+      "signals": [],
+      "classifier": false
+    },
+    {
+      "id": "b200_aud_cdp02_fail",
+      "defect": true,
+      "signals": [],
+      "classifier": false
+    },
+    {
+      "id": "b200_aud_cdp02_pass",
+      "defect": false,
+      "signals": [],
+      "classifier": false
+    },
+    {
+      "id": "b200_aud_cdp03_fail",
+      "defect": true,
+      "signals": [],
+      "classifier": false
+    },
+    {
+      "id": "b200_aud_cdp03_pass",
+      "defect": false,
+      "signals": [],
+      "classifier": false
+    },
+    {
+      "id": "b200_aud_cdp04_fail",
+      "defect": true,
+      "signals": [],
+      "classifier": false
+    },
+    {
+      "id": "b200_aud_cdp04_pass",
+      "defect": false,
+      "signals": [],
+      "classifier": false
+    },
+    {
+      "id": "b200_aud_cdp05_fail",
+      "defect": true,
+      "signals": [],
+      "classifier": false
+    },
+    {
+      "id": "b200_aud_cdp05_pass",
+      "defect": false,
+      "signals": [],
+      "classifier": false
+    },
+    {
+      "id": "b200_aud_cdp06_fail",
+      "defect": true,
+      "signals": [],
+      "classifier": false
+    },
+    {
+      "id": "b200_aud_cdp06_pass",
+      "defect": false,
+      "signals": [],
+      "classifier": false
+    },
+    {
+      "id": "b200_aud_cdp07_fail",
+      "defect": true,
+      "signals": [],
+      "classifier": true
+    },
+    {
+      "id": "b200_aud_cdp07_pass",
+      "defect": false,
+      "signals": [],
+      "classifier": false
+    },
+    {
+      "id": "sab2_bug_rs_01",
+      "defect": true,
+      "signals": [
+        [
+          "rust-panic",
+          9
+        ]
+      ],
+      "classifier": false
+    },
+    {
+      "id": "sab2_bug_rs_02",
+      "defect": true,
+      "signals": [
+        [
+          "route-capture",
+          8
+        ]
+      ],
+      "classifier": false
+    },
+    {
+      "id": "sab2_bug_rs_03",
+      "defect": true,
+      "signals": [],
+      "classifier": false
+    },
+    {
+      "id": "sab2_bug_rs_04",
+      "defect": true,
+      "signals": [
+        [
+          "rust-panic",
+          4
+        ]
+      ],
+      "classifier": false
+    },
+    {
+      "id": "sab2_bug_rs_05",
+      "defect": true,
+      "signals": [],
+      "classifier": false
+    },
+    {
+      "id": "sab2_bug_rs_06",
+      "defect": true,
+      "signals": [],
+      "classifier": false
+    },
+    {
+      "id": "sab2_bug_rs_07",
+      "defect": true,
+      "signals": [],
+      "classifier": false
+    },
+    {
+      "id": "sab2_bug_rs_08",
+      "defect": true,
+      "signals": [],
+      "classifier": false
+    },
+    {
+      "id": "sab2_bug_rs_09",
+      "defect": true,
+      "signals": [],
+      "classifier": false
+    },
+    {
+      "id": "sab2_bug_rs_10",
+      "defect": true,
+      "signals": [],
+      "classifier": false
+    },
+    {
+      "id": "sab2_bug_rs_11",
+      "defect": true,
+      "signals": [
+        [
+          "rust-panic",
+          4
+        ]
+      ],
+      "classifier": true
+    },
+    {
+      "id": "sab2_bug_rs_12",
+      "defect": true,
+      "signals": [
+        [
+          "route-capture",
+          8
+        ]
+      ],
+      "classifier": false
+    },
+    {
+      "id": "sab2_bug_rs_13",
+      "defect": true,
+      "signals": [],
+      "classifier": false
+    },
+    {
+      "id": "sab2_bug_rs_14",
+      "defect": true,
+      "signals": [
+        [
+          "rust-panic",
+          5
+        ]
+      ],
+      "classifier": false
+    },
+    {
+      "id": "sab2_bug_sv_01",
+      "defect": true,
+      "signals": [
+        [
+          "dollar_prefix_invalid",
+          2
+        ]
+      ],
+      "classifier": false
+    },
+    {
+      "id": "sab2_bug_sv_02",
+      "defect": true,
+      "signals": [
+        [
+          "dollar_prefix_invalid",
+          2
+        ]
+      ],
+      "classifier": false
+    },
+    {
+      "id": "sab2_bug_sv_03",
+      "defect": true,
+      "signals": [
+        [
+          "state_invalid_placement",
+          2
+        ]
+      ],
+      "classifier": false
+    },
+    {
+      "id": "sab2_bug_sv_04",
+      "defect": true,
+      "signals": [
+        [
+          "legacy_export_invalid",
+          2
+        ]
+      ],
+      "classifier": false
+    },
+    {
+      "id": "sab2_bug_sv_05",
+      "defect": true,
+      "signals": [],
+      "classifier": false
+    },
+    {
+      "id": "sab2_bug_sv_06",
+      "defect": true,
+      "signals": [],
+      "classifier": false
+    },
+    {
+      "id": "sab2_bug_sv_07",
+      "defect": true,
+      "signals": [],
+      "classifier": false
+    },
+    {
+      "id": "sab2_bug_sv_08",
+      "defect": true,
+      "signals": [
+        [
+          "expected_token",
+          6
+        ]
+      ],
+      "classifier": false
+    },
+    {
+      "id": "sab2_bug_sv_09",
+      "defect": true,
+      "signals": [],
+      "classifier": false
+    },
+    {
+      "id": "sab2_bug_sv_10",
+      "defect": true,
+      "signals": [],
+      "classifier": false
+    },
+    {
+      "id": "sab2_bug_sv_11",
+      "defect": true,
+      "signals": [],
+      "classifier": false
+    },
+    {
+      "id": "sab2_bug_sv_12",
+      "defect": true,
+      "signals": [],
+      "classifier": false
+    },
+    {
+      "id": "sab2_bug_sv_13",
+      "defect": true,
+      "signals": [],
+      "classifier": false
+    },
+    {
+      "id": "sab2_bug_sv_14",
+      "defect": true,
+      "signals": [],
+      "classifier": false
+    },
+    {
+      "id": "sab2_bug_cdp_01",
+      "defect": true,
+      "signals": [
+        [
+          "fixed-sleep",
+          8
+        ]
+      ],
+      "classifier": true
+    },
+    {
+      "id": "sab2_bug_cdp_02",
+      "defect": true,
+      "signals": [
+        [
+          "fixed-sleep",
+          7
+        ]
+      ],
+      "classifier": false
+    },
+    {
+      "id": "sab2_bug_cdp_03",
+      "defect": true,
+      "signals": [],
+      "classifier": false
+    },
+    {
+      "id": "sab2_bug_cdp_04",
+      "defect": true,
+      "signals": [],
+      "classifier": false
+    },
+    {
+      "id": "sab2_bug_cdp_05",
+      "defect": true,
+      "signals": [],
+      "classifier": false
+    },
+    {
+      "id": "sab2_bug_cdp_06",
+      "defect": true,
+      "signals": [],
+      "classifier": false
+    },
+    {
+      "id": "sab2_bug_cdp_07",
+      "defect": true,
+      "signals": [],
+      "classifier": false
+    },
+    {
+      "id": "sab2_bug_cdp_08",
+      "defect": true,
+      "signals": [],
+      "classifier": false
+    },
+    {
+      "id": "sab2_bug_cdp_09",
+      "defect": true,
+      "signals": [],
+      "classifier": false
+    },
+    {
+      "id": "sab2_bug_cdp_10",
+      "defect": true,
+      "signals": [],
+      "classifier": false
+    },
+    {
+      "id": "sab2_bug_cdp_11",
+      "defect": true,
+      "signals": [],
+      "classifier": false
+    },
+    {
+      "id": "sab2_bug_cdp_12",
+      "defect": true,
+      "signals": [],
+      "classifier": false
+    },
+    {
+      "id": "sab2_clean_rs_01",
+      "defect": false,
+      "signals": [],
+      "classifier": false
+    },
+    {
+      "id": "sab2_clean_rs_02",
+      "defect": false,
+      "signals": [],
+      "classifier": false
+    },
+    {
+      "id": "sab2_clean_rs_03",
+      "defect": false,
+      "signals": [],
+      "classifier": false
+    },
+    {
+      "id": "sab2_clean_rs_04",
+      "defect": false,
+      "signals": [],
+      "classifier": false
+    },
+    {
+      "id": "sab2_clean_rs_05",
+      "defect": false,
+      "signals": [],
+      "classifier": false
+    },
+    {
+      "id": "sab2_clean_rs_06",
+      "defect": false,
+      "signals": [],
+      "classifier": false
+    },
+    {
+      "id": "sab2_clean_rs_07",
+      "defect": false,
+      "signals": [],
+      "classifier": false
+    },
+    {
+      "id": "sab2_clean_sv_01",
+      "defect": false,
+      "signals": [],
+      "classifier": false
+    },
+    {
+      "id": "sab2_clean_sv_02",
+      "defect": false,
+      "signals": [],
+      "classifier": false
+    },
+    {
+      "id": "sab2_clean_sv_03",
+      "defect": false,
+      "signals": [],
+      "classifier": false
+    },
+    {
+      "id": "sab2_clean_sv_04",
+      "defect": false,
+      "signals": [],
+      "classifier": false
+    },
+    {
+      "id": "sab2_clean_sv_05",
+      "defect": false,
+      "signals": [],
+      "classifier": false
+    },
+    {
+      "id": "sab2_clean_sv_06",
+      "defect": false,
+      "signals": [],
+      "classifier": false
+    },
+    {
+      "id": "sab2_clean_sv_07",
+      "defect": false,
+      "signals": [],
+      "classifier": false
+    },
+    {
+      "id": "sab2_clean_cdp_01",
+      "defect": false,
+      "signals": [],
+      "classifier": false
+    },
+    {
+      "id": "sab2_clean_cdp_02",
+      "defect": false,
+      "signals": [],
+      "classifier": false
+    },
+    {
+      "id": "sab2_clean_cdp_03",
+      "defect": false,
+      "signals": [],
+      "classifier": false
+    },
+    {
+      "id": "sab2_clean_cdp_04",
+      "defect": false,
+      "signals": [],
+      "classifier": false
+    },
+    {
+      "id": "sab2_clean_cdp_05",
+      "defect": false,
+      "signals": [],
+      "classifier": false
+    },
+    {
+      "id": "sab2_clean_cdp_06",
+      "defect": false,
+      "signals": [],
+      "classifier": false
+    }
+  ],
+  "source": "9cad0448eeeac18a27013007961b8ad84975f2c9182153abd8458f44b240426a",
+  "classifier": "dd754bf3dc4bfcecf9f717ac1f92fb4d2bdb17828eb1dd68c5083f3ee4a8d5ad",
+  "limitation": "Binary triage, excluding 10 escalation cases. Heuristics are review suggestions. No repair or verdict score."
+}

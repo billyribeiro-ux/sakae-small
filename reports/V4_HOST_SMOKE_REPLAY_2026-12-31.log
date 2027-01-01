@@ -1,0 +1,234 @@
+Sakae Mini V4 • Selected execution evidence • 2026-12-31 local
+Outputs omit generated answers, credentials, endpoint and private identifiers.
+
+== finalsuite ==
+........................................................................ [ 48%]
+........................................................................ [ 97%]
+...                                                                      [100%]
+147 passed in 101.12s (0:01:41)
+.....................                                                    [100%]
+21 passed in 1.70s
+Red-Team Agentic Gate self-test: gold=14/14 PASS, negative=14/14 FAIL
+
+== finalreplay ==
+Combined V4 verified. 5,143 training rows, 547 validation rows, 1,881 preferences and 192 RL prompts.
+490 files checked. Base receipt 05109a71dd39f1f7b51b270a55627c8d485a3b0d10325a2499a7f6aa5129557c
+Training receipt 8a9b81af9d4925bccc84f5e20160fe166c3a78fab3da037542a78d228b42aa3b
+992 files 84496563 bytes ef8d290c69609cec31c2f8e88f1ddb20602c6e5a8a48c6fea6c080f2320fe7a3
+Byte-identical duplicate archive and workspace match for 992 files
+Three unpacked dry runs identical
+........................................................................ [ 47%]
+........................................................................ [ 95%]
+.......                                                                  [100%]
+151 passed in 101.19s (0:01:41)
+
+== inheritednew ==
+50
+100
+150
+200
+250
+300
+350
+400
+450
+500
+550
+600
+Quarantined rows 1
+
+== e2enew ==
+[audit] Compiling & unit-testing ALL 307 V4 Rust 2024 rows via cargo test --offline --lib...
+[audit] PASS: ALL 307/307 V4 Rust 2024 modules compiled & executed 307 unit tests (0 failed)!
+[audit] Checking ALL 64 V4 WASM32 rows via cargo check --target wasm32-unknown-unknown --offline...
+[audit] PASS: ALL 64/64 V4 WASM32 modules compiled cleanly to wasm32-unknown-unknown!
+[audit] PASS: ALL 1782/1782 TypeScript 7.1 blocks parsed with 0 errors!
+[audit] PASS: ALL 1829/1829 DPO pairs verified (488 chosen Svelte 0-err/0-warn, 281/281 rejected Svelte compiled, 144/144 chosen Rust live `cargo test` passed 170 tests)!
+[audit] PASS: ALL 516/516 Ship Auditor rows pass strict 5-key contract!
+{
+  "schema": "sakae-v4-exhaustive-e2e-audit-v1",
+  "passed": true,
+  "receipt": "05109a71dd39f1f7b51b270a55627c8d485a3b0d10325a2499a7f6aa5129557c",
+  "v4_sft_rust_live_cargo_tests": "307/307 (307 unit tests passed)",
+  "v4_sft_wasm32_live_checks": "64/64",
+  "ts71_ast_blocks_verified": "1782/1782 (0 errors)",
+  "ui_repair_preferences": 17,
+  "dpo_pairs_verified": "1829/1829",
+  "dpo_chosen_svelte564_0warn": "488/488",
+  "dpo_rejected_svelte564_compiled": "281/281",
+  "dpo_chosen_rust_live_cargo_tests": "144/144 (170 unit tests passed)",
+  "ship_auditor_contract_verified": "516/516",
+  "elapsed_sec": 40.3
+}
+
+== docknum3 ==
+Combined V4 verified. 5,143 training rows, 547 validation rows, 1,881 preferences and 192 RL prompts.
+490 files checked. Base receipt 05109a71dd39f1f7b51b270a55627c8d485a3b0d10325a2499a7f6aa5129557c
+Training receipt 8a9b81af9d4925bccc84f5e20160fe166c3a78fab3da037542a78d228b42aa3b
+v26.15.1
+{'passed': True, 'bindings': ['advance_w14', 'peak_w19', 'ac_rms_w23', 'cosine_w25', 'stereo_rms_w27', 'squared_length_w29', 'camera_w30', 'circular_w32'], 'bank': 'dec2ac01c18e292e9885ea5a18b9b28230de6d14f26eaf09c4409848490e1275', 'source': 'f749afec710ef5c6d5710e1f3da29f8dc2c6fe16124bac820ef1d9d50e41b56f', 'native': 72, 'wasm': 72, 'active': 'f948e269100660bc7ceb33e0727fa0cb430cda72cb485856e26c18abff27c8e8', 'contracts': 'c453afe4c9d8ed1f5de221eb140a04a15df7e03e366308e36cfd4703bc4fa0fb', 'partial': [], 'secondary': ['rlvr3_wasm_14_lerp_buf', 'rlvr3_wasm_19_clamp_rms', 'rlvr3_wasm_23_clamp_rms', 'rlvr3_wasm_25_dot_prod', 'rlvr3_wasm_27_clamp_rms', 'rlvr3_wasm_29_dot_prod', 'rlvr3_wasm_30_lerp_buf', 'rlvr3_wasm_32_moving_avg'], 'binary': '3584f076dbdcef7910b215d8c4fe1bf92323fecbe67de8329fb0a0f910e02846'}
+
+== publisher ==
+kernels-community trustedKernelPublisher True
+
+== kernelsfixed ==
+Fresh kernel snapshot kernels-community/activation 8
+Fresh kernel snapshot kernels-community/einops 21
+Fresh kernel snapshot kernels-community/fla 335
+Fresh kernel snapshot kernels-community/mamba-ssm 43
+Fresh cache cleared True
+
+== browserfixed ==
+[v4_e2e] PASS: svelte-kit sync
+[v4_e2e] PASS: tsc --noEmit
+[v4_e2e] PASS: svelte-check
+[v4_e2e] PASS: vp lint
+[v4_e2e] PASS: vp build
+Active release UI verified
+
+== archexercise ==
+{'caught': 1440, 'layout': 236, 'probes': 41524, 'service': 619, 'spatial': 585} 136 reviews
+Verified 54 panels, cycles and faults on two viewports
+scenes 320 16 {}
+scenes 390 16 {}
+scenes 768 16 {}
+scenes 900 16 {}
+scenes 1440 16 {}
+scenes 320 20 {}
+scenes 900 20 {}
+panels 320 16 {}
+panels 390 16 {}
+panels 768 16 {}
+panels 900 16 {}
+panels 1440 16 {}
+panels 320 20 {}
+panels 900 20 {}
+scenes 320 16 {}
+scenes 390 16 {}
+scenes 768 16 {}
+scenes 900 16 {}
+scenes 1440 16 {}
+scenes 320 20 {}
+scenes 900 20 {}
+panels 320 16 {}
+panels 390 16 {}
+panels 768 16 {}
+panels 900 16 {}
+panels 1440 16 {}
+panels 320 20 {}
+panels 900 20 {}
+scenes 320 16 {}
+scenes 390 16 {}
+scenes 768 16 {}
+scenes 900 16 {}
+scenes 1440 16 {}
+scenes 320 20 {}
+scenes 900 20 {}
+panels 320 16 {}
+panels 390 16 {}
+panels 768 16 {}
+panels 900 16 {}
+panels 1440 16 {}
+panels 320 20 {}
+panels 900 20 {}
+All architecture checks matched
+
+== shas ==
+model.safetensors-00001-of-00004.safetensors 5276436216 db6f444b43d318c92f360a13a25561a6a65b10c0631b8ed305a426dbaa6c380e
+model.safetensors-00002-of-00004.safetensors 5335161512 31c7d7e2dd5d207840b31cc59083c8f4c4718959149e0358c0364052bb9a0330
+model.safetensors-00003-of-00004.safetensors 5368717440 7ec36ba3a4176a44c3c0876ad80c56a2f70c84bf008d82e9501df642f17dadec
+model.safetensors-00004-of-00004.safetensors 3325995712 b62b0c4cd7e44edee103ee8f4fe225f246d5e768e07bfd5f25b63a8aa1fdd0c6
+pinned weights checked 4 19306310880
+
+== runcloud ==
+NVIDIA A100-SXM4-80GB, 81920 MiB, 81153 MiB, 595.112.07
+native_bwrap=missing
+userns=blocked
+smoke.tar.gz: OK
+Python 3.13.18
+Combined V4 verified. 5,143 training rows, 547 validation rows, 1,881 preferences and 192 RL prompts.
+488 files checked. Base receipt 05109a71dd39f1f7b51b270a55627c8d485a3b0d10325a2499a7f6aa5129557c
+Training receipt 8a9b81af9d4925bccc84f5e20160fe166c3a78fab3da037542a78d228b42aa3b
+Combined V4 verified. 5,143 training rows, 547 validation rows, 1,881 preferences and 192 RL prompts.
+488 files checked. Base receipt 05109a71dd39f1f7b51b270a55627c8d485a3b0d10325a2499a7f6aa5129557c
+Training receipt 8a9b81af9d4925bccc84f5e20160fe166c3a78fab3da037542a78d228b42aa3b
+No broken requirements found.
+✓ Lockfile passes supply-chain policies
+Done in 3.2s using pnpm v12.31.0
+Disposable compiler 1 cargo_test_ok
+Disposable compiler 2 cargo_test_failed
+Disposable compiler 3 wasm32_check_ok
+Disposable compiler 4 wasm32_check_failed
+{"isolated_controls": [["rust_2024", true, "cargo_test_ok"], ["rust_2024", false, "cargo_test_failed"], ["wasm32", true, "wasm32_check_ok"], ["wasm32", false, "wasm32_check_failed"]]}
+NVIDIA A100-SXM4-80GB, 81920 MiB, 595.112.07
+GPU OK: NVIDIA A100-SXM4-80GB (79.3GB)
+SFT passed, checking DPO {'loss': 0.046686846762895584, 'norm': 2.3573172092437744, 'tokens': 22356} {'loss': 0.9486759305000305, 'norm': 2.1976683139801025, 'tokens': 15255}
+DPO passed, reloading policy and reference {'loss': 0.6964876055717468, 'norm': 12.485797882080078}
+Disposable compiler 5 missing_rust_block
+Disposable compiler 6 missing_rust_block
+Disposable compiler 7 cargo_test_failed
+Disposable compiler 8 missing_rust_block
+Disposable compiler 9 missing_rust_block
+Disposable compiler 10 missing_rust_block
+Disposable compiler 11 cargo_test_failed
+Disposable compiler 12 cargo_test_failed
+Rollout {'id': 'rlvr3_rs_01_axum_sem', 'rewards': [-1.0, -1.0, -0.767, -1.0, -1.0, -1.0, -0.6, -0.767], 'reasons': ['missing_rust_block', 'missing_rust_block', 'cargo_test_failed', 'missing_rust_block', 'missing_rust_block', 'missing_rust_block', 'cargo_test_failed', 'cargo_test_failed'], 'tokens': [2048, 2048, 2048, 2048, 2048, 2048, 2047, 2048], 'nonconstant': True}
+V4_SMOKE_RESULT {"gpu": "NVIDIA A100-SXM4-80GB", "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a", "receipt": "8a9b81af9d4925bccc84f5e20160fe166c3a78fab3da037542a78d228b42aa3b", "rank": 64, "alpha": 128, "probes": {"train": {"id": "pattern_b1cf69eb39f7b2abff73", "length": 22356}, "vision": {"id": "forge_design_vlm_sft::ent_sft_train_vlm_build_collab_workspace_541", "length": 15255}, "dpo": {"id": "dpo_mined_b9681635c0bb8a36", "length": 4622}}, "bank": "f948e269100660bc7ceb33e0727fa0cb430cda72cb485856e26c18abff27c8e8", "compiler": "external-docker", "torch_version": "2.16.0+cu132", "cuda": "13.2", "device_bytes": 85094825984, "train": {"loss": 0.046686846762895584, "norm": 2.3573172092437744, "tokens": 22356}, "vision": {"loss": 0.9486759305000305, "norm": 2.1976683139801025, "tokens": 15255}, "preference": {"loss": 0.6964876055717468, "norm": 12.485797882080078}, "attempts": [{"id": "rlvr3_rs_01_axum_sem", "rewards": [-1.0, -1.0, -0.767, -1.0, -1.0, -1.0, -0.6, -0.767], "reasons": ["missing_rust_block", "missing_rust_block", "cargo_test_failed", "missing_rust_block", "missing_rust_block", "missing_rust_block", "cargo_test_failed", "cargo_test_failed"], "tokens": [2048, 2048, 2048, 2048, 2048, 2048, 2047, 2048], "nonconstant": true}], "generation": {"id": "rlvr3_rs_01_axum_sem", "rewards": [-1.0, -1.0, -0.767, -1.0, -1.0, -1.0, -0.6, -0.767], "reasons": ["missing_rust_block", "missing_rust_block", "cargo_test_failed", "missing_rust_block", "missing_rust_block", "missing_rust_block", "cargo_test_failed", "cargo_test_failed"], "tokens": [2048, 2048, 2048, 2048, 2048, 2048, 2047, 2048], "nonconstant": true}, "rl_updates": [{"norm": 0.2816646099090576, "loss": 0.0001204758882522583, "kl": 0.0004700537363280673, "kl_ema": 0.0004700537363280673}, {"norm": 0.2884581685066223, "loss": -0.002004586160182953, "kl": 0.0006579267289592969, "kl_ema": 0.0004888410355911902}], "reference_verified": true, "peak_allocated_bytes": 34889786368, "peak_reserved_bytes": 37199282176, "passed": true, "temporary_adapter_removed": true}
+
+== reruncloud ==
+revised.tar.gz: OK
+Combined V4 verified. 5,143 training rows, 547 validation rows, 1,881 preferences and 192 RL prompts.
+490 files checked. Base receipt 05109a71dd39f1f7b51b270a55627c8d485a3b0d10325a2499a7f6aa5129557c
+Training receipt 8a9b81af9d4925bccc84f5e20160fe166c3a78fab3da037542a78d228b42aa3b
+No broken requirements found.
+✓ Lockfile passes supply-chain policies
+Done in 60ms using pnpm v12.31.0
+Disposable compiler 1 cargo_test_ok
+Disposable compiler 2 cargo_test_failed
+Disposable compiler 3 wasm32_check_ok
+Disposable compiler 4 wasm32_check_failed
+{"isolated_controls": [["rust_2024", true, "cargo_test_ok"], ["rust_2024", false, "cargo_test_failed"], ["wasm32", true, "wasm32_check_ok"], ["wasm32", false, "wasm32_check_failed"]]}
+NVIDIA A100-SXM4-80GB, 81920 MiB, 595.112.07
+GPU OK: NVIDIA A100-SXM4-80GB (79.3GB)
+ValueError: Qwen/Qwen3.5-9B invalid file model.safetensors-00001-of-00004.safetensors
+
+== smoke3 ==
+verified.tar.gz: OK
+Combined V4 verified. 5,143 training rows, 547 validation rows, 1,881 preferences and 192 RL prompts.
+490 files checked. Base receipt 05109a71dd39f1f7b51b270a55627c8d485a3b0d10325a2499a7f6aa5129557c
+Training receipt 8a9b81af9d4925bccc84f5e20160fe166c3a78fab3da037542a78d228b42aa3b
+No broken requirements found.
+✓ Lockfile passes supply-chain policies
+Done in 58ms using pnpm v12.31.0
+Disposable compiler 1 cargo_test_ok
+Disposable compiler 2 cargo_test_failed
+Disposable compiler 3 wasm32_check_ok
+Disposable compiler 4 wasm32_check_failed
+{"isolated_controls": [["rust_2024", true, "cargo_test_ok"], ["rust_2024", false, "cargo_test_failed"], ["wasm32", true, "wasm32_check_ok"], ["wasm32", false, "wasm32_check_failed"]]}
+NVIDIA A100-SXM4-80GB, 81920 MiB, 595.112.07
+GPU OK: NVIDIA A100-SXM4-80GB (79.3GB)
+Verified 420 files in 5 pinned model and kernel snapshots
+SFT passed, checking DPO {'loss': 0.046686846762895584, 'norm': 2.352139472961426, 'tokens': 22356} {'loss': 0.9490504860877991, 'norm': 2.1892058849334717, 'tokens': 15255}
+DPO passed, reloading policy and reference {'loss': 0.6964985728263855, 'norm': 14.728902816772461}
+Disposable compiler 5 cargo_test_failed
+Disposable compiler 6 cargo_test_failed
+Disposable compiler 7 missing_rust_block
+Disposable compiler 8 cargo_test_failed
+Disposable compiler 9 missing_rust_block
+Disposable compiler 10 missing_rust_block
+Disposable compiler 11 cargo_test_failed
+Disposable compiler 12 missing_rust_block
+Rollout {'id': 'rlvr3_rs_01_axum_sem', 'rewards': [-0.45, -0.45, -1.0, -0.45, -1.0, -1.0, -0.533, -1.0], 'reasons': ['cargo_test_failed', 'cargo_test_failed', 'missing_rust_block', 'cargo_test_failed', 'missing_rust_block', 'missing_rust_block', 'cargo_test_failed', 'missing_rust_block'], 'tokens': [1282, 1126, 2048, 1808, 2048, 2048, 1147, 2048], 'thinking': False, 'passed': [False, False, False, False, False, False, False, False], 'ended': [True, True, False, True, False, False, True, False], 'nonconstant': True}
+V4_SMOKE_RESULT {"gpu": "NVIDIA A100-SXM4-80GB", "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a", "receipt": "8a9b81af9d4925bccc84f5e20160fe166c3a78fab3da037542a78d228b42aa3b", "rank": 64, "alpha": 128, "probes": {"train": {"id": "pattern_b1cf69eb39f7b2abff73", "length": 22356}, "vision": {"id": "forge_design_vlm_sft::ent_sft_train_vlm_build_collab_workspace_541", "length": 15255}, "dpo": {"id": "dpo_mined_b9681635c0bb8a36", "length": 4622}}, "bank": "f948e269100660bc7ceb33e0727fa0cb430cda72cb485856e26c18abff27c8e8", "compiler": "external-docker", "torch_version": "2.16.0+cu132", "cuda": "13.2", "device_bytes": 85094825984, "train": {"loss": 0.046686846762895584, "norm": 2.352139472961426, "tokens": 22356}, "vision": {"loss": 0.9490504860877991, "norm": 2.1892058849334717, "tokens": 15255}, "preference": {"loss": 0.6964985728263855, "norm": 14.728902816772461}, "attempts": [{"id": "rlvr3_rs_01_axum_sem", "rewards": [-0.45, -0.45, -1.0, -0.45, -1.0, -1.0, -0.533, -1.0], "reasons": ["cargo_test_failed", "cargo_test_failed", "missing_rust_block", "cargo_test_failed", "missing_rust_block", "missing_rust_block", "cargo_test_failed", "missing_rust_block"], "tokens": [1282, 1126, 2048, 1808, 2048, 2048, 1147, 2048], "thinking": false, "passed": [false, false, false, false, false, false, false, false], "ended": [true, true, false, true, false, false, true, false], "nonconstant": true}], "generation": {"id": "rlvr3_rs_01_axum_sem", "rewards": [-0.45, -0.45, -1.0, -0.45, -1.0, -1.0, -0.533, -1.0], "reasons": ["cargo_test_failed", "cargo_test_failed", "missing_rust_block", "cargo_test_failed", "missing_rust_block", "missing_rust_block", "cargo_test_failed", "missing_rust_block"], "tokens": [1282, 1126, 2048, 1808, 2048, 2048, 1147, 2048], "thinking": false, "passed": [false, false, false, false, false, false, false, false], "ended": [true, true, false, true, false, false, true, false], "nonconstant": true}, "rl_updates": [{"norm": 0.48704373836517334, "loss": 0.2032867893576622, "kl": 0.0006360350082563501, "kl_ema": 0.0006360350082563501}, {"norm": 0.43811148405075073, "loss": 0.2000054568052292, "kl": 0.0008886994536360089, "kl_ema": 0.000661301452794316}], "reference_verified": true, "peak_allocated_bytes": 34889786368, "peak_reserved_bytes": 37199282176, "passed": true, "temporary_adapter_removed": true}
+
+== lifecycle ==
+2027-01-01T02:40:40.193470+00:00 one Secure Cloud GPU NVIDIA A100-SXM4-80GB quote 2.19 USD / hour, operator time limit 40 minutes
+2027-01-01T02:40:46.617327+00:00 status running total hourly quote 2.19 
+2027-01-01T03:08:35.940110+00:00 terminate request exit 0
+2027-01-01T03:08:40.197372+00:00 termination verified 1680 s elapsed
+
+== confirm ==
+original_pod_absent True
+
+== billing ==
+{"rows": 0, "checked_utc": "2027-01-01T03:09:46.732000+00:00", "amounts": []}

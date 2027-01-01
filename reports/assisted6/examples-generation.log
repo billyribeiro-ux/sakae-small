@@ -1,0 +1,60 @@
+Batch 0 13 longest prefill 598
+ratiobox 10 stop
+dragid 32 stop
+lane 67 stop
+foldclip 113 stop
+readchunk 109 stop
+pinvalue 96 stop
+tilebytes 164 stop
+thumbs 162 stop
+polarity 167 stop
+queueframes 196 stop
+handles 253 stop
+unpackmask 474 stop
+step 512 1 18000039568
+step 1024 1 18016701888
+step 1536 1 18033445928
+step 2048 1 18050207168
+step 2560 1 18066968816
+step 3072 1 18083728832
+step 3584 1 18100506048
+step 4096 1 18117282856
+step 4608 1 18134060792
+flight 4608 length
+Batch 13 13 longest prefill 2253
+repaint 10 stop
+baseline 10 stop
+buckets 34 stop
+equalrgb 37 stop
+readcamera 29 stop
+solo 44 stop
+edittooltip 59 stop
+step 512 6 18781692032
+step 1024 6 18882355324
+step 1536 6 18983018864
+plunger 1891 stop
+step 2048 5 18887703768
+pages 2056 stop
+radar 2258 stop
+step 2560 3 18545980752
+shaft 2763 stop
+scope 2877 stop
+cargo 2991 stop
+Batch 26 12 longest prefill 2058
+mscheck 26 stop
+bands 26 stop
+step 512 10 19280552776
+step 1024 10 19448324732
+spacing 1144 stop
+onion 1390 stop
+step 1536 8 19274386607
+sliderule 1510 stop
+freeze 1719 stop
+glasshouse 1879 stop
+step 2048 5 18807479764
+filltool 2196 stop
+plum 2314 stop
+step 2560 3 18489613326
+hangar 2613 stop
+clayroom 2698 stop
+tailor 2945 stop

@@ -1,0 +1,27 @@
+{
+  "extends": "$app/tsconfig",
+  "compilerOptions": {
+    "strict": true,
+    "skipLibCheck": true,
+    "rootDirs": [
+      ".",
+      ".svelte-kit/types"
+    ],
+    "paths": {
+      "phosphor-svelte": [
+        "./icons.d.ts"
+      ]
+    }
+  },
+  "contentMappers": [
+    {
+      "package": "@sveltejs/ts-content-mapper"
+    }
+  ],
+  "exclude": [
+    "build",
+    "dist",
+    "node_modules",
+    ".svelte-kit/output"
+  ]
+}

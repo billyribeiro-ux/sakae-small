@@ -1,0 +1,36 @@
+{
+  "answer": "eb96752012d1dcfe25e5c97c3b9a331f9e8e39f53508a1fa1f7c854859c15345",
+  "html": "e12a527088016fce196652c182419f879a3358b6702c708d8deac7e7608e3b9d",
+  "checks": [
+    {
+      "name": "chromium",
+      "width": 360,
+      "problems": []
+    },
+    {
+      "name": "chromium",
+      "width": 1280,
+      "problems": []
+    },
+    {
+      "name": "firefox",
+      "width": 360,
+      "problems": []
+    },
+    {
+      "name": "firefox",
+      "width": 1280,
+      "problems": []
+    },
+    {
+      "name": "webkit",
+      "width": 360,
+      "problems": []
+    },
+    {
+      "name": "webkit",
+      "width": 1280,
+      "problems": []
+    }
+  ]
+}

@@ -1,0 +1,166 @@
+{
+  "id": "tailor",
+  "answer": "d66dc573e1f8884777fd58d530b300ec892103eeb8ca97080b4ee09ea7ef6a68",
+  "grade": {
+    "passed": false,
+    "reason": "named modal; locator.evaluate: Timeout 2100ms exceeded.",
+    "warnings": [],
+    "runs": [
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "tailor-chromium-360-motion-initial.png",
+            "sha256": "37e32047d98875b45cd37041b1d2b6f33a3aaaad046f5fb81b0c9daf5c9c7c2f"
+          }
+        },
+        "violations": []
+      },
+      {
+        "name": "chromium",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "tailor-chromium-1280-motion-initial.png",
+            "sha256": "ae011a891bf406735bb6ea1acacb5b45a22762038eb7b88868d8893aa2ef0ffe"
+          }
+        },
+        "violations": []
+      },
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "tailor-chromium-360-still-initial.png",
+            "sha256": "37e32047d98875b45cd37041b1d2b6f33a3aaaad046f5fb81b0c9daf5c9c7c2f"
+          }
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "tailor-firefox-360-motion-initial.png",
+            "sha256": "fe248cf7b658ad7ce03e45fc524a79189f6266b1787798ac82aaf3d86307b9d3"
+          }
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "tailor-firefox-1280-motion-initial.png",
+            "sha256": "43b002828e523233c61c6d5f04f2047ba659e265efaab6dcb9595f376746b41a"
+          }
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "tailor-firefox-360-still-initial.png",
+            "sha256": "fe248cf7b658ad7ce03e45fc524a79189f6266b1787798ac82aaf3d86307b9d3"
+          }
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "tailor-webkit-360-motion-initial.png",
+            "sha256": "02f45a19b1b20d448f0bdcacb7eb9244aec97a376db30e33995b87c8cbeafb73"
+          }
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "tailor-webkit-1280-motion-initial.png",
+            "sha256": "83542c2a553d60b5b5cea3caa003d37ba1ed0bf545baff68788be74fb25ed55f"
+          }
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "tailor-webkit-360-still-initial.png",
+            "sha256": "02f45a19b1b20d448f0bdcacb7eb9244aec97a376db30e33995b87c8cbeafb73"
+          }
+        }
+      }
+    ]
+  }
+}

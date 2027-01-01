@@ -1,0 +1,174 @@
+{
+  "binding": "feb1aee58e215d6d6bafb38e54a721eef94061b79f4a314510136727b5eda436",
+  "grade": {
+    "passed": false,
+    "reason": "heading; named modal; locator.evaluate: Timeout 2100ms exceeded.",
+    "warnings": [],
+    "runs": [
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "heading",
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_supper-chromium-360-motion-initial.png",
+            "sha256": "01c61a2181d9c6518d6b12cb490ec83a6c45a650da1de4fe4b61cdcf68bce8f6"
+          }
+        },
+        "violations": []
+      },
+      {
+        "name": "chromium",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "heading",
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_supper-chromium-1280-motion-initial.png",
+            "sha256": "4b65f7d1c5df87e375ac780af401442b824caea5a21e0e8480b2ec75a7715fa4"
+          }
+        },
+        "violations": []
+      },
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "heading",
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_supper-chromium-360-still-initial.png",
+            "sha256": "01c61a2181d9c6518d6b12cb490ec83a6c45a650da1de4fe4b61cdcf68bce8f6"
+          }
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "heading",
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_supper-firefox-360-motion-initial.png",
+            "sha256": "1926302b6b0799037070be510e33d31c817a9bfe54c002d5cd5d31e1cf1d3bdf"
+          }
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "heading",
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_supper-firefox-1280-motion-initial.png",
+            "sha256": "efa2bdd868115f3da5a62729d82bd448e4baad4230072c5bfa37523889e54545"
+          }
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "heading",
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_supper-firefox-360-still-initial.png",
+            "sha256": "1926302b6b0799037070be510e33d31c817a9bfe54c002d5cd5d31e1cf1d3bdf"
+          }
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "heading",
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_supper-webkit-360-motion-initial.png",
+            "sha256": "dfd6c1d582e49e91d014ec6779b140f9df3bcba1c2a80b577e5ceab275e7ba44"
+          }
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "heading",
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_supper-webkit-1280-motion-initial.png",
+            "sha256": "a0bce86a2f74e87801294d19e5223d27951ac47fe4103d707eb90b9f11cee0aa"
+          }
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "heading",
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_supper-webkit-360-still-initial.png",
+            "sha256": "dfd6c1d582e49e91d014ec6779b140f9df3bcba1c2a80b577e5ceab275e7ba44"
+          }
+        }
+      }
+    ]
+  }
+}

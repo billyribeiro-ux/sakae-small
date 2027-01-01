@@ -1,0 +1,180 @@
+{
+  "binding": "ef31336187334e6cc7f39fd9c2907304d32d3c950270c541efee9e6017bb5800",
+  "doc": {
+    "runs": [
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "perspective draw",
+          "live GSAP tween",
+          "early announcement",
+          "no redraw",
+          "return state"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "stapler-chromium-360-motion-initial.png",
+            "sha256": "a321506a972ff2eccb7abd766c1562ce4364cf3888441ae7439884c179f2d115"
+          },
+          "mid": {
+            "file": "stapler-chromium-360-motion-mid.png",
+            "sha256": "a321506a972ff2eccb7abd766c1562ce4364cf3888441ae7439884c179f2d115"
+          },
+          "end": {
+            "file": "stapler-chromium-360-motion-end.png",
+            "sha256": "a321506a972ff2eccb7abd766c1562ce4364cf3888441ae7439884c179f2d115"
+          },
+          "returning": {
+            "file": "stapler-chromium-360-motion-returning.png",
+            "sha256": "a321506a972ff2eccb7abd766c1562ce4364cf3888441ae7439884c179f2d115"
+          },
+          "recovered": {
+            "file": "stapler-chromium-360-motion-recovered.png",
+            "sha256": "a321506a972ff2eccb7abd766c1562ce4364cf3888441ae7439884c179f2d115"
+          },
+          "back": {
+            "file": "stapler-chromium-360-motion-back.png",
+            "sha256": "a321506a972ff2eccb7abd766c1562ce4364cf3888441ae7439884c179f2d115"
+          }
+        },
+        "clip": {
+          "x": 0,
+          "y": 313.5,
+          "width": 360,
+          "height": 180
+        },
+        "audits": {
+          "initial": [],
+          "end": []
+        },
+        "start": {
+          "draws": 0,
+          "instances": 0,
+          "matrices": 0,
+          "perspective": 0
+        },
+        "end": {
+          "draws": 0,
+          "instances": 0,
+          "matrices": 0,
+          "perspective": 0
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "perspective draw",
+          "live GSAP tween",
+          "early announcement",
+          "no redraw",
+          "return state"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "stapler-chromium-1280-motion-initial.png",
+            "sha256": "a321506a972ff2eccb7abd766c1562ce4364cf3888441ae7439884c179f2d115"
+          },
+          "mid": {
+            "file": "stapler-chromium-1280-motion-mid.png",
+            "sha256": "a321506a972ff2eccb7abd766c1562ce4364cf3888441ae7439884c179f2d115"
+          },
+          "end": {
+            "file": "stapler-chromium-1280-motion-end.png",
+            "sha256": "a321506a972ff2eccb7abd766c1562ce4364cf3888441ae7439884c179f2d115"
+          },
+          "returning": {
+            "file": "stapler-chromium-1280-motion-returning.png",
+            "sha256": "a321506a972ff2eccb7abd766c1562ce4364cf3888441ae7439884c179f2d115"
+          },
+          "recovered": {
+            "file": "stapler-chromium-1280-motion-recovered.png",
+            "sha256": "a321506a972ff2eccb7abd766c1562ce4364cf3888441ae7439884c179f2d115"
+          },
+          "back": {
+            "file": "stapler-chromium-1280-motion-back.png",
+            "sha256": "a321506a972ff2eccb7abd766c1562ce4364cf3888441ae7439884c179f2d115"
+          }
+        },
+        "clip": {
+          "x": 460,
+          "y": 313.5,
+          "width": 360,
+          "height": 180
+        },
+        "audits": {
+          "initial": [],
+          "end": []
+        },
+        "start": {
+          "draws": 0,
+          "instances": 0,
+          "matrices": 0,
+          "perspective": 0
+        },
+        "end": {
+          "draws": 0,
+          "instances": 0,
+          "matrices": 0,
+          "perspective": 0
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "perspective draw",
+          "no redraw",
+          "return state"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "stapler-chromium-360-still-initial.png",
+            "sha256": "a321506a972ff2eccb7abd766c1562ce4364cf3888441ae7439884c179f2d115"
+          },
+          "early": {
+            "file": "stapler-chromium-360-still-early.png",
+            "sha256": "a321506a972ff2eccb7abd766c1562ce4364cf3888441ae7439884c179f2d115"
+          },
+          "end": {
+            "file": "stapler-chromium-360-still-end.png",
+            "sha256": "a321506a972ff2eccb7abd766c1562ce4364cf3888441ae7439884c179f2d115"
+          },
+          "back": {
+            "file": "stapler-chromium-360-still-back.png",
+            "sha256": "a321506a972ff2eccb7abd766c1562ce4364cf3888441ae7439884c179f2d115"
+          }
+        },
+        "clip": {
+          "x": 0,
+          "y": 313.5,
+          "width": 360,
+          "height": 180
+        },
+        "start": {
+          "draws": 0,
+          "instances": 0,
+          "matrices": 0,
+          "perspective": 0
+        },
+        "end": {
+          "draws": 0,
+          "instances": 0,
+          "matrices": 0,
+          "perspective": 0
+        }
+      }
+    ],
+    "warnings": []
+  }
+}

@@ -1,0 +1,361 @@
+{
+  "id": "radar",
+  "answer": "920671ea48b44e08d4a184364318d635049cfcb91c0bd4cdedef0fff52e03e5a",
+  "grade": {
+    "passed": false,
+    "reason": "activation; interruption state; blocked operation; reduced endpoint",
+    "warnings": [],
+    "runs": [
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "activation",
+          "interruption state",
+          "blocked operation"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "radar-chromium-360-motion-initial.png",
+            "sha256": "8276c672e8e1c40bbd235c2bd48ed33902574704d85229d25c0a0da462eb2568"
+          },
+          "mid": {
+            "file": "radar-chromium-360-motion-mid.png",
+            "sha256": "8276c672e8e1c40bbd235c2bd48ed33902574704d85229d25c0a0da462eb2568"
+          },
+          "end": {
+            "file": "radar-chromium-360-motion-end.png",
+            "sha256": "8276c672e8e1c40bbd235c2bd48ed33902574704d85229d25c0a0da462eb2568"
+          },
+          "recovered": {
+            "file": "radar-chromium-360-motion-recovered.png",
+            "sha256": "8276c672e8e1c40bbd235c2bd48ed33902574704d85229d25c0a0da462eb2568"
+          },
+          "back": {
+            "file": "radar-chromium-360-motion-back.png",
+            "sha256": "8276c672e8e1c40bbd235c2bd48ed33902574704d85229d25c0a0da462eb2568"
+          }
+        },
+        "clip": {
+          "x": 30,
+          "y": 239.03125,
+          "width": 300,
+          "height": 300
+        },
+        "violations": []
+      },
+      {
+        "name": "chromium",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "activation",
+          "interruption state",
+          "blocked operation"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "radar-chromium-1280-motion-initial.png",
+            "sha256": "8276c672e8e1c40bbd235c2bd48ed33902574704d85229d25c0a0da462eb2568"
+          },
+          "mid": {
+            "file": "radar-chromium-1280-motion-mid.png",
+            "sha256": "8276c672e8e1c40bbd235c2bd48ed33902574704d85229d25c0a0da462eb2568"
+          },
+          "end": {
+            "file": "radar-chromium-1280-motion-end.png",
+            "sha256": "8276c672e8e1c40bbd235c2bd48ed33902574704d85229d25c0a0da462eb2568"
+          },
+          "recovered": {
+            "file": "radar-chromium-1280-motion-recovered.png",
+            "sha256": "8276c672e8e1c40bbd235c2bd48ed33902574704d85229d25c0a0da462eb2568"
+          },
+          "back": {
+            "file": "radar-chromium-1280-motion-back.png",
+            "sha256": "8276c672e8e1c40bbd235c2bd48ed33902574704d85229d25c0a0da462eb2568"
+          }
+        },
+        "clip": {
+          "x": 490,
+          "y": 261.078125,
+          "width": 300,
+          "height": 300
+        },
+        "violations": []
+      },
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "reduced endpoint",
+          "activation",
+          "blocked operation"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "radar-chromium-360-still-initial.png",
+            "sha256": "8276c672e8e1c40bbd235c2bd48ed33902574704d85229d25c0a0da462eb2568"
+          },
+          "early": {
+            "file": "radar-chromium-360-still-early.png",
+            "sha256": "8276c672e8e1c40bbd235c2bd48ed33902574704d85229d25c0a0da462eb2568"
+          },
+          "end": {
+            "file": "radar-chromium-360-still-end.png",
+            "sha256": "8276c672e8e1c40bbd235c2bd48ed33902574704d85229d25c0a0da462eb2568"
+          },
+          "back": {
+            "file": "radar-chromium-360-still-back.png",
+            "sha256": "8276c672e8e1c40bbd235c2bd48ed33902574704d85229d25c0a0da462eb2568"
+          }
+        },
+        "clip": {
+          "x": 30,
+          "y": 239.03125,
+          "width": 300,
+          "height": 300
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "activation",
+          "interruption state",
+          "blocked operation"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "radar-firefox-360-motion-initial.png",
+            "sha256": "c99022c8ed21df410a611a1aa74b3d1e0639e733c1623ee91daeb5d897c72f2c"
+          },
+          "mid": {
+            "file": "radar-firefox-360-motion-mid.png",
+            "sha256": "c99022c8ed21df410a611a1aa74b3d1e0639e733c1623ee91daeb5d897c72f2c"
+          },
+          "end": {
+            "file": "radar-firefox-360-motion-end.png",
+            "sha256": "c99022c8ed21df410a611a1aa74b3d1e0639e733c1623ee91daeb5d897c72f2c"
+          },
+          "recovered": {
+            "file": "radar-firefox-360-motion-recovered.png",
+            "sha256": "c99022c8ed21df410a611a1aa74b3d1e0639e733c1623ee91daeb5d897c72f2c"
+          },
+          "back": {
+            "file": "radar-firefox-360-motion-back.png",
+            "sha256": "c99022c8ed21df410a611a1aa74b3d1e0639e733c1623ee91daeb5d897c72f2c"
+          }
+        },
+        "clip": {
+          "x": 30,
+          "y": 239.03334045410156,
+          "width": 300,
+          "height": 299.99998474121094
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "activation",
+          "interruption state",
+          "blocked operation"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "radar-firefox-1280-motion-initial.png",
+            "sha256": "7bf153aaf087720e322925c942136a05138437923f2a5f4c79e7539da229b5e8"
+          },
+          "mid": {
+            "file": "radar-firefox-1280-motion-mid.png",
+            "sha256": "7bf153aaf087720e322925c942136a05138437923f2a5f4c79e7539da229b5e8"
+          },
+          "end": {
+            "file": "radar-firefox-1280-motion-end.png",
+            "sha256": "7bf153aaf087720e322925c942136a05138437923f2a5f4c79e7539da229b5e8"
+          },
+          "recovered": {
+            "file": "radar-firefox-1280-motion-recovered.png",
+            "sha256": "7bf153aaf087720e322925c942136a05138437923f2a5f4c79e7539da229b5e8"
+          },
+          "back": {
+            "file": "radar-firefox-1280-motion-back.png",
+            "sha256": "7bf153aaf087720e322925c942136a05138437923f2a5f4c79e7539da229b5e8"
+          }
+        },
+        "clip": {
+          "x": 490,
+          "y": 261.0833435058594,
+          "width": 300,
+          "height": 300.0000305175781
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "reduced endpoint",
+          "activation",
+          "blocked operation"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "radar-firefox-360-still-initial.png",
+            "sha256": "c99022c8ed21df410a611a1aa74b3d1e0639e733c1623ee91daeb5d897c72f2c"
+          },
+          "early": {
+            "file": "radar-firefox-360-still-early.png",
+            "sha256": "c99022c8ed21df410a611a1aa74b3d1e0639e733c1623ee91daeb5d897c72f2c"
+          },
+          "end": {
+            "file": "radar-firefox-360-still-end.png",
+            "sha256": "c99022c8ed21df410a611a1aa74b3d1e0639e733c1623ee91daeb5d897c72f2c"
+          },
+          "back": {
+            "file": "radar-firefox-360-still-back.png",
+            "sha256": "c99022c8ed21df410a611a1aa74b3d1e0639e733c1623ee91daeb5d897c72f2c"
+          }
+        },
+        "clip": {
+          "x": 30,
+          "y": 239.03334045410156,
+          "width": 300,
+          "height": 299.99998474121094
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "activation",
+          "interruption state",
+          "blocked operation"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "radar-webkit-360-motion-initial.png",
+            "sha256": "208b56baa46208195b0044bf073763d3439babb1c63ea1442bba919b0808e0af"
+          },
+          "mid": {
+            "file": "radar-webkit-360-motion-mid.png",
+            "sha256": "208b56baa46208195b0044bf073763d3439babb1c63ea1442bba919b0808e0af"
+          },
+          "end": {
+            "file": "radar-webkit-360-motion-end.png",
+            "sha256": "208b56baa46208195b0044bf073763d3439babb1c63ea1442bba919b0808e0af"
+          },
+          "recovered": {
+            "file": "radar-webkit-360-motion-recovered.png",
+            "sha256": "208b56baa46208195b0044bf073763d3439babb1c63ea1442bba919b0808e0af"
+          },
+          "back": {
+            "file": "radar-webkit-360-motion-back.png",
+            "sha256": "208b56baa46208195b0044bf073763d3439babb1c63ea1442bba919b0808e0af"
+          }
+        },
+        "clip": {
+          "x": 30,
+          "y": 239.03125,
+          "width": 300,
+          "height": 300
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "activation",
+          "interruption state",
+          "blocked operation"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "radar-webkit-1280-motion-initial.png",
+            "sha256": "208b56baa46208195b0044bf073763d3439babb1c63ea1442bba919b0808e0af"
+          },
+          "mid": {
+            "file": "radar-webkit-1280-motion-mid.png",
+            "sha256": "208b56baa46208195b0044bf073763d3439babb1c63ea1442bba919b0808e0af"
+          },
+          "end": {
+            "file": "radar-webkit-1280-motion-end.png",
+            "sha256": "208b56baa46208195b0044bf073763d3439babb1c63ea1442bba919b0808e0af"
+          },
+          "recovered": {
+            "file": "radar-webkit-1280-motion-recovered.png",
+            "sha256": "208b56baa46208195b0044bf073763d3439babb1c63ea1442bba919b0808e0af"
+          },
+          "back": {
+            "file": "radar-webkit-1280-motion-back.png",
+            "sha256": "208b56baa46208195b0044bf073763d3439babb1c63ea1442bba919b0808e0af"
+          }
+        },
+        "clip": {
+          "x": 490,
+          "y": 261.078125,
+          "width": 300,
+          "height": 300
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "reduced endpoint",
+          "activation",
+          "blocked operation"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "radar-webkit-360-still-initial.png",
+            "sha256": "208b56baa46208195b0044bf073763d3439babb1c63ea1442bba919b0808e0af"
+          },
+          "early": {
+            "file": "radar-webkit-360-still-early.png",
+            "sha256": "208b56baa46208195b0044bf073763d3439babb1c63ea1442bba919b0808e0af"
+          },
+          "end": {
+            "file": "radar-webkit-360-still-end.png",
+            "sha256": "208b56baa46208195b0044bf073763d3439babb1c63ea1442bba919b0808e0af"
+          },
+          "back": {
+            "file": "radar-webkit-360-still-back.png",
+            "sha256": "208b56baa46208195b0044bf073763d3439babb1c63ea1442bba919b0808e0af"
+          }
+        },
+        "clip": {
+          "x": 30,
+          "y": 239.03125,
+          "width": 300,
+          "height": 300
+        }
+      }
+    ]
+  }
+}

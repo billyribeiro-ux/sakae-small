@@ -1,0 +1,94 @@
+[
+  [
+    "fox",
+    "layout",
+    "Red fox",
+    "Read field note",
+    "Alder wood",
+    {
+      "details": [
+        "Crepuscular",
+        "3 to 7 kg"
+      ]
+    },
+    "Build a field guide entry. Give it the h1 Red fox and an original low-poly fox in SVG, with a dark green background and paper-white typography. A button named Read field note must open a labelled dialog with Alder wood, Crepuscular and 3 to 7 kg. Keep this information hidden until opened. Support Escape, close-button focus, focus return and repeated opening. Single offline html fence, including phone layout."
+  ],
+  [
+    "gate",
+    "motion",
+    "Canal lock",
+    "Raise gate",
+    "Passage clear",
+    {
+      "kind": "gsap"
+    },
+    "Make a bold editorial canal diagram using SVG, including water, a barge and a striped vertical sluice. Use h1 Canal lock. A native button Raise gate should lift the sluice over 700 ms, revealing Passage clear only at the end. Reverse on subsequent presses even during travel. Use the preloaded window.gsap, instant reduced motion, no imports. Fit a phone. Deliver one html block."
+  ],
+  [
+    "plan",
+    "svelte",
+    "Transit pass",
+    "Choose week",
+    "Week costs $24",
+    {
+      "initial": "Day costs $5",
+      "undo": "Choose day"
+    },
+    "In a single svelte fence create a responsive ticket-shaped transit fare picker with perforations. Use Svelte 5 runes, no warnings and h1 Transit pass. Native buttons Choose week and Choose day must set a live fare label to Week costs $24 or Day costs $5 respectively. Start with Day costs $5. Keyboard users need a clear indication of which fare is selected."
+  ],
+  [
+    "bridge",
+    "3d",
+    "Harbor model",
+    "Lift span",
+    "Channel open",
+    {},
+    "Draw a perspective Three.js harbor bridge between stone towers over blue water. Head the page Harbor model in an h1. A native Lift span button pivots the roadway upwards in 580 ms then displays Channel open. A repeat press must reverse at any point and hide that message. Render on demand. Instant reduced motion, no external assets, mobile layout. Import from three, use provided window.gsap. Return one html fence."
+  ],
+  [
+    "supper",
+    "layout",
+    "Supper series",
+    "Show menu",
+    "Winter tasting",
+    {
+      "details": [
+        "Pear",
+        "Fennel"
+      ]
+    },
+    "Create an elegant cream and burgundy menu invitation in one offline html fence. A large initial letter and a decorative CSS border should frame the h1 Supper series. Use a Show menu button to open a named native dialog displaying the title Winter tasting and courses including Pear and Fennel, hidden when closed. Focus Close, support Escape and repeated keyboard opening and return focus to the button. Avoid horizontal scrolling at 360 px."
+  ],
+  [
+    "light",
+    "motion",
+    "Reading lamp",
+    "Switch lamp",
+    "Light on",
+    {
+      "kind": "gsap"
+    },
+    "Draw a desk, book and articulated lamp in an inline SVG poster with h1 Reading lamp. The Switch lamp button increases the size of an amber light cone over 650 ms and then reveals Light on. It should reverse even mid-tween. Use preloaded window.gsap, snap if reduced motion is enabled, no external assets or imports. Fit a phone. Send one offline html fence."
+  ],
+  [
+    "pack",
+    "svelte",
+    "Carry on",
+    "Pack camera",
+    "4 kg packed",
+    {
+      "initial": "3 kg packed",
+      "undo": "Unpack camera"
+    },
+    "Make a graphic Svelte 5 travel checklist with a CSS suitcase illustration and h1 Carry on. Its live luggage weight starts at 3 kg packed. Pack camera adds one item and changes it to 4 kg packed. Unpack camera must restore the original label. Use those exact button names. Prevent packing twice. Make it responsive, warning-free and use runes. Send a single svelte fence."
+  ],
+  [
+    "dial",
+    "3d",
+    "Radio dial",
+    "Tune in",
+    "Station found",
+    {},
+    "Design an offline WebGL miniature radio with twin speakers, a cream housing and a red tuning needle. Use h1 Radio dial. Pressing a native Tune in button swivels the needle across a scale over 600 ms and only then shows Station found. Support mid-course reversal on another press. Use Three.js perspective via a bare three import, preloaded window.gsap, on-demand rendering and instant reduced motion. Fit a narrow phone. Single html fence."
+  ]
+]

@@ -1,0 +1,153 @@
+{
+  "grade": {
+    "passed": true,
+    "reason": "behavior_verified",
+    "runs": [
+      {
+        "clip": {
+          "height": 342,
+          "width": 342,
+          "x": 9,
+          "y": 69.875
+        },
+        "errors": [],
+        "frames": {
+          "back": {
+            "file": "craft7_sundial-chromium-360-motion-back.png",
+            "sha256": "91714478afb0d5a55870e2a4a1fbfeeadab5ef1ec970866c50d4943bf1e7cc27"
+          },
+          "end": {
+            "file": "craft7_sundial-chromium-360-motion-end.png",
+            "sha256": "2445820d51ce54114839ee3e9147ae5bce89483d50865235926a3a96cd3514e1"
+          },
+          "initial": {
+            "file": "craft7_sundial-chromium-360-motion-initial.png",
+            "sha256": "91714478afb0d5a55870e2a4a1fbfeeadab5ef1ec970866c50d4943bf1e7cc27"
+          },
+          "mid": {
+            "file": "craft7_sundial-chromium-360-motion-mid.png",
+            "sha256": "45309a359245091d2973840de64cceba4f8c0b44039b6b491925c09fbc2edc47"
+          },
+          "recovered": {
+            "file": "craft7_sundial-chromium-360-motion-recovered.png",
+            "sha256": "2445820d51ce54114839ee3e9147ae5bce89483d50865235926a3a96cd3514e1"
+          }
+        },
+        "gl": {
+          "draws": 646,
+          "instances": 0,
+          "matrices": 89,
+          "perspective": 1
+        },
+        "issues": [],
+        "name": "chromium",
+        "network": [],
+        "pixel_change": {
+          "change": 0.025401,
+          "drift": 0.0,
+          "interruption": 0.0,
+          "progress": 0.017946,
+          "remaining": 0.026205
+        },
+        "reduced": false,
+        "violations": [],
+        "width": 360
+      },
+      {
+        "clip": {
+          "height": 459.1875,
+          "width": 459.1875,
+          "x": 410.40625,
+          "y": 117.78125
+        },
+        "errors": [],
+        "frames": {
+          "back": {
+            "file": "craft7_sundial-chromium-1280-motion-back.png",
+            "sha256": "1543ca8300a89aee681aa14044eb8c8e5b926aa38d8b34db80b572c9cf3ac0c4"
+          },
+          "end": {
+            "file": "craft7_sundial-chromium-1280-motion-end.png",
+            "sha256": "67d1c5e376020cbdc40cf493eb1eb9516365ae9b22490fff988ffcdf5915b9a9"
+          },
+          "initial": {
+            "file": "craft7_sundial-chromium-1280-motion-initial.png",
+            "sha256": "1543ca8300a89aee681aa14044eb8c8e5b926aa38d8b34db80b572c9cf3ac0c4"
+          },
+          "mid": {
+            "file": "craft7_sundial-chromium-1280-motion-mid.png",
+            "sha256": "78c23dc2da61185eed02b32188f86e47c111a1af3186210736d3c4d01736989c"
+          },
+          "recovered": {
+            "file": "craft7_sundial-chromium-1280-motion-recovered.png",
+            "sha256": "67d1c5e376020cbdc40cf493eb1eb9516365ae9b22490fff988ffcdf5915b9a9"
+          }
+        },
+        "gl": {
+          "draws": 646,
+          "instances": 0,
+          "matrices": 90,
+          "perspective": 1
+        },
+        "issues": [],
+        "name": "chromium",
+        "network": [],
+        "pixel_change": {
+          "change": 0.026381,
+          "drift": 0.0,
+          "interruption": 0.0,
+          "progress": 0.019005,
+          "remaining": 0.026917
+        },
+        "reduced": false,
+        "violations": [],
+        "width": 1280
+      },
+      {
+        "clip": {
+          "height": 342,
+          "width": 342,
+          "x": 9,
+          "y": 69.875
+        },
+        "errors": [],
+        "frames": {
+          "back": {
+            "file": "craft7_sundial-chromium-360-still-back.png",
+            "sha256": "91714478afb0d5a55870e2a4a1fbfeeadab5ef1ec970866c50d4943bf1e7cc27"
+          },
+          "early": {
+            "file": "craft7_sundial-chromium-360-still-early.png",
+            "sha256": "2445820d51ce54114839ee3e9147ae5bce89483d50865235926a3a96cd3514e1"
+          },
+          "end": {
+            "file": "craft7_sundial-chromium-360-still-end.png",
+            "sha256": "2445820d51ce54114839ee3e9147ae5bce89483d50865235926a3a96cd3514e1"
+          },
+          "initial": {
+            "file": "craft7_sundial-chromium-360-still-initial.png",
+            "sha256": "91714478afb0d5a55870e2a4a1fbfeeadab5ef1ec970866c50d4943bf1e7cc27"
+          }
+        },
+        "gl": {
+          "draws": 34,
+          "instances": 0,
+          "matrices": 19,
+          "perspective": 1
+        },
+        "issues": [],
+        "name": "chromium",
+        "network": [],
+        "pixel_change": {
+          "change": 0.025401,
+          "drift": 0.0,
+          "settling": 0.0
+        },
+        "reduced": true,
+        "width": 360
+      }
+    ],
+    "warnings": []
+  },
+  "inputs": "f24979b0759935ce791759695321341454eea4d55f27178da8db013aad348cc0"
+}

@@ -1,0 +1,165 @@
+{
+  "grade": {
+    "passed": false,
+    "reason": "named modal; locator.evaluate: Timeout 2100ms exceeded.",
+    "runs": [
+      {
+        "errors": [],
+        "frames": {
+          "initial": {
+            "file": "craft7_eclipse-chromium-360-motion-initial.png",
+            "sha256": "9ff23da0a501074e76f39df0b6ba68b33c7b486546b12cb198d8c06b2d6f74fb"
+          }
+        },
+        "issues": [
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "name": "chromium",
+        "network": [],
+        "reduced": false,
+        "violations": [],
+        "width": 360
+      },
+      {
+        "errors": [],
+        "frames": {
+          "initial": {
+            "file": "craft7_eclipse-chromium-1280-motion-initial.png",
+            "sha256": "4c1cb3c3135d267a51d9653adfc49f4e1d24b441746d9fb685a0147b15407d56"
+          }
+        },
+        "issues": [
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "name": "chromium",
+        "network": [],
+        "reduced": false,
+        "violations": [],
+        "width": 1280
+      },
+      {
+        "errors": [],
+        "frames": {
+          "initial": {
+            "file": "craft7_eclipse-chromium-360-still-initial.png",
+            "sha256": "9ff23da0a501074e76f39df0b6ba68b33c7b486546b12cb198d8c06b2d6f74fb"
+          }
+        },
+        "issues": [
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "name": "chromium",
+        "network": [],
+        "reduced": true,
+        "width": 360
+      },
+      {
+        "errors": [],
+        "frames": {
+          "initial": {
+            "file": "craft7_eclipse-firefox-360-motion-initial.png",
+            "sha256": "024c99baee4347793e43e1a3357421b3670bfcf8efc21b217127dd4fe9f0cc98"
+          }
+        },
+        "issues": [
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "name": "firefox",
+        "network": [],
+        "reduced": false,
+        "width": 360
+      },
+      {
+        "errors": [],
+        "frames": {
+          "initial": {
+            "file": "craft7_eclipse-firefox-1280-motion-initial.png",
+            "sha256": "13b3bf53d3f1bb739cf06523b5c0dc34fd72010f38df1341cdf08ba8cdecaef7"
+          }
+        },
+        "issues": [
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "name": "firefox",
+        "network": [],
+        "reduced": false,
+        "width": 1280
+      },
+      {
+        "errors": [],
+        "frames": {
+          "initial": {
+            "file": "craft7_eclipse-firefox-360-still-initial.png",
+            "sha256": "024c99baee4347793e43e1a3357421b3670bfcf8efc21b217127dd4fe9f0cc98"
+          }
+        },
+        "issues": [
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "name": "firefox",
+        "network": [],
+        "reduced": true,
+        "width": 360
+      },
+      {
+        "errors": [],
+        "frames": {
+          "initial": {
+            "file": "craft7_eclipse-webkit-360-motion-initial.png",
+            "sha256": "d10831d2dd02c09d72853270ac18b45f0f03e09689ed6e8fca51020a4db0b983"
+          }
+        },
+        "issues": [
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "name": "webkit",
+        "network": [],
+        "reduced": false,
+        "width": 360
+      },
+      {
+        "errors": [],
+        "frames": {
+          "initial": {
+            "file": "craft7_eclipse-webkit-1280-motion-initial.png",
+            "sha256": "7d50fd71f3d69a39d8d218fca15f840b070293bc90e929867f93eccf08583166"
+          }
+        },
+        "issues": [
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "name": "webkit",
+        "network": [],
+        "reduced": false,
+        "width": 1280
+      },
+      {
+        "errors": [],
+        "frames": {
+          "initial": {
+            "file": "craft7_eclipse-webkit-360-still-initial.png",
+            "sha256": "d10831d2dd02c09d72853270ac18b45f0f03e09689ed6e8fca51020a4db0b983"
+          }
+        },
+        "issues": [
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "name": "webkit",
+        "network": [],
+        "reduced": true,
+        "width": 360
+      }
+    ],
+    "warnings": []
+  },
+  "inputs": "78d9de7fb41bab22b4cba0457616389893592638e429193962f521600e77d0b4"
+}

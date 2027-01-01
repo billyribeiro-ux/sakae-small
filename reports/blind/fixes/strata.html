@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rock Archive</title>
+<style>
+*{box-sizing:border-box}
+body,h1,p,figure{margin:0}
+button{font:inherit;color:inherit;cursor:pointer;min-height:48px;padding:.7rem 1.6rem;border:0}
+button:focus-visible{outline:2px solid currentColor;outline-offset:-5px}
+body{background:#f4eedc;color:#23382c;font:16px/1.4 system-ui}
+main{height:355vh}
+article{position:sticky;top:0;height:100svh;padding:5vmin;display:grid;grid-template-rows:auto auto auto minmax(0,1fr) auto auto;gap:1rem;max-width:1280px;margin:auto}
+header,footer{display:flex;align-items:center;justify-content:space-between;font:13px monospace}
+button{background:#24392e;color:#faf5e3}
+h1{font:normal clamp(3.1rem,9vw,13vh)/1 Georgia,serif;letter-spacing:-.055em}
+svg{width:100%;height:100%;min-height:0}
+progress{width:100%;height:.55rem;accent-color:#a84223}
+@media(max-height:500px){article{gap:.4rem;padding:10px}h1{font-size:2rem}}
+</style>
+</head>
+<body>
+<main>
+<article>
+  <header><span>GEOLOGY &nbsp; / &nbsp; 03</span><button aria-pressed="false">Labels</button></header>
+  <h1>Rock Archive</h1>
+  <p>Follow the uplift of a coastal range.</p>
+  <svg viewBox="0 0 800 370" role="img" aria-label="Geological strata folding upward from sea level">
+    <defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#324938" stroke-opacity=".18"/></pattern></defs>
+    <rect width="800" height="320" fill="url(#grid)"/>
+    <g id="ridge" transform="translate(0 320) scale(1 .006)">
+      <path fill="#b24824" d="M0 0L0 -36 90 -84 160 -68 227 -148 280 -124 339 -182 395 -274 410 -247 443 -285 478 -229 540 -180 597 -135 651 -155 690 -102 800 -43V0Z"/>
+      <path fill="#e4ad50" d="M0 0V-19L104 -39 151 -38 224 -98 288 -80 342 -130 400 -218 429 -197 451 -221 530 -123 612 -91 646 -123 800 -34V0Z"/>
+      <path fill="#607256" d="M0 0L160 -28 264 -66 299 -54 416 -164 471 -128 508 -79 602 -66 637 -87 800 -28V0Z"/>
+      <path fill="#24392e" d="M0 0L240 -21 398 -101 523 -35 634 -41 800 0Z"/>
+    </g>
+    <path d="M0 320H800" stroke="currentColor" stroke-width="3"/>
+    <g id="key" font-size="24" fill="currentColor" visibility="hidden">
+      <text y="28" x="8">2,400 m</text><text y="350" x="710">0 m</text>
+    </g>
+  </svg>
+  <footer><output>Contours off</output><strong>01 / Deposition</strong></footer>
+  <progress max="1" value="0" aria-label="Uplift progress"></progress>
+</article>
+</main>
+<script>
+const btn = document.querySelector('button');
+btn.onclick = () => {
+  const visible = btn.getAttribute('aria-pressed') === 'false';
+  btn.setAttribute('aria-pressed',String(visible));
+  document.querySelector('#key').setAttribute('visibility',visible?'visible':'hidden');
+  document.querySelector('output').textContent = visible?'Contours on':'Contours off';
+};
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const bands = document.querySelector('#ridge');
+const label = document.querySelector('strong');
+const progress = document.querySelector('progress');
+function measure(){
+  const distance = document.documentElement.scrollHeight - innerHeight;
+  const n = Math.min(1,Math.max(0,scrollY/Math.max(1,distance)));
+  const section = n < .28 ? 0 : n < .71 ? 1 : 2;
+  const height = reduced.matches ? [0,.5,1][section] : n;
+  bands.setAttribute('transform','translate(0 320) scale(1 '+(.006+.994*height)+')');
+  label.textContent = ['01 / Deposition','02 / Folding','03 / Uplift'][section];
+  progress.value = n;
+}
+addEventListener('scroll',measure,{passive:true});
+addEventListener('resize',measure);
+reduced.addEventListener('change',measure);
+measure();
+</script>
+</body>
+</html>

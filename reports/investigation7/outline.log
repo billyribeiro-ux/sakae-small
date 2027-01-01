@@ -1,0 +1,45 @@
+build existing 0 True cargo_test_ok
+build existing 1 True cargo_test_ok
+build existing 2 True cargo_test_ok
+build existing 3 True cargo_test_ok
+build existing 4 True cargo_test_ok
+build existing 5 True cargo_test_ok
+build existing 6 True cargo_test_ok
+build existing 7 True cargo_test_ok
+bug_fix existing 0 True cargo_test_ok
+bug_fix existing 1 True cargo_test_ok
+bug_fix existing 2 True cargo_test_ok
+bug_fix existing 3 True cargo_test_ok
+bug_fix existing 4 True cargo_test_ok
+bug_fix existing 5 True cargo_test_ok
+bug_fix existing 6 True cargo_test_ok
+bug_fix existing 7 True cargo_test_ok
+{'build': {'existing': 8}, 'bug_fix': {'existing': 8}}
+build without_outline 758 2048
+step 512 8 18670364384
+step 1024 7 18692479534
+step 1536 2 18165423396
+step 2048 2 18224106164
+bug_fix without_outline 1392 2048
+step 512 8 18871711438
+step 1024 2 18182238336
+step 1536 1 18061712248
+step 2048 1 18095279241
+build without_outline 0 False cargo_test_failed
+build without_outline 1 False cargo_test_failed
+build without_outline 2 False incomplete_rust_contract
+build without_outline 3 False cargo_test_failed
+build without_outline 4 False missing_rust_block
+build without_outline 5 False cargo_test_failed
+build without_outline 6 False cargo_test_failed
+build without_outline 7 False missing_rust_block
+bug_fix without_outline 0 False cargo_test_failed
+bug_fix without_outline 1 False missing_rust_block
+bug_fix without_outline 2 False cargo_test_failed
+bug_fix without_outline 3 False cargo_test_failed
+bug_fix without_outline 4 False cargo_test_failed
+bug_fix without_outline 5 False cargo_test_failed
+bug_fix without_outline 6 False cargo_test_failed
+bug_fix without_outline 7 False cargo_test_failed
+{'build': {'without_outline': 0}, 'bug_fix': {'without_outline': 0}}
+{'with_outline': {'build': {'passed': 8, 'total': 8, 'distinct_texts': 8, 'reasons': {'cargo_test_ok': 8}}, 'bug_fix': {'passed': 8, 'total': 8, 'distinct_texts': 7, 'reasons': {'cargo_test_ok': 8}}}, 'without_outline': {'build': {'passed': 0, 'total': 8, 'distinct_texts': 8, 'reasons': {'cargo_test_failed': 5, 'incomplete_rust_contract': 1, 'missing_rust_block': 2}}, 'bug_fix': {'passed': 0, 'total': 8, 'distinct_texts': 8, 'reasons': {'cargo_test_failed': 7, 'missing_rust_block': 1}}}}

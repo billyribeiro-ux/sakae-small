@@ -1,0 +1,392 @@
+{
+  "base": "sakae-mini",
+  "receipt": "05109a71dd39f1f7b51b270a55627c8d485a3b0d10325a2499a7f6aa5129557c",
+  "steps": 96,
+  "trainable": 1196032,
+  "initial": {
+    "rust_2024": 0.42653700585166615,
+    "motion_gsap_lenis": 0.536191314458847,
+    "drizzle_sk37": 0.5778525471687317,
+    "macro": 0.5135269558264149
+  },
+  "curve": [
+    {
+      "step": 12,
+      "validation": {
+        "rust_2024": 0.38869363193710643,
+        "motion_gsap_lenis": 0.5230339169502258,
+        "drizzle_sk37": 0.6051793893178304,
+        "macro": 0.5056356460683876
+      }
+    },
+    {
+      "step": 24,
+      "validation": {
+        "rust_2024": 0.4530928047994773,
+        "motion_gsap_lenis": 0.5869583487510681,
+        "drizzle_sk37": 0.6691216826438904,
+        "macro": 0.5697242787314786
+      }
+    },
+    {
+      "step": 36,
+      "validation": {
+        "rust_2024": 0.42189082130789757,
+        "motion_gsap_lenis": 0.5794011056423187,
+        "drizzle_sk37": 0.6282811363538107,
+        "macro": 0.5431910211013423
+      }
+    },
+    {
+      "step": 48,
+      "validation": {
+        "rust_2024": 0.4167070786158244,
+        "motion_gsap_lenis": 0.5886183381080627,
+        "drizzle_sk37": 0.6115381717681885,
+        "macro": 0.5389545294973586
+      }
+    },
+    {
+      "step": 60,
+      "validation": {
+        "rust_2024": 0.44572045902411145,
+        "motion_gsap_lenis": 0.5380646288394928,
+        "drizzle_sk37": 0.6192332208156586,
+        "macro": 0.534339436226421
+      }
+    },
+    {
+      "step": 72,
+      "validation": {
+        "rust_2024": 0.44318750003973645,
+        "motion_gsap_lenis": 0.5630929470062256,
+        "drizzle_sk37": 0.6396303574244181,
+        "macro": 0.54863693482346
+      }
+    },
+    {
+      "step": 84,
+      "validation": {
+        "rust_2024": 0.43503404160340625,
+        "motion_gsap_lenis": 0.5532861053943634,
+        "drizzle_sk37": 0.6946932474772135,
+        "macro": 0.5610044648249944
+      }
+    },
+    {
+      "step": 96,
+      "validation": {
+        "rust_2024": 0.4431926906108856,
+        "motion_gsap_lenis": 0.5506843626499176,
+        "drizzle_sk37": 0.645703653494517,
+        "macro": 0.5465269022517734
+      }
+    }
+  ],
+  "selected_step": 12,
+  "archive": "8c1342f67e8b61a182df8e4e8e418a54a2c515e5d472867a791efffbf4115a56",
+  "peak_GiB": 12.888665396720171,
+  "elapsed_s": 101.14972470800058,
+  "partition": [
+    {
+      "id": "v1_2_rs24_jwt12_015_access_refresh_3",
+      "split": "valid",
+      "track": "rust_2024"
+    },
+    {
+      "id": "v4_http_211",
+      "split": "train",
+      "track": "rust_2024"
+    },
+    {
+      "id": "v4_rust_metrics_97",
+      "split": "train",
+      "track": "rust_2024"
+    },
+    {
+      "id": "v19_rs_garde_query_pagination_axum",
+      "split": "train",
+      "track": "rust_2024"
+    },
+    {
+      "id": "v4_motion_003",
+      "split": "train",
+      "track": "motion_gsap_lenis"
+    },
+    {
+      "id": "v19_rs_prost_bounded_wire_frame",
+      "split": "train",
+      "track": "rust_2024"
+    },
+    {
+      "id": "v4bank_motion_sv5_0057",
+      "split": "valid",
+      "track": "motion_gsap_lenis"
+    },
+    {
+      "id": "v1_2_rs24_garde_045_pipeline_dive_4",
+      "split": "valid",
+      "track": "rust_2024"
+    },
+    {
+      "id": "v2_u_rs_0_v1_surg_rs24_axum_16_frame_drop",
+      "split": "train",
+      "track": "rust_2024"
+    },
+    {
+      "id": "v4_http_113",
+      "split": "train",
+      "track": "rust_2024"
+    },
+    {
+      "id": "v4_motion_002",
+      "split": "train",
+      "track": "motion_gsap_lenis"
+    },
+    {
+      "id": "v2_u_rs_1_v1_2_rs24_jwt12_040_tenant_hub_0",
+      "split": "train",
+      "track": "rust_2024"
+    },
+    {
+      "id": "v2_u_rs_0_v1_2_rs24_jwt12_054_rbac_ord_4",
+      "split": "train",
+      "track": "rust_2024"
+    },
+    {
+      "id": "v2_rs24_31_jwt12_hs256_roundtrip_issuer",
+      "split": "valid",
+      "track": "rust_2024"
+    },
+    {
+      "id": "v4_rust_metrics_170",
+      "split": "train",
+      "track": "rust_2024"
+    },
+    {
+      "id": "v4_kit_route_83",
+      "split": "valid",
+      "track": "drizzle_sk37"
+    },
+    {
+      "id": "v19_rs_sqlx09_query_builder_repo",
+      "split": "train",
+      "track": "rust_2024"
+    },
+    {
+      "id": "v4_travel_3_0",
+      "split": "train",
+      "track": "motion_gsap_lenis"
+    },
+    {
+      "id": "v4_http_159",
+      "split": "train",
+      "track": "rust_2024"
+    },
+    {
+      "id": "v4_gpu_drizzle_002",
+      "split": "train",
+      "track": "drizzle_sk37"
+    },
+    {
+      "id": "v4_sv563_003",
+      "split": "train",
+      "track": "motion_gsap_lenis"
+    },
+    {
+      "id": "v4bank_motion_sv5_0029",
+      "split": "train",
+      "track": "motion_gsap_lenis"
+    },
+    {
+      "id": "v17_v3rust_lane_b_std_train_22",
+      "split": "train",
+      "track": "rust_2024"
+    },
+    {
+      "id": "v4_motion_001",
+      "split": "train",
+      "track": "motion_gsap_lenis"
+    },
+    {
+      "id": "v19_rs_tokio_watch_graceful_worker_pool",
+      "split": "train",
+      "track": "rust_2024"
+    },
+    {
+      "id": "v4bank_motion_sv5_0023",
+      "split": "train",
+      "track": "motion_gsap_lenis"
+    },
+    {
+      "id": "v4bank_motion_sv5_0075",
+      "split": "train",
+      "track": "motion_gsap_lenis"
+    },
+    {
+      "id": "v4_rust_metrics_181",
+      "split": "train",
+      "track": "rust_2024"
+    },
+    {
+      "id": "v4_holdout_rust_utf8",
+      "split": "valid",
+      "track": "rust_2024"
+    },
+    {
+      "id": "v4bank_motion_sv5_0010",
+      "split": "train",
+      "track": "motion_gsap_lenis"
+    },
+    {
+      "id": "v4_holdout_rust_budget",
+      "split": "valid",
+      "track": "rust_2024"
+    },
+    {
+      "id": "v4_transaction_73",
+      "split": "train",
+      "track": "drizzle_sk37"
+    },
+    {
+      "id": "v4bank_motion_sv5_0022",
+      "split": "train",
+      "track": "motion_gsap_lenis"
+    },
+    {
+      "id": "v4_travel_1_0",
+      "split": "train",
+      "track": "motion_gsap_lenis"
+    },
+    {
+      "id": "v1_2_rs24_axum_dm_055_dlq_3",
+      "split": "train",
+      "track": "rust_2024"
+    },
+    {
+      "id": "v4_sk37_002",
+      "split": "train",
+      "track": "drizzle_sk37"
+    },
+    {
+      "id": "v4_sk37_001",
+      "split": "train",
+      "track": "drizzle_sk37"
+    },
+    {
+      "id": "v1_2_rs24_jwt12_024_jti_revoke_0",
+      "split": "train",
+      "track": "rust_2024"
+    },
+    {
+      "id": "v4_sv563_004",
+      "split": "train",
+      "track": "motion_gsap_lenis"
+    },
+    {
+      "id": "v4_holdout_archive",
+      "split": "valid",
+      "track": "motion_gsap_lenis"
+    },
+    {
+      "id": "v4_sv563_002",
+      "split": "train",
+      "track": "motion_gsap_lenis"
+    },
+    {
+      "id": "v4_travel_5_2",
+      "split": "train",
+      "track": "motion_gsap_lenis"
+    },
+    {
+      "id": "v4bank_motion_sv5_0009",
+      "split": "train",
+      "track": "motion_gsap_lenis"
+    },
+    {
+      "id": "v4_transaction_105",
+      "split": "train",
+      "track": "drizzle_sk37"
+    },
+    {
+      "id": "v4_travel_6_1",
+      "split": "train",
+      "track": "motion_gsap_lenis"
+    },
+    {
+      "id": "v4bank_motion_sv5_0094",
+      "split": "train",
+      "track": "motion_gsap_lenis"
+    },
+    {
+      "id": "v17_v3rust_lane_b_std_train_25",
+      "split": "train",
+      "track": "rust_2024"
+    },
+    {
+      "id": "v4_kit_route_22",
+      "split": "valid",
+      "track": "drizzle_sk37"
+    },
+    {
+      "id": "v4_travel_2_3",
+      "split": "train",
+      "track": "motion_gsap_lenis"
+    },
+    {
+      "id": "v17_v3rust_lane_b_std_train_11",
+      "split": "train",
+      "track": "rust_2024"
+    },
+    {
+      "id": "v4_http_98",
+      "split": "train",
+      "track": "rust_2024"
+    },
+    {
+      "id": "v2_u_rs_1_v1_surg_rs24_jwt_19_trade_jwt",
+      "split": "train",
+      "track": "rust_2024"
+    },
+    {
+      "id": "v4_sv563_001",
+      "split": "train",
+      "track": "motion_gsap_lenis"
+    },
+    {
+      "id": "v1_2_salvage_v2_rs24_10_tonic14_status_mapping",
+      "split": "train",
+      "track": "rust_2024"
+    },
+    {
+      "id": "v4bank_motion_sv5_0050",
+      "split": "train",
+      "track": "motion_gsap_lenis"
+    },
+    {
+      "id": "v4_holdout_range",
+      "split": "valid",
+      "track": "drizzle_sk37"
+    },
+    {
+      "id": "v17_v3rust_lane_b_async_train_05",
+      "split": "train",
+      "track": "rust_2024"
+    },
+    {
+      "id": "v2_rs24_07_jiff_sla_window_calculator",
+      "split": "valid",
+      "track": "rust_2024"
+    },
+    {
+      "id": "v4_gpu_drizzle_003",
+      "split": "train",
+      "track": "drizzle_sk37"
+    }
+  ],
+  "inputs": {
+    "pipeline/v4_local_pilot.py": "8bc8bdae43d671ec09c133a3f6e1ac9e879762426c30fe9f53a5fe362e1f8c57",
+    "runtime/stack_context.py": "e1c3b27e6c09a668c64783793f18f5996ade6d2417ceb242d0267e6fec0bb9a3",
+    "reports/v4_live_hashes.json": "bd6ebf147cf66c40c228d5b91bfa31b8ed0c6cfbd30eb80c6c288e84ad160af5"
+  }
+}

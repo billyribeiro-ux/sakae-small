@@ -46,7 +46,7 @@ RUST_TARGET_07 = CACHE_ROOT / "rust_target_07"
 RUST_TARGET_08 = CACHE_ROOT / "rust_target_08"
 SVELTE_NODE_MODULES = CACHE_ROOT / "svelte5_vite8_test" / "node_modules"
 
-OUT_DIR = Path("/Users/billyribeiro/sakae-small/data/release_v20_generated")
+OUT_DIR = Path("/Users/billyribeiro/sakae-mini/data/release_v20_generated")
 
 # Thread-local worker target dirs so parallel cargo builds never contend on target lock
 _TLS = threading.local()

@@ -1,0 +1,133 @@
+{
+  "schema": "sakae-bench-200-report-v1",
+  "bench_sha256": "6b693b18801cf9adb10935ad36aaf43815c84b8fcb0249998b0ebe4fe4ba99e1",
+  "target": "http://127.0.0.1:8000/v1:sakae-mini-q8",
+  "temperature": 0.35,
+  "passed": 8,
+  "total": 15,
+  "pass_rate": 0.5333,
+  "ci95": [
+    0.3012,
+    0.7519
+  ],
+  "per_track": {
+    "sk35_ts": {
+      "passed": 8,
+      "total": 15,
+      "rate": 0.5333,
+      "ci95": [
+        0.3012,
+        0.7519
+      ]
+    }
+  },
+  "auditor_breakdown": {},
+  "elapsed_sec": 55.3,
+  "results": [
+    {
+      "id": "b200_sk_36",
+      "track": "sk35_ts",
+      "passed": true,
+      "reward": 1.0,
+      "reason": "sk35_ts_ok"
+    },
+    {
+      "id": "b200_sk_37",
+      "track": "sk35_ts",
+      "passed": false,
+      "reward": -1.0,
+      "reason": "missing_req:$app/env"
+    },
+    {
+      "id": "b200_sk_38",
+      "track": "sk35_ts",
+      "passed": false,
+      "reward": -1.0,
+      "reason": "missing_req:error(401"
+    },
+    {
+      "id": "b200_sk_39",
+      "track": "sk35_ts",
+      "passed": false,
+      "reward": -1.0,
+      "reason": "missing_req:error(401"
+    },
+    {
+      "id": "b200_sk_40",
+      "track": "sk35_ts",
+      "passed": false,
+      "reward": -1.0,
+      "reason": "missing_req:error(401"
+    },
+    {
+      "id": "b200_sk_41",
+      "track": "sk35_ts",
+      "passed": false,
+      "reward": -1.0,
+      "reason": "missing_req:#lib/server/schema,missing_req:error(401"
+    },
+    {
+      "id": "b200_sk_42",
+      "track": "sk35_ts",
+      "passed": true,
+      "reward": 1.0,
+      "reason": "sk35_ts_ok"
+    },
+    {
+      "id": "b200_sk_43",
+      "track": "sk35_ts",
+      "passed": false,
+      "reward": -1.0,
+      "reason": "missing_req:error(401"
+    },
+    {
+      "id": "b200_sk_44",
+      "track": "sk35_ts",
+      "passed": true,
+      "reward": 1.0,
+      "reason": "sk35_ts_ok"
+    },
+    {
+      "id": "b200_sk_45",
+      "track": "sk35_ts",
+      "passed": true,
+      "reward": 1.0,
+      "reason": "sk35_ts_ok"
+    },
+    {
+      "id": "b200_sk_46",
+      "track": "sk35_ts",
+      "passed": false,
+      "reward": -1.0,
+      "reason": "missing_req:error(401"
+    },
+    {
+      "id": "b200_sk_47",
+      "track": "sk35_ts",
+      "passed": true,
+      "reward": 1.0,
+      "reason": "sk35_ts_ok"
+    },
+    {
+      "id": "b200_sk_48",
+      "track": "sk35_ts",
+      "passed": true,
+      "reward": 1.0,
+      "reason": "sk35_ts_ok"
+    },
+    {
+      "id": "b200_sk_49",
+      "track": "sk35_ts",
+      "passed": true,
+      "reward": 1.0,
+      "reason": "sk35_ts_ok"
+    },
+    {
+      "id": "b200_sk_50",
+      "track": "sk35_ts",
+      "passed": true,
+      "reward": 1.0,
+      "reason": "sk35_ts_ok"
+    }
+  ]
+}

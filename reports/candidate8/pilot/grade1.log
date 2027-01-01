@@ -1,0 +1,6 @@
+current stapler False ['perspective draw', 'live GSAP tween', 'early announcement']
+current chess False ['reverse tween', 'return state', 'static artwork']
+prior seedling False ['incomplete or missing fence']
+prior beacon False ['incomplete or missing fence']
+base mic False ['initial color-contrast', 'idle draw', 'end color-contrast']
+base safe False ['live GSAP tween', 'activation', 'idle draw']

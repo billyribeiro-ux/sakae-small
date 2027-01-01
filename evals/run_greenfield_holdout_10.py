@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Phase 4 10-Prompt Unhinted Greenfield Holdout Evaluator (`enable_thinking=True`, empty sys prompt).
 
-Tests 10 strictly disjoint greenfield Svelte 5.61.0 / SvelteKit 3.5.2 prompts with an EMPTY
+Tests 10 strictly disjoint greenfield Svelte 5.61.0 / SvelteKit 3.5.3 prompts with an EMPTY
 system prompt (`enable_thinking=True`) at both `temp=0.3` and `temp=1.0`, gating every output with:
   1. Pinned `svelte@5.61.0` (`svelte/compiler`, `runes: true`, 0 errors, 0 warnings)
   2. Real TypeScript 7.1.1-rc (`tsc --noEmit`) on extracted `<script lang="ts">` blocks
@@ -22,7 +22,7 @@ import time
 from pathlib import Path
 from typing import Any
 
-PROJECT_ROOT = Path("/Users/billyribeiro/sakae-small")
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(PROJECT_ROOT / "pipeline"))
 import harvest_svelte5_onpolicy as hv  # noqa: E402
 

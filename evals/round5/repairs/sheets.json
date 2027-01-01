@@ -1,0 +1,22 @@
+{
+  "verdict": "FAIL",
+  "escalation_reason": null,
+  "findings": [
+    {
+      "file": "src/lib/atlas.ts",
+      "line": 1,
+      "evidence": "Math.floor(i/n)",
+      "severity": "blocker",
+      "title": "Wrong sprite axis",
+      "impact": "The quotient selects a row. With four columns, sprite six belongs in column two."
+    }
+  ],
+  "patches": [
+    {
+      "file": "src/lib/atlas.ts",
+      "search": "Math.floor(i/n)",
+      "replace": "i % n"
+    }
+  ],
+  "regression_test_patch": "if (column(6, 4) !== 2 || column(8, 4) !== 0) throw new Error('column must wrap at row boundaries')"
+}

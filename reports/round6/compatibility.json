@@ -1,0 +1,21 @@
+{
+  "post_hoc": true,
+  "affects_score": false,
+  "examined": 9,
+  "results": {
+    "scope": {
+      "panel": "fresh",
+      "passed": false,
+      "reason": "activation; interruption state; return state; reduced endpoint",
+      "frames": 14,
+      "hash": "e8ec3fc405ac513d7a129cc27003f1f658ad9e584e999980acbeb910697ff209"
+    },
+    "plunger": {
+      "panel": "fresh",
+      "passed": false,
+      "reason": "locator.click: Timeout 2100ms exceeded.",
+      "frames": 27,
+      "hash": "c7746d23646eb61bf7eb6a39dda7fac1401ded3e1437d3174ae8f67fbc90b9d3"
+    }
+  }
+}

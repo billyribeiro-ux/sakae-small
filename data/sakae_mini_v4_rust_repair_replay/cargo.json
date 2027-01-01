@@ -1,0 +1,551 @@
+{
+  "corpus_sha256": "a16b29a70f99c3e7c2def7658147d8dc8b0550300ce705a4994b03120b986335",
+  "image": "sha256:2ae51d9fa14bcd21c0f0dac8b17b8121bf27c8ed2e2c373e9bb108874f35d403",
+  "replay_sha256": "64f0846c0f091e9e439f2ec0a7dd6f11aa0769a959dc12ab4a5df64211d63ba0",
+  "results": {
+    "repair_014d026450697c01": {
+      "diagnostics": [
+        {
+          "code": "E0599",
+          "column": 32,
+          "label": "method not found in `jiff::Timestamp`",
+          "line": 36
+        }
+      ],
+      "passed_after": 1
+    },
+    "repair_055840d081afcf66": {
+      "diagnostics": [
+        {
+          "code": "E0308",
+          "column": 46,
+          "label": "expected `String`, found `Path<String>`",
+          "line": 46
+        },
+        {
+          "code": "E0308",
+          "column": 9,
+          "label": "expected `String`, found `Path<String>`",
+          "line": 50
+        }
+      ],
+      "passed_after": 1
+    },
+    "repair_0b328754fdd04bbb": {
+      "diagnostics": [
+        {
+          "code": "E0369",
+          "column": 9,
+          "label": "binary operation `==` cannot be applied to type `Response<Body>`",
+          "line": 102
+        }
+      ],
+      "passed_after": 1
+    },
+    "repair_0d53dfc1c11ac029": {
+      "diagnostics": [
+        {
+          "code": "E0433",
+          "column": 27,
+          "label": "use of undeclared type `Body`",
+          "line": 112
+        },
+        {
+          "code": "E0433",
+          "column": 27,
+          "label": "use of undeclared type `Body`",
+          "line": 125
+        }
+      ],
+      "passed_after": 1
+    },
+    "repair_0e6a9e7ee135b01a": {
+      "diagnostics": [
+        {
+          "code": "E0308",
+          "column": 9,
+          "label": "expected `Uuid`, found `String`",
+          "line": 18
+        }
+      ],
+      "passed_after": 1
+    },
+    "repair_0e86ed6947983ef3": {
+      "diagnostics": [
+        {
+          "code": "E0277",
+          "column": 19,
+          "label": "the trait `From<u32>` is not implemented for `Body`",
+          "line": 106
+        }
+      ],
+      "passed_after": 1
+    },
+    "repair_15bc0c9db510e2a8": {
+      "diagnostics": [
+        {
+          "code": "E0382",
+          "column": 20,
+          "label": "value used here after move",
+          "line": 90
+        }
+      ],
+      "passed_after": 1
+    },
+    "repair_16f75d7ad9d6630b": {
+      "diagnostics": [
+        {
+          "code": "E0308",
+          "column": 9,
+          "label": "expected `String`, found `Path<String>`",
+          "line": 24
+        }
+      ],
+      "passed_after": 1
+    },
+    "repair_27f4742095b04ab0": {
+      "diagnostics": [
+        {
+          "code": "E0433",
+          "column": 18,
+          "label": "use of undeclared type `Request`",
+          "line": 100
+        },
+        {
+          "code": "E0433",
+          "column": 19,
+          "label": "use of undeclared type `Request`",
+          "line": 108
+        },
+        {
+          "code": "E0433",
+          "column": 20,
+          "label": "use of undeclared type `Request`",
+          "line": 117
+        }
+      ],
+      "passed_after": 1
+    },
+    "repair_29526a0a67859bc2": {
+      "diagnostics": [
+        {
+          "code": "E0599",
+          "column": 31,
+          "label": "no method named `oneshot` found for struct `Router<S>` in the current scope",
+          "line": 104
+        },
+        {
+          "code": "E0599",
+          "column": 27,
+          "label": "no method named `oneshot` found for struct `Router<S>` in the current scope",
+          "line": 114
+        }
+      ],
+      "passed_after": 1
+    },
+    "repair_2a0219fc31440095": {
+      "diagnostics": [
+        {
+          "code": "E0061",
+          "column": 32,
+          "label": "this method takes 1 argument but 0 arguments were supplied",
+          "line": 94
+        }
+      ],
+      "passed_after": 1
+    },
+    "repair_2cd8a6dce755de2a": {
+      "diagnostics": [
+        {
+          "code": "E0277",
+          "column": 34,
+          "label": "`Result<OwnedSemaphorePermit, TryAcquireError>` is not a future",
+          "line": 66
+        }
+      ],
+      "passed_after": 1
+    },
+    "repair_2da5b45ca3cbf519": {
+      "diagnostics": [
+        {
+          "code": "E0308",
+          "column": 31,
+          "label": "expected `Oneshot<Router, Request<Body>>`, found `Result<_, _>`",
+          "line": 97
+        }
+      ],
+      "passed_after": 1
+    },
+    "repair_2fa7405fcdc4c6be": {
+      "diagnostics": [
+        {
+          "code": "E0308",
+          "column": 53,
+          "label": "expected `&EncodingKey`, found `&Result<EncodingKey, ExpiryError>`",
+          "line": 27
+        }
+      ],
+      "passed_after": 1
+    },
+    "repair_404f97a876e26d6e": {
+      "diagnostics": [
+        {
+          "code": "E0609",
+          "column": 36,
+          "label": "unknown field",
+          "line": 22
+        }
+      ],
+      "passed_after": 1
+    },
+    "repair_455bcacb7cd306ca": {
+      "diagnostics": [
+        {
+          "code": "E0596",
+          "column": 6,
+          "label": "cannot borrow as mutable",
+          "line": 28
+        }
+      ],
+      "passed_after": 1
+    },
+    "repair_4a46a2540e211802": {
+      "diagnostics": [
+        {
+          "code": "E0277",
+          "column": 30,
+          "label": "`Result<OwnedSemaphorePermit, TryAcquireError>` is not a future",
+          "line": 61
+        }
+      ],
+      "passed_after": 1
+    },
+    "repair_4da84dbf1a00b833": {
+      "diagnostics": [
+        {
+          "code": "E0599",
+          "column": 14,
+          "label": "no method named `oneshot` found for struct `Router<S>` in the current scope",
+          "line": 99
+        },
+        {
+          "code": "E0599",
+          "column": 14,
+          "label": "no method named `oneshot` found for struct `Router<S>` in the current scope",
+          "line": 116
+        }
+      ],
+      "passed_after": 1
+    },
+    "repair_56349cd9b7917395": {
+      "diagnostics": [
+        {
+          "code": "E0061",
+          "column": 23,
+          "label": "this method takes 1 argument but 0 arguments were supplied",
+          "line": 107
+        }
+      ],
+      "passed_after": 1
+    },
+    "repair_5797e3b5f30376f9": {
+      "diagnostics": [
+        {
+          "code": "E0382",
+          "column": 20,
+          "label": "value borrowed here after move",
+          "line": 83
+        }
+      ],
+      "passed_after": 1
+    },
+    "repair_59a289375aa41ab4": {
+      "diagnostics": [
+        {
+          "code": "E0061",
+          "column": 19,
+          "label": "this function takes 1 argument but 0 arguments were supplied",
+          "line": 94
+        },
+        {
+          "code": "E0061",
+          "column": 14,
+          "label": "this method takes 0 arguments but 1 argument was supplied",
+          "line": 95
+        }
+      ],
+      "passed_after": 1
+    },
+    "repair_59e4f3214efff8d0": {
+      "diagnostics": [
+        {
+          "code": "E0614",
+          "column": 20,
+          "label": "can't be dereferenced",
+          "line": 116
+        }
+      ],
+      "passed_after": 1
+    },
+    "repair_5fbff5900d5c0298": {
+      "diagnostics": [
+        {
+          "code": "E0609",
+          "column": 40,
+          "label": "unknown field",
+          "line": 33
+        }
+      ],
+      "passed_after": 1
+    },
+    "repair_65a4dbb10f2682f0": {
+      "diagnostics": [
+        {
+          "code": "E0308",
+          "column": 36,
+          "label": "expected `&str`, found `String`",
+          "line": 27
+        }
+      ],
+      "passed_after": 1
+    },
+    "repair_72d3b1b25a278ec0": {
+      "diagnostics": [
+        {
+          "code": "E0599",
+          "column": 34,
+          "label": "no method named `is_none` found for enum `Result<T, E>` in the current scope",
+          "line": 44
+        }
+      ],
+      "passed_after": 1
+    },
+    "repair_73f2f9459b7957a8": {
+      "diagnostics": [
+        {
+          "code": "E0599",
+          "column": 19,
+          "label": "method not found in `dashmap::mapref::one::Ref<'_, uuid::Uuid, JobRecord>`",
+          "line": 83
+        }
+      ],
+      "passed_after": 1
+    },
+    "repair_7a7e42b7fca283af": {
+      "diagnostics": [
+        {
+          "code": "E0369",
+          "column": 9,
+          "label": "binary operation `==` cannot be applied to type `Response<Body>`",
+          "line": 96
+        }
+      ],
+      "passed_after": 1
+    },
+    "repair_7e179524ae2f8cae": {
+      "diagnostics": [
+        {
+          "code": "E0308",
+          "column": 65,
+          "label": "expected `&EncodingKey`, found `&Result<EncodingKey, Error>`",
+          "line": 27
+        }
+      ],
+      "passed_after": 1
+    },
+    "repair_876d61059c370cae": {
+      "diagnostics": [
+        {
+          "code": "E0624",
+          "column": 32,
+          "label": "private method",
+          "line": 130
+        }
+      ],
+      "passed_after": 1
+    },
+    "repair_8fd770f960bd2683": {
+      "diagnostics": [
+        {
+          "code": "E0433",
+          "column": 27,
+          "label": "use of undeclared type `Body`",
+          "line": 112
+        },
+        {
+          "code": "E0433",
+          "column": 27,
+          "label": "use of undeclared type `Body`",
+          "line": 125
+        }
+      ],
+      "passed_after": 1
+    },
+    "repair_90348f7ce7c7d656": {
+      "diagnostics": [
+        {
+          "code": "E0599",
+          "column": 38,
+          "label": "method not found in `jiff::Timestamp`",
+          "line": 42
+        }
+      ],
+      "passed_after": 1
+    },
+    "repair_946a5bae64c26998": {
+      "diagnostics": [
+        {
+          "code": "E0308",
+          "column": 13,
+          "label": "expected `Oneshot<Router, Request<Body>>`, found `Result<_, _>`",
+          "line": 76
+        }
+      ],
+      "passed_after": 1
+    },
+    "repair_9839ba3e002274c6": {
+      "diagnostics": [
+        {
+          "code": "E0308",
+          "column": 17,
+          "label": "expected `Uuid`, found `String`",
+          "line": 51
+        }
+      ],
+      "passed_after": 1
+    },
+    "repair_9fd5083ca569f092": {
+      "diagnostics": [
+        {
+          "code": "E0596",
+          "column": 6,
+          "label": "cannot borrow as mutable",
+          "line": 16
+        }
+      ],
+      "passed_after": 1
+    },
+    "repair_a58737ce9472f303": {
+      "diagnostics": [
+        {
+          "code": "E0308",
+          "column": 36,
+          "label": "expected `&str`, found `String`",
+          "line": 56
+        }
+      ],
+      "passed_after": 1
+    },
+    "repair_a9c64ba6a1a1a5bd": {
+      "diagnostics": [
+        {
+          "code": "E0308",
+          "column": 13,
+          "label": "expected `Result<Response<Body>, !>`, found `Option<_>`",
+          "line": 86
+        }
+      ],
+      "passed_after": 1
+    },
+    "repair_b77de1c66bddad8d": {
+      "diagnostics": [
+        {
+          "code": "E0614",
+          "column": 44,
+          "label": "can't be dereferenced",
+          "line": 117
+        }
+      ],
+      "passed_after": 1
+    },
+    "repair_b88fcb470c757112": {
+      "diagnostics": [
+        {
+          "code": "E0599",
+          "column": 39,
+          "label": "the method `clone` exists for enum `std::option::Option<&mut _>`, but its trait bounds were not satisfied",
+          "line": 59
+        }
+      ],
+      "passed_after": 1
+    },
+    "repair_bdd214141dd7019d": {
+      "diagnostics": [
+        {
+          "code": "E0277",
+          "column": 27,
+          "label": "the trait `From<u32>` is not implemented for `Body`",
+          "line": 59
+        }
+      ],
+      "passed_after": 1
+    },
+    "repair_c13a8376efabc546": {
+      "diagnostics": [
+        {
+          "code": "E0624",
+          "column": 32,
+          "label": "private method",
+          "line": 114
+        }
+      ],
+      "passed_after": 1
+    },
+    "repair_d44d1375bb66abd6": {
+      "diagnostics": [
+        {
+          "code": "E0433",
+          "column": 22,
+          "label": "use of undeclared type `Request`",
+          "line": 109
+        },
+        {
+          "code": "E0433",
+          "column": 28,
+          "label": "use of undeclared type `Request`",
+          "line": 116
+        }
+      ],
+      "passed_after": 1
+    },
+    "repair_d7399d3a4f3d5aaf": {
+      "diagnostics": [
+        {
+          "code": "E0061",
+          "column": 17,
+          "label": "this function takes 1 argument but 0 arguments were supplied",
+          "line": 104
+        },
+        {
+          "code": "E0061",
+          "column": 22,
+          "label": "this method takes 0 arguments but 1 argument was supplied",
+          "line": 105
+        }
+      ],
+      "passed_after": 1
+    },
+    "repair_dc68ecbfade7e26c": {
+      "diagnostics": [
+        {
+          "code": "E0599",
+          "column": 30,
+          "label": "no method named `is_none` found for enum `Result<T, E>` in the current scope",
+          "line": 60
+        }
+      ],
+      "passed_after": 1
+    },
+    "repair_de6355a5b9d3a2b0": {
+      "diagnostics": [
+        {
+          "code": "E0308",
+          "column": 13,
+          "label": "expected `Result<Response<Body>, !>`, found `Option<_>`",
+          "line": 138
+        }
+      ],
+      "passed_after": 1
+    }
+  }
+}

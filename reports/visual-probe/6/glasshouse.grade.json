@@ -1,0 +1,46 @@
+{
+  "id": "glasshouse",
+  "answer": "0f7f2c7e573ad559b3390da714c1b203b9cb896ac4819e12c4b9a362393eac0d",
+  "grade": {
+    "passed": false,
+    "reason": "event_directive_deprecated; missing visible artwork",
+    "warnings": [
+      "event_directive_deprecated"
+    ],
+    "runs": [
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "missing visible artwork"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {}
+      },
+      {
+        "name": "chromium",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "missing visible artwork"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {}
+      },
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "missing visible artwork"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {}
+      }
+    ]
+  }
+}

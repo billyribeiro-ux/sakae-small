@@ -1,0 +1,12 @@
+{
+  "reward": -0.6,
+  "passed": false,
+  "reason": "cargo_test_failed",
+  "diagnostics": [
+    "error[E0433] L44:49: cannot find `Response` in `axum` — could not find `Response` in `axum`",
+    "error[E0433] L63:46: cannot find `Response` in `axum` — could not find `Response` in `axum`",
+    "error[E0433] L69:46: cannot find `Response` in `axum` — could not find `Response` in `axum`",
+    "error[E0425] L76:24: cannot find value `req` in this scope — not found in this scope"
+  ],
+  "id": "6e48a8c1a387ee9ab8320eb19da31bddeae2ab21148fc4a61e926bcc0b82bda6"
+}

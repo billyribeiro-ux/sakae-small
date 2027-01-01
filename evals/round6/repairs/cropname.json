@@ -1,0 +1,4 @@
+{
+  "verdict": "FAIL",
+  "replacement": "export function stem(s:string):string { return s.slice(-4).toLowerCase()===\".png\" ? s.slice(0,-4) : s; }"
+}

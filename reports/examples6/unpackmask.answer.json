@@ -1,0 +1,11 @@
+{
+  "id": "unpackmask",
+  "request": "11359d76133805fb45f1f6c85e9428ed000f97ddc58eef030064c314bf77becf",
+  "prompt": "52afabf289a187b3901f0a3f63da30bf74faec351d7e3db1ea1b270adefa596a",
+  "input_tokens": 552,
+  "response": "a5338143c10cb7e414c81be8a8229708a4570c1ef3783bdbc1986bf0a7e3a7f2",
+  "tokens": 474,
+  "sequence": "eefb40202dc4da81624b677c75bac6f7e9d5781ef5de14416f2f3201c569fcbb",
+  "finish": "stop",
+  "text": "```rust\nuse wasm_bindgen::prelude::*;\n\n#[wasm_bindgen]\npub fn expand(bits: &[u8], count: u32) -> Vec<u8> {\n    let total_bits = (bits.len() as u32) * 8;\n    if count > total_bits {\n        return Vec::new();\n    }\n\n    let mut result = Vec::with_capacity(count as usize);\n    let mut bit_index = 0;\n    let mut byte_index = 0;\n\n    for _ in 0..count {\n        let bit = (bits[byte_index] >> (7 - bit_index)) & 1;\n        result.push(if bit == 1 { 255 } else { 0 });\n\n        bit_index += 1;\n        if bit_index == 8 {\n            bit_index = 0;\n            byte_index += 1;\n        }\n    }\n\n    result\n}\n\n#[cfg(test)]\nmod tests {\n    use super::*;\n\n    #[test]\n    fn test_expand_basic() {\n        let bits = vec![255u8]; // 8 bits set\n        let result = expand(&bits, 4);\n        assert_eq!(result, vec![255, 255, 255, 255]);\n    }\n\n    #[test]\n    fn test_expand_mixed() {\n        let bits = vec![0b11000000u8]; // 2 bits set\n        let result = expand(&bits, 2);\n        assert_eq!(result, vec![255, 255]);\n    }\n\n    #[test]\n    fn test_expand_exceeds() {\n        let bits = vec![255u8];\n        let result = expand(&bits, 9);\n        assert!(result.is_empty());\n    }\n\n    #[test]\n    fn test_expand_empty() {\n        let bits: Vec<u8> = vec![];\n        let result = expand(&bits, 0);\n        assert!(result.is_empty());\n    }\n}\n```"
+}

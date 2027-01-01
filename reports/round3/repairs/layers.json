@@ -1,0 +1,4 @@
+{
+  "verdict": "FAIL",
+  "replacement": "export function toggle(m: Map<string, boolean>, k: string): Map<string, boolean> {\n  const result = new Map(m)\n  if (m.has(k)) result.set(k, !m.get(k))\n  return result\n}"
+}

@@ -1,0 +1,103 @@
+{
+  "source": "3168c5570bbe74b60d3501c32dee79afd1d4d81a05d6cdcfa7de54a40352669c",
+  "image": "sha256:8a26881bb4355f918a144ced4eb4e972aa5210bce96e1fc53b881940a03014a9",
+  "cases": {
+    "shared_handle": {
+      "run": "locked11",
+      "kind": "build",
+      "index": 2,
+      "before": "92d174d8a64cb267d59a96ef04e1411ba933a9d91aeda7e4fbdab21b27e910b3",
+      "after": "72d941e1ce2678d5d5fae5cba84d80297a2ec21068b272ec8309cf4a06655c74",
+      "patch": "27a264edacca76b79cec846cb140d221f7e5739a493d302a3fb45b6a334383f9",
+      "failure": {
+        "reward": -0.45,
+        "passed": false,
+        "reason": "cargo_test_failed",
+        "diagnostics": [
+          "error[E0382] L50:24: the type `Arc` does not implement `Copy` \u2014 rustc suggests inserting .clone() at L42:39"
+        ],
+        "id": "51e12bb43e5e6306576591663c064370be0c0f7237cfbfd71961003c17293272"
+      },
+      "corrected": {
+        "reward": 1.0,
+        "passed": true,
+        "reason": "cargo_test_ok",
+        "diagnostics": [],
+        "id": "38e635995fdf1f0a8987b30621736f18c6a16439bbb6cf786e1db32b91b8c5a9"
+      }
+    },
+    "scope_guard": {
+      "run": "locked11",
+      "kind": "bug_fix",
+      "index": 2,
+      "before": "1d516f6456ca3de05d49cfbdc7b8d0a0f5e67537ebcf12568b672bde69878d3e",
+      "after": "7129f725dfa6bf3e4bd29b7ae43f809985eaabf1dc0b1dae689d3412067c7b79",
+      "patch": "509233a084f3577c93dfa72723a4e4cbf9d2df3e4af381e9d12c3689e0deec22",
+      "failure": {
+        "reward": -0.35,
+        "passed": false,
+        "reason": "upload_contract_failed",
+        "diagnostics": [
+          "A slot was released before the asynchronous write completed."
+        ],
+        "id": "76954774b1a92f67b84b4cb2c3c98461d31739aae7a3b74aef6102618984f565"
+      },
+      "corrected": {
+        "reward": 1.0,
+        "passed": true,
+        "reason": "cargo_test_ok",
+        "diagnostics": [],
+        "id": "e307552c610181b995dd12f2585b3f0e2c4546a3dcb2c250a7d7bf0eb3191a6a"
+      }
+    },
+    "async_output": {
+      "run": "locked11",
+      "kind": "bug_fix",
+      "index": 6,
+      "before": "9ecbef62ceb5578fc9da4060622ea23f9c553ee5b594aca7ae3b4527d95f8e8b",
+      "after": "5e9784fde1a198a9e54d4fad854f8d90ffb5911c91a993dee07e2edafe897058",
+      "patch": "6442478440a0e5a01bb7073f17ff93af132429bad8a8259fc121e33ad95c2516",
+      "failure": {
+        "reward": -0.45,
+        "passed": false,
+        "reason": "cargo_test_failed",
+        "diagnostics": [
+          "error[E0271] L45:35: expected `{async block@...}` to be a future that resolves to `Result<(), ()>`, but it resolves to `()` \u2014 expected `Result<(), ()>`, found `()`"
+        ],
+        "id": "84ab06292a1a152418573212bdc339f327f51bccd914a25416455e41cfdd23ce"
+      },
+      "corrected": {
+        "reward": 1.0,
+        "passed": true,
+        "reason": "cargo_test_ok",
+        "diagnostics": [],
+        "id": "ee7b64c372450825d137b59c494cf9b7e307da706e8ad93c336389807219801b"
+      }
+    },
+    "single_entry": {
+      "run": "second11",
+      "kind": "build",
+      "index": 4,
+      "before": "c22faf08af27204072c534084cbf84a5fc6fa97fe8db3a1b85f77bf0416ad038",
+      "after": "94c10088276f86074b0e367fb2808e54884d48a531a43d48cea64bb71417bd87",
+      "patch": "b95e33d9eaefbf9ad1f28193fb97fd5b92166514ae6aeb690afeb505674ffe91",
+      "failure": {
+        "reward": -0.6,
+        "passed": false,
+        "reason": "cargo_test_failed",
+        "diagnostics": [
+          "error[E0382] L27:40: borrow of moved value: `channel` \u2014 rustc suggests inserting .clone() at L26:37"
+        ],
+        "id": "560ff93d526e0947050b483bc2ff9b5288de0cb9f19f9c73ca8869bfedb2d1a2"
+      },
+      "corrected": {
+        "reward": 1.0,
+        "passed": true,
+        "reason": "cargo_test_ok",
+        "diagnostics": [],
+        "id": "f7283e7eeca1c0d21ac0c4a7b671754a49dc05e6d0a708ae9a8fd108e31d8206"
+      }
+    }
+  },
+  "model_updated": false
+}

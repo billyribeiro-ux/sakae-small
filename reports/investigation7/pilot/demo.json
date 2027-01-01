@@ -1,0 +1,139 @@
+{
+  "answer": "3a7884e2baecf2a3fe85b2cd2194547c3c72c924f4c9c45f38be88663c8893fd",
+  "source": "e41d6ee6a76b17ce1fcc6f2e73ad72e69f63e6adb287b0ec3e0ce9fb5ef3a56c",
+  "html": "c3a85ec374c66e92b0b2c0d40b35c243445743b652d4f1a5ca10f3d39bc691bd",
+  "checks": [
+    {
+      "name": "chromium",
+      "width": 360,
+      "states": [
+        "2 guests · 180 g",
+        "1 guests · 90 g",
+        "2 guests · 180 g",
+        "3 guests · 270 g",
+        "4 guests · 360 g",
+        "5 guests · 450 g",
+        "6 guests · 540 g",
+        "7 guests · 630 g",
+        "8 guests · 720 g",
+        "7 guests · 630 g",
+        "6 guests · 540 g",
+        "5 guests · 450 g",
+        "4 guests · 360 g",
+        "3 guests · 270 g",
+        "2 guests · 180 g"
+      ],
+      "problems": []
+    },
+    {
+      "name": "chromium",
+      "width": 1280,
+      "states": [
+        "2 guests · 180 g",
+        "1 guests · 90 g",
+        "2 guests · 180 g",
+        "3 guests · 270 g",
+        "4 guests · 360 g",
+        "5 guests · 450 g",
+        "6 guests · 540 g",
+        "7 guests · 630 g",
+        "8 guests · 720 g",
+        "7 guests · 630 g",
+        "6 guests · 540 g",
+        "5 guests · 450 g",
+        "4 guests · 360 g",
+        "3 guests · 270 g",
+        "2 guests · 180 g"
+      ],
+      "problems": []
+    },
+    {
+      "name": "firefox",
+      "width": 360,
+      "states": [
+        "2 guests · 180 g",
+        "1 guests · 90 g",
+        "2 guests · 180 g",
+        "3 guests · 270 g",
+        "4 guests · 360 g",
+        "5 guests · 450 g",
+        "6 guests · 540 g",
+        "7 guests · 630 g",
+        "8 guests · 720 g",
+        "7 guests · 630 g",
+        "6 guests · 540 g",
+        "5 guests · 450 g",
+        "4 guests · 360 g",
+        "3 guests · 270 g",
+        "2 guests · 180 g"
+      ],
+      "problems": []
+    },
+    {
+      "name": "firefox",
+      "width": 1280,
+      "states": [
+        "2 guests · 180 g",
+        "1 guests · 90 g",
+        "2 guests · 180 g",
+        "3 guests · 270 g",
+        "4 guests · 360 g",
+        "5 guests · 450 g",
+        "6 guests · 540 g",
+        "7 guests · 630 g",
+        "8 guests · 720 g",
+        "7 guests · 630 g",
+        "6 guests · 540 g",
+        "5 guests · 450 g",
+        "4 guests · 360 g",
+        "3 guests · 270 g",
+        "2 guests · 180 g"
+      ],
+      "problems": []
+    },
+    {
+      "name": "webkit",
+      "width": 360,
+      "states": [
+        "2 guests · 180 g",
+        "1 guests · 90 g",
+        "2 guests · 180 g",
+        "3 guests · 270 g",
+        "4 guests · 360 g",
+        "5 guests · 450 g",
+        "6 guests · 540 g",
+        "7 guests · 630 g",
+        "8 guests · 720 g",
+        "7 guests · 630 g",
+        "6 guests · 540 g",
+        "5 guests · 450 g",
+        "4 guests · 360 g",
+        "3 guests · 270 g",
+        "2 guests · 180 g"
+      ],
+      "problems": []
+    },
+    {
+      "name": "webkit",
+      "width": 1280,
+      "states": [
+        "2 guests · 180 g",
+        "1 guests · 90 g",
+        "2 guests · 180 g",
+        "3 guests · 270 g",
+        "4 guests · 360 g",
+        "5 guests · 450 g",
+        "6 guests · 540 g",
+        "7 guests · 630 g",
+        "8 guests · 720 g",
+        "7 guests · 630 g",
+        "6 guests · 540 g",
+        "5 guests · 450 g",
+        "4 guests · 360 g",
+        "3 guests · 270 g",
+        "2 guests · 180 g"
+      ],
+      "problems": []
+    }
+  ]
+}

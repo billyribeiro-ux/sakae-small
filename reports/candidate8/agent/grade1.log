@@ -1,0 +1,6 @@
+current rocket True []
+current carriage True []
+base oven False ['mid no intermediate frame']
+base barrier False ['static artwork', 'mid no intermediate frame', 'returning no intermediate frame']
+prior koi False ['format primitive']
+prior wheel True []

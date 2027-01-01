@@ -1,0 +1,26 @@
+Encoded studio8_balloon 896 795
+Encoded studio8_pod 958 859
+Encoded studio8_hand 803 697
+Encoded studio8_whale 895 789
+Encoded studio8_blade 918 819
+Encoded studio8_skip 848 747
+Encoded studio8_sunrise 828 730
+Encoded studio8_fork 889 790
+Encoded studio8_tram 1138 1025
+Encoded studio8_hinge 1086 975
+Encoded studio8_stack 1020 913
+Encoded studio8_lid 1110 1001
+Encoded studio8_lever 1042 930
+Encoded studio8_lift 1076 975
+Encoded studio8_spool 1050 942
+Encoded studio8_gate 1090 980
+Training NLL 1.1717387643259511
+Update 1 0.2466423660516739
+Update 2 0.2520250380039215
+Update 3 0.25832241773605347
+Update 4 0.27301791310310364
+Update 5 0.30686765909194946
+Update 6 0.29632073640823364
+Update 7 0.31528884172439575
+Update 8 0.3510335385799408
+Training NLL 1.0641818104778986 parameters 5111808

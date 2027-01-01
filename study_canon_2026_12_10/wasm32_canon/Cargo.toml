@@ -1,0 +1,17 @@
+[package]
+name = "sakae_wasm32_canon"
+version = "0.1.0"
+edition = "2024"
+description = "Verified Dec 2026 Rust Edition 2024 wasm32-unknown-unknown canonical study crate for Sakae Small"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+js-sys = "0.3"
+serde = { version = "1.0", features = ["derive"] }
+serde-wasm-bindgen = "0.6"
+thiserror = "2.0"
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+web-sys = { version = "0.3", features = ["Window", "Document", "HtmlCanvasElement", "CanvasRenderingContext2d", "ImageData", "Performance", "console"] }

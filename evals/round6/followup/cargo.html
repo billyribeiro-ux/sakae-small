@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Loading Bay</title>
+<style>
+*{box-sizing:border-box}
+body{background:var(--base);color:var(--ink);font:16px/1.55 system-ui;margin:0}
+main{max-width:1220px;margin:auto;padding:clamp(16px,4vw,56px)}
+header,footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header,output{font:700 .8rem/1.35 ui-monospace,monospace;letter-spacing:.06em}
+header{text-transform:uppercase;border-bottom:1px solid;padding-bottom:1em}
+h1{font:var(--weight,600) clamp(2.6rem,7.2vw,6.7rem)/1 var(--font,system-ui);letter-spacing:-.058em;margin:.26em 0}
+section{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr);gap:4vw;align-items:center;padding:22px 0}
+p{max-width:35ch;margin:1.1rem 0 1.7rem}
+button{background:var(--ink);color:var(--base);font:700 1rem system-ui;cursor:pointer;border:0;border-radius:var(--radius,0);padding:14px 22px}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:5px}
+svg,canvas{display:block;width:100%}
+canvas{height:clamp(290px,49vw,570px)}
+figure{margin:0}
+dialog{border:1px solid var(--ink);background:var(--base);color:var(--ink);padding:clamp(21px,4vw,42px);width:min(90vw,29rem)}
+dialog::backdrop{background:#111b22ba}
+h2{font:500 2.3rem/1.1 var(--font,system-ui);margin:10px 0}
+@media(prefers-reduced-motion:no-preference){dialog[open]{animation:arrive .18s ease-out}@keyframes arrive{from{opacity:0;transform:translateY(10px)}}}
+@media(max-width:740px){
+ section{grid-template-columns:minmax(0,1fr);gap:14px;padding-top:18px}
+ figure{grid-row:1}
+ canvas{height:min(85vw,43svh)}
+ svg{max-height:42svh}
+ p{margin:.55em 0 1em}
+ footer{gap:9px}
+}
+:root{--base:#f5ebcb;--ink:#112e43;}
+canvas{background:#c2e0db}
+</style></head>
+<body>
+<main>
+<header><strong>Port services</strong><span>Berth 6</span></header>
+<section>
+<article><h1>Loading Bay</h1><p>Lift the container clear of the pier, cross the channel and set it on deck.</p>
+<footer><button type="button" aria-pressed="false">Load crate</button><output></output></footer></article>
+<figure><canvas aria-label="Lift the container clear of the pier, cross the channel and set it on deck."></canvas></figure>
+</section>
+</main>
+
+<script type="module">
+const control=document.querySelector('main button');
+const status=document.querySelector('output');
+import * as T from 'three';
+const canvas=document.querySelector('canvas');
+const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:true});
+const scene=new T.Scene(),camera=new T.PerspectiveCamera(35,1,.1,70);
+const key=new T.DirectionalLight(0xffedd4,2.45);
+key.position.set(-4,6,5);
+const rim=new T.DirectionalLight(0xc9f0fd,1.75);
+rim.position.set(4,4,-5);
+scene.add(key,rim,new T.HemisphereLight(0xffffff,0x8386ad,1.65));
+function part(shape,color,x,y,z,roughness=.57,metalness=.08){
+ const surface=new T.MeshStandardMaterial({color,roughness,metalness});
+ const m=new T.Mesh(shape,surface);
+ m.position.set(x,y,z);
+ scene.add(m);
+ return m;
+}
+function box(w,h,d,...args){return part(new T.BoxGeometry(w,h,d),...args)}
+function tube(r,h,...args){return part(new T.CylinderGeometry(r,r,h,48),...args)}
+camera.position.set(2.4,4.1,8.1);camera.lookAt(0,.76,0);
+box(5.8,.14,3.5,0x12738b,0,-.17,0);
+box(2.13,.6,3.56,0xe9bba2,-1.86,.15,0);
+box(2.15,.57,3.13,0x353346,1.44,.17,.02);
+box(2.2,.14,3.23,0xe96730,1.44,.51,0);
+for(const z of [-1.5,-.9,.9,1.5])box(.24,.19,.14,0x342a29,-.87,.53,z);
+for(let i=0;i<8;i++)box(.5,.025,.042,0xa8eef0,-.32+.16*(i%3),-.094,-1.46+i*.4);
+const group=new T.Group();scene.add(group);
+group.add(box(1.42,.94,1.68,0x184ba9,0,.47,0));
+for(let i=0;i<10;i++)group.add(box(.05,.96,1.73,0x406ddc,-.63+.14*i,.48,0));
+group.add(box(.9,.18,.025,0xfff6da,0,.58,.875));
+function draw(t){
+ const u=T.MathUtils.smootherstep(t,.18,.82);
+ group.position.set(-1.76+3.19*u,.45+.13*u+1.37*Math.sin(Math.PI*t),0);
+ renderer.render(scene,camera);
+}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+const state={f:0};
+let expanded=false;
+const motion=window.gsap.to(state,{f:1,duration:.6,ease:"power1.inOut",paused:true,onUpdate:()=>draw(state.f)});
+draw(0);
+function setPosition(){
+ if(reduce.matches){motion.pause().progress(+expanded);draw(+expanded)}
+ else if(expanded)motion.play();
+ else motion.reverse();
+}
+reduce.addEventListener('change',setPosition);
+control.addEventListener('click',()=>{
+ expanded=!expanded;
+ control.setAttribute('aria-pressed',String(expanded));
+ status.value=expanded?'Crate aboard':'At rest';
+ setPosition();
+});
+const resize=new ResizeObserver(()=>{
+ const w=canvas.clientWidth,h=canvas.clientHeight;
+ if(!w||!h)return;
+ camera.aspect=w/h;
+ camera.zoom=Math.min(1,camera.aspect);
+ camera.updateProjectionMatrix();
+ renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+ renderer.setSize(w,h,false);
+ draw(state.f);
+});
+resize.observe(canvas);
+addEventListener('pagehide',ev=>{
+ if(ev.persisted)return;
+ resize.disconnect();
+ motion.kill();
+ scene.traverse(obj=>{if(obj.isMesh){obj.material.dispose();obj.geometry.dispose()}});
+ renderer.dispose();
+});
+</script>
+</body></html>

@@ -1,0 +1,9 @@
+{
+  "id": "readchunk",
+  "answer": "2ec8dc1d38b90bc46bf744fad9f770037f6522aaa34b78457c3c3ef5cad144da",
+  "grade": {
+    "passed": false,
+    "reason": "test",
+    "evidence": "sakae_rust_2024_canon v0.1.0 (/tmp/rust_2024_canon)\n    Finished `test` profile [unoptimized] target(s) in 0.14s\n     Running unittests src/answer_1d0bc2d97c280eecfcc08bee5e929c3a4e52879c1240d43ec9829f122e9bac2f.rs (target/debug/build/sakae_rust_2024_canon/9a700b75e74e1569/out/sakae_rust_2024_canon-9a700b75e74e1569)\nerror: test failed, to rerun pass `--lib`\n\n\nrunning 1 test\ntest firstpass_witness::witness ... FAILED\n\nfailures:\n\n---- firstpass_witness::witness stdout ----\n\nthread 'firstpass_witness::witness' (27) panicked at src/answer_1d0bc2d97c280eecfcc08bee5e929c3a4e52879c1240d43ec9829f122e9bac2f.rs:13:87:\nassertion `left == right` failed\n  left: [8]\n right: [0, 2, 8]\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\n\nfailures:\n    firstpass_witness::witness\n\ntest result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n"
+  }
+}

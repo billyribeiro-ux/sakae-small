@@ -1,0 +1,164 @@
+{
+  "binding": "032cf75de81a1aeb3d2cefc5e25ad3c584bbcd183aa10509d752d62a034f86e5",
+  "doc": {
+    "runs": [
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": false,
+        "issues": [],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "carriage-chromium-360-motion-initial.png",
+            "sha256": "378bfdfef8f35f65bf60b8268d5fe998cd697866cfa827cd2dfce0eb96819840"
+          },
+          "mid": {
+            "file": "carriage-chromium-360-motion-mid.png",
+            "sha256": "7c2778cda98ba30d6d7d0a77c4d59092c3ae5f2606e9ad9ea6f8e6fc84adda33"
+          },
+          "end": {
+            "file": "carriage-chromium-360-motion-end.png",
+            "sha256": "dda90fb1f399f026045f4e836859e53a0de330a3d07da3638e3e9c47927267aa"
+          },
+          "returning": {
+            "file": "carriage-chromium-360-motion-returning.png",
+            "sha256": "eedffe1ca84ec7493ab658628f8e4e2099c5a56e49139435563a1835e34abfeb"
+          },
+          "recovered": {
+            "file": "carriage-chromium-360-motion-recovered.png",
+            "sha256": "dda90fb1f399f026045f4e836859e53a0de330a3d07da3638e3e9c47927267aa"
+          },
+          "back": {
+            "file": "carriage-chromium-360-motion-back.png",
+            "sha256": "378bfdfef8f35f65bf60b8268d5fe998cd697866cfa827cd2dfce0eb96819840"
+          }
+        },
+        "clip": {
+          "x": 16.203125,
+          "y": 71.1875,
+          "width": 327.59375,
+          "height": 184.265625
+        },
+        "audits": {
+          "initial": [],
+          "end": []
+        },
+        "start": {
+          "draws": 24,
+          "instances": 0,
+          "matrices": 6,
+          "perspective": 2
+        },
+        "end": {
+          "draws": 540,
+          "instances": 0,
+          "matrices": 129,
+          "perspective": 2
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 1280,
+        "reduced": false,
+        "issues": [],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "carriage-chromium-1280-motion-initial.png",
+            "sha256": "2c684540452ae3287f0733874f65148d4bf6f4359113e3e8e51b132531475bf5"
+          },
+          "mid": {
+            "file": "carriage-chromium-1280-motion-mid.png",
+            "sha256": "f6fcd790f0b7cd52d4aeb965b86142d58246d423632d4c5b55a312f966d46ee5"
+          },
+          "end": {
+            "file": "carriage-chromium-1280-motion-end.png",
+            "sha256": "115923ac4d0a95a27d65a9ef51ad4069584157b46634bd71d6b98649ccbee18d"
+          },
+          "returning": {
+            "file": "carriage-chromium-1280-motion-returning.png",
+            "sha256": "58fc2fab772d69d9504fa6cc3f2856a43ea9a2d27f31665fb0263411f04690eb"
+          },
+          "recovered": {
+            "file": "carriage-chromium-1280-motion-recovered.png",
+            "sha256": "115923ac4d0a95a27d65a9ef51ad4069584157b46634bd71d6b98649ccbee18d"
+          },
+          "back": {
+            "file": "carriage-chromium-1280-motion-back.png",
+            "sha256": "2c684540452ae3287f0733874f65148d4bf6f4359113e3e8e51b132531475bf5"
+          }
+        },
+        "clip": {
+          "x": 265,
+          "y": 146.15625,
+          "width": 750,
+          "height": 421.875
+        },
+        "audits": {
+          "initial": [],
+          "end": []
+        },
+        "start": {
+          "draws": 24,
+          "instances": 0,
+          "matrices": 6,
+          "perspective": 2
+        },
+        "end": {
+          "draws": 540,
+          "instances": 0,
+          "matrices": 130,
+          "perspective": 2
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": true,
+        "issues": [],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "carriage-chromium-360-still-initial.png",
+            "sha256": "378bfdfef8f35f65bf60b8268d5fe998cd697866cfa827cd2dfce0eb96819840"
+          },
+          "early": {
+            "file": "carriage-chromium-360-still-early.png",
+            "sha256": "dda90fb1f399f026045f4e836859e53a0de330a3d07da3638e3e9c47927267aa"
+          },
+          "end": {
+            "file": "carriage-chromium-360-still-end.png",
+            "sha256": "dda90fb1f399f026045f4e836859e53a0de330a3d07da3638e3e9c47927267aa"
+          },
+          "back": {
+            "file": "carriage-chromium-360-still-back.png",
+            "sha256": "378bfdfef8f35f65bf60b8268d5fe998cd697866cfa827cd2dfce0eb96819840"
+          }
+        },
+        "clip": {
+          "x": 16.203125,
+          "y": 71.1875,
+          "width": 327.59375,
+          "height": 184.265625
+        },
+        "start": {
+          "draws": 24,
+          "instances": 0,
+          "matrices": 6,
+          "perspective": 2
+        },
+        "end": {
+          "draws": 36,
+          "instances": 0,
+          "matrices": 9,
+          "perspective": 2
+        }
+      }
+    ],
+    "warnings": []
+  }
+}

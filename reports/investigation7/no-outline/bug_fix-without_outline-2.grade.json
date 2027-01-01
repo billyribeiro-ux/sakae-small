@@ -1,0 +1,9 @@
+{
+  "reward": -0.45,
+  "passed": false,
+  "reason": "cargo_test_failed",
+  "diagnostics": [
+    "Unit test failed at L73:9. Check this assertion and the state at this point in the request."
+  ],
+  "id": "50350026504635a2ed5afb1010aa836d93e7988449689bbabca69c551eaf5bbc"
+}

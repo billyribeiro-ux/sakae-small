@@ -1,0 +1,22 @@
+{
+  "secure": true,
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "start": "2027-01-01T18:19:40.763910+00:00",
+  "ended": "2027-01-01T18:21:11.699937+00:00",
+  "elapsed": 90.93574862500827,
+  "terminated": true,
+  "image": "runpod/pytorch:3.1.1-cu1320-torch2150-ubuntu2404",
+  "quote": 2.19,
+  "rate": 2.19,
+  "estimated": 0.055319247080213366,
+  "transferred": {
+    "requests.json": "7268b3796a98ccd007dee19c2ca26f00516a4c175f38efd8f3cb0379c0cd6d06",
+    "gpu6.py": "2135d09250f5a81d13edad8dfa87fa6055d6e5bc3b8f1fddd0618792b397e9b2",
+    "remote6.sh": "9cfec5fe59a35b709fb88bfe202e300a971ba7c4d29abe8e1e4efb8f09483afc",
+    "pipeline/v4_gpu_cache.py": "7cf04c88f9f59014265a48fe153a72ad5b3c3eda7681781b8f20054185da1242",
+    "linux-cu.lock": "b94fc3bfa506c0fe4aeefe2bd4293066dd31d5630eeea6c11a9e9acf2551d3e1",
+    "reports/v4_gpu_cache.json": "9aba4cc800d64cac04457fd911985ecfe8b3ae2dcd86d947c5a83ee2247489ac"
+  },
+  "limit_seconds": 3780,
+  "training": false
+}

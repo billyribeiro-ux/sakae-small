@@ -1,0 +1,8 @@
+{
+  "id": "readchunk",
+  "answer": "f747a0306a115536f612eda83e6a7ebf30d47e6eb178c151b48bbef7a5a1ca7c",
+  "grade": {
+    "passed": true,
+    "reason": "cargo_test"
+  }
+}

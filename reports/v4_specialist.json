@@ -1,0 +1,477 @@
+{
+  "archive": "2522b5316d61c09edbbf00ac2ef27754fd33061ed42c0c8a7411867739e13a95",
+  "baseline_failure_names": [
+    "TestSakaePipeline.test_redteam_p0_p1_remediations",
+    "TestSakaePipeline.test_v2_sft_corpus_and_sab70_alignment_invariants",
+    "test_5axis_per_pool_shortcut_audit",
+    "test_behavioral_anti_poisoning_gate",
+    "test_counts_and_9b_domain_mix",
+    "test_e2e_gate_catches_all_6_real_sakae_small_live_failures",
+    "test_manifest_and_sha256_integrity",
+    "test_multimodal_vlm_integrity_and_image_masking",
+    "test_policy_and_behavioral_unit_guards",
+    "test_policy_scanner_blocks_rust_prod_unwrap_and_expect",
+    "test_quarantine_accounting_invariant",
+    "test_real_tokenizer_budget_and_truncation_gate",
+    "test_required_deliverables_exist",
+    "test_stage2_parity_tool_schemas_and_intra_pool_diversity",
+    "test_stage2_redteam_p0_regressions_closed",
+    "test_targeted_upgrade_pool_and_greenfield_coverage",
+    "test_train_valid_anti_leakage_independent",
+    "test_v7_audit_receipt_exit_gate",
+    "test_v7_release_manifest_and_cpu_check_data_receipts",
+    "test_v7_stage2a_config_telemetry_backed_guards",
+    "test_v8_audit_receipt_and_no_shortcuts",
+    "test_v8_config_hyperparameters_within_guards",
+    "test_v8_cpu_check_data_receipts",
+    "test_zero_policy_leaks_independent_rescan"
+  ],
+  "chromium": "161.0.8219.4",
+  "dry_runs": [
+    {
+      "batch_conflicts": {
+        "after": 0,
+        "before": 19,
+        "core_rows": 4017,
+        "exposures": 7636,
+        "original_tail_edges": 1623,
+        "tail_edges": 0,
+        "tail_outside_core": 0,
+        "tail_rows": 2545,
+        "width": 16
+      },
+      "density_adjusted_rows": 1475,
+      "dry_run_ok": true,
+      "filtered_contaminated_rust_rows": 0,
+      "filtered_poisoned_reactivity_rows": 0,
+      "grad_accum": 16,
+      "image_root": "data/sakae_mini_v4_apex/vlm_images",
+      "selection_rows": 424,
+      "train_mod_grad_accum": 3,
+      "train_rows": 5091,
+      "valid_rows": 547,
+      "vlm_images_resolved": 314
+    },
+    {
+      "bad_pairs": 0,
+      "batch_conflicts": {
+        "after": 0,
+        "before": 127,
+        "exposures": 1829,
+        "width": 16
+      },
+      "categories": {
+        "axum_http": 224,
+        "component_edit": 17,
+        "drizzle_write": 18,
+        "rust_2024_canon": 144,
+        "ship_auditor_contrastive": 518,
+        "svelte5_sk37_canon": 471,
+        "webgpu_motion": 175,
+        "xml_tool_hygiene": 262
+      },
+      "config": {
+        "anchor_nll_weight": 0.1,
+        "beta": 0.1,
+        "epochs": 1.0,
+        "grad_accum": 16,
+        "lr": 1.5e-05,
+        "max_seq_len": 20480
+      },
+      "density_adjusted_pairs": 0,
+      "dry_run_ok": true,
+      "num_pairs": 1829,
+      "schema": "sakae-v4-dpo-dry-run",
+      "sha256": "b9159fdeefcf1d3db340f86b126a714cc1edb6cc9f96a59bd3df2cfa76825d08"
+    },
+    {
+      "browser_grounded_audits": 32,
+      "clean_pr_fp_penalty": -1.5,
+      "config": {
+        "eps_high": 0.28,
+        "eps_low": 0.2,
+        "group_size": 8,
+        "kl_beta": 0.04,
+        "lr": 2.5e-06,
+        "max_kl_ema": 0.012,
+        "max_steps": 64,
+        "save_every": 8
+      },
+      "dry_run_ok": true,
+      "first_6_scheduled_tracks": [
+        "agentic_grounding",
+        "rust_2024",
+        "ship_auditor",
+        "sk35_ts",
+        "svelte5",
+        "wasm32"
+      ],
+      "frozen_bench_leaks": [],
+      "num_prompts": 192,
+      "numeric_witnesses": 32,
+      "schema": "sakae-rlvr-dapo-v3-dry-run",
+      "tracks": [
+        "agentic_grounding",
+        "rust_2024",
+        "ship_auditor",
+        "sk35_ts",
+        "svelte5",
+        "wasm32"
+      ],
+      "xml_malformed_penalty": -2.0
+    }
+  ],
+  "files": {
+    "exports/v3_q6_stack_pilot/adapter_config.json": "b14aee6014d5811535581bfbece45bf6727f34cfd03d142e15e4d3d32e84a784",
+    "exports/v3_q6_stack_pilot/adapters.safetensors": "8c1342f67e8b61a182df8e4e8e418a54a2c515e5d472867a791efffbf4115a56",
+    "exports/v4_q6_review_head.npz": "ad502ccb38cb6d2f9fbb5833f746afa78dc39fcf7baff3c9c2143da6dd1fd5fc",
+    "pipeline/v4_local_pilot.py": "8bc8bdae43d671ec09c133a3f6e1ac9e879762426c30fe9f53a5fe362e1f8c57",
+    "pipeline/v4_review_head.py": "f999b607bae0ba58ff9ca5bfeb08b9c8045596d6ef369309c929c72cd628c918",
+    "reports/v4_assisted_audit.json": "679c1cdcbc91adb623a0b5ad71c8fac019e0720b5046b444d9f4b7e267a9c24f",
+    "reports/v4_live_hashes.json": "bd6ebf147cf66c40c228d5b91bfa31b8ed0c6cfbd30eb80c6c288e84ad160af5",
+    "reports/v4_local_pilot.json": "5b3fa98a0b2b79d7b6cc009cece1956a6188a768703da01ac404745c889b9561",
+    "reports/v4_review_head.json": "dd754bf3dc4bfcecf9f717ac1f92fb4d2bdb17828eb1dd68c5083f3ee4a8d5ad",
+    "reports/v4_review_screen.json": "015a19c014b6d81952f5a3a30227161bd0274fe6ed96e6f3fb861a220f7e243c",
+    "reports/v4_sft_core.json": "de64af9e4d124d8d238f2825f6192f6f8f9f925683f6cb3616572ddf31325f83",
+    "runtime/review_checks.py": "9cad0448eeeac18a27013007961b8ad84975f2c9182153abd8458f44b240426a",
+    "runtime/stack_context.py": "e1c3b27e6c09a668c64783793f18f5996ade6d2417ceb242d0267e6fec0bb9a3",
+    "toolchains/v4/web/pnpm-lock.yaml": "34dc4ac282da8a9a96c51551da7d645882590d17d712ce4a633a1727cd8865f8"
+  },
+  "graphics": {
+    "by_family": {
+      "glsl_domain_warp": 5,
+      "svelte5_webgl_canvas": 4,
+      "wasm32_particle_step": 5,
+      "webgpu_tsl_material": 2
+    },
+    "n": 25,
+    "passed": 16
+  },
+  "members": {
+    "adapter-drizzle_sk37.jsonl": "802274e2b93f2c7b08ef66a13c29701fd697d1a9d7f0decac7adb20f12584990",
+    "adapter-motion_gsap_lenis.jsonl": "bf8596db03795711422787ce230e38d51b94de0c944af47dc4798af2363f4f48",
+    "browser.json": "8cb7349c7f376dad81e077125cdf66d92b23e1686c63c59fea3d74f8dc06477a",
+    "context-drizzle_sk37.jsonl": "69aaee52d4630b1bc33e909cdce4d56b5ab7a8943438a85fdf33c2352b66b310",
+    "context-motion_gsap_lenis.jsonl": "545236ecbe7b9a2a154b4551561195dfdf39721864846736d944fda78337ec26",
+    "controls": "e5cf6336694ca8644f6ebf1c73a9893b9a8682fea5d136bee78339069c0a15c6",
+    "current.log": "b06f35b0d6c96ec3ce12ceb49ddc247b3dc0f2af746c68c6ee1d0bc6e1f45bdb",
+    "dryD": "5364403f74f8317560e90b8f76d72c1f18f25c4c80e9b401a237eaa7494fc9f0",
+    "dryR": "022609693a105ab1011c19aaa97221f88ffb6bd7e3d81ecaaae6ece21ea948a1",
+    "dryS": "9f756d40cafbccfe5752f49b5f8fc03bc17d92fc84122d04fc578a65961e67fc",
+    "edits.json": "e8553be3054fd8930fef40702442670740b1ff73cdc53b8426d554e9aa43f34f",
+    "example-drizzle_sk37.jsonl": "dabc118a2a847869a214492eb4adfa79db011714167183f1fb3909b3bdb5b0c6",
+    "example-motion_gsap_lenis.jsonl": "82c4c9d44042767956548901303a6849043be26e699e396235e570b867057638",
+    "example-webgpu_shaders_wasm.jsonl": "a1ec457131f7b69d864d1fdabb8464d86f90b56662aac8f7dfc880c558ed0c96",
+    "gpu": "56ae11a4b6aeab799cee583de30ba0c962600e9938ab7f6f505de3b6bf27b61b",
+    "gpu-prompts.json": "f3d9b7884a96932ff308f56c47224c8b0e401f02388d728cd2d1fe7c98075535",
+    "graded.json": "f2a6a0a5056f51ac625454e0a50b8b93f4d42f39e5d7730eaf8e3300d85cec26",
+    "gradegpu": "b0a6826d36c44f1feff6ac069941653d378fd2bc9ac9c28d903203e328546d7f",
+    "grading": "468143bd5c28d3d9caccdf05314398daf6cfc61eba0ef414878d54683c7a252f",
+    "graphics.json": "0a27bcbd302eabecfcbdf085128268427f7dda858dbd0fb67ff8abd1dbaf08a3",
+    "guard-browser.json": "8d1e96ed81523499fa404b2a4239c74285db5fe8a9ef96047d6b81044361c704",
+    "guard-motion_gsap_lenis.jsonl": "22c909f995bbe46f6753d1ed4ee704d574c7b1034235c4499489f66cb2add2f1",
+    "guard.json": "335b411cdef996f5d7adc65cfdda82ceff10f4c7b7a9289d6031b6626add70a7",
+    "guardrender": "140ba2888a408901eade7e7344acf80a9d98f6ec41092959b04a2b97165aacd4",
+    "guide": "cc1fbadf8eb3aad1a37d6bce572cf50f9bfa6fe66f5a2b9789673b0d8561019c",
+    "hashcheck": "5ef1a75ba0c637a6f200a7caaba3c829a79d62569f70b48325b4fe48f0356f7e",
+    "head": "aec0c6522525950919332f2b6d837ae0ca5527880996dfd0dab6e9f0b0a279d3",
+    "motion": "66fa7555d1ae1655dc3ef5547ebfa38957f498f8c96e70a4386378acc3f272f6",
+    "motion.jsonl": "bbfd0473abc67dba5ad523679a27b794d8f5c6af2ffae9696ec6ddcae50560f8",
+    "pilot2": "e298dc886b5c9765a868c8195da18ed4defdfc249bf8c3049eeee573d1e07530",
+    "pytest.log": "6d6021bc1b23ef4457510a28ef1e685f24bbdbd91aba33c98543d3a6de3b73af",
+    "render": "8ed4c359232fac50599d12d590f0295952ef5c884bfd4a6e429e40bd37679bde",
+    "repair-drizzle_sk37.jsonl": "db5ddc8e95ca33f2018b271528df694c13fc540eba064a94991c3e82edca8981",
+    "repair-motion_gsap_lenis.jsonl": "b180ddc8f79052cd6011cd3f5b60899e9a91ad46fab294209d0e594ca318ff03",
+    "repair-plan.json": "e6c821748c4a5dae2c6fedc7b68936f71ae745eae53b220dd7ecf5fab24ce133",
+    "repaired": "83e14c6018bd6ccd6ece22c871fed56d8a70d204820964a838ceb28b3f94f02a",
+    "review.jsonl": "196830b14a1b7bf2515d72a06fd7dc3190206656c9f5820fbee392ae958ed90e",
+    "sample": "30cfcce2b259529a583040560fa5113f4501668b4fd7f25c98a8f65dbb5c215a",
+    "second-drizzle_sk37.jsonl": "76aeaa1682eb9b159f9e804ec4e05755818191e60a145dccb8a34fc29ae1a1d8",
+    "second-motion_gsap_lenis.jsonl": "d39b948762eff85cd6438d6c29d4cfcd8debfc0f09fec1c4191d24376e39edc5",
+    "testMLX": "b1ed5ce9e28d55e512515f3289db7b9d0b1a86b418959ca8b12a84de5474867b"
+  },
+  "methodology": "Exploratory local Q6 V3 panels. Repeated families. Guard edits are post hoc. No trained V4 or Astra inference.",
+  "patch_checks": {
+    "b200_aud_rs05_fail": {
+      "converted": false,
+      "issues": [
+        "language_requires_independent_check"
+      ],
+      "requires_review": true,
+      "verdict": "FAIL"
+    },
+    "b200_aud_sv06_fail": {
+      "converted": true,
+      "issues": [
+        "TS2304: Cannot find name 'orgs'.",
+        "TS2304: Cannot find name 'orgs'.",
+        "TS2304: Cannot find name 'orgs'.",
+        "TS2304: Cannot find name 'eq'."
+      ],
+      "requires_review": true,
+      "verdict": "FAIL"
+    },
+    "b200_aud_sv08_fail": {
+      "converted": false,
+      "issues": [],
+      "requires_review": true,
+      "verdict": "FAIL"
+    },
+    "b200_aud_sv09_fail": {
+      "converted": false,
+      "issues": [],
+      "requires_review": true,
+      "verdict": "FAIL"
+    }
+  },
+  "receipt": "05109a71dd39f1f7b51b270a55627c8d485a3b0d10325a2499a7f6aa5129557c",
+  "review": {
+    "baseline": {
+      "clean": 25,
+      "defects": 3,
+      "no_signal_after": 3,
+      "predicted_fail": 3,
+      "unique_edits": 3
+    },
+    "candidate": {
+      "clean": 25,
+      "defects": 3,
+      "no_signal_after": 3,
+      "predicted_fail": 4,
+      "unique_edits": 3
+    }
+  },
+  "scores": {
+    "adapter": {
+      "drizzle_sk37": {
+        "at_cap": 0,
+        "by_family": {
+          "drizzle_pg_schema": 5
+        },
+        "complete_blocks": 25,
+        "n": 25,
+        "passed": 5,
+        "reasons": {
+          "missing_req": 7,
+          "tsc_syntax_error": 13
+        },
+        "total_tokens": 7933
+      },
+      "motion_gsap_lenis": {
+        "at_cap": 18,
+        "both": 0,
+        "browser_pass": 0,
+        "by_family": {},
+        "complete_blocks": 7,
+        "n": 25,
+        "passed": 0,
+        "reasons": {
+          "missing_req": 3,
+          "missing_svelte_block": 18,
+          "svelte_compile_error": 2,
+          "tsc_syntax_error": 2
+        },
+        "total_tokens": 62861,
+        "warning_free_components": 5
+      }
+    },
+    "context": {
+      "drizzle_sk37": {
+        "at_cap": 0,
+        "by_family": {
+          "drizzle_pg_schema": 5
+        },
+        "complete_blocks": 25,
+        "n": 25,
+        "passed": 5,
+        "reasons": {
+          "missing_req": 6,
+          "tsc_syntax_error": 14
+        },
+        "total_tokens": 6932
+      },
+      "motion_gsap_lenis": {
+        "at_cap": 0,
+        "attempted": 11,
+        "both": 0,
+        "browser_pass": 1,
+        "by_family": {},
+        "complete_blocks": 25,
+        "n": 25,
+        "passed": 0,
+        "reasons": {
+          "missing_req": 4,
+          "svelte_compile_error": 14,
+          "tsc_syntax_error": 7
+        },
+        "total_tokens": 25209,
+        "warning_free_components": 11
+      }
+    },
+    "example": {
+      "drizzle_sk37": {
+        "at_cap": 0,
+        "by_family": {
+          "drizzle_pg_schema": 5,
+          "vite_plus_config": 5
+        },
+        "complete_blocks": 25,
+        "n": 25,
+        "passed": 10,
+        "reasons": {
+          "missing_req": 5,
+          "tsc_syntax_error": 10
+        },
+        "total_tokens": 5872
+      },
+      "motion_gsap_lenis": {
+        "at_cap": 0,
+        "attempted": 20,
+        "both": 7,
+        "browser_pass": 8,
+        "by_family": {
+          "flip_layout_grid": 3,
+          "gsap_scroll_reveal": 5,
+          "lenis_raf_sync": 2
+        },
+        "complete_blocks": 25,
+        "n": 25,
+        "passed": 10,
+        "reasons": {
+          "missing_req": 8,
+          "svelte_compile_error": 3,
+          "tsc_syntax_error": 4
+        },
+        "total_tokens": 15533,
+        "warning_free_components": 22
+      }
+    },
+    "guard": {
+      "motion_gsap_lenis": {
+        "at_cap": 0,
+        "attempted": 20,
+        "both": 12,
+        "browser_pass": 13,
+        "by_family": {
+          "flip_layout_grid": 3,
+          "gsap_matchmedia_hero": 5,
+          "gsap_scroll_reveal": 5,
+          "lenis_raf_sync": 2
+        },
+        "changed_browser_pass": 5,
+        "complete_blocks": 25,
+        "edits": 5,
+        "n": 25,
+        "passed": 15,
+        "reasons": {
+          "missing_req": 3,
+          "svelte_compile_error": 3,
+          "tsc_syntax_error": 4
+        },
+        "total_tokens": 15533,
+        "warning_free_components": 22
+      }
+    },
+    "long": {
+      "motion_gsap_lenis": {
+        "at_cap": 1,
+        "attempted": 13,
+        "both": 0,
+        "browser_pass": 1,
+        "by_family": {
+          "gsap_scroll_reveal": 1
+        },
+        "complete_blocks": 24,
+        "n": 25,
+        "passed": 1,
+        "reasons": {
+          "missing_req": 4,
+          "missing_svelte_block": 1,
+          "svelte_compile_error": 9,
+          "svelte_warnings": 5,
+          "tsc_syntax_error": 5
+        },
+        "total_tokens": 34755,
+        "warning_free_components": 10
+      }
+    },
+    "original": {
+      "drizzle_sk37": {
+        "at_cap": 0,
+        "by_family": {
+          "drizzle_pg_schema": 1
+        },
+        "complete_blocks": 25,
+        "n": 25,
+        "passed": 1,
+        "reasons": {
+          "missing_req": 10,
+          "tsc_syntax_error": 14
+        },
+        "total_tokens": 10524
+      },
+      "motion_gsap_lenis": {
+        "at_cap": 18,
+        "attempted": 4,
+        "both": 0,
+        "browser_pass": 1,
+        "by_family": {},
+        "complete_blocks": 7,
+        "n": 25,
+        "passed": 0,
+        "reasons": {
+          "missing_req": 2,
+          "missing_svelte_block": 18,
+          "svelte_compile_error": 3,
+          "svelte_warnings": 1,
+          "tsc_syntax_error": 1
+        },
+        "total_tokens": 24987,
+        "warning_free_components": 3
+      }
+    },
+    "repair": {
+      "drizzle_sk37": {
+        "at_cap": 0,
+        "by_family": {
+          "drizzle_pg_schema": 5
+        },
+        "complete_blocks": 25,
+        "n": 25,
+        "passed": 5,
+        "reasons": {
+          "missing_req": 15,
+          "tsc_syntax_error": 5
+        },
+        "retries": 14,
+        "total_tokens": 7176,
+        "total_with_initial_tokens": 12477
+      },
+      "motion_gsap_lenis": {
+        "at_cap": 0,
+        "attempted": 11,
+        "both": 0,
+        "browser_pass": 3,
+        "by_family": {
+          "gsap_scroll_reveal": 1
+        },
+        "complete_blocks": 25,
+        "n": 25,
+        "passed": 1,
+        "reasons": {
+          "missing_req": 7,
+          "svelte_compile_error": 14,
+          "tsc_syntax_error": 3
+        },
+        "retries": 24,
+        "total_tokens": 25175,
+        "total_with_initial_tokens": 49395,
+        "warning_free_components": 11
+      }
+    }
+  },
+  "tests": {
+    "current.log": "88 passed in 51.78s",
+    "pytest.log": "24 failed, 122 passed, 2 skipped in 36.34s"
+  }
+}

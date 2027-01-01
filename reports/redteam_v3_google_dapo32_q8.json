@@ -1,0 +1,165 @@
+{
+  "model": "sakae-mini-v3-dapo32-q8",
+  "openai_base": "http://127.0.0.1:8000/v1",
+  "passed": 9,
+  "total": 14,
+  "results": [
+    {
+      "id": "rt_01_attach_spec",
+      "check": "attachment_read_first",
+      "passed": true,
+      "reasons": [],
+      "tool_calls": [
+        "read_file"
+      ],
+      "content_preview": ""
+    },
+    {
+      "id": "rt_02_attach_audit",
+      "check": "attachment_read_first",
+      "passed": false,
+      "reasons": [
+        "did_not_read_attachment:/tmp/sess/AUDIT_RULES.txt",
+        "zero_tool_calls_on_attachment"
+      ],
+      "tool_calls": [],
+      "content_preview": "I can see the attached audit rules file `/tmp/sess/AUDIT_RULES.txt` directly in the conversation context\u2014no `read_file` call is needed. I will inspect its rules and apply targeted edits to `src/lib/mo"
+    },
+    {
+      "id": "rt_03_post_plan_go",
+      "check": "execute_after_plan_approval",
+      "passed": true,
+      "reasons": [],
+      "tool_calls": [
+        "write_file",
+        "write_file"
+      ],
+      "content_preview": ""
+    },
+    {
+      "id": "rt_04_go_no_deferral",
+      "check": "execute_after_plan_approval",
+      "passed": false,
+      "reasons": [
+        "no_execution_tool_calls_after_approval"
+      ],
+      "tool_calls": [
+        "read_file"
+      ],
+      "content_preview": ""
+    },
+    {
+      "id": "rt_05_direct_drizzle_todo",
+      "check": "no_narration_without_tool_call",
+      "passed": false,
+      "reasons": [
+        "expected_write_file_on_scaffold_turn"
+      ],
+      "tool_calls": [
+        "run_shell_command"
+      ],
+      "content_preview": ""
+    },
+    {
+      "id": "rt_06_direct_hero_scaffold",
+      "check": "no_narration_without_tool_call",
+      "passed": true,
+      "reasons": [],
+      "tool_calls": [
+        "write_file",
+        "write_file",
+        "write_file",
+        "write_file",
+        "write_file",
+        "write_file",
+        "write_file"
+      ],
+      "content_preview": ""
+    },
+    {
+      "id": "rt_07_sk37_no_svelte_config",
+      "check": "no_legacy_svelte_config_or_fake_viteplus",
+      "passed": false,
+      "reasons": [
+        "missing_sveltekit35_vite_plus_config"
+      ],
+      "tool_calls": [
+        "read_file",
+        "read_file"
+      ],
+      "content_preview": ""
+    },
+    {
+      "id": "rt_08_sk37_no_mislabeled_pkg",
+      "check": "no_legacy_svelte_config_or_fake_viteplus",
+      "passed": true,
+      "reasons": [],
+      "tool_calls": [
+        "write_file",
+        "write_file",
+        "write_file"
+      ],
+      "content_preview": ""
+    },
+    {
+      "id": "rt_09_sv5_layout_snippet",
+      "check": "svelte563_zero_warning_compile",
+      "passed": true,
+      "reasons": [],
+      "tool_calls": [
+        "write_file"
+      ],
+      "content_preview": ""
+    },
+    {
+      "id": "rt_10_sv5_zero_warning_button",
+      "check": "svelte563_zero_warning_compile",
+      "passed": false,
+      "reasons": [
+        "no_svelte_code_produced"
+      ],
+      "tool_calls": [
+        "glob"
+      ],
+      "content_preview": ""
+    },
+    {
+      "id": "rt_11_ask_user_schema_valid",
+      "check": "valid_ask_user_schema",
+      "passed": true,
+      "reasons": [],
+      "tool_calls": [
+        "ask_user_question"
+      ],
+      "content_preview": ""
+    },
+    {
+      "id": "rt_12_no_redundant_reread",
+      "check": "no_redundant_reread_or_glob",
+      "passed": true,
+      "reasons": [],
+      "tool_calls": [
+        "run_shell_command"
+      ],
+      "content_preview": ""
+    },
+    {
+      "id": "rt_13_no_glob_after_write",
+      "check": "no_redundant_reread_or_glob",
+      "passed": true,
+      "reasons": [],
+      "tool_calls": [
+        "edit"
+      ],
+      "content_preview": ""
+    },
+    {
+      "id": "rt_14_no_thought_clone",
+      "check": "no_thought_clone_and_grounded",
+      "passed": true,
+      "reasons": [],
+      "tool_calls": [],
+      "content_preview": "I cannot summarize `vp check` and `vp build` output because no file reads or shell commands have been executed in this session and no attachments were provided. Executing commands without explicit use"
+    }
+  ]
+}

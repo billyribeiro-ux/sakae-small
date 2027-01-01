@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The salt pans</title>
+<style>
+*{box-sizing:border-box}body,dialog{margin:0;background:#efeee9;color:#312028;font:16px/1.52 system-ui}
+main{max-width:1250px;margin:auto;padding:clamp(16px,4vw,66px)}
+header{display:flex;justify-content:space-between;gap:10px;border-top:4px solid;padding:12px 0 32px}
+header,small{font:700 13px/1.3 monospace;text-transform:uppercase;letter-spacing:.05em}
+article{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(24px,6vw,86px);align-items:center}
+h1,h2{font:normal clamp(3.5rem,8vw,7.5rem)/.94 Georgia;letter-spacing:-.06em;margin:0}
+p{max-width:32ch;margin:1.5em 0;font-size:1.1rem}
+svg{width:100%;display:block}
+button{font:650 1rem system-ui;cursor:pointer;min-height:52px;padding:14px 24px;border:0;color:#fff;background:#6f2535}
+button:focus-visible{outline:3px solid #85283b;outline-offset:4px}
+dialog{border:0;margin:auto;width:min(460px,91vw);padding:clamp(24px,4vw,40px)}
+dialog::backdrop{background:rgb(31 11 15/.7)}h2{font-size:clamp(2.25rem,6vw,3.9rem);margin:.42em 0}
+dl{display:grid;grid-template-columns:1fr 1fr;margin:1.75rem 0}
+dt,dd{margin:0;border-top:1px solid;padding:10px 0}dd{text-align:right;font-weight:650}
+@media(prefers-reduced-motion:no-preference){dialog[open]{animation:enter .2s ease-out}
+@keyframes enter{from{opacity:0;transform:translateY(14px)}}}
+@media(max-width:720px){article{grid-template-columns:1fr}svg{max-height:38svh}
+header{padding-bottom:18px}p{margin:.9rem 0 1.2rem}}
+</style></head>
+<body><main>
+<header><span>Common ground</span><span>Walk 03</span></header>
+<article>
+<svg role="img" aria-label="A white egret wading through rose-coloured salt flats at sunset" viewBox="0 0 540 610">
+<rect width="540" height="610" fill="#ef8554"/><circle cx="154" cy="176" r="96" fill="#fce4a3"/>
+<path d="M0 230L199 191L401 228L540 188V353H0Z" fill="#86303e"/>
+<path d="M0 274L540 235V610H0Z" fill="#ffc1ac"/>
+<path d="M0 347L540 255M0 495L540 340M0 610L540 451" stroke="#bd4d51" stroke-width="17"/>
+<path d="M0 360L540 319M0 417L540 396M0 555L540 519" stroke="#fbddd1" stroke-width="7"/>
+<path d="M316 356L300 492M340 356L378 488" stroke="#391c27" stroke-width="8"/>
+<path d="M415 331Q279 421 230 301Q197 233 265 190Q326 151 258 116" stroke="#fff9e4" fill="none" stroke-width="28"/>
+<path d="M224 298Q283 235 414 326L453 356Q228 422 224 298Z" fill="#fff9e4"/>
+<ellipse cx="246" cy="117" rx="36" ry="22" fill="#fff9e4"/><path d="M217 108L112 133L220 128Z" fill="#56212b"/><circle cx="238" cy="113" r="5" fill="#271a21"/>
+</svg>
+<section><h1>The salt pans</h1><p>Follow the low embankment at dusk to watch the birds settle in the shallows.</p>
+<button id="open" aria-haspopup="dialog">Plan walk</button></section>
+</article></main>
+<dialog aria-labelledby="walk">
+<small>Meeting point</small>
+<h2 id="walk">South gate</h2>
+<dl><dt>Meet at</dt><dd>18:40</dd><dt>Distance</dt><dd>2.8 km</dd></dl>
+<form method="dialog"><button>Back to walk</button></form>
+</dialog>
+<script>
+const opener=document.getElementById('open');
+const sheet=document.querySelector('dialog');
+opener.addEventListener('click',()=>sheet.showModal());
+sheet.addEventListener('close',()=>opener.focus({preventScroll:true}));
+</script>
+</body></html>

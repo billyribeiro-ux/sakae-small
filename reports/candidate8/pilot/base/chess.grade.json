@@ -1,0 +1,156 @@
+{
+  "binding": "6830ceecc6bb546c6161b0bed33941504256c1280a6ca27f6a8f55e7948a9f16",
+  "doc": {
+    "runs": [
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "idle draw",
+          "activation",
+          "unfinished tween",
+          "idle draw",
+          "locator.click: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "chess-chromium-360-motion-initial.png",
+            "sha256": "803e2562ceef7b60045c1f306b2919f1142f593c9fd75179fdd446164cbbcbe3"
+          },
+          "mid": {
+            "file": "chess-chromium-360-motion-mid.png",
+            "sha256": "47f5dcf476ec34cbeedbe41609812c6760b0c421323086391fa7abcaea2dc1c6"
+          },
+          "end": {
+            "file": "chess-chromium-360-motion-end.png",
+            "sha256": "f957450e4084aa189a76d5b420604fc5f55dd5a0b9aa243747e4228b4d8c976e"
+          }
+        },
+        "clip": {
+          "x": 0,
+          "y": 230,
+          "width": 360,
+          "height": 360
+        },
+        "audits": {
+          "initial": [],
+          "end": []
+        },
+        "start": {
+          "draws": 891,
+          "instances": 0,
+          "matrices": 27,
+          "perspective": 1
+        },
+        "end": {
+          "draws": 2754,
+          "instances": 0,
+          "matrices": 27,
+          "perspective": 1
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "idle draw",
+          "activation",
+          "unfinished tween",
+          "idle draw",
+          "locator.click: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "chess-chromium-1280-motion-initial.png",
+            "sha256": "803e2562ceef7b60045c1f306b2919f1142f593c9fd75179fdd446164cbbcbe3"
+          },
+          "mid": {
+            "file": "chess-chromium-1280-motion-mid.png",
+            "sha256": "47f5dcf476ec34cbeedbe41609812c6760b0c421323086391fa7abcaea2dc1c6"
+          },
+          "end": {
+            "file": "chess-chromium-1280-motion-end.png",
+            "sha256": "f957450e4084aa189a76d5b420604fc5f55dd5a0b9aa243747e4228b4d8c976e"
+          }
+        },
+        "clip": {
+          "x": 460,
+          "y": 230,
+          "width": 360,
+          "height": 360
+        },
+        "audits": {
+          "initial": [],
+          "end": []
+        },
+        "start": {
+          "draws": 864,
+          "instances": 0,
+          "matrices": 27,
+          "perspective": 1
+        },
+        "end": {
+          "draws": 2781,
+          "instances": 0,
+          "matrices": 27,
+          "perspective": 1
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "idle draw",
+          "reduced endpoint",
+          "reduced tween",
+          "activation",
+          "unfinished tween",
+          "idle draw",
+          "locator.click: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "chess-chromium-360-still-initial.png",
+            "sha256": "803e2562ceef7b60045c1f306b2919f1142f593c9fd75179fdd446164cbbcbe3"
+          },
+          "early": {
+            "file": "chess-chromium-360-still-early.png",
+            "sha256": "47f5dcf476ec34cbeedbe41609812c6760b0c421323086391fa7abcaea2dc1c6"
+          },
+          "end": {
+            "file": "chess-chromium-360-still-end.png",
+            "sha256": "47f5dcf476ec34cbeedbe41609812c6760b0c421323086391fa7abcaea2dc1c6"
+          }
+        },
+        "clip": {
+          "x": 0,
+          "y": 230,
+          "width": 360,
+          "height": 360
+        },
+        "start": {
+          "draws": 810,
+          "instances": 0,
+          "matrices": 27,
+          "perspective": 1
+        },
+        "end": {
+          "draws": 2565,
+          "instances": 0,
+          "matrices": 27,
+          "perspective": 1
+        }
+      }
+    ],
+    "warnings": []
+  }
+}

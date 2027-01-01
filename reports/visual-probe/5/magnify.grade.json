@@ -1,0 +1,220 @@
+{
+  "id": "magnify",
+  "answer": "a2aefeead169e8bb130256944e16a33d0a9d5e95549adf6ca0ea1f9ddbb38431",
+  "grade": {
+    "passed": false,
+    "reason": "event_directive_deprecated; accessibility; initial value; update; locator.innerText: Timeout 2100ms exceeded.",
+    "warnings": [
+      "event_directive_deprecated",
+      "event_directive_deprecated"
+    ],
+    "runs": [
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "accessibility",
+          "initial value",
+          "update",
+          "locator.innerText: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "magnify-chromium-360-motion-initial.png",
+            "sha256": "bdeb590814e96aa0a182082d38adc39a6dfeeeff0600ce2b0c5b2fc28f53a8f4"
+          },
+          "end": {
+            "file": "magnify-chromium-360-motion-end.png",
+            "sha256": "4f3d310f30b82b98aef299ab901b38f974951385f5fcb57b85af60678f2cc5be"
+          }
+        },
+        "violations": [
+          "color-contrast"
+        ]
+      },
+      {
+        "name": "chromium",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "accessibility",
+          "initial value",
+          "update",
+          "locator.innerText: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "magnify-chromium-1280-motion-initial.png",
+            "sha256": "0c829d32ede38d88e1153ab5eb5dfa9a743f47981f92fae2507cd4fe4ee48541"
+          },
+          "end": {
+            "file": "magnify-chromium-1280-motion-end.png",
+            "sha256": "2d1e6ea7f23aab490a5d0e2cb9986f106af9573229c3e5cd95a0631b69e0a457"
+          }
+        },
+        "violations": [
+          "color-contrast"
+        ]
+      },
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "initial value",
+          "update",
+          "locator.innerText: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "magnify-chromium-360-still-initial.png",
+            "sha256": "bdeb590814e96aa0a182082d38adc39a6dfeeeff0600ce2b0c5b2fc28f53a8f4"
+          },
+          "end": {
+            "file": "magnify-chromium-360-still-end.png",
+            "sha256": "4f3d310f30b82b98aef299ab901b38f974951385f5fcb57b85af60678f2cc5be"
+          }
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "initial value",
+          "update",
+          "locator.innerText: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "magnify-firefox-360-motion-initial.png",
+            "sha256": "2ac8ecd5390af5082c5f7357a825f99071dedb76b8d996f0dbd90201f603beb8"
+          },
+          "end": {
+            "file": "magnify-firefox-360-motion-end.png",
+            "sha256": "b007dab40b5c50a88b179657ce6cbe7c86cda5b03e42c9c9c5fe7f4d69ebbf02"
+          }
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "initial value",
+          "update",
+          "locator.innerText: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "magnify-firefox-1280-motion-initial.png",
+            "sha256": "a6cd707ca1dd2827625fbfa22027f5807c134363ddd140d7a9e3ba15ef9be18c"
+          },
+          "end": {
+            "file": "magnify-firefox-1280-motion-end.png",
+            "sha256": "77f458103c3ca90d9719010b8574886b15822d00ba1127238d308eab8fc34300"
+          }
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "initial value",
+          "update",
+          "locator.innerText: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "magnify-firefox-360-still-initial.png",
+            "sha256": "2ac8ecd5390af5082c5f7357a825f99071dedb76b8d996f0dbd90201f603beb8"
+          },
+          "end": {
+            "file": "magnify-firefox-360-still-end.png",
+            "sha256": "b007dab40b5c50a88b179657ce6cbe7c86cda5b03e42c9c9c5fe7f4d69ebbf02"
+          }
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "initial value",
+          "update",
+          "locator.innerText: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "magnify-webkit-360-motion-initial.png",
+            "sha256": "2685291575c6b4d8f031b548e269e2c43d5c872d050aa3a9e752f70c160a0464"
+          },
+          "end": {
+            "file": "magnify-webkit-360-motion-end.png",
+            "sha256": "108b5bf4599e38a6d5fd7a94890caf5501a95f4580477e39ca10a52d0b64cc86"
+          }
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "initial value",
+          "update",
+          "locator.innerText: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "magnify-webkit-1280-motion-initial.png",
+            "sha256": "5c2ece911532d99a745c306c8e5bca6544238fd259be800b23161e014921e5cf"
+          },
+          "end": {
+            "file": "magnify-webkit-1280-motion-end.png",
+            "sha256": "e991c43f907d70ba4864a710cf0dc878eb5684986b65c65bd2801daf20599558"
+          }
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "initial value",
+          "update",
+          "locator.innerText: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "magnify-webkit-360-still-initial.png",
+            "sha256": "2685291575c6b4d8f031b548e269e2c43d5c872d050aa3a9e752f70c160a0464"
+          },
+          "end": {
+            "file": "magnify-webkit-360-still-end.png",
+            "sha256": "108b5bf4599e38a6d5fd7a94890caf5501a95f4580477e39ca10a52d0b64cc86"
+          }
+        }
+      }
+    ]
+  }
+}
