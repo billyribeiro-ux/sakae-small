@@ -1,0 +1,52 @@
+{
+  "choice": "native",
+  "profiles": {
+    "prior": {
+      "passed": 3,
+      "previous": 3,
+      "capped": 3,
+      "tokens": 98849,
+      "passed_ids": [
+        "teardown",
+        "frames",
+        "clip"
+      ],
+      "commitment": "38397fa04eb45f2b43fb989356647ce6fb6b783ce98b05f31812705db2707fea"
+    },
+    "instruct": {
+      "passed": 1,
+      "previous": 1,
+      "capped": 1,
+      "tokens": 31067,
+      "passed_ids": [
+        "clip"
+      ],
+      "commitment": "f7ee34b1911980d319ce2bd2bb306c2cba4167b51f73b7fb4a4e38befa1d0447"
+    },
+    "precise": {
+      "passed": 1,
+      "previous": 1,
+      "capped": 0,
+      "tokens": 24416,
+      "passed_ids": [
+        "clip"
+      ],
+      "commitment": "c9a0fad09ea5e466152970f7a55ce69526af899bc2d3e2347f223169ecadf1a2"
+    },
+    "native": {
+      "passed": 4,
+      "previous": 3,
+      "capped": 2,
+      "tokens": 113082,
+      "passed_ids": [
+        "crop",
+        "teardown",
+        "range",
+        "clip"
+      ],
+      "commitment": "998564e95f6670bdeb53dd5b057ae947e1de30e1ea6126508559154f5c138bd6"
+    }
+  },
+  "calibration_only": true,
+  "items": 18
+}

@@ -1,0 +1,177 @@
+{
+  "id": "onion",
+  "answer": "bf5d6492564e5aaaecaeea6a8436f86491d29e975efc9fc81d73ad2b9001e320",
+  "grade": {
+    "passed": false,
+    "reason": "event_directive_deprecated; Cannot read properties of undefined (reading 'position'); control missing; can't access property \"position\", onionSkinMesh is undefined; undefined is not an object (evaluating 'onionSkinMesh.position')",
+    "warnings": [
+      "event_directive_deprecated",
+      "event_directive_deprecated",
+      "event_directive_deprecated"
+    ],
+    "runs": [
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "control missing"
+        ],
+        "errors": [
+          "Cannot read properties of undefined (reading 'position')"
+        ],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "onion-chromium-360-motion-initial.png",
+            "sha256": "237fc34f962c09e2f42647fd5cb7f707bc5f134eabdd12713baffab98f2cafb5"
+          }
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "control missing"
+        ],
+        "errors": [
+          "Cannot read properties of undefined (reading 'position')"
+        ],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "onion-chromium-1280-motion-initial.png",
+            "sha256": "b0630acc2a19829d2152b7b19619c7e86e705538e0bfbfae0aca97ac24a45810"
+          }
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "control missing"
+        ],
+        "errors": [
+          "Cannot read properties of undefined (reading 'position')"
+        ],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "onion-chromium-360-still-initial.png",
+            "sha256": "237fc34f962c09e2f42647fd5cb7f707bc5f134eabdd12713baffab98f2cafb5"
+          }
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "control missing"
+        ],
+        "errors": [
+          "can't access property \"position\", onionSkinMesh is undefined"
+        ],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "onion-firefox-360-motion-initial.png",
+            "sha256": "595803688038625a7f006afb36b46f58384f6889aa93565bc8fa3116b02fb4b4"
+          }
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "control missing"
+        ],
+        "errors": [
+          "can't access property \"position\", onionSkinMesh is undefined"
+        ],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "onion-firefox-1280-motion-initial.png",
+            "sha256": "3e5df10a4296ae6578d007c9fbb62db0793e9d263ed4b27eded3c2d3187c50fb"
+          }
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "control missing"
+        ],
+        "errors": [
+          "can't access property \"position\", onionSkinMesh is undefined"
+        ],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "onion-firefox-360-still-initial.png",
+            "sha256": "595803688038625a7f006afb36b46f58384f6889aa93565bc8fa3116b02fb4b4"
+          }
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "control missing"
+        ],
+        "errors": [
+          "undefined is not an object (evaluating 'onionSkinMesh.position')"
+        ],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "onion-webkit-360-motion-initial.png",
+            "sha256": "9d576a09eefdb3582d198ca9913e5ccd4c410111e6a316c0d444b77157155705"
+          }
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "control missing"
+        ],
+        "errors": [
+          "undefined is not an object (evaluating 'onionSkinMesh.position')"
+        ],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "onion-webkit-1280-motion-initial.png",
+            "sha256": "021c29d14b283c623827013e0936d484cc79b4daa55e44f664ff25ae1f0cfa19"
+          }
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "control missing"
+        ],
+        "errors": [
+          "undefined is not an object (evaluating 'onionSkinMesh.position')"
+        ],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "onion-webkit-360-still-initial.png",
+            "sha256": "9d576a09eefdb3582d198ca9913e5ccd4c410111e6a316c0d444b77157155705"
+          }
+        }
+      }
+    ]
+  }
+}

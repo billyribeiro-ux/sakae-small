@@ -1,0 +1,7 @@
+{'runs': 245, 'frames': 1286}
+Validation and frozen prompt separation passed
+DPO independent scan {'comparisons': 1842240, 'edges': 0, 'flagged': 0}
+SFT 5280 valid 547 preferences 1920 core 5280
+Verified visual successor 5f6633469008ba98d155404e83c3412b85dd7b0693a84e44ac30cd12cadde3dc
+{'runs': 245, 'frames': 1286}
+Candidate 8 verified 2da782c63fa31928edf9e9a2f809d4e9c1f7f0188ec0ef6c8764df9f1c6c081c

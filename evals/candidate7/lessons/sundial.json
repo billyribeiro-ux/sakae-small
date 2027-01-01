@@ -1,0 +1,16 @@
+[
+  "dpo",
+  "3d",
+  "Produce a complete html block with a dimensional brass clock called Station clock. In a perspective view show twelve raised ticks and hands starting at noon. Advance fifteen turns both hands by the correct angles to 12:15. Make this reversible on any press and instant for reduced motion. Use the local three module and window.gsap. Render only on change.",
+  {
+    "title": "Station clock",
+    "button": "Advance fifteen",
+    "output": "12:15",
+    "kind": "toggle",
+    "details": []
+  },
+  [
+    "later=!later",
+    "later=true"
+  ]
+]

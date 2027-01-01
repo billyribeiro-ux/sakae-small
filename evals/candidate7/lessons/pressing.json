@@ -1,0 +1,16 @@
+[
+  "sft",
+  "3d",
+  "Model a yellow workshop press with steel fittings and orthogonal rails in a lit Three.js scene. Use the title Bench press. Lower ram must take the head down to contact, show Clamped, and reverse when pressed again. Animate through preloaded GSAP or jump under reduced motion. Draw on changes only. The offline page supports import from three. Return an html fence.",
+  {
+    "title": "Bench press",
+    "button": "Lower ram",
+    "output": "Clamped",
+    "kind": "toggle",
+    "details": []
+  },
+  [
+    "push.reverse()",
+    "push.play()"
+  ]
+]

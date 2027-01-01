@@ -1,0 +1,18 @@
+Changed build prompts 3
+Retries 7 ['20270125-build-existing-3', '20270125-bug_fix-existing-1', '20270127-build-existing-5', '20270127-build-existing-6', '20270127-bug_fix-existing-1', '20270129-bug_fix-existing-3', '20270131-build-existing-3']
+step 512 7 19005822748
+20270125-build-existing-3 545 stop
+20270127-build-existing-6 549 stop
+20270131-build-existing-3 552 stop
+20270127-build-existing-5 592 stop
+20270127-bug_fix-existing-1 710 stop
+20270129-bug_fix-existing-3 711 stop
+20270125-bug_fix-existing-1 764 stop
+20270125-build-existing-3 True cargo_test_ok
+20270125-bug_fix-existing-1 True cargo_test_ok
+20270127-build-existing-5 True cargo_test_ok
+20270127-build-existing-6 True cargo_test_ok
+20270127-bug_fix-existing-1 True cargo_test_ok
+20270129-bug_fix-existing-3 True cargo_test_ok
+20270131-build-existing-3 True cargo_test_ok
+{'20270125-build-existing': (7, 8), '20270125-bug_fix-existing': (7, 8), '20270127-build-existing': (6, 8), '20270127-bug_fix-existing': (7, 8), '20270129-build-existing': (8, 8), '20270129-bug_fix-existing': (7, 8), '20270131-build-existing': (7, 8), '20270131-bug_fix-existing': (8, 8)}

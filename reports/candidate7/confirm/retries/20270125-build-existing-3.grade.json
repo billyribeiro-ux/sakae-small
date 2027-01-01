@@ -1,0 +1,9 @@
+{
+  "reward": -0.45,
+  "passed": false,
+  "reason": "cargo_test_failed",
+  "diagnostics": [
+    "error[E0382] L49:24: the type `Arc` does not implement `Copy` — rustc suggests inserting .clone() at L43:39"
+  ],
+  "id": "cc58946c6ebe835115dfb5a3791df55f33c14cb26e278a89cb1486cfe7af2d8d"
+}

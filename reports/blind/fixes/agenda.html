@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Midnight Salon</title>
+<style>
+*{box-sizing:border-box}
+body,h1,p,figure{margin:0}
+button{font:inherit;color:inherit;cursor:pointer;min-height:48px;padding:.7rem 1.6rem;border:0}
+button:focus-visible{outline:2px solid currentColor;outline-offset:-5px}
+main{max-width:1260px;margin:auto;min-height:100svh;padding:clamp(24px,5vw,72px);display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:1.5rem}
+.mark{font:13px/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.11em}
+dialog{width:min(32rem,94vw);max-height:94svh;color:inherit;border:none;padding:clamp(20px,4vw,42px)}
+dialog::backdrop{background:#0b110fc4}
+dialog h2{font:inherit;font-size:clamp(1.65rem,5vw,2.6rem);margin:0 0 1em}
+dialog form{margin-top:2rem}
+button{font-weight:bold}
+@media(prefers-reduced-motion:no-preference){
+  dialog[open]{animation:reveal .18s ease-out}
+  @keyframes reveal{from{opacity:0;transform:translateY(1rem)}}
+}
+body,dialog{background:#211630;color:#ffe6c4;font:20px/1.5 Georgia,serif}
+main{text-align:center;align-items:center;background:radial-gradient(ellipse at 50% 52%,#5a3266,transparent 57%)}
+h1{font:italic clamp(2.9rem,10vw,15vh)/1.05 Georgia,serif;letter-spacing:-.065em}
+.moon{height:clamp(180px,32vh,360px);aspect-ratio:1;border-radius:50%;box-shadow:inset -3.8rem -.8rem 0 #ffb982;background:radial-gradient(#fff0c366 1px,transparent 1.5px) 0 0/21px 21px;transform:rotate(22deg)}
+em{font-size:17px}
+ol{list-style:none;padding:0}
+li{padding:1.1rem 0;border-top:1px solid #af8398}
+time{display:block;font:14px monospace;color:#ffb982}
+button{border:1px solid;border-radius:50%;padding:1rem 2.4rem;background:#ffe6c4;color:#211630;font-weight:normal}
+dialog{border:1px solid #ffb982}
+</style>
+</head>
+<body>
+<main>
+  <div class="mark">The Lyric Society &nbsp; · &nbsp; Issue IX</div>
+  <h1>Midnight Salon</h1>
+  <div class="moon" aria-hidden="true"></div>
+  <p>Poetry after dark<br><em>Winter solstice &nbsp; / &nbsp; 23.00</em></p>
+  <button id="reveal" aria-haspopup="dialog" aria-controls="detail">Programme</button>
+</main>
+<dialog id="detail" aria-labelledby="heading">
+  <h2 id="heading">Reading room</h2>
+  <ol>
+    <li><time>23.00</time> A prologue in blue</li>
+    <li><time>23.30</time> Poems for two voices</li>
+    <li><time>00.00</time> The open floor</li>
+  </ol>
+  <form method="dialog"><button autofocus>Close</button></form>
+</dialog>
+<script>
+const panel = document.getElementById('detail');
+const launch = document.getElementById('reveal');
+launch.addEventListener('click', () => panel.showModal());
+panel.addEventListener('close', () => launch.focus({preventScroll:true}));
+</script>
+</body>
+</html>

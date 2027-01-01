@@ -1,0 +1,124 @@
+{
+  "id": "vault",
+  "answer": "e5115dd78820b848ea65d7c338c13c9b0fe26b45b94c02faadccf215b1629545",
+  "grade": {
+    "passed": false,
+    "reason": "locator.click: Timeout 2100ms exceeded.; reduced endpoint; activation; perspective draw",
+    "warnings": [],
+    "runs": [
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "locator.click: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "vault-chromium-360-motion-initial.png",
+            "sha256": "02668c7982784073263968fc9b250d79be2e9f51daedd56cbb0b2d1126e324cf"
+          },
+          "mid": {
+            "file": "vault-chromium-360-motion-mid.png",
+            "sha256": "02668c7982784073263968fc9b250d79be2e9f51daedd56cbb0b2d1126e324cf"
+          },
+          "end": {
+            "file": "vault-chromium-360-motion-end.png",
+            "sha256": "02668c7982784073263968fc9b250d79be2e9f51daedd56cbb0b2d1126e324cf"
+          }
+        },
+        "clip": {
+          "x": 0,
+          "y": 164,
+          "width": 360,
+          "height": 492
+        },
+        "violations": [],
+        "gl": {
+          "draws": 16,
+          "instances": 0,
+          "matrices": 8,
+          "perspective": 2
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "locator.click: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "vault-chromium-1280-motion-initial.png",
+            "sha256": "a4651f29aa9999c58e2abd1c1684f4bcf2a71fa59b165942c2527ea0e654e3f4"
+          },
+          "mid": {
+            "file": "vault-chromium-1280-motion-mid.png",
+            "sha256": "a4651f29aa9999c58e2abd1c1684f4bcf2a71fa59b165942c2527ea0e654e3f4"
+          },
+          "end": {
+            "file": "vault-chromium-1280-motion-end.png",
+            "sha256": "a4651f29aa9999c58e2abd1c1684f4bcf2a71fa59b165942c2527ea0e654e3f4"
+          }
+        },
+        "clip": {
+          "x": 0,
+          "y": 164,
+          "width": 1280,
+          "height": 492
+        },
+        "violations": [],
+        "gl": {
+          "draws": 16,
+          "instances": 0,
+          "matrices": 8,
+          "perspective": 2
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "reduced endpoint",
+          "activation",
+          "perspective draw",
+          "locator.click: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "vault-chromium-360-still-initial.png",
+            "sha256": "90a2230b55f4ddb9525b8b9d72d62d35af3224e58d2fc68391e9a7bd3381fb2f"
+          },
+          "early": {
+            "file": "vault-chromium-360-still-early.png",
+            "sha256": "90a2230b55f4ddb9525b8b9d72d62d35af3224e58d2fc68391e9a7bd3381fb2f"
+          },
+          "end": {
+            "file": "vault-chromium-360-still-end.png",
+            "sha256": "90a2230b55f4ddb9525b8b9d72d62d35af3224e58d2fc68391e9a7bd3381fb2f"
+          }
+        },
+        "clip": {
+          "x": 0,
+          "y": 164,
+          "width": 360,
+          "height": 492
+        },
+        "gl": {
+          "draws": 0,
+          "instances": 0,
+          "matrices": 0,
+          "perspective": 0
+        }
+      }
+    ]
+  }
+}

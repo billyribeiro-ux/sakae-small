@@ -1,0 +1,11 @@
+{
+  "id": "bands",
+  "request": "2e885668a07913e4bfe9581e89010e749c883e8a8e96f2f38fd4f619713d2681",
+  "prompt": "4c8075fcff43406d452e6b6d679e8115dd49e32808b69f17cbac434e73bfe613",
+  "input_tokens": 517,
+  "response": "fd87eee0b12c5d38355b12cce312394cb58bd7ab3df2f93723aa02c6516ccf8c",
+  "tokens": 26,
+  "sequence": "faed0ece96d3d290153075ba57711fd00eecfc4b5f578b4cf244effef5e68f2a",
+  "finish": "stop",
+  "text": "{\"verdict\":\"PASS\",\"escalation_reason\":null,\"findings\":[],\"patches\":[],\"regression_test_patch\":null}"
+}

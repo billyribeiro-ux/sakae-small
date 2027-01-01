@@ -1,0 +1,11 @@
+{
+  "id": "pinvalue",
+  "request": "f92ac2eea555904ef84b90e5414a8b789f1ccf1a79babc72eb77ae8279764b74",
+  "prompt": "ace33953d2d954de248a6cee5ed95a37755a8d7fc9ca0166fbd4dcecab8eb691",
+  "input_tokens": 394,
+  "response": "eef8838fbadc12a9ff902cb31bb4726217d714796c4379e0950d75a857ee8944",
+  "tokens": 96,
+  "sequence": "f79493ebf548106333de98b6df01bc172796586cbed4e2c1b146a981e38b2efa",
+  "finish": "stop",
+  "text": "```ts\nexport function addKey(times: readonly number[], t: number): number[] {\n  const result = [t, ...times]\n  const len = result.length\n  for (let i = 1; i < len; i++) {\n    if (result[i] === result[i - 1]) {\n      result.splice(i, 1)\n      i--\n    }\n  }\n  return result\n}\n```"
+}

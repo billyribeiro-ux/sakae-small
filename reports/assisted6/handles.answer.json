@@ -1,0 +1,11 @@
+{
+  "id": "handles",
+  "request": "d39de07f4bd82eb536c0d161cd9c0417369d4472a7702289e062d3ead8857122",
+  "prompt": "e899328add68b39ac9c6e24c24d642645758c626e2d84de4e68d7a7bec16c8de",
+  "input_tokens": 673,
+  "response": "1173947830b9921d4fb8fef42ac631dcceea8a8ebb1a40df9d98285872cf2e8b",
+  "tokens": 79,
+  "sequence": "e16c4d3766cd73ee67b63fb17bfcc2ed05687635da8d0e3ba6bb172cf6d7a386",
+  "finish": "stop",
+  "text": "```rust\npub fn split_asset(s: &str) -> Option<(&str, &str)> {\n    let idx = s.rfind('#')?;\n    if idx == 0 || idx == s.len() - 1 {\n        return None;\n    }\n    Some((&s[..idx], &s[idx + 1..]))\n}\n```"
+}

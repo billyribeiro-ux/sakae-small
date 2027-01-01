@@ -1,0 +1,164 @@
+{
+  "binding": "afba1c7db016c828b19fbc03265ddd165a66bcf618f3a708172b3d8e4c665f2a",
+  "doc": {
+    "runs": [
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": false,
+        "issues": [],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "studio8_peg-chromium-360-motion-initial.png",
+            "sha256": "4a3b7d86ddd11a8abcb6f186fd8def5cc6fa759377f5f1f23e695466a4ce7013"
+          },
+          "mid": {
+            "file": "studio8_peg-chromium-360-motion-mid.png",
+            "sha256": "135df41b9b7901018cb3f8ca87bbddc8508b52a66a5ded291e8d7700b1dd2a33"
+          },
+          "end": {
+            "file": "studio8_peg-chromium-360-motion-end.png",
+            "sha256": "0faa08dff0d2824f526efe0bd10836109a068f16a01b40cce05e1e3b442d9800"
+          },
+          "returning": {
+            "file": "studio8_peg-chromium-360-motion-returning.png",
+            "sha256": "aa5ef6f1d974775197bfe924a96d0a2b9b7d84d8d31e7a8f4bddd881de86e71e"
+          },
+          "recovered": {
+            "file": "studio8_peg-chromium-360-motion-recovered.png",
+            "sha256": "0faa08dff0d2824f526efe0bd10836109a068f16a01b40cce05e1e3b442d9800"
+          },
+          "back": {
+            "file": "studio8_peg-chromium-360-motion-back.png",
+            "sha256": "4a3b7d86ddd11a8abcb6f186fd8def5cc6fa759377f5f1f23e695466a4ce7013"
+          }
+        },
+        "clip": {
+          "x": 14.40625,
+          "y": 68.15625,
+          "width": 331.1875,
+          "height": 186.28125
+        },
+        "audits": {
+          "initial": [],
+          "end": []
+        },
+        "start": {
+          "draws": 12,
+          "instances": 0,
+          "matrices": 4,
+          "perspective": 2
+        },
+        "end": {
+          "draws": 148,
+          "instances": 0,
+          "matrices": 36,
+          "perspective": 2
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 1280,
+        "reduced": false,
+        "issues": [],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "studio8_peg-chromium-1280-motion-initial.png",
+            "sha256": "28f1a22ee47d1f761d258c3e97b58d0eb211835a361fb091513ded5fc5266bbf"
+          },
+          "mid": {
+            "file": "studio8_peg-chromium-1280-motion-mid.png",
+            "sha256": "b1a591ad1ac6f030078d4cb20adef908b645b6686aeaf1d81e3d063f3a2d2c84"
+          },
+          "end": {
+            "file": "studio8_peg-chromium-1280-motion-end.png",
+            "sha256": "1a7dc891c66cf05b3723b176a8550850b40451629ba4a0b2e2054a78f2e0555f"
+          },
+          "returning": {
+            "file": "studio8_peg-chromium-1280-motion-returning.png",
+            "sha256": "5af3c2e9f7989065b9eb821623e109c87520bbf9284b0ca2cc2666a2bcf1073f"
+          },
+          "recovered": {
+            "file": "studio8_peg-chromium-1280-motion-recovered.png",
+            "sha256": "1a7dc891c66cf05b3723b176a8550850b40451629ba4a0b2e2054a78f2e0555f"
+          },
+          "back": {
+            "file": "studio8_peg-chromium-1280-motion-back.png",
+            "sha256": "28f1a22ee47d1f761d258c3e97b58d0eb211835a361fb091513ded5fc5266bbf"
+          }
+        },
+        "clip": {
+          "x": 280,
+          "y": 125.1875,
+          "width": 720,
+          "height": 405
+        },
+        "audits": {
+          "initial": [],
+          "end": []
+        },
+        "start": {
+          "draws": 12,
+          "instances": 0,
+          "matrices": 4,
+          "perspective": 1
+        },
+        "end": {
+          "draws": 180,
+          "instances": 0,
+          "matrices": 44,
+          "perspective": 1
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": true,
+        "issues": [],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "studio8_peg-chromium-360-still-initial.png",
+            "sha256": "4a3b7d86ddd11a8abcb6f186fd8def5cc6fa759377f5f1f23e695466a4ce7013"
+          },
+          "early": {
+            "file": "studio8_peg-chromium-360-still-early.png",
+            "sha256": "0faa08dff0d2824f526efe0bd10836109a068f16a01b40cce05e1e3b442d9800"
+          },
+          "end": {
+            "file": "studio8_peg-chromium-360-still-end.png",
+            "sha256": "0faa08dff0d2824f526efe0bd10836109a068f16a01b40cce05e1e3b442d9800"
+          },
+          "back": {
+            "file": "studio8_peg-chromium-360-still-back.png",
+            "sha256": "4a3b7d86ddd11a8abcb6f186fd8def5cc6fa759377f5f1f23e695466a4ce7013"
+          }
+        },
+        "clip": {
+          "x": 14.40625,
+          "y": 68.15625,
+          "width": 331.1875,
+          "height": 186.28125
+        },
+        "start": {
+          "draws": 12,
+          "instances": 0,
+          "matrices": 4,
+          "perspective": 2
+        },
+        "end": {
+          "draws": 20,
+          "instances": 0,
+          "matrices": 5,
+          "perspective": 2
+        }
+      }
+    ],
+    "warnings": []
+  }
+}

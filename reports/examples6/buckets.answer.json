@@ -1,0 +1,11 @@
+{
+  "id": "buckets",
+  "request": "b3ec480f34b0aa4c19904fd768429b234cc60156dde0b4c89d39e2fda5c0c3db",
+  "prompt": "09c5a58d472e9aee2f9e1c45d470a88b6d563bd89b8906c5312e5b7e29008e85",
+  "input_tokens": 349,
+  "response": "23e68c4da104b3d919828548bfd3cd28bd91387788c7895aa46cd792238da827",
+  "tokens": 34,
+  "sequence": "5d89f92b015829cc5588766ed4874f6d22edc5fd1c8230ac4b18a2e121d20609",
+  "finish": "stop",
+  "text": "{\"verdict\":\"FAIL\",\"replacement\":\"export const bucket=(p:number,n:number)=>Math.max(0,Math.min(n-1,Math.ceil(p*n)))\"}"
+}

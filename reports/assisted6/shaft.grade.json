@@ -1,0 +1,182 @@
+{
+  "id": "shaft",
+  "answer": "8c36037d94f086fe1b820bd49d33b9c91d2486d10c168f361d678cda6a4e7833",
+  "grade": {
+    "passed": false,
+    "reason": "ScrollTrigger is not defined; page.screenshot: Clipped area is either empty or outside the resulting image; Can't find variable: ScrollTrigger",
+    "warnings": [],
+    "runs": [
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "page.screenshot: Clipped area is either empty or outside the resulting image"
+        ],
+        "errors": [
+          "ScrollTrigger is not defined"
+        ],
+        "network": [],
+        "frames": {},
+        "clip": {
+          "x": 1,
+          "y": 820,
+          "width": 358,
+          "height": 820
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "page.screenshot: Clipped area is either empty or outside the resulting image"
+        ],
+        "errors": [
+          "ScrollTrigger is not defined"
+        ],
+        "network": [],
+        "frames": {},
+        "clip": {
+          "x": 1,
+          "y": 820,
+          "width": 1278,
+          "height": 820
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "page.screenshot: Clipped area is either empty or outside the resulting image"
+        ],
+        "errors": [
+          "ScrollTrigger is not defined"
+        ],
+        "network": [],
+        "frames": {},
+        "clip": {
+          "x": 1,
+          "y": 820,
+          "width": 358,
+          "height": 820
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "page.screenshot: Clipped area is either empty or outside the resulting image"
+        ],
+        "errors": [
+          "ScrollTrigger is not defined"
+        ],
+        "network": [],
+        "frames": {},
+        "clip": {
+          "x": 1,
+          "y": 820,
+          "width": 358,
+          "height": 820
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "page.screenshot: Clipped area is either empty or outside the resulting image"
+        ],
+        "errors": [
+          "ScrollTrigger is not defined"
+        ],
+        "network": [],
+        "frames": {},
+        "clip": {
+          "x": 1,
+          "y": 820,
+          "width": 1278,
+          "height": 820
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "page.screenshot: Clipped area is either empty or outside the resulting image"
+        ],
+        "errors": [
+          "ScrollTrigger is not defined"
+        ],
+        "network": [],
+        "frames": {},
+        "clip": {
+          "x": 1,
+          "y": 820,
+          "width": 358,
+          "height": 820
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "page.screenshot: Clipped area is either empty or outside the resulting image"
+        ],
+        "errors": [
+          "Can't find variable: ScrollTrigger"
+        ],
+        "network": [],
+        "frames": {},
+        "clip": {
+          "x": 1,
+          "y": 820,
+          "width": 358,
+          "height": 820
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "page.screenshot: Clipped area is either empty or outside the resulting image"
+        ],
+        "errors": [
+          "Can't find variable: ScrollTrigger"
+        ],
+        "network": [],
+        "frames": {},
+        "clip": {
+          "x": 1,
+          "y": 820,
+          "width": 1278,
+          "height": 820
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "page.screenshot: Clipped area is either empty or outside the resulting image"
+        ],
+        "errors": [
+          "Can't find variable: ScrollTrigger"
+        ],
+        "network": [],
+        "frames": {},
+        "clip": {
+          "x": 1,
+          "y": 820,
+          "width": 358,
+          "height": 820
+        }
+      }
+    ]
+  }
+}

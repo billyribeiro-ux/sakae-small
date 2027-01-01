@@ -16,8 +16,8 @@ import shutil
 from collections import defaultdict
 from pathlib import Path
 
-SRC = Path("/Users/billyribeiro/sakae-small/data/release_v18")
-DST = Path("/Users/billyribeiro/sakae-small/data/release_v19")
+SRC = Path("/Users/billyribeiro/sakae-mini/data/release_v18")
+DST = Path("/Users/billyribeiro/sakae-mini/data/release_v19")
 TARGET_MAX_INSTRUCT_SHARE = 0.145
 SEED = 20261209
 

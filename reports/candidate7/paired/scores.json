@@ -1,0 +1,384 @@
+{
+  "20270125-build-existing": {
+    "first": 7,
+    "after": 8,
+    "decisions": [
+      {
+        "key": "20270125-build-existing-0",
+        "first": true,
+        "passed": true
+      },
+      {
+        "key": "20270125-build-existing-1",
+        "first": true,
+        "passed": true
+      },
+      {
+        "key": "20270125-build-existing-2",
+        "first": true,
+        "passed": true
+      },
+      {
+        "key": "20270125-build-existing-3",
+        "first": false,
+        "answer": "3bb0945f005b4caf5ca3eccd2cf15a9aa36f6e14aca236b6b870df0230802717",
+        "grade": "cfbaf966c52a22baa109f670f53644f9460af24304e4680cab443dfb1e4535d4",
+        "passed": true
+      },
+      {
+        "key": "20270125-build-existing-4",
+        "first": true,
+        "passed": true
+      },
+      {
+        "key": "20270125-build-existing-5",
+        "first": true,
+        "passed": true
+      },
+      {
+        "key": "20270125-build-existing-6",
+        "first": true,
+        "passed": true
+      },
+      {
+        "key": "20270125-build-existing-7",
+        "first": true,
+        "passed": true
+      }
+    ]
+  },
+  "20270125-bug_fix-existing": {
+    "first": 7,
+    "after": 8,
+    "decisions": [
+      {
+        "key": "20270125-bug_fix-existing-0",
+        "first": true,
+        "passed": true
+      },
+      {
+        "key": "20270125-bug_fix-existing-1",
+        "first": false,
+        "answer": "9b1d4bed1e237630d62bbd5216bac6b87c82005b294d50858e70963cfc6e65c9",
+        "grade": "473eea86c2b356556be5981a34b78dc2c3c0b3101684259333063cc23cf178e4",
+        "passed": true
+      },
+      {
+        "key": "20270125-bug_fix-existing-2",
+        "first": true,
+        "passed": true
+      },
+      {
+        "key": "20270125-bug_fix-existing-3",
+        "first": true,
+        "passed": true
+      },
+      {
+        "key": "20270125-bug_fix-existing-4",
+        "first": true,
+        "passed": true
+      },
+      {
+        "key": "20270125-bug_fix-existing-5",
+        "first": true,
+        "passed": true
+      },
+      {
+        "key": "20270125-bug_fix-existing-6",
+        "first": true,
+        "passed": true
+      },
+      {
+        "key": "20270125-bug_fix-existing-7",
+        "first": true,
+        "passed": true
+      }
+    ]
+  },
+  "20270127-build-existing": {
+    "first": 6,
+    "after": 8,
+    "decisions": [
+      {
+        "key": "20270127-build-existing-0",
+        "first": true,
+        "passed": true
+      },
+      {
+        "key": "20270127-build-existing-1",
+        "first": true,
+        "passed": true
+      },
+      {
+        "key": "20270127-build-existing-2",
+        "first": true,
+        "passed": true
+      },
+      {
+        "key": "20270127-build-existing-3",
+        "first": true,
+        "passed": true
+      },
+      {
+        "key": "20270127-build-existing-4",
+        "first": true,
+        "passed": true
+      },
+      {
+        "key": "20270127-build-existing-5",
+        "first": false,
+        "answer": "8583707f5db4cf59c2318fb71c3618f399b4a2a6b4550cc5ac3352cfc2969218",
+        "grade": "c50013dd691a1743149cc2a5ff9322acb87a8c946085f4daff4e87dafed80e87",
+        "passed": true
+      },
+      {
+        "key": "20270127-build-existing-6",
+        "first": false,
+        "answer": "b412bb604a40309b77fcb76f6016a1f249e309301938abfcc8eaed26994cf637",
+        "grade": "14d4451729059ff26efafac0364033acd55d335519d7460b5c17cfe1b527579f",
+        "passed": true
+      },
+      {
+        "key": "20270127-build-existing-7",
+        "first": true,
+        "passed": true
+      }
+    ]
+  },
+  "20270127-bug_fix-existing": {
+    "first": 7,
+    "after": 8,
+    "decisions": [
+      {
+        "key": "20270127-bug_fix-existing-0",
+        "first": true,
+        "passed": true
+      },
+      {
+        "key": "20270127-bug_fix-existing-1",
+        "first": false,
+        "answer": "0d1535f4782e51279a2c3fed896eea3f5ba9bb9662d8c88652c67b7a1f6158b4",
+        "grade": "beda2be3ac073a10e3264e17c509890665abde4edbeca7120f0959593deaeb8c",
+        "passed": true
+      },
+      {
+        "key": "20270127-bug_fix-existing-2",
+        "first": true,
+        "passed": true
+      },
+      {
+        "key": "20270127-bug_fix-existing-3",
+        "first": true,
+        "passed": true
+      },
+      {
+        "key": "20270127-bug_fix-existing-4",
+        "first": true,
+        "passed": true
+      },
+      {
+        "key": "20270127-bug_fix-existing-5",
+        "first": true,
+        "passed": true
+      },
+      {
+        "key": "20270127-bug_fix-existing-6",
+        "first": true,
+        "passed": true
+      },
+      {
+        "key": "20270127-bug_fix-existing-7",
+        "first": true,
+        "passed": true
+      }
+    ]
+  },
+  "20270129-build-existing": {
+    "first": 8,
+    "after": 8,
+    "decisions": [
+      {
+        "key": "20270129-build-existing-0",
+        "first": true,
+        "passed": true
+      },
+      {
+        "key": "20270129-build-existing-1",
+        "first": true,
+        "passed": true
+      },
+      {
+        "key": "20270129-build-existing-2",
+        "first": true,
+        "passed": true
+      },
+      {
+        "key": "20270129-build-existing-3",
+        "first": true,
+        "passed": true
+      },
+      {
+        "key": "20270129-build-existing-4",
+        "first": true,
+        "passed": true
+      },
+      {
+        "key": "20270129-build-existing-5",
+        "first": true,
+        "passed": true
+      },
+      {
+        "key": "20270129-build-existing-6",
+        "first": true,
+        "passed": true
+      },
+      {
+        "key": "20270129-build-existing-7",
+        "first": true,
+        "passed": true
+      }
+    ]
+  },
+  "20270129-bug_fix-existing": {
+    "first": 7,
+    "after": 8,
+    "decisions": [
+      {
+        "key": "20270129-bug_fix-existing-0",
+        "first": true,
+        "passed": true
+      },
+      {
+        "key": "20270129-bug_fix-existing-1",
+        "first": true,
+        "passed": true
+      },
+      {
+        "key": "20270129-bug_fix-existing-2",
+        "first": true,
+        "passed": true
+      },
+      {
+        "key": "20270129-bug_fix-existing-3",
+        "first": false,
+        "answer": "0aa67fdb25ce116bfa12585509df61c9d86539854db85a18f078a3fff2ef95c1",
+        "grade": "40799515ca5ef2fc2d3398751907025af48b8308cd8820b6e3d785eb6735f27f",
+        "passed": true
+      },
+      {
+        "key": "20270129-bug_fix-existing-4",
+        "first": true,
+        "passed": true
+      },
+      {
+        "key": "20270129-bug_fix-existing-5",
+        "first": true,
+        "passed": true
+      },
+      {
+        "key": "20270129-bug_fix-existing-6",
+        "first": true,
+        "passed": true
+      },
+      {
+        "key": "20270129-bug_fix-existing-7",
+        "first": true,
+        "passed": true
+      }
+    ]
+  },
+  "20270131-build-existing": {
+    "first": 7,
+    "after": 8,
+    "decisions": [
+      {
+        "key": "20270131-build-existing-0",
+        "first": true,
+        "passed": true
+      },
+      {
+        "key": "20270131-build-existing-1",
+        "first": true,
+        "passed": true
+      },
+      {
+        "key": "20270131-build-existing-2",
+        "first": true,
+        "passed": true
+      },
+      {
+        "key": "20270131-build-existing-3",
+        "first": false,
+        "answer": "494596e368d13b92c1592524a976380c428f59142d111dbcbdb3640ef2a27594",
+        "grade": "408e90a9749d295d25f5201d40f033565566257623e355304e1a8b8c1646cddd",
+        "passed": true
+      },
+      {
+        "key": "20270131-build-existing-4",
+        "first": true,
+        "passed": true
+      },
+      {
+        "key": "20270131-build-existing-5",
+        "first": true,
+        "passed": true
+      },
+      {
+        "key": "20270131-build-existing-6",
+        "first": true,
+        "passed": true
+      },
+      {
+        "key": "20270131-build-existing-7",
+        "first": true,
+        "passed": true
+      }
+    ]
+  },
+  "20270131-bug_fix-existing": {
+    "first": 8,
+    "after": 8,
+    "decisions": [
+      {
+        "key": "20270131-bug_fix-existing-0",
+        "first": true,
+        "passed": true
+      },
+      {
+        "key": "20270131-bug_fix-existing-1",
+        "first": true,
+        "passed": true
+      },
+      {
+        "key": "20270131-bug_fix-existing-2",
+        "first": true,
+        "passed": true
+      },
+      {
+        "key": "20270131-bug_fix-existing-3",
+        "first": true,
+        "passed": true
+      },
+      {
+        "key": "20270131-bug_fix-existing-4",
+        "first": true,
+        "passed": true
+      },
+      {
+        "key": "20270131-bug_fix-existing-5",
+        "first": true,
+        "passed": true
+      },
+      {
+        "key": "20270131-bug_fix-existing-6",
+        "first": true,
+        "passed": true
+      },
+      {
+        "key": "20270131-bug_fix-existing-7",
+        "first": true,
+        "passed": true
+      }
+    ]
+  }
+}

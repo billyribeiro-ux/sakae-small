@@ -1,0 +1,186 @@
+V4 SFT release replay 2026-12-31 (local date)
+Active receipt d36c8df412ebc9072a33afc50eeec373492d28445cde1b7c4b813fc8a5553932
+Training data 03f7455fbd74ed58a125821d8eed3c7847285a7564196bb523ce14591a68b2c1
+sft_valid.jsonl unchanged a7f52884da0a7377edeed3f9887af75fc619fabca983729ec407c9fdddd2d11f
+dpo_v4_train.jsonl unchanged acf0eeed5de3fbd74e19c0a3a989e1fa7e7d1c1d2e4b50787cb80e82fcf85671
+
+Base gate exit statuses
+integration_gate 0
+capability_gate 0
+contracts 0
+studio_gate 0
+scroll_gate 0
+ui_regression 0
+gallery 0
+routes 0
+showcase 0
+numerics 0
+repairs 0
+controls 0
+workshop_gate 0
+remount 0
+
+Mined negative controls
+svelte 320
+0 160 75 Rust defects detected
+75 160 150 Rust defects detected
+150 160 160 Rust defects detected
+rust 160
+
+Supplemental numeric programs
+{"metrics": {"passed": 240, "caught": 240, "distinct_vectors": 240, "scalar_checks": 12000}, "paths": {"passed": 153, "caught": 153, "distinct_vectors": 153, "scalar_checks": 2142}, "wasm": {"passed": 37, "caught": 37, "distinct_vectors": 37, "scalar_checks": 205}}
+
+Postgres endpoints
+{"passed": 113, "caught": 113, "checks": 1356}
+
+TypeScript mutations
+{"labels": {"edit": 152, "FAIL": 34, "ESCALATE": 20, "PASS": 16}, "passed": 222, "caught": 222, "distinct_vectors": 222, "probes": 2220}
+
+Full repaint comparison
+{ matched: 123, geometry: 123 }
+
+SFT, DPO and validation
+Validation and frozen prompt separation passed
+DPO independent scan {'comparisons': 1768140, 'edges': 0, 'flagged': 0}
+SFT 5143 valid 547 preferences 1881 core 5143
+
+V4 tests
+........................................................................ [ 80%]
+..................                                                       [100%]
+90 passed in 33.60s
+
+Grader tests
+.....................                                                    [100%]
+21 passed in 1.89s
+
+Shared regression tests
+.....                                                                    [100%]
+5 passed in 0.34s
+
+Agentic controls
+Red-Team Agentic Gate self-test: gold=14/14 PASS, negative=14/14 FAIL
+
+Source package verification
+Combined V4 verified. 5,143 training rows, 547 validation rows, 1,881 preferences and 192 RL prompts.
+403 files checked. Corpus receipt 05109a71dd39f1f7b51b270a55627c8d485a3b0d10325a2499a7f6aa5129557c
+Combined V4 verified. 5,143 training rows, 547 validation rows, 1,881 preferences and 192 RL prompts.
+403 files checked. Corpus receipt 05109a71dd39f1f7b51b270a55627c8d485a3b0d10325a2499a7f6aa5129557c
+Combined V4 verified. 5,143 training rows, 547 validation rows, 1,881 preferences and 192 RL prompts.
+403 files checked. Corpus receipt 05109a71dd39f1f7b51b270a55627c8d485a3b0d10325a2499a7f6aa5129557c
+
+Archive generation and extraction
+Combined V4 verified. 5,143 training rows, 547 validation rows, 1,881 preferences and 192 RL prompts.
+403 files checked. Corpus receipt 05109a71dd39f1f7b51b270a55627c8d485a3b0d10325a2499a7f6aa5129557c
+905 files 81945985 bytes 93b0e777b8b2f02aff0783bca89642fc9bfa8752225c1e6ffaaa7fec40038954
+Combined V4 verified. 5,143 training rows, 547 validation rows, 1,881 preferences and 192 RL prompts.
+403 files checked. Corpus receipt 05109a71dd39f1f7b51b270a55627c8d485a3b0d10325a2499a7f6aa5129557c
+Combined V4 verified. 5,143 training rows, 547 validation rows, 1,881 preferences and 192 RL prompts.
+Training imports OK
+
+Second archive
+Combined V4 verified. 5,143 training rows, 547 validation rows, 1,881 preferences and 192 RL prompts.
+403 files checked. Corpus receipt 05109a71dd39f1f7b51b270a55627c8d485a3b0d10325a2499a7f6aa5129557c
+905 files 81945985 bytes 93b0e777b8b2f02aff0783bca89642fc9bfa8752225c1e6ffaaa7fec40038954
+Identical archive
+sakae-mini-v4-diverse.tar.gz: OK
+sakae-mini-v4-ready.tar.gz: OK
+
+Unpacked test suite and dry runs
+........................................................................ [ 64%]
+.......................................                                  [100%]
+111 passed in 35.16s
+{
+  "dry_run_ok": true,
+  "train_rows": 5143,
+  "valid_rows": 547,
+  "grad_accum": 16,
+  "train_mod_grad_accum": 7,
+  "vlm_images_resolved": 328,
+  "density_adjusted_rows": 0,
+  "batch_conflicts": {
+    "exposures": 7714,
+    "width": 16,
+    "before": 0,
+    "after": 0,
+    "tail_rows": 2571,
+    "original_tail_edges": 0,
+    "tail_edges": 0,
+    "core_rows": 5143,
+    "tail_outside_core": 0
+  },
+  "selection_rows": 424,
+  "image_root": "data/sakae_mini_v4_ready/vlm_images",
+  "filtered_contaminated_rust_rows": 0,
+  "filtered_poisoned_reactivity_rows": 0
+}
+{
+  "schema": "sakae-v4-dpo-dry-run",
+  "dry_run_ok": true,
+  "num_pairs": 1881,
+  "bad_pairs": 0,
+  "categories": {
+    "xml_tool_hygiene": 262,
+    "ship_auditor_contrastive": 570,
+    "rust_2024_canon": 144,
+    "component_edit": 17,
+    "svelte5_sk37_canon": 471,
+    "webgpu_motion": 175,
+    "drizzle_write": 18,
+    "axum_http": 224
+  },
+  "sha256": "acf0eeed5de3fbd74e19c0a3a989e1fa7e7d1c1d2e4b50787cb80e82fcf85671",
+  "density_adjusted_pairs": 0,
+  "batch_conflicts": {
+    "exposures": 1881,
+    "width": 16,
+    "before": 143,
+    "after": 0
+  },
+  "tokenized_pairs": 1881,
+  "max_length": 5286,
+  "config": {
+    "beta": 0.1,
+    "anchor_nll_weight": 0.1,
+    "lr": 1.5e-05,
+    "grad_accum": 16,
+    "epochs": 1.0,
+    "max_seq_len": 20480
+  }
+}
+ "dry_run_ok": true,
+  "num_prompts": 192,
+  "browser_grounded_audits": 32,
+  "numeric_witnesses": 32,
+  "tracks": [
+    "agentic_grounding",
+    "rust_2024",
+    "ship_auditor",
+    "sk35_ts",
+    "svelte5",
+    "wasm32"
+  ],
+  "first_6_scheduled_tracks": [
+    "agentic_grounding",
+    "rust_2024",
+    "ship_auditor",
+    "sk35_ts",
+    "svelte5",
+    "wasm32"
+  ],
+  "frozen_bench_leaks": [],
+  "xml_malformed_penalty": -2.0,
+  "clean_pr_fp_penalty": -1.5,
+  "config": {
+    "group_size": 8,
+    "max_steps": 64,
+    "save_every": 8,
+    "eps_low": 0.2,
+    "eps_high": 0.28,
+    "kl_beta": 0.04,
+    "max_kl_ema": 0.012,
+    "lr": 2.5e-06
+  }
+}
+S rehearsal identical
+D rehearsal identical
+R rehearsal identical

@@ -1,0 +1,5 @@
+combined pack True behavior_verified 18
+combined fox True behavior_verified 18
+combined bridge False Invalid or unexpected token; accessibility; activation; perspective draw; interruption state; reduced endpoint 14
+examples plan False event_directive_deprecated; accessibility; live status 18
+examples light False live GSAP tween; activation; interruption state 42

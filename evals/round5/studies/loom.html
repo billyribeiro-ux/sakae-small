@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flying shuttle</title>
+<style>
+body{margin:0;padding:min(5vw,3rem);background:#fbf4dd;color:#392817;font:1rem/1.4 system-ui}
+main{max-width:960px;margin:auto}
+h1{font:normal clamp(2.6rem,8.5vw,6.25rem)/1.05 Georgia,serif;letter-spacing:-.06em;margin:.22em 0 .38em}
+header{border-top:6px double;padding-top:12px;display:flex;justify-content:space-between;font:700 .78rem ui-monospace,monospace}
+svg{display:block;width:100%;max-height:50svh;background:#d8a25e}
+div{display:flex;justify-content:space-between;gap:.9em;align-items:center;margin:20px 0;flex-wrap:wrap}
+button{cursor:pointer;border:0;color:white;background:#972416;padding:14px 24px;font:600 1rem system-ui}
+button:focus-visible{outline:3px solid #18293c;outline-offset:4px}
+output{font:700 1rem ui-monospace,monospace}
+p{max-width:46ch}
+</style>
+</head>
+<body>
+<main>
+<header><span>Textile school</span><span>Lesson 01</span></header>
+<h1>Flying shuttle</h1>
+<svg viewBox="0 0 800 410" role="img" aria-label="A tapered shuttle carries a red weft through alternating cream warp threads">
+<defs>
+  <pattern id="warp" width="24" height="8" patternUnits="userSpaceOnUse">
+    <rect x="4" width="5" height="8" fill="#fff2d8"/>
+    <rect x="9" width="2" height="8" fill="#644724"/>
+  </pattern>
+  <pattern id="woven" width="48" height="26" patternUnits="userSpaceOnUse">
+    <path fill="#a52d1e" d="M0 0H48V26H0Z"/>
+    <path d="M6 0V13M30 13V26" stroke="#ffeac2" stroke-width="8"/>
+    <path d="M0 13H48" stroke="#491f13" stroke-width="2"/>
+  </pattern>
+  <linearGradient id="wood" x2="0" y2="1">
+    <stop stop-color="#ffc67d"/><stop offset=".48" stop-color="#db7d39"/><stop offset="1" stop-color="#934922"/>
+  </linearGradient>
+</defs>
+<rect x="28" y="34" width="744" height="352" rx="10" fill="#4a3026"/>
+<rect x="48" y="58" width="704" height="275" fill="#2d4850"/>
+<path fill="url(#warp)" d="M48 50H752V382H48Z"/>
+<path fill="url(#woven)" d="M48 286H752V382H48Z"/>
+<g fill="#412719" stroke="#2c190e" stroke-width="4">
+  <rect x="12" y="22" width="776" height="38" rx="14" fill="url(#wood)"/>
+  <circle cx="40" cy="41" r="5"/><circle cx="760" cy="41" r="5"/>
+  <rect x="12" y="355" width="776" height="38" rx="14" fill="url(#wood)"/>
+</g>
+<path d="M54 284L54 213H158" stroke="#b61c12" stroke-width="13" fill="none" id="thread"/>
+<g id="boat">
+  <path fill="url(#wood)" stroke="#3c2418" stroke-width="5" d="M-113 0Q-60-68 0-56Q65-66 113 0Q65 66 0 56Q-60 68-113 0Z"/>
+  <rect x="-66" y="-28" rx="24" width="132" height="56" fill="#412719"/>
+  <path stroke="#edd8a8" stroke-width="10" d="M-65 0H65"/>
+  <rect x="-43" y="-21" width="86" height="42" rx="12" fill="#e73623"/>
+  <path stroke="#ffac78" stroke-width="37" stroke-dasharray="3 6" d="M-34 0H34"/>
+</g>
+<g stroke="#f8dab1" stroke-width="4" fill="none" id="reeds"></g>
+</svg>
+<div><button type="button" aria-pressed="false">Pass shuttle</button><output>Left selvage</output></div>
+<p>The warp runs vertically. With each pass, a single length of red weft ties the threads together.</p>
+</main>
+<script>
+const boat=document.querySelector('#boat'),thread=document.querySelector('#thread');
+const reeds=document.querySelector('#reeds');
+for(let x=66;x<750;x+=24){
+  const reed=document.createElementNS(reeds.namespaceURI,'path');
+  reed.setAttribute('d','M'+x+' 60v225');
+  reeds.append(reed);
+}
+const state={x:158};
+function paint(){
+  const y=193-24*Math.sin((state.x-158)*Math.PI/484);
+  boat.setAttribute('transform','translate('+state.x+' '+y+')');
+  thread.setAttribute('d','M54 284 L54 213 L'+state.x+' '+y);
+}
+paint();
+const sweep=window.gsap.timeline({paused:true}).to(state,{x:642,duration:.65,ease:'power2.inOut',onUpdate:paint});
+const control=document.querySelector('button'),label=document.querySelector('output');
+const calm=matchMedia('(prefers-reduced-motion: reduce)');
+let passed=false;
+function setDirection(){
+  if(calm.matches)sweep.pause().progress(passed?1:0);
+  else if(passed)sweep.play();
+  else sweep.reverse();
+}
+control.onclick=()=>{
+  passed=!passed;
+  control.setAttribute('aria-pressed',String(passed));
+  label.value=passed?'Weft inserted':'Left selvage';
+  setDirection();
+};
+calm.addEventListener('change',setDirection);
+</script>
+</body>
+</html>

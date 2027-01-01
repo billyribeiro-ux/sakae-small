@@ -1,0 +1,229 @@
+{
+  "id": "sliderule",
+  "answer": "483681c4e765f1ed35b275a45f65128eef293b38d171f1f864d543b8e7a4608a",
+  "grade": {
+    "passed": false,
+    "reason": "event_directive_deprecated; Cannot read properties of undefined (reading 'setAttribute'); control missing; can't access property \"setAttribute\", cursor is undefined; undefined is not an object (evaluating 'cursor.setAttribute')",
+    "warnings": [
+      "event_directive_deprecated"
+    ],
+    "runs": [
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "control missing"
+        ],
+        "errors": [
+          "Cannot read properties of undefined (reading 'setAttribute')"
+        ],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "sliderule-chromium-360-motion-initial.png",
+            "sha256": "a09670cc0d61e66d3e06917010d3e264e38bd8a4bd654076b04327f084d6631e"
+          }
+        },
+        "clip": {
+          "x": 8,
+          "y": 111.875,
+          "width": 344,
+          "height": 300
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "control missing"
+        ],
+        "errors": [
+          "Cannot read properties of undefined (reading 'setAttribute')"
+        ],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "sliderule-chromium-1280-motion-initial.png",
+            "sha256": "cf5a5cd2239d2d06225a34ab3f44d7d7d74fde20ba0b5574e40510643072cadb"
+          }
+        },
+        "clip": {
+          "x": 8,
+          "y": 111.875,
+          "width": 1264,
+          "height": 300
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "control missing"
+        ],
+        "errors": [
+          "Cannot read properties of undefined (reading 'setAttribute')"
+        ],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "sliderule-chromium-360-still-initial.png",
+            "sha256": "a09670cc0d61e66d3e06917010d3e264e38bd8a4bd654076b04327f084d6631e"
+          }
+        },
+        "clip": {
+          "x": 8,
+          "y": 111.875,
+          "width": 344,
+          "height": 300
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "control missing"
+        ],
+        "errors": [
+          "can't access property \"setAttribute\", cursor is undefined"
+        ],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "sliderule-firefox-360-motion-initial.png",
+            "sha256": "532f6239e496603d59ed549710e6c9578c3217cf7c8f7473a6b2e3c3e73daf78"
+          }
+        },
+        "clip": {
+          "x": 8,
+          "y": 113.26667022705078,
+          "width": 344,
+          "height": 299.99999237060547
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "control missing"
+        ],
+        "errors": [
+          "can't access property \"setAttribute\", cursor is undefined"
+        ],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "sliderule-firefox-1280-motion-initial.png",
+            "sha256": "7f4b9ebec5e3c3729c6c46317bd0e8ef8796f07ffa5fe9d765a9f0b8bda9beb7"
+          }
+        },
+        "clip": {
+          "x": 8,
+          "y": 113.26667022705078,
+          "width": 1264,
+          "height": 299.99999237060547
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "control missing"
+        ],
+        "errors": [
+          "can't access property \"setAttribute\", cursor is undefined"
+        ],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "sliderule-firefox-360-still-initial.png",
+            "sha256": "532f6239e496603d59ed549710e6c9578c3217cf7c8f7473a6b2e3c3e73daf78"
+          }
+        },
+        "clip": {
+          "x": 8,
+          "y": 113.26667022705078,
+          "width": 344,
+          "height": 299.99999237060547
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "control missing"
+        ],
+        "errors": [
+          "undefined is not an object (evaluating 'cursor.setAttribute')"
+        ],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "sliderule-webkit-360-motion-initial.png",
+            "sha256": "e37ac33b4fa083e03c6d1ccd4fe06c36c1794eac52066eac3370988f0e3c7aff"
+          }
+        },
+        "clip": {
+          "x": 8,
+          "y": 111.875,
+          "width": 344,
+          "height": 300
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "control missing"
+        ],
+        "errors": [
+          "undefined is not an object (evaluating 'cursor.setAttribute')"
+        ],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "sliderule-webkit-1280-motion-initial.png",
+            "sha256": "bee6f8366c0b00ea416d467549c8eaddb07155fdb8938d252f5005203f4330b9"
+          }
+        },
+        "clip": {
+          "x": 8,
+          "y": 111.875,
+          "width": 1264,
+          "height": 300
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "control missing"
+        ],
+        "errors": [
+          "undefined is not an object (evaluating 'cursor.setAttribute')"
+        ],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "sliderule-webkit-360-still-initial.png",
+            "sha256": "e37ac33b4fa083e03c6d1ccd4fe06c36c1794eac52066eac3370988f0e3c7aff"
+          }
+        },
+        "clip": {
+          "x": 8,
+          "y": 111.875,
+          "width": 344,
+          "height": 300
+        }
+      }
+    ]
+  }
+}

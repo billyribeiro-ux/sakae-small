@@ -26,7 +26,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 RUST_CANON_DIR = REPO_ROOT / "study_canon_2026_12_10" / "rust_2024_canon"
 WEB_SANDBOX_DIR = Path("/tmp/sakae_clean_v1_toolchain/web_sk35")
 TSC_BIN = WEB_SANDBOX_DIR / "node_modules" / ".bin" / "tsc"
-SAKAE_V3_TRAIN = Path("/Users/billyribeiro/sakae/trainer/releases/sakae_v3_clean/sft_train.jsonl")
+SAKAE_V3_TRAIN = Path("/Users/billyribeiro/sakae-max/trainer/releases/sakae_v3_clean/sft_train.jsonl")
 OUT_PATH = REPO_ROOT / "data" / "sakae_clean_v10" / "v17_rust_svelte_gold.jsonl"
 
 sys.path.insert(0, str(REPO_ROOT / "evals"))

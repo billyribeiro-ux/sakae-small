@@ -1,0 +1,36 @@
+[
+  {
+    "dataset": "/Users/billyribeiro/sakae-mini/data/sakae_mini_v3_google_clean/sft_train.jsonl",
+    "total_rows": 3442,
+    "svelte_blocks_tested": 1213,
+    "svelte_compile_ok": 1213,
+    "svelte_compile_err": 0,
+    "svelte_compile_warn": 0,
+    "critical_row_count": 0,
+    "high_row_count": 0,
+    "medium_only_row_count": 0,
+    "clean_row_count": 3442,
+    "defect_counts_by_code": {},
+    "critical_high_by_prefix": {},
+    "critical_row_indices": [],
+    "high_row_indices": [],
+    "examples_by_code": {}
+  },
+  {
+    "dataset": "/Users/billyribeiro/sakae-mini/data/sakae_mini_v3_google_clean/sft_valid.jsonl",
+    "total_rows": 496,
+    "svelte_blocks_tested": 186,
+    "svelte_compile_ok": 186,
+    "svelte_compile_err": 0,
+    "svelte_compile_warn": 0,
+    "critical_row_count": 0,
+    "high_row_count": 0,
+    "medium_only_row_count": 0,
+    "clean_row_count": 496,
+    "defect_counts_by_code": {},
+    "critical_high_by_prefix": {},
+    "critical_row_indices": [],
+    "high_row_indices": [],
+    "examples_by_code": {}
+  }
+]

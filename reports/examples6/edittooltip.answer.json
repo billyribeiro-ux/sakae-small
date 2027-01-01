@@ -1,0 +1,11 @@
+{
+  "id": "edittooltip",
+  "request": "84b8d66b28651fab693e5efd54841bfb31618e3eb38f253f762550636f955bf2",
+  "prompt": "6f9e629639633ff2f4677b273bbde2663e42412b9a7696b8a3da0a8cd9091e53",
+  "input_tokens": 1402,
+  "response": "b259f6174e38f6846dc3fd3f628356cb9250ffed3d90507af3d6e1e7728e64a1",
+  "tokens": 59,
+  "sequence": "34eae47912d59322fee74be287ffff108f389034f9e4e093adccfd74b7e3306f",
+  "finish": "stop",
+  "text": "<tool_call>\n<function=edit>\n<parameter=file_path>\n/workspace/editor/src/lib/Export.svelte\n</parameter>\n<parameter=old_string>\nDownload still\n</parameter>\n<parameter=new_string>\nSave frame\n</parameter>\n</function>\n</tool_call>"
+}

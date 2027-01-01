@@ -1,0 +1,13 @@
+{
+  "interactions": 60,
+  "samples": 480,
+  "correct": 48,
+  "broken": 12,
+  "evidence": {
+    "chromium": "91c0e3dc71a0de5b7dc5622d66afd935e8fec074350b7a7ea32b4267be84195b",
+    "webkit": "d9c6528c67a283944114a88eb942be621db34334f2132861e72994dd2f45485e",
+    "firefox": "1cd7b1f04dcd579a141d45a07003d6e3cde6b45f3759025f8e9ccaa3eced5998"
+  },
+  "test": "8f8bb303466c4c81a7932cbd081bb8760b57612ed251937b343fc005e4cffcf0",
+  "validator": "b0d67a2d8a99620010c0d40a3e660f6874f3ab18e180d7501d04904a68425753"
+}

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Station clock</title>
+<style>
+body{font:18px system-ui;margin:0;background:#f3eada;color:#19313e;text-align:center}
+h1{font:italic clamp(2.4rem,7vw,4rem) Georgia;margin:.35em 0}
+canvas{display:block;margin:auto;width:min(95vw,56vh);aspect-ratio:1}
+button{padding:.7em 1.4em;background:#19313e;color:white;font:inherit;border:0;border-radius:4px}
+output{display:block;margin:.6rem}
+</style></head><body><h1>Station clock</h1>
+<canvas aria-label="Brass clock with raised hour ticks"></canvas>
+<output>Noon</output><button>Advance fifteen</button>
+<script type="module">
+import * as Three from 'three'
+const dial=document.querySelector('canvas')
+const r=new Three.WebGLRenderer({canvas:dial,alpha:true,antialias:true})
+const room=new Three.Scene(), cam=new Three.PerspectiveCamera(38,1,.01,30)
+cam.position.set(2.2,1.4,7.1)
+cam.lookAt(0,0,0)
+room.add(new Three.AmbientLight(0xffefe3,1.7))
+const bulb=new Three.DirectionalLight(0xfff9ef,3.4)
+bulb.position.set(-3,4,5)
+room.add(bulb)
+function part(geo,color,z,parent=room){
+  const piece=new Three.Mesh(geo,new Three.MeshStandardMaterial({color}))
+  piece.position.z=z
+  parent.add(piece)
+  return piece
+}
+function disc(radius,depth,color,z){
+  part(new Three.CylinderGeometry(radius,radius,depth,80),color,z).rotation.x=Math.PI/2
+}
+disc(2.22,.46,0xb6691b,0)
+disc(2.04,.08,0xe9dbbd,.24)
+for(let i=0;i<12;i++){
+  const theta=i*Math.PI/6
+  const tick=part(new Three.BoxGeometry(.095,.29,.07),0x112b42,.32)
+  tick.position.set(1.77*Math.sin(theta),1.77*Math.cos(theta),.32)
+  tick.rotation.z=-theta
+}
+const minute=new Three.Group(), hour=new Three.Group()
+room.add(minute,hour)
+part(new Three.BoxGeometry(.24,1.12,.06),0x0f263d,.42,hour).position.y=.56
+part(new Three.BoxGeometry(.13,1.65,.06),0xc12819,.52,minute).position.y=.825
+disc(.17,.14,0x644123,.58)
+const paint=()=>r.render(room,cam)
+new ResizeObserver(()=>{
+  r.setPixelRatio(Math.min(2,devicePixelRatio))
+  r.setSize(dial.clientWidth,dial.clientWidth,false)
+  paint()
+}).observe(dial)
+const wind=window.gsap.timeline({paused:true,onUpdate:paint,defaults:{duration:.6,ease:'sine.inOut'}})
+wind.to(minute.rotation,{z:-Math.PI/2},0).to(hour.rotation,{z:-Math.PI/24},0)
+let later=false
+document.querySelector('button').onclick=e=>{
+  later=!later
+  e.currentTarget.setAttribute('aria-pressed',String(later))
+  document.querySelector('output').textContent=later?'12:15':'Noon'
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)wind.pause().progress(+later)
+  else wind.reversed(!later).paused(false)
+}
+</script></body></html>

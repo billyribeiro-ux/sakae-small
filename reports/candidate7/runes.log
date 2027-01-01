@@ -1,0 +1,11 @@
+press good False class_directive_deprecated
+FAILED press ValueError('press behavior class_directive_deprecated')
+lens good False class_directive_deprecated
+FAILED lens ValueError('lens behavior class_directive_deprecated')
+brew good True behavior_verified
+brew bad False update; live status
+queue good True behavior_verified
+queue bad False cancellation
+pulse good False class_directive_deprecated
+FAILED pulse ValueError('pulse behavior class_directive_deprecated')
+Failures ['press', 'lens', 'pulse']

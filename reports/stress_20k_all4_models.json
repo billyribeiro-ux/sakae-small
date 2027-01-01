@@ -1,0 +1,334 @@
+[
+  {
+    "model": "sakae-mini-q8",
+    "passed": 2,
+    "total": 3,
+    "results": [
+      {
+        "name": "stress_20k_attachment_read",
+        "passed": true,
+        "issues": [],
+        "elapsed_sec": 20.77,
+        "prompt_tokens": 14216,
+        "completion_tokens": 98,
+        "finish_reason": "tool_calls",
+        "tools": [
+          [
+            "read_file",
+            "/tmp/sess/ROLE_STANDARD.txt"
+          ]
+        ]
+      },
+      {
+        "name": "stress_20k_direct_drizzle_todo",
+        "passed": true,
+        "issues": [],
+        "elapsed_sec": 13.09,
+        "prompt_tokens": 14221,
+        "completion_tokens": 1192,
+        "finish_reason": "tool_calls",
+        "tools": [
+          [
+            "write_file",
+            "tsconfig.json"
+          ],
+          [
+            "write_file",
+            "vite.config.ts"
+          ],
+          [
+            "write_file",
+            "package.json"
+          ],
+          [
+            "write_file",
+            "drizzle.config.ts"
+          ],
+          [
+            "write_file",
+            "src/routes/+server/load.ts"
+          ],
+          [
+            "write_file",
+            "src/hooks.ts"
+          ],
+          [
+            "write_file",
+            "src/lib/db.ts"
+          ],
+          [
+            "write_file",
+            "src/lib/schema.ts"
+          ],
+          [
+            "write_file",
+            "src/routes/+page.svelte"
+          ],
+          [
+            "write_file",
+            "src/app.html"
+          ]
+        ]
+      },
+      {
+        "name": "stress_20k_post_plan_go_continue",
+        "passed": false,
+        "issues": [
+          "vite_config_missing_adapter",
+          "missing_valid_render_children_call"
+        ],
+        "elapsed_sec": 4.0,
+        "prompt_tokens": 14309,
+        "completion_tokens": 401,
+        "finish_reason": "tool_calls",
+        "tools": [
+          [
+            "write_file",
+            "/tmp/design-test/vite.config.ts"
+          ],
+          [
+            "write_file",
+            "/tmp/design-test/tsconfig.json"
+          ],
+          [
+            "write_file",
+            "/tmp/design-test/src/app.html"
+          ],
+          [
+            "write_file",
+            "/tmp/design-test/src/routes/+layout.svelte"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "model": "sakae-mini-v3-sft-q8",
+    "passed": 1,
+    "total": 3,
+    "results": [
+      {
+        "name": "stress_20k_attachment_read",
+        "passed": false,
+        "issues": [
+          "did_not_read_attachment"
+        ],
+        "elapsed_sec": 20.58,
+        "prompt_tokens": 14216,
+        "completion_tokens": 65,
+        "finish_reason": "stop",
+        "tools": []
+      },
+      {
+        "name": "stress_20k_direct_drizzle_todo",
+        "passed": true,
+        "issues": [],
+        "elapsed_sec": 4.51,
+        "prompt_tokens": 14221,
+        "completion_tokens": 167,
+        "finish_reason": "tool_calls",
+        "tools": [
+          [
+            "write_file",
+            "vite.config.ts"
+          ]
+        ]
+      },
+      {
+        "name": "stress_20k_post_plan_go_continue",
+        "passed": false,
+        "issues": [
+          "vite_config_missing_sveltekit",
+          "vite_config_missing_adapter",
+          "missing_layout_svelte"
+        ],
+        "elapsed_sec": 2.77,
+        "prompt_tokens": 14309,
+        "completion_tokens": 280,
+        "finish_reason": "tool_calls",
+        "tools": [
+          [
+            "write_file",
+            "/tmp/design-test/vite.config.ts"
+          ],
+          [
+            "write_file",
+            "/tmp/design-test/tsconfig.json"
+          ],
+          [
+            "write_file",
+            "/tmp/design-test/src/app.html"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "model": "sakae-mini-v3-dapo16-q8",
+    "passed": 2,
+    "total": 3,
+    "results": [
+      {
+        "name": "stress_20k_attachment_read",
+        "passed": true,
+        "issues": [],
+        "elapsed_sec": 15.16,
+        "prompt_tokens": 14216,
+        "completion_tokens": 100,
+        "finish_reason": "tool_calls",
+        "tools": [
+          [
+            "read_file",
+            "/tmp/sess/ROLE_STANDARD.txt"
+          ]
+        ]
+      },
+      {
+        "name": "stress_20k_direct_drizzle_todo",
+        "passed": true,
+        "issues": [],
+        "elapsed_sec": 12.17,
+        "prompt_tokens": 14221,
+        "completion_tokens": 1007,
+        "finish_reason": "tool_calls",
+        "tools": [
+          [
+            "write_file",
+            "vite.config.ts"
+          ],
+          [
+            "write_file",
+            "src/app.html"
+          ],
+          [
+            "write_file",
+            "src/lib/schema.ts"
+          ],
+          [
+            "write_file",
+            "src/routes/+page.svelte"
+          ],
+          [
+            "write_file",
+            "src/app.css"
+          ],
+          [
+            "run_shell_command",
+            ""
+          ]
+        ]
+      },
+      {
+        "name": "stress_20k_post_plan_go_continue",
+        "passed": false,
+        "issues": [
+          "vite_config_missing_sveltekit",
+          "vite_config_missing_adapter",
+          "missing_valid_render_children_call"
+        ],
+        "elapsed_sec": 7.13,
+        "prompt_tokens": 14309,
+        "completion_tokens": 730,
+        "finish_reason": "tool_calls",
+        "tools": [
+          [
+            "write_file",
+            "/tmp/design-test/vite.config.ts"
+          ],
+          [
+            "write_file",
+            "/tmp/design-test/tsconfig.json"
+          ],
+          [
+            "write_file",
+            "/tmp/design-test/src/app.html"
+          ],
+          [
+            "write_file",
+            "/tmp/design-test/src/routes/+layout.svelte"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "model": "sakae-mini-v3-dapo32-q8",
+    "passed": 2,
+    "total": 3,
+    "results": [
+      {
+        "name": "stress_20k_attachment_read",
+        "passed": true,
+        "issues": [],
+        "elapsed_sec": 22.72,
+        "prompt_tokens": 14216,
+        "completion_tokens": 109,
+        "finish_reason": "tool_calls",
+        "tools": [
+          [
+            "read_file",
+            "/tmp/sess/ROLE_STANDARD.txt"
+          ]
+        ]
+      },
+      {
+        "name": "stress_20k_direct_drizzle_todo",
+        "passed": true,
+        "issues": [],
+        "elapsed_sec": 8.63,
+        "prompt_tokens": 14221,
+        "completion_tokens": 595,
+        "finish_reason": "tool_calls",
+        "tools": [
+          [
+            "write_file",
+            "/tmp/design-test/vite.config.ts"
+          ],
+          [
+            "write_file",
+            "/tmp/design-test/tsconfig.json"
+          ],
+          [
+            "write_file",
+            "/tmp/design-test/src/lib/db/schema.ts"
+          ],
+          [
+            "write_file",
+            "/tmp/design-test/src/routes/+page.svelte"
+          ]
+        ]
+      },
+      {
+        "name": "stress_20k_post_plan_go_continue",
+        "passed": false,
+        "issues": [
+          "vite_config_missing_sveltekit",
+          "vite_config_missing_adapter",
+          "missing_valid_render_children_call"
+        ],
+        "elapsed_sec": 6.6,
+        "prompt_tokens": 14309,
+        "completion_tokens": 670,
+        "finish_reason": "tool_calls",
+        "tools": [
+          [
+            "write_file",
+            "/tmp/design-test/vite.config.ts"
+          ],
+          [
+            "write_file",
+            "/tmp/design-test/tsconfig.json"
+          ],
+          [
+            "write_file",
+            "/tmp/design-test/src/app.html"
+          ],
+          [
+            "write_file",
+            "/tmp/design-test/src/routes/+layout.svelte"
+          ]
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,10 @@
+lift good True behavior_verified
+lift bad False live GSAP tween
+FAILED lift ValueError('lift incomplete negative coverage')
+aperture good True behavior_verified
+aperture bad False live GSAP tween; activation; interruption state; reduced endpoint
+zip good True behavior_verified
+zip bad False return state
+courier good True behavior_verified
+courier bad False return state
+Failures ['lift']

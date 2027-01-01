@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Copper Choir</title>
+<style>
+body{margin:0;background:#253341;color:#ffdfb9}
+main{height:100svh;min-height:490px;max-width:1260px;margin:auto;box-sizing:border-box;padding:4vmin;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:14px}
+header,footer{font:14px monospace;display:flex;align-items:center;justify-content:space-between;gap:4px;border-top:1px solid;padding-top:1rem}
+h1{font:clamp(41px,7.5vw,11vh)/1 Georgia;letter-spacing:-.05em;margin:0}
+figure{position:relative;margin:0}
+canvas{position:absolute;width:100%;height:100%}
+button{padding:14px 27px;cursor:pointer;font:600 17px system-ui;background:#ffdfb9;color:#253341;border:0;border-radius:40px}
+button:focus-visible{outline:2px solid #ffdfb9;outline-offset:4px}
+</style></head>
+<body>
+<main>
+ <header>WIND INSTRUMENTS · V<span>01</span></header>
+ <h1>Copper Choir</h1>
+ <figure><canvas aria-label="WIND INSTRUMENTS · V"></canvas></figure>
+ <footer><button aria-pressed="false">Spread</button><output>Rest</output></footer>
+</main>
+<script type="module">
+import * as T from 'three';
+const canvas=document.querySelector('canvas');
+const renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+const scene=new T.Scene(), root=new T.Group();
+root.rotation.set(-.08,-.22,0);
+const camera=new T.PerspectiveCamera(35,1,.1,100);
+const sun=new T.DirectionalLight(0xffedce,3.8);
+const rim=new T.DirectionalLight(0xc7e1ff,2.3);
+sun.position.set(4,6,5);
+rim.position.set(-5,1,3);
+scene.add(root,sun,rim,new T.HemisphereLight(0xfffdf1,0x9b988e,1.75));
+function add(parent,geo,color,x,y,z,metal=0,rough=.44){
+  const m=new T.Mesh(geo,new T.MeshStandardMaterial({color,metalness:metal,roughness:rough}));
+  m.position.set(x,y,z);
+  parent.add(m);
+  return m;
+}
+const bells=[];
+add(root,new T.BoxGeometry(5.92,.14,.22),0xb17442,0,2.17,0,.42);
+for(let i=0;i<5;i++){
+  const h=2.2+.38*i;
+  const chime=new T.Group();
+  root.add(chime);
+  bells.push(chime);
+  add(chime,new T.CylinderGeometry(.016,.016,.68,8),0xf1dfc6,0,1.85,0);
+  add(chime,new T.CylinderGeometry(.255,.28,h,64),0xe59759,0,1.52-h/2,0,.54,.31);
+  for(const y of [1.41,1.69-h,1.61-h]){
+    add(chime,new T.CylinderGeometry(.285,.285,.039,64),0x5c3b29,0,y,0,.4);
+  }
+  add(chime,new T.CylinderGeometry(.27,.27,.025,64),0xffdf92,0,1.5,0,.32);
+}
+const button=document.querySelector('button'),output=document.querySelector('output');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let p=0,goal=0,frame=0;
+function draw(value){
+  p=value;
+  bells.forEach((bell,i)=>{bell.position.x=(i-2)*(.60+.67*p);});
+  renderer.render(scene,camera);
+}
+function size(){
+  const w=canvas.clientWidth,h=canvas.clientHeight;
+  if(!w||!h)return;
+  renderer.setSize(w,h,false);
+  camera.aspect=w/h;
+  camera.position.z=Math.max(10,11.1/camera.aspect);
+  camera.updateProjectionMatrix();
+  draw(p);
+}
+function settle(){
+  cancelAnimationFrame(frame);
+  draw(goal);
+  output.textContent=goal?'Spread complete':'Rest';
+}
+button.addEventListener('click',()=>{
+  goal=1-goal;
+  button.setAttribute('aria-pressed',String(Boolean(goal)));
+  const origin=p,start=performance.now(),duration=600*Math.abs(goal-p);
+  cancelAnimationFrame(frame);
+  if(!duration||reduced.matches)return settle();
+  output.textContent='Moving';
+  function tick(t){
+    const u=Math.max(0,(t-start)/duration);
+    if(u>=1)return settle();
+    draw(origin+(goal-origin)*u*u*(3-2*u));
+    frame=requestAnimationFrame(tick);
+  }
+  frame=requestAnimationFrame(tick);
+});
+reduced.addEventListener('change',settle);
+new ResizeObserver(size).observe(canvas);
+canvas.addEventListener('webglcontextrestored',size);
+size();
+</script>
+</body>
+</html>
+

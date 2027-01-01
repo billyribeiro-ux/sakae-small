@@ -1,0 +1,109 @@
+{
+  "receipt": "ddaa42176efc4a6553918b2a4da88e710d298cc8923142f470602603a4829ca0",
+  "supervised": {
+    "design_radio": "1ed868a6ad11a51c33257accccc4cacb4b97fe79f1cdbb2dc7f4645a95cfac38",
+    "design_lotus": "29a448cb1d7b1727039fc72bc60b2bfe09638b398f01ee2a6fd7224517aed7ca",
+    "design_loom": "a6c3555d96681634e9d1c14bc225afdf35881b19827c96be51f2751fa4179603",
+    "design_ascent": "5689845f31178be70ae8489b9ae5b88f7e2d46ca34775db564598249f7e23736",
+    "design_wall": "b81e5ea12e78297031b6f71243ac1b4057334d4d03f87c77ff1ba28e1220c941",
+    "design_press": "f6f75353ea5ffa795cb2ea112f56614e736d3768c03171e0dba23212517ec2d9"
+  },
+  "production": {
+    "routes": 7,
+    "interactions": 35,
+    "frames": 70,
+    "sha256": "0426621d4d5e150db8f80bd5dde37d7b8002ec9c368014e881dd73e14419cc63"
+  },
+  "checks": {
+    "radio": {
+      "hash": "b405b57bf2889501d5a49c41c6e6b1863198217fed83df7fd7dd8b48099c2b06",
+      "checks": {
+        "True": {
+          "frames": 14,
+          "runs": 3,
+          "reason": "behavior_verified"
+        },
+        "False": {
+          "frames": 14,
+          "runs": 3,
+          "reason": "insufficient change; insufficient progress; insufficient remaining"
+        }
+      }
+    },
+    "lotus": {
+      "hash": "e25c1dafe22f7d9c0feade4566cdc435c6ae3b745d993163c4ee25220471cacc",
+      "checks": {
+        "True": {
+          "frames": 14,
+          "runs": 3,
+          "reason": "behavior_verified"
+        },
+        "False": {
+          "frames": 14,
+          "runs": 3,
+          "reason": "insufficient change; insufficient progress; insufficient remaining"
+        }
+      }
+    },
+    "loom": {
+      "hash": "198072a9f12667b18a3906e7ef047b53ba37fb3e1c4d2b83df940de882624133",
+      "checks": {
+        "True": {
+          "frames": 42,
+          "runs": 9,
+          "reason": "behavior_verified"
+        },
+        "False": {
+          "frames": 42,
+          "runs": 9,
+          "reason": "live GSAP tween"
+        }
+      }
+    },
+    "ascent": {
+      "hash": "7ab1b9db59a726635565aadfe570751775db5926cae754b6c1c7e7a0e814014b",
+      "checks": {
+        "True": {
+          "frames": 45,
+          "runs": 9,
+          "reason": "behavior_verified"
+        },
+        "False": {
+          "frames": 45,
+          "runs": 9,
+          "reason": "insufficient change; insufficient progress; insufficient remaining"
+        }
+      }
+    },
+    "wall": {
+      "hash": "67e19ef7c62d75d960ae913c3349ae0ce431b0ea9894a089a087151c8585e28e",
+      "checks": {
+        "True": {
+          "frames": 18,
+          "runs": 9,
+          "reason": "behavior_verified"
+        },
+        "False": {
+          "frames": 18,
+          "runs": 9,
+          "reason": "dialog content"
+        }
+      }
+    },
+    "press": {
+      "hash": "7717a80a38e02cc8207d6c96a29d21401ae3c62667a62bbd4d18e9adf0e2e0ce",
+      "checks": {
+        "True": {
+          "frames": 18,
+          "runs": 9,
+          "reason": "behavior_verified"
+        },
+        "False": {
+          "frames": 18,
+          "runs": 9,
+          "reason": "dialog content"
+        }
+      }
+    }
+  }
+}

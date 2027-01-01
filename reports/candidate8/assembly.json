@@ -1,0 +1,152 @@
+{
+  "confirm": {
+    "base": {
+      "sub": [],
+      "lathe": [],
+      "compass": [],
+      "jack": [
+        "Moving parts split into 3 disconnected groups."
+      ],
+      "snail": [],
+      "windmill": [
+        "Moving parts split into 4 disconnected groups."
+      ],
+      "trolley": [],
+      "drawer": [
+        "Moving parts split into 2 disconnected groups."
+      ]
+    },
+    "prior": {
+      "sub": [],
+      "lathe": [
+        "Moving parts split into 2 disconnected groups."
+      ],
+      "compass": [],
+      "jack": [
+        "Moving parts split into 3 disconnected groups."
+      ],
+      "snail": [],
+      "windmill": [
+        "Moving parts split into 4 disconnected groups."
+      ],
+      "trolley": [],
+      "drawer": []
+    },
+    "current": {
+      "sub": [
+        "Moving parts split into 3 disconnected groups."
+      ],
+      "lathe": [],
+      "compass": [
+        "A line retraces an existing stroke."
+      ],
+      "jack": [
+        "Moving parts split into 4 disconnected groups."
+      ],
+      "snail": [],
+      "windmill": [
+        "Moving parts split into 4 disconnected groups."
+      ],
+      "trolley": [],
+      "drawer": []
+    }
+  },
+  "agent": {
+    "base": {
+      "koi": [],
+      "rocket": [
+        "Moving parts split into 4 disconnected groups."
+      ],
+      "delivery": [],
+      "oven": [],
+      "wheel": [],
+      "carriage": [
+        "Moving parts split into 2 disconnected groups."
+      ],
+      "liftkite": [
+        "Moving parts split into 2 disconnected groups."
+      ],
+      "barrier": []
+    },
+    "prior": {
+      "koi": [],
+      "rocket": [
+        "Moving parts split into 2 disconnected groups."
+      ],
+      "delivery": [],
+      "oven": [],
+      "wheel": [],
+      "carriage": [],
+      "liftkite": [],
+      "barrier": []
+    },
+    "current": {
+      "koi": [
+        "Moving parts split into 2 disconnected groups."
+      ],
+      "rocket": [
+        "Moving parts split into 3 disconnected groups."
+      ],
+      "delivery": [],
+      "oven": [],
+      "wheel": [],
+      "carriage": [
+        "Moving parts split into 3 disconnected groups."
+      ],
+      "liftkite": [],
+      "barrier": []
+    }
+  },
+  "repair": {
+    "base": {
+      "koi": [
+        "Moving parts split into 2 disconnected groups."
+      ],
+      "rocket": [
+        "Moving parts split into 4 disconnected groups."
+      ],
+      "delivery": [],
+      "oven": [],
+      "wheel": [],
+      "carriage": [
+        "Moving parts split into 2 disconnected groups."
+      ],
+      "liftkite": [
+        "Moving parts split into 2 disconnected groups."
+      ],
+      "barrier": []
+    },
+    "prior": {
+      "koi": [],
+      "rocket": [
+        "Moving parts split into 2 disconnected groups."
+      ],
+      "delivery": [],
+      "oven": [],
+      "wheel": [],
+      "carriage": [],
+      "liftkite": [],
+      "barrier": []
+    },
+    "current": {
+      "koi": [
+        "Moving parts split into 2 disconnected groups."
+      ],
+      "rocket": [
+        "Moving parts split into 4 disconnected groups."
+      ],
+      "delivery": [],
+      "oven": [],
+      "wheel": [],
+      "carriage": [
+        "Moving parts split into 3 disconnected groups."
+      ],
+      "liftkite": [
+        "Moving parts split into 2 disconnected groups."
+      ],
+      "barrier": [
+        "Moving parts split into 7 disconnected groups."
+      ]
+    }
+  }
+}

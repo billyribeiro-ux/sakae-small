@@ -1,0 +1,471 @@
+{
+  "source": "3458f8a87f5d09c4179f8787e27f836f6f3012066a24224161c615fbada296a7",
+  "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "seed": 20270107,
+  "checkpoint_saved": false,
+  "device": "Apple M3 Ultra",
+  "peak": 25402667112,
+  "seconds": 55.86694891699881,
+  "layer": 31,
+  "rank": 64,
+  "scale": 2.0,
+  "trainable_tensors": 14,
+  "updates": [
+    {
+      "rows": 16,
+      "norm": 0.138504296541214
+    },
+    {
+      "rows": 16,
+      "norm": 0.1229991614818573
+    }
+  ],
+  "train": {
+    "rows": 32,
+    "before": 1.0644997433845194,
+    "after": 1.063961930201957,
+    "lower": 22
+  },
+  "validation": {
+    "rows": 4,
+    "before": 1.032160194116096,
+    "after": 1.0320500414665432,
+    "lower": 2
+  },
+  "before": {
+    "studio_commit": {
+      "nll": 0.5162121653556824,
+      "tokens": 163,
+      "row": "bff25f73f6319520ce0a65e7ff82c17aa24deb70f17203aae2c4ac75f58b74e1",
+      "sequence": "7e41976465425e24f5b32580a09fe8527d197f13f643f8dc6dbdc7f10f54cb41"
+    },
+    "studio_xy": {
+      "nll": 0.5178127288818359,
+      "tokens": 274,
+      "row": "b71dbf6648f3c638502b4db4c4fd0310377dbb2360ad7a9353f7ea68e54c94de",
+      "sequence": "d55ac75acf222ecead996068a5056cf5d2d83d1cea517e0ac11fa8ea53bad1c7"
+    },
+    "studio_merge": {
+      "nll": 0.08546392619609833,
+      "tokens": 86,
+      "row": "3261badad588909797fc5f60a89fb6297a48517ffc996f93b10f2a47d71888fb",
+      "sequence": "eefb09ca4179a35e57f73f46feb184d42340c227a221082724f84bce93a622f2"
+    },
+    "studio_blend": {
+      "nll": 1.5145847797393799,
+      "tokens": 92,
+      "row": "501c83d51a739613b76f09f88d498ab3adab8139c7d22b7db75b8add0f88d8b3",
+      "sequence": "9ad6d3546570a848f139e76bbf1b9b772f0cfe5946f9cab8d385eac10215371e"
+    },
+    "studio_ease": {
+      "nll": 0.180037721991539,
+      "tokens": 50,
+      "row": "6bfbc89705c117eaf753df4bff7e7d174022d908d4e39210f46e15e29d3e28e2",
+      "sequence": "ff1727193ac33eb05ba598c7c758fa0310a8bebf3311786fef3247e7944c8548"
+    },
+    "studio_pixels": {
+      "nll": 1.531601905822754,
+      "tokens": 168,
+      "row": "890a320f817fce365919f555dc1a5e935015fd154fb59ef7a37c3d7073ade590",
+      "sequence": "6d2daff5fc64d50114996d45fd0b79a7da8c0b671bcdaa3f041edc9bf6b06000"
+    },
+    "studio_phase": {
+      "nll": 1.2929790019989014,
+      "tokens": 145,
+      "row": "686c94e0c7811287c32d721f06252224c77744e9a34b41a6c3a0438cd30202aa",
+      "sequence": "e1702032c4b3f37c6847bf74b6496777e8c06a6a3ff7df45877cae834277df59"
+    },
+    "studio_aperture": {
+      "nll": 1.1612452268600464,
+      "tokens": 1896,
+      "row": "fdf7c29213b13c14d6c93af303314b8ffea1b3f2e3fed3d4d8cff0c01202be44",
+      "sequence": "87b1f78ec96cd2b291bd60b5223c8a277554eb232208552ecdea6be982fe4bc7"
+    },
+    "studio_spiral": {
+      "nll": 1.053137183189392,
+      "tokens": 1415,
+      "row": "e09216ca76a070f14dae463b201a90ed6e5c6ac999dd1cc0954789a06e7ee953",
+      "sequence": "881703e4199a35e2b6462d9ac442858bc117e66c0f4c0fc39bdeb1c8b03fcda9"
+    },
+    "studio_thread": {
+      "nll": 1.088690161705017,
+      "tokens": 1239,
+      "row": "f6db5fda3642bd5451e0e3048a51c95f915cd8d49beb6c27210ec0f393ab60c5",
+      "sequence": "ddcb45d434a8c3d984150995f390f22106f186919366edb368635ac164773ac2"
+    },
+    "studio_chart": {
+      "nll": 1.0683765411376953,
+      "tokens": 1366,
+      "row": "ab89208f0162ad3ac146b985e5e26b17a8bbbe4e9a7639146c19df5bfa5ca9ce",
+      "sequence": "ab264cc011c960060888e302f6bbfa570c6819dc77ce07e78187bf3800efb8ee"
+    },
+    "studio_studio": {
+      "nll": 1.3158936500549316,
+      "tokens": 994,
+      "row": "d8f0b7ddad6d6e5d0268c465e1d3761f6bfe54916659f8917ae7ecd671dab9cb",
+      "sequence": "4327970807c911fa981674b6362c46003425d0cfd6320d869fb5c017cba297f5"
+    },
+    "studio_tempo": {
+      "nll": 1.1343109607696533,
+      "tokens": 870,
+      "row": "43047297a39912f9dfcd963d8abcbf1e1d29920a8a81fbaa1634f4407af938de",
+      "sequence": "9c14e024580cbc43697470fe07453f5eeaee5729cdd674bfdc46869de8268894"
+    },
+    "atelier_lease": {
+      "nll": 0.9666933417320251,
+      "tokens": 163,
+      "row": "ae1c147ef785d421224b3f8b3e1b8de5debb5b78daf58d4006a62d9ec7473196",
+      "sequence": "e4d680a51f71ba28c11befe004f2b66e162b9b2f19fe3132044433c040dd8642"
+    },
+    "atelier_merge_stream": {
+      "nll": 0.6332443952560425,
+      "tokens": 200,
+      "row": "233e22596a677ab3d96c18b78a462522128909985bcad421939d6140a6b2e0bc",
+      "sequence": "650c887d6257333b8cb94e8550e358e6fc9bb3354d3ad9a55205b73ae863a95d"
+    },
+    "atelier_snapshot": {
+      "nll": 0.5710211396217346,
+      "tokens": 117,
+      "row": "2fc9cd3d3aa80692410561007389f711f476bab19574e5b3bca8a692a54c9364",
+      "sequence": "f6700d2060853de61ad0ff2ab7ee65ba3118c5ef4bb1a9087008b242588f6cf0"
+    },
+    "atelier_cue_sheet": {
+      "nll": 0.5037884712219238,
+      "tokens": 205,
+      "row": "3474b6b9c8b8695bfe734452b9f372012105cf808eb2c204dc15e712ade64c47",
+      "sequence": "a37069ea89e562ac8d2680a07e12e0902e94f6302f7c9f7a847ad008f3d18f7c"
+    },
+    "atelier_evict": {
+      "nll": 0.16955448687076569,
+      "tokens": 70,
+      "row": "c3d68d04c6bf7466d299f76d6e6e1ba68c7f4e424007fc5688fe3aa383dde123",
+      "sequence": "4f4dd7a75a6ed088b200efe47a571476c5a243deb16b69f1139ef9d8fc75bc9b"
+    },
+    "atelier_variation": {
+      "nll": 0.10737033933401108,
+      "tokens": 106,
+      "row": "e5d5fd135b845aba70e96089f96b9e0c2bc13a4a81efd6364a726383cb8a85e6",
+      "sequence": "a8ee105294d502d5b091af4b1bf83fbc3b416e2869219bfa4183d5a143142e04"
+    },
+    "atelier_popover": {
+      "nll": 0.08718932420015335,
+      "tokens": 102,
+      "row": "ecd52e1ec294c0e135014061de398b6f81e75b2de7cb164c11f9c00d12771441",
+      "sequence": "85a1b911f11af1038413451a3584cfb22481a4c84e7d6b7c8a3f24ef6cedd4ba"
+    },
+    "atelier_flush": {
+      "nll": 0.163282573223114,
+      "tokens": 53,
+      "row": "018d7e9a0a59b4d60d7c097b01554a2852b31ade774b1f3f0a02433f1b70bc3f",
+      "sequence": "32223530994a373203953f3a387aed5fc3b7e0484467a5dc8af6a23fd9e630ac"
+    },
+    "atelier_bounds_rgba": {
+      "nll": 0.5343568921089172,
+      "tokens": 294,
+      "row": "39f29ca265dd48deb4c11b471c5b266f6175bfa884b38251b3d8d2850706c119",
+      "sequence": "fe856b72e87d5ed5f0609ea5415ccd41da0e80cc38d4841b2ea70782c27ed7e6"
+    },
+    "atelier_quantize": {
+      "nll": 0.782261312007904,
+      "tokens": 187,
+      "row": "0c59d8ef5129991180de40962304390940a63023b389f7cfa29d8616c4256cde",
+      "sequence": "4c97cb7ae0e0ddc30619bdd166021be6d3a2084292f1d55899338446c290d6cd"
+    },
+    "atelier_optic": {
+      "nll": 1.0183591842651367,
+      "tokens": 1858,
+      "row": "091889cef6380926008be9c41cfb72e64fe4f5d16ed7a4e4c8c46f0f0b78387c",
+      "sequence": "3eac1b43bb5e1ba30eb37b087c481fcbd56820df6afb1312b0751a9c37b04337"
+    },
+    "atelier_basin": {
+      "nll": 1.1274813413619995,
+      "tokens": 2006,
+      "row": "e2851ee57fddafedd2de82665d26cdcfc4f7a8ab24752c01dcbeec885cdf21e6",
+      "sequence": "98ed6f6bee12be146518cd98ff799ac66a83b4b79bb08f75e74555dc78cf97ed"
+    },
+    "atelier_folio": {
+      "nll": 1.0714173316955566,
+      "tokens": 1516,
+      "row": "e2429ff190dfd78acb1f7a395ddc78d1a8cda2c4e5d1f12a2a29356af0003d63",
+      "sequence": "d5274ab3b26d9f788566981d45bd97f740c6d320e38712c573fa0f68bbbea378"
+    },
+    "design_radio": {
+      "nll": 1.0819920301437378,
+      "tokens": 2007,
+      "row": "1ed868a6ad11a51c33257accccc4cacb4b97fe79f1cdbb2dc7f4645a95cfac38",
+      "sequence": "b63a7f54e0708e3bb8896c531bb671a8ca0345709ea5a7ed1f75cb25fd5a70f8"
+    },
+    "design_lotus": {
+      "nll": 1.170946717262268,
+      "tokens": 1472,
+      "row": "29a448cb1d7b1727039fc72bc60b2bfe09638b398f01ee2a6fd7224517aed7ca",
+      "sequence": "b15944996050fa5cde268afe3ee1bd5f35838c5f46a048351c6a385f1b473e7c"
+    },
+    "design_loom": {
+      "nll": 1.0633809566497803,
+      "tokens": 1718,
+      "row": "a6c3555d96681634e9d1c14bc225afdf35881b19827c96be51f2751fa4179603",
+      "sequence": "67a558c6156823cb88e0f8194ab194c365fddd1930989d2c8e3b5a26ebcd2434"
+    },
+    "design_ascent": {
+      "nll": 1.1158353090286255,
+      "tokens": 1599,
+      "row": "5689845f31178be70ae8489b9ae5b88f7e2d46ca34775db564598249f7e23736",
+      "sequence": "8ee971488601d5ccc3edda35b85fdd0204f3b181c921d31987c19ce9afb47860"
+    },
+    "design_wall": {
+      "nll": 1.0340536832809448,
+      "tokens": 1545,
+      "row": "b81e5ea12e78297031b6f71243ac1b4057334d4d03f87c77ff1ba28e1220c941",
+      "sequence": "452a1acda22172aaf67f172e8ece74127733c2b2b6ffdfce623feca2cf6930c3"
+    },
+    "design_press": {
+      "nll": 1.2258329391479492,
+      "tokens": 1366,
+      "row": "f6f75353ea5ffa795cb2ea112f56614e736d3768c03171e0dba23212517ec2d9",
+      "sequence": "cfc661f811eb89eedbc8c9f5c03d39797a96f0ce2004f1583444b6acdd88877f"
+    },
+    "v4_holdout_range": {
+      "nll": 0.9968058466911316,
+      "tokens": 66,
+      "row": "6f3e27104ca11f6b2df458823eaa774cada41c4338f74d1fb6105ae331cbadf9",
+      "sequence": "d5f4eed8e67436bd02832bd0c4574e11d4aa98d630f11b4767a353521bdd06c8"
+    },
+    "v4_holdout_rust_utf8": {
+      "nll": 1.392513394355774,
+      "tokens": 80,
+      "row": "7548958f945e3445a33391e29f9b579fe6f7ffeeb139908a0264358cabcf1ab7",
+      "sequence": "1da2322a3e5e90673bab6f782e2bd628d0cf88a63e548785e75a24b30447203a"
+    },
+    "v4_holdout_archive": {
+      "nll": 0.7579312920570374,
+      "tokens": 135,
+      "row": "dfc2e011eadc7c61163476eedb6ccb6b3d26d804b1cbb6c5ed83652689c5a664",
+      "sequence": "b0f1f74726f5bd78415edd9f15c0ae67aee369248fdf895aed7c0fc85658b15b"
+    },
+    "v4_holdout_rust_budget": {
+      "nll": 1.1574701070785522,
+      "tokens": 84,
+      "row": "f814933794cc2a7da3698630f4319af82c2cf59c1d40f9d48a2b93cdd6f22ce3",
+      "sequence": "46b90a73d3d815976979762c4766f8a70c7b774b05f3d089274e7a6c252e6f08"
+    }
+  },
+  "after": {
+    "studio_commit": {
+      "nll": 0.517244279384613,
+      "tokens": 163,
+      "row": "bff25f73f6319520ce0a65e7ff82c17aa24deb70f17203aae2c4ac75f58b74e1",
+      "sequence": "7e41976465425e24f5b32580a09fe8527d197f13f643f8dc6dbdc7f10f54cb41"
+    },
+    "studio_xy": {
+      "nll": 0.5187363624572754,
+      "tokens": 274,
+      "row": "b71dbf6648f3c638502b4db4c4fd0310377dbb2360ad7a9353f7ea68e54c94de",
+      "sequence": "d55ac75acf222ecead996068a5056cf5d2d83d1cea517e0ac11fa8ea53bad1c7"
+    },
+    "studio_merge": {
+      "nll": 0.08559803664684296,
+      "tokens": 86,
+      "row": "3261badad588909797fc5f60a89fb6297a48517ffc996f93b10f2a47d71888fb",
+      "sequence": "eefb09ca4179a35e57f73f46feb184d42340c227a221082724f84bce93a622f2"
+    },
+    "studio_blend": {
+      "nll": 1.5134828090667725,
+      "tokens": 92,
+      "row": "501c83d51a739613b76f09f88d498ab3adab8139c7d22b7db75b8add0f88d8b3",
+      "sequence": "9ad6d3546570a848f139e76bbf1b9b772f0cfe5946f9cab8d385eac10215371e"
+    },
+    "studio_ease": {
+      "nll": 0.1811993420124054,
+      "tokens": 50,
+      "row": "6bfbc89705c117eaf753df4bff7e7d174022d908d4e39210f46e15e29d3e28e2",
+      "sequence": "ff1727193ac33eb05ba598c7c758fa0310a8bebf3311786fef3247e7944c8548"
+    },
+    "studio_pixels": {
+      "nll": 1.5304838418960571,
+      "tokens": 168,
+      "row": "890a320f817fce365919f555dc1a5e935015fd154fb59ef7a37c3d7073ade590",
+      "sequence": "6d2daff5fc64d50114996d45fd0b79a7da8c0b671bcdaa3f041edc9bf6b06000"
+    },
+    "studio_phase": {
+      "nll": 1.2926242351531982,
+      "tokens": 145,
+      "row": "686c94e0c7811287c32d721f06252224c77744e9a34b41a6c3a0438cd30202aa",
+      "sequence": "e1702032c4b3f37c6847bf74b6496777e8c06a6a3ff7df45877cae834277df59"
+    },
+    "studio_aperture": {
+      "nll": 1.1609171628952026,
+      "tokens": 1896,
+      "row": "fdf7c29213b13c14d6c93af303314b8ffea1b3f2e3fed3d4d8cff0c01202be44",
+      "sequence": "87b1f78ec96cd2b291bd60b5223c8a277554eb232208552ecdea6be982fe4bc7"
+    },
+    "studio_spiral": {
+      "nll": 1.0526458024978638,
+      "tokens": 1415,
+      "row": "e09216ca76a070f14dae463b201a90ed6e5c6ac999dd1cc0954789a06e7ee953",
+      "sequence": "881703e4199a35e2b6462d9ac442858bc117e66c0f4c0fc39bdeb1c8b03fcda9"
+    },
+    "studio_thread": {
+      "nll": 1.0874366760253906,
+      "tokens": 1239,
+      "row": "f6db5fda3642bd5451e0e3048a51c95f915cd8d49beb6c27210ec0f393ab60c5",
+      "sequence": "ddcb45d434a8c3d984150995f390f22106f186919366edb368635ac164773ac2"
+    },
+    "studio_chart": {
+      "nll": 1.0676103830337524,
+      "tokens": 1366,
+      "row": "ab89208f0162ad3ac146b985e5e26b17a8bbbe4e9a7639146c19df5bfa5ca9ce",
+      "sequence": "ab264cc011c960060888e302f6bbfa570c6819dc77ce07e78187bf3800efb8ee"
+    },
+    "studio_studio": {
+      "nll": 1.3157373666763306,
+      "tokens": 994,
+      "row": "d8f0b7ddad6d6e5d0268c465e1d3761f6bfe54916659f8917ae7ecd671dab9cb",
+      "sequence": "4327970807c911fa981674b6362c46003425d0cfd6320d869fb5c017cba297f5"
+    },
+    "studio_tempo": {
+      "nll": 1.1328153610229492,
+      "tokens": 870,
+      "row": "43047297a39912f9dfcd963d8abcbf1e1d29920a8a81fbaa1634f4407af938de",
+      "sequence": "9c14e024580cbc43697470fe07453f5eeaee5729cdd674bfdc46869de8268894"
+    },
+    "atelier_lease": {
+      "nll": 0.9653723835945129,
+      "tokens": 163,
+      "row": "ae1c147ef785d421224b3f8b3e1b8de5debb5b78daf58d4006a62d9ec7473196",
+      "sequence": "e4d680a51f71ba28c11befe004f2b66e162b9b2f19fe3132044433c040dd8642"
+    },
+    "atelier_merge_stream": {
+      "nll": 0.632516086101532,
+      "tokens": 200,
+      "row": "233e22596a677ab3d96c18b78a462522128909985bcad421939d6140a6b2e0bc",
+      "sequence": "650c887d6257333b8cb94e8550e358e6fc9bb3354d3ad9a55205b73ae863a95d"
+    },
+    "atelier_snapshot": {
+      "nll": 0.5715928077697754,
+      "tokens": 117,
+      "row": "2fc9cd3d3aa80692410561007389f711f476bab19574e5b3bca8a692a54c9364",
+      "sequence": "f6700d2060853de61ad0ff2ab7ee65ba3118c5ef4bb1a9087008b242588f6cf0"
+    },
+    "atelier_cue_sheet": {
+      "nll": 0.5040687918663025,
+      "tokens": 205,
+      "row": "3474b6b9c8b8695bfe734452b9f372012105cf808eb2c204dc15e712ade64c47",
+      "sequence": "a37069ea89e562ac8d2680a07e12e0902e94f6302f7c9f7a847ad008f3d18f7c"
+    },
+    "atelier_evict": {
+      "nll": 0.16932760179042816,
+      "tokens": 70,
+      "row": "c3d68d04c6bf7466d299f76d6e6e1ba68c7f4e424007fc5688fe3aa383dde123",
+      "sequence": "4f4dd7a75a6ed088b200efe47a571476c5a243deb16b69f1139ef9d8fc75bc9b"
+    },
+    "atelier_variation": {
+      "nll": 0.10710667818784714,
+      "tokens": 106,
+      "row": "e5d5fd135b845aba70e96089f96b9e0c2bc13a4a81efd6364a726383cb8a85e6",
+      "sequence": "a8ee105294d502d5b091af4b1bf83fbc3b416e2869219bfa4183d5a143142e04"
+    },
+    "atelier_popover": {
+      "nll": 0.08669625222682953,
+      "tokens": 102,
+      "row": "ecd52e1ec294c0e135014061de398b6f81e75b2de7cb164c11f9c00d12771441",
+      "sequence": "85a1b911f11af1038413451a3584cfb22481a4c84e7d6b7c8a3f24ef6cedd4ba"
+    },
+    "atelier_flush": {
+      "nll": 0.16331981122493744,
+      "tokens": 53,
+      "row": "018d7e9a0a59b4d60d7c097b01554a2852b31ade774b1f3f0a02433f1b70bc3f",
+      "sequence": "32223530994a373203953f3a387aed5fc3b7e0484467a5dc8af6a23fd9e630ac"
+    },
+    "atelier_bounds_rgba": {
+      "nll": 0.534609317779541,
+      "tokens": 294,
+      "row": "39f29ca265dd48deb4c11b471c5b266f6175bfa884b38251b3d8d2850706c119",
+      "sequence": "fe856b72e87d5ed5f0609ea5415ccd41da0e80cc38d4841b2ea70782c27ed7e6"
+    },
+    "atelier_quantize": {
+      "nll": 0.7823050618171692,
+      "tokens": 187,
+      "row": "0c59d8ef5129991180de40962304390940a63023b389f7cfa29d8616c4256cde",
+      "sequence": "4c97cb7ae0e0ddc30619bdd166021be6d3a2084292f1d55899338446c290d6cd"
+    },
+    "atelier_optic": {
+      "nll": 1.018162727355957,
+      "tokens": 1858,
+      "row": "091889cef6380926008be9c41cfb72e64fe4f5d16ed7a4e4c8c46f0f0b78387c",
+      "sequence": "3eac1b43bb5e1ba30eb37b087c481fcbd56820df6afb1312b0751a9c37b04337"
+    },
+    "atelier_basin": {
+      "nll": 1.126749873161316,
+      "tokens": 2006,
+      "row": "e2851ee57fddafedd2de82665d26cdcfc4f7a8ab24752c01dcbeec885cdf21e6",
+      "sequence": "98ed6f6bee12be146518cd98ff799ac66a83b4b79bb08f75e74555dc78cf97ed"
+    },
+    "atelier_folio": {
+      "nll": 1.0702842473983765,
+      "tokens": 1516,
+      "row": "e2429ff190dfd78acb1f7a395ddc78d1a8cda2c4e5d1f12a2a29356af0003d63",
+      "sequence": "d5274ab3b26d9f788566981d45bd97f740c6d320e38712c573fa0f68bbbea378"
+    },
+    "design_radio": {
+      "nll": 1.0816892385482788,
+      "tokens": 2007,
+      "row": "1ed868a6ad11a51c33257accccc4cacb4b97fe79f1cdbb2dc7f4645a95cfac38",
+      "sequence": "b63a7f54e0708e3bb8896c531bb671a8ca0345709ea5a7ed1f75cb25fd5a70f8"
+    },
+    "design_lotus": {
+      "nll": 1.1699891090393066,
+      "tokens": 1472,
+      "row": "29a448cb1d7b1727039fc72bc60b2bfe09638b398f01ee2a6fd7224517aed7ca",
+      "sequence": "b15944996050fa5cde268afe3ee1bd5f35838c5f46a048351c6a385f1b473e7c"
+    },
+    "design_loom": {
+      "nll": 1.0628139972686768,
+      "tokens": 1718,
+      "row": "a6c3555d96681634e9d1c14bc225afdf35881b19827c96be51f2751fa4179603",
+      "sequence": "67a558c6156823cb88e0f8194ab194c365fddd1930989d2c8e3b5a26ebcd2434"
+    },
+    "design_ascent": {
+      "nll": 1.1159844398498535,
+      "tokens": 1599,
+      "row": "5689845f31178be70ae8489b9ae5b88f7e2d46ca34775db564598249f7e23736",
+      "sequence": "8ee971488601d5ccc3edda35b85fdd0204f3b181c921d31987c19ce9afb47860"
+    },
+    "design_wall": {
+      "nll": 1.0335406064987183,
+      "tokens": 1545,
+      "row": "b81e5ea12e78297031b6f71243ac1b4057334d4d03f87c77ff1ba28e1220c941",
+      "sequence": "452a1acda22172aaf67f172e8ece74127733c2b2b6ffdfce623feca2cf6930c3"
+    },
+    "design_press": {
+      "nll": 1.2250540256500244,
+      "tokens": 1366,
+      "row": "f6f75353ea5ffa795cb2ea112f56614e736d3768c03171e0dba23212517ec2d9",
+      "sequence": "cfc661f811eb89eedbc8c9f5c03d39797a96f0ce2004f1583444b6acdd88877f"
+    },
+    "v4_holdout_range": {
+      "nll": 0.9970414638519287,
+      "tokens": 66,
+      "row": "6f3e27104ca11f6b2df458823eaa774cada41c4338f74d1fb6105ae331cbadf9",
+      "sequence": "d5f4eed8e67436bd02832bd0c4574e11d4aa98d630f11b4767a353521bdd06c8"
+    },
+    "v4_holdout_rust_utf8": {
+      "nll": 1.3910211324691772,
+      "tokens": 80,
+      "row": "7548958f945e3445a33391e29f9b579fe6f7ffeeb139908a0264358cabcf1ab7",
+      "sequence": "1da2322a3e5e90673bab6f782e2bd628d0cf88a63e548785e75a24b30447203a"
+    },
+    "v4_holdout_archive": {
+      "nll": 0.7574509978294373,
+      "tokens": 135,
+      "row": "dfc2e011eadc7c61163476eedb6ccb6b3d26d804b1cbb6c5ed83652689c5a664",
+      "sequence": "b0f1f74726f5bd78415edd9f15c0ae67aee369248fdf895aed7c0fc85658b15b"
+    },
+    "v4_holdout_rust_budget": {
+      "nll": 1.1589994430541992,
+      "tokens": 84,
+      "row": "f814933794cc2a7da3698630f4319af82c2cf59c1d40f9d48a2b93cdd6f22ce3",
+      "sequence": "46b90a73d3d815976979762c4766f8a70c7b774b05f3d089274e7a6c252e6f08"
+    }
+  }
+}

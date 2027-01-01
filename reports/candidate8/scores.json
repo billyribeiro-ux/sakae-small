@@ -1,0 +1,116 @@
+{
+  "confirm": {
+    "base": {
+      "count": 8,
+      "accepted": 4,
+      "interaction": 4,
+      "motion": 1,
+      "three": 3,
+      "tokens": 4062
+    },
+    "prior": {
+      "count": 8,
+      "accepted": 2,
+      "interaction": 3,
+      "motion": 0,
+      "three": 2,
+      "tokens": 4605
+    },
+    "current": {
+      "count": 8,
+      "accepted": 4,
+      "interaction": 5,
+      "motion": 2,
+      "three": 2,
+      "tokens": 3903
+    }
+  },
+  "pilot": {
+    "base": {
+      "count": 8,
+      "accepted": 0,
+      "interaction": 0,
+      "motion": 0,
+      "three": 0,
+      "tokens": 16075
+    },
+    "prior": {
+      "count": 8,
+      "accepted": 0,
+      "interaction": 0,
+      "motion": 0,
+      "three": 0,
+      "tokens": 17147
+    },
+    "current": {
+      "count": 8,
+      "accepted": 0,
+      "interaction": 0,
+      "motion": 0,
+      "three": 0,
+      "tokens": 13115
+    }
+  },
+  "agent": {
+    "base": {
+      "count": 8,
+      "accepted": 3,
+      "interaction": 4,
+      "motion": 1,
+      "three": 2,
+      "tokens": 4146
+    },
+    "prior": {
+      "count": 8,
+      "accepted": 1,
+      "interaction": 5,
+      "motion": 0,
+      "three": 1,
+      "tokens": 2757
+    },
+    "current": {
+      "count": 8,
+      "accepted": 1,
+      "interaction": 6,
+      "motion": 1,
+      "three": 0,
+      "tokens": 4500
+    }
+  },
+  "repair": {
+    "base": {
+      "count": 8,
+      "accepted": 4,
+      "interaction": 6,
+      "motion": 2,
+      "three": 2,
+      "tokens": 3245
+    },
+    "prior": {
+      "count": 8,
+      "accepted": 1,
+      "interaction": 4,
+      "motion": 0,
+      "three": 1,
+      "tokens": 2761
+    },
+    "current": {
+      "count": 8,
+      "accepted": 2,
+      "interaction": 7,
+      "motion": 1,
+      "three": 1,
+      "tokens": 3160
+    }
+  },
+  "lessons": {
+    "current": {
+      "count": 31,
+      "accepted": 31,
+      "interaction": 31,
+      "motion": 15,
+      "three": 16,
+      "tokens": 0
+    }
+  }
+}

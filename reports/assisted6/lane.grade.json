@@ -1,0 +1,8 @@
+{
+  "id": "lane",
+  "answer": "dbe34c33f0aef68e1f76266ce11999dacc8ab64ea01815261b2df9c88fc06657",
+  "grade": {
+    "passed": true,
+    "reason": "cargo_test"
+  }
+}

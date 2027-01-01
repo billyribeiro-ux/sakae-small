@@ -1,0 +1,107 @@
+{
+  "koi": {
+    "output": "abee297b66b7b11174a1d3714405346fd7a85827df96ea5842fcfe92531e0e05",
+    "grade": "df0328bf4c0d01c2f93d068866f6454fdf63b1f14f83eea6a451d413fa733177",
+    "original_pass": false,
+    "extra": {},
+    "issues": [
+      "format primitive"
+    ],
+    "passed": false
+  },
+  "rocket": {
+    "output": "059503861eebc4f14a760e351282f769f39abe5327d83823f47a0c2f6d4f6bdd",
+    "grade": "679e47dadb8fde9d69450cc5d9ce02222b7e3d991eccc5b4c2084e7cd719bd61",
+    "original_pass": true,
+    "extra": {
+      "excess": 0.014430034422447724,
+      "issues": [
+        "Duplicate moving geometry. Remove coincident parts and give each part a distinct position or size.",
+        "Moving subject crosses the frame. Reduce travel or part dimensions and keep the full path in the central image area."
+      ]
+    },
+    "issues": [
+      "Duplicate moving geometry. Remove coincident parts and give each part a distinct position or size.",
+      "Moving subject crosses the frame. Reduce travel or part dimensions and keep the full path in the central image area."
+    ],
+    "passed": false
+  },
+  "delivery": {
+    "output": "a340da252b4b5912821b58f211aafecf38074e8d93fd96ace30e96c1bb2ea814",
+    "grade": "7bbc421b3066a0d71562be9c0a526745bcb007c9f8c60cca267e2aca4e64059c",
+    "original_pass": true,
+    "extra": {
+      "excess": 0.14814814814814836,
+      "issues": [
+        "Moving subject crosses the frame. Reduce travel or part dimensions and keep the full path in the central image area."
+      ]
+    },
+    "issues": [
+      "Moving subject crosses the frame. Reduce travel or part dimensions and keep the full path in the central image area."
+    ],
+    "passed": false
+  },
+  "oven": {
+    "output": "b55281809c4ead5ed90773650b3617718e9589d75d46888c063842a23190cb5d",
+    "grade": "29a41aa310b3ea336ba183f51a056ded02b041ae9a9f0917845e86eaf443ee52",
+    "original_pass": true,
+    "extra": {
+      "excess": 0,
+      "issues": []
+    },
+    "issues": [],
+    "passed": true
+  },
+  "wheel": {
+    "output": "ae65746ea2e6ad22097690f89d00903ba5fdd301d582697174696096b41ad3ca",
+    "grade": "d1b9521b1a1f81ba1be59df40b66af51c02e38f4812c50b32401eadc1c4fc88e",
+    "original_pass": true,
+    "extra": {
+      "excess": 0.047565601757848075,
+      "issues": [
+        "Duplicate moving geometry. Remove coincident parts and give each part a distinct position or size.",
+        "Moving subject crosses the frame. Reduce travel or part dimensions and keep the full path in the central image area."
+      ]
+    },
+    "issues": [
+      "Duplicate moving geometry. Remove coincident parts and give each part a distinct position or size.",
+      "Moving subject crosses the frame. Reduce travel or part dimensions and keep the full path in the central image area."
+    ],
+    "passed": false
+  },
+  "carriage": {
+    "output": "94811ea852bfc5184405bb6e159463154e4c8cfc1d80af0782dcc49782c89137",
+    "grade": "ed6af002f1cb350ec606616ca218f3fe3c29ec247e776089accccec6dc984b2d",
+    "original_pass": false,
+    "extra": {},
+    "issues": [
+      "format color"
+    ],
+    "passed": false
+  },
+  "liftkite": {
+    "output": "9bfcbcba8fb713d6f7bd6d2a7804e4efd460a1366da3cba5a3938187fa8bcb29",
+    "grade": "37680f8428b2a6105f5d5a78c2d256a5dc5ed7be813a4dcad2b277c7a1186773",
+    "original_pass": true,
+    "extra": {
+      "excess": 0.6666666666666665,
+      "issues": [
+        "Moving subject crosses the frame. Reduce travel or part dimensions and keep the full path in the central image area."
+      ]
+    },
+    "issues": [
+      "Moving subject crosses the frame. Reduce travel or part dimensions and keep the full path in the central image area."
+    ],
+    "passed": false
+  },
+  "barrier": {
+    "output": "195549bf1aee8e1a7c2ce74a821dc7059ddd1c7dc60c45a7c0236b05b267ab99",
+    "grade": "0a978300a48bb4c2fc429d6c84a335f4b2a8d88eb86f84d925e0b7321ac05dfc",
+    "original_pass": false,
+    "extra": {},
+    "issues": [
+      "format part count"
+    ],
+    "passed": false
+  }
+}

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Balloon log</title>
+<style>
+body{margin:0;background:#d6ecec;color:#163d47;font:16px system-ui}
+main{height:360vh}
+section{position:sticky;top:0;min-height:100svh;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center}
+div,header{display:flex;width:min(92vw,940px);align-items:center;justify-content:space-between;gap:.65rem;flex-wrap:wrap}
+header{border-top:2px solid}
+h1{margin:.22em 0;font:normal clamp(2.5rem,7vw,5.7rem)/1 Georgia,serif;letter-spacing:-.05em}
+small,output{font:700 .85rem/1.45 ui-monospace,monospace}
+svg{display:block;width:min(92vw,940px);height:min(58svh,72vw);background:#abdbdf;border-bottom:2px solid}
+button{padding:13px 16px;background:#163d47;border:none;color:#fff;font:600 .96rem system-ui;cursor:pointer}
+button:focus-visible{outline:3px solid #942614;outline-offset:3px}
+div{margin-top:16px}
+</style>
+</head>
+<body>
+<main><section>
+<header><h1>Balloon log</h1><small>Scroll to ascend</small></header>
+<svg viewBox="0 0 800 570" role="img" aria-label="An orange balloon climbs above a quilt of green pastures">
+<defs>
+ <g id="cloud" fill="#fffdec"><ellipse rx="100" ry="21"/><circle cx="-27" cy="-17" r="33"/><ellipse cx="23" cy="-9" rx="50" ry="27"/></g>
+</defs>
+<circle cx="585" cy="102" r="67" fill="#fff3b5"/>
+<g id="weather">
+ <use href="#cloud" x="142" y="130"/><use href="#cloud" x="645" y="297"/>
+ <use href="#cloud" x="282" y="225" transform="scale(.62) translate(80 260)"/>
+</g>
+<path fill="#628d81" d="M0 417L205 307L405 439L658 307L800 384V570H0Z"/>
+<path fill="#4b7a58" d="M0 428Q228 395 800 526V570H0Z"/>
+<path fill="#c4c96c" d="M0 571Q496 343 800 422V570Z"/>
+<path fill="none" stroke="#f9f0ad" stroke-width="14" d="M572 570Q455 519 580 496T684 420"/>
+<g id="ship">
+ <path fill="#a4321f" d="M-13 51H13L10 72H-10Z"/>
+ <path d="M-10 54L-23 24M10 54L23 24" stroke="#532621" stroke-width="3"/>
+ <path fill="#df4625" d="M-19 34C-108-37-57-104 0-104S108-37 19 34Z"/>
+ <path fill="#fff7dd" d="M-9 34C-60-31-32-104 0-104S60-31 9 34Z"/>
+ <path fill="#e9471b" d="M-4 34Q-15-74 0-104Q15-74 4 34Z"/>
+ <path fill="#603926" d="M-19 32H19V39H-19Z"/>
+</g>
+<g id="scale" visibility="hidden" fill="#163d47" font-size="28" font-family="monospace" font-weight="700">
+ <path stroke="#163d47" stroke-width="3" d="M40 110H62M40 240H62M40 370H62M40 110V370"/>
+ <text x="70" y="119">900 m</text><text x="70" y="249">450 m</text><text x="70" y="379">0 m</text>
+</g>
+</svg>
+<div><button aria-pressed="false" type="button">Show altitude</button><output>Field view</output></div>
+</section></main>
+<script>
+const ship=document.querySelector('#ship'),clouds=document.querySelector('#weather');
+const quiet=matchMedia('(prefers-reduced-motion: reduce)');
+let scheduled=false;
+function draw(progress){
+  const y=370-progress*260;
+  ship.setAttribute('transform','translate(390 '+y+')');
+  clouds.setAttribute('transform','translate('+(quiet.matches?0:progress*45)+' 0)');
+}
+function sync(){
+  scheduled=false;
+  const extent=Math.max(1,document.documentElement.scrollHeight-innerHeight);
+  const distance=Math.min(1,Math.max(0,scrollY/extent));
+  draw(distance);
+}
+function requestDraw(){
+  if(scheduled)return;
+  scheduled=true;
+  requestAnimationFrame(sync);
+}
+addEventListener('scroll',requestDraw,{passive:true});
+addEventListener('resize',requestDraw);
+addEventListener('pageshow',requestDraw);
+quiet.addEventListener('change',requestDraw);
+sync();
+const button=document.querySelector('button');
+button.onclick=()=>{
+  const show=button.getAttribute('aria-pressed')!=='true';
+  button.setAttribute('aria-pressed',String(show));
+  document.querySelector('#scale').setAttribute('visibility',show?'visible':'hidden');
+  document.querySelector('output').value=show?'Altitude visible':'Field view';
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "id": "tailor",
+  "answer": "bf843cadfc0a272d0215a6d7afbceb9c9c212412462bf3aee64f5f2691bddb8e",
+  "grade": {
+    "passed": false,
+    "reason": "compile: Build failed with 2 errors:\nmemory:Candidate.svelte.js:8:1: ERROR: No matching export in \"toolchains/v4/web/node_modules/.pnpm/three@0.188.0/node_modules/three/build/three.module.js\" for import \"Canvas\"\nmemory:Candidate.svelte.js:9:1: ERROR: No matching export in \"toolchains/v4/web/node_modules/.pnpm/three@0.188.0/node"
+  }
+}

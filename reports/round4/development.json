@@ -1,0 +1,77 @@
+{
+  "previous": {
+    "permit": false,
+    "claim": false,
+    "index": false,
+    "crop": false,
+    "premultiply": false,
+    "caption": false,
+    "clip": true,
+    "teardown": true,
+    "range": false,
+    "frames": true,
+    "chime": false,
+    "stamp": false,
+    "house": false,
+    "audio": false,
+    "steps": false,
+    "switch": false,
+    "letters": false,
+    "pin": false
+  },
+  "results": {
+    "instruct": {
+      "passed": 1,
+      "total": 18,
+      "limit": 1,
+      "decisions": {
+        "permit": false,
+        "claim": false,
+        "index": false,
+        "crop": false,
+        "premultiply": false,
+        "caption": false,
+        "teardown": false,
+        "range": false,
+        "chime": false,
+        "stamp": false,
+        "house": false,
+        "steps": false,
+        "switch": false,
+        "pin": false,
+        "frames": false,
+        "clip": true,
+        "audio": false,
+        "letters": false
+      },
+      "receipt": "f9c24bc4018e0e14e58b2eef166163ae1d9685d7333209ac85a896c53790664a"
+    },
+    "precise": {
+      "passed": 1,
+      "total": 18,
+      "limit": 0,
+      "decisions": {
+        "permit": false,
+        "claim": false,
+        "index": false,
+        "crop": false,
+        "premultiply": false,
+        "caption": false,
+        "teardown": false,
+        "range": false,
+        "chime": false,
+        "stamp": false,
+        "house": false,
+        "steps": false,
+        "switch": false,
+        "pin": false,
+        "frames": false,
+        "clip": true,
+        "audio": false,
+        "letters": false
+      },
+      "receipt": "20c4aec7c714f6d58e801ad949a4644d3f37db9a6aa9849baccbd97b93eaf444"
+    }
+  },
+  "choice": "precise"
+}

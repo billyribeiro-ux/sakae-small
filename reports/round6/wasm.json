@@ -1,0 +1,20 @@
+{
+  "sources": {
+    "trimpeak": "4a44c2c57b41a203cf71cea05e1b03bf63afabcbd7f648ca7aa88eab32a2f9d1"
+  },
+  "cases": {
+    "envelope": 1104
+  },
+  "tool": "wasm-bindgen 0.2.132",
+  "rust": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+  "node": "v26.15.1",
+  "test": "ead771d01f6fbe1cabf9bdd93c1b9a2ac86cca610855dc41e87eaa2a1f6042be",
+  "lock": "4286622653d12a9e34f5f4ac7ec5b01b8539425af5bd05fd16ab8972127b752c",
+  "raw": "053ce84e7c998e152d8faf1ddd0c16bdf3e273bc86e63d18224334d3a7c7024e",
+  "js": {
+    "check.d.ts": "c716800d24e34d528dcf9a0e7567719d360e0ae51b2cd9c7592986b3523fba8d",
+    "check.js": "316fc1f3e768c17d5f16273ec8691d13e9b3eb5c7bd1f7ee4df5f9905e0eaa86",
+    "check_bg.wasm": "42f97ffd3c3776a39486e28e393473e689fda3ef72abb86386d837654531cc96",
+    "check_bg.wasm.d.ts": "baf2ebe1b6f397a27fe72f586094800fae403f0efadf503e64842301722a8bbe"
+  }
+}

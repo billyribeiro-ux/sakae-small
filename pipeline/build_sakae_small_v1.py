@@ -2,8 +2,8 @@
 """Clean-Slate Sakae Small (9B) Corpus Builder & Certification Pipeline (release_v1).
 
 Builds a de-poisoned, 9B-optimized training release at
-`/Users/billyribeiro/sakae-small/data/release_v1/` strictly from verified Dec 3-4
-`/Users/billyribeiro/sakae/` workstreams (read-only).
+`/Users/billyribeiro/sakae-mini/data/release_v1/` strictly from verified Dec 3-4
+`/Users/billyribeiro/sakae-max/` workstreams (read-only).
 
 Enforces:
 1. SAKAE_LOCK.json dynamic policy enforcement (0 Tailwind, 0 Lucide, 0 banned CLIs,
@@ -12,7 +12,7 @@ Enforces:
    without find_files, <= 0.5% narrated 0-edit stops, 0 hallucinated paths/URLs,
    explicit DivPO directional penalties).
 3. Code-only anti-leakage gate (`extract_assistant_code_only`) across all train <-> valid
-   splits and `/Users/billyribeiro/sakae/evals/` holdouts (0 shared family, 0 shared
+   splits and `/Users/billyribeiro/sakae-max/evals/` holdouts (0 shared family, 0 shared
    normalized prompt, 0 alpha-renamed code clones Jaccard >= 0.85).
 4. 5-axis per-pool full-trajectory anti-shortcut gate on `divpo_valid.jsonl` using the
    real `Qwen/Qwen3.5-9B` tokenizer (`c202236235762e1c871ad0ccb60c8ee5ba337b9a`).
@@ -49,10 +49,10 @@ from sakae_v1_targeted_generators import (
     generate_targeted_sft_rows,
 )
 
-SAKAE_ROOT = Path("/Users/billyribeiro/sakae")
-SAKAE_SMALL_ROOT = Path("/Users/billyribeiro/sakae-small")
-FORGE_DESIGN_ROOT = Path("/Users/billyribeiro/forge-design-27b")
-SAKAEY1_ENT_UI_ROOT = Path("/Users/billyribeiro/SakaeV1/data_enterprise_ui_v1")
+SAKAE_ROOT = Path("/Users/billyribeiro/sakae-max")
+SAKAE_SMALL_ROOT = Path("/Users/billyribeiro/sakae-mini")
+FORGE_DESIGN_ROOT = Path("/Users/billyribeiro/sakae-design")
+SAKAEY1_ENT_UI_ROOT = Path("/Users/billyribeiro/sakae-max/data_enterprise_ui_v1")
 VLM_IMAGE_ROOT = FORGE_DESIGN_ROOT / "lanes" / "d6_vlm_visual_elevation"
 LOCK_PATH = SAKAE_SMALL_ROOT / "SAKAE_LOCK.json"
 EVALS_DIR = SAKAE_ROOT / "evals"
@@ -1770,7 +1770,7 @@ def load_eval_holdouts() -> list[dict[str, Any]]:
         Path("/Users/billyribeiro/forge-27b-v1/v1/evals/benchmarks/eval_44_bundle_v2.jsonl"),
         Path("/Users/billyribeiro/forge-27b-v1/v1/evals/benchmarks/holdout_22.jsonl"),
         Path("/Users/billyribeiro/forge-27b-v1/v1/evals/benchmarks/principal_traps.jsonl"),
-        Path("/Users/billyribeiro/forge-design-27b/evals/arena_briefs_20.jsonl"),
+        Path("/Users/billyribeiro/sakae-design/evals/arena_briefs_20.jsonl"),
     ]
     all_holdout_jsonls = list(sorted(EVALS_DIR.glob("*.jsonl"))) + [p for p in extra_holdout_paths if p.is_file()]
     for jp in all_holdout_jsonls:
@@ -2772,9 +2772,9 @@ def _audit_rows_with_real_compilers(rows: list[dict[str, Any]], msg_key: str) ->
     Returns a mapping from row index -> list of compiler/syntax error reason strings.
     """
     node_bin = _resolve_compiler_bin(Path("/Users/billyribeiro/.local/share/vite-plus/bin/node"), "node")
-    svelte_compiler = Path("/Users/billyribeiro/sakae/.offline_toolchain/node_modules/svelte/src/compiler/index.js")
+    svelte_compiler = Path("/Users/billyribeiro/sakae-max/.offline_toolchain/node_modules/svelte/src/compiler/index.js")
     oxlint_bin = _resolve_compiler_bin(
-        Path("/Users/billyribeiro/sakae/data_sveltekit_fullstack_v2/.sandbox_deps/node_modules/.bin/oxlint"),
+        Path("/Users/billyribeiro/sakae-max/data_sveltekit_fullstack_v2/.sandbox_deps/node_modules/.bin/oxlint"),
         "oxlint",
     )
     rustc_bin = _resolve_compiler_bin(Path("/Users/billyribeiro/.cargo/bin/rustc"), "rustc")
@@ -5376,7 +5376,7 @@ def build_release(out_dir: Path) -> dict[str, Any]:
         f"- Shared `task_family_id` across train ↔ valid: **{shared_fams}**",
         f"- Shared normalized user prompts across train ↔ valid: **{shared_prompts}**",
         f"- Code clones (`Jaccard >= 0.85`, raw + literal-normalized + alpha-renamed) across train ↔ valid: **{train_valid_code_clones_measured}**",
-        f"- Eval holdouts checked (`/Users/billyribeiro/sakae/evals/`): **{len(eval_holdouts)}** (leaks: **{eval_holdout_leaks_measured}**)",
+        f"- Eval holdouts checked (`/Users/billyribeiro/sakae-max/evals/`): **{len(eval_holdouts)}** (leaks: **{eval_holdout_leaks_measured}**)",
         "",
         "## 4. Behavioral Anti-Poisoning Gate",
         "",

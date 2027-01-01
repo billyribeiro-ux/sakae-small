@@ -1,0 +1,24 @@
+{
+  "dry_run_ok": true,
+  "train_rows": 5264,
+  "valid_rows": 547,
+  "grad_accum": 16,
+  "train_mod_grad_accum": 0,
+  "vlm_images_resolved": 340,
+  "density_adjusted_rows": 0,
+  "batch_conflicts": {
+    "exposures": 7896,
+    "width": 16,
+    "before": 0,
+    "after": 0,
+    "tail_rows": 2632,
+    "original_tail_edges": 0,
+    "tail_edges": 0,
+    "core_rows": 5264,
+    "tail_outside_core": 0
+  },
+  "selection_rows": 424,
+  "image_root": "/Users/billyribeiro/sakae-mini/data/sakae_mini_v4_candidate7/vlm_images",
+  "filtered_contaminated_rust_rows": 0,
+  "filtered_poisoned_reactivity_rows": 0
+}

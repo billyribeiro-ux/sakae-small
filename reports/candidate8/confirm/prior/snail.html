@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Garden path</title><style>
+body{margin:0;background:#f4f1e9;color:#18302e;font:18px system-ui}
+main{width:min(91vw,750px);margin:auto}
+h1{font:clamp(2rem,6vw,4.1rem) Georgia;margin:.55em 0}
+canvas,svg{display:block;width:100%;aspect-ratio:16/9;background:#fff6df;border-radius:8px}
+button{border:0;color:white;background:#17473d;padding:.8em 1.5em;margin:1em 1em 0 0;border-radius:50px;font:inherit}
+output{display:inline-block}
+</style></head><body><main><h1>Garden path</h1><svg viewBox="0 0 480 270" role="img" aria-label="Garden path"></svg>
+<button aria-pressed="false">Crawl back</button><output></output></main>
+<script type="module">
+const study={"start": [240, 180], "end": [60, 180], "degrees": 0, "fixed": [["rect", 0, 160, 480, 10, "#8B4513"], ["ellipse", 40, 120, 15, 10, "#228B22"], ["ellipse", 120, 120, 15, 10, "#228B22"], ["ellipse", 200, 120, 15, 10, "#228B22"], ["ellipse", 280, 120, 15, 10, "#228B22"], ["ellipse", 360, 120, 15, 10, "#228B22"]], "moving": [["ellipse", 0, 0, 22, 18, "#D2691E"], ["ellipse", 0, 0, 20, 16, "#8B4513"], ["ellipse", 10, -12, 4, 4, "#FFD700"], ["ellipse", 10, -12, 4, 4, "#FFD700"], ["ellipse", 10, 10, 14, 4, "#32CD32"], ["ellipse", 10, 10, 12, 3, "#228B22"]]}, message="Home"
+const svg=document.querySelector('svg')
+const create=name=>document.createElementNS(svg.namespaceURI,name)
+const group=create('g')
+function fill(parent,shapes){
+  const keys={rect:'x y width height',ellipse:'cx cy rx ry',circle:'cx cy r',line:'x1 y1 x2 y2 stroke-width'}
+  for(const [type,...d] of shapes){
+    const part=create(type==='triangle'?'polygon':type)
+    const color=d.pop()
+    part.setAttribute(type==='line'?'stroke':'fill',color)
+    if(type==='triangle')part.setAttribute('points',d.join(' '))
+    else keys[type].split(' ').forEach((k,i)=>part.setAttribute(k,d[i]))
+    parent.append(part)
+  }
+}
+fill(svg,study.fixed)
+fill(group,study.moving)
+svg.append(group)
+function pose(p){
+  const pos=study.start.map((x,i)=>x+p*(study.end[i]-x))
+  group.setAttribute('transform','translate('+pos.join(' ')+') rotate('+study.degrees*p+')')
+}
+
+const ctrl=document.querySelector('button'), note=document.querySelector('output')
+const clock={t:0}, media=matchMedia('(prefers-reduced-motion: reduce)')
+function render(){pose(clock.t);note.value=clock.t===1?message:''}
+render()
+const tween=window.gsap.to(clock,{t:1,duration:.68,ease:'sine.inOut',paused:true,onUpdate:render})
+let on=false
+function align(){
+  if(media.matches)tween.pause().progress(+on)
+  else if(on)tween.play()
+  else tween.reverse()
+}
+ctrl.onclick=()=>{on=!on;ctrl.setAttribute('aria-pressed',String(on));align()}
+media.onchange=align
+</script></body></html>

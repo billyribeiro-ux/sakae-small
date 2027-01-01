@@ -1,0 +1,115 @@
+{
+  "koi": {
+    "output": "aed1132d27d63bd54239431ae20d43124901244064ca4a55d132941abd7dfde0",
+    "grade": "159033bec1909f53c0f62f998ca83ecbdf0a579de21952ae008d606f74b8a7fb",
+    "original_pass": false,
+    "extra": {
+      "excess": 0.6666666666666665,
+      "issues": [
+        "Moving subject crosses the frame. Reduce travel or part dimensions and keep the full path in the central image area."
+      ]
+    },
+    "issues": [
+      "mid no intermediate frame",
+      "Moving subject crosses the frame. Reduce travel or part dimensions and keep the full path in the central image area."
+    ],
+    "passed": false
+  },
+  "rocket": {
+    "output": "69acc1a687be79d88a1f8f9f53a1b419a645c3543fd0d599520baaa6cfc05fa2",
+    "grade": "082b10946530c6dc1967787969289799d0fc11cb1a8a8b998efbbbb07ac84007",
+    "original_pass": true,
+    "extra": {
+      "excess": 0.005000272237906556,
+      "issues": [
+        "Moving subject crosses the frame. Reduce travel or part dimensions and keep the full path in the central image area."
+      ]
+    },
+    "issues": [
+      "Moving subject crosses the frame. Reduce travel or part dimensions and keep the full path in the central image area."
+    ],
+    "passed": false
+  },
+  "delivery": {
+    "output": "634e744c9dc75bc594c12794efd7a928bb6bddcdcb53db8ee66f397f0aa3d74d",
+    "grade": "2eb477b25c4400da46c868689c9e9a6f625f3a96866bbf11b77e28c227dcaa68",
+    "original_pass": true,
+    "extra": {
+      "excess": 0,
+      "issues": []
+    },
+    "issues": [],
+    "passed": true
+  },
+  "oven": {
+    "output": "58f5cc5b7cc0a30b0e8f2a6e29e3caf5c6b778f445bf4484d3aa45e24e8d3b74",
+    "grade": "1a5bb50d9f011a3f5893049dcf800b9dc306c8be7cc8a13264f8a276681467f4",
+    "original_pass": false,
+    "extra": {},
+    "issues": [
+      "format Expecting ',' delimiter: line 38 column 35 (char 1709)"
+    ],
+    "passed": false
+  },
+  "wheel": {
+    "output": "e1cf07188fbfc39129c755143a0355bd139602e34e6276d672fa5fe5451d3868",
+    "grade": "6b37eb6d7073c14e54c5c24e1f5716ae49c7e1665736e6fcd8bf7d027c8e5269",
+    "original_pass": true,
+    "extra": {
+      "excess": 0,
+      "issues": [
+        "Duplicate moving geometry. Remove coincident parts and give each part a distinct position or size."
+      ]
+    },
+    "issues": [
+      "Duplicate moving geometry. Remove coincident parts and give each part a distinct position or size."
+    ],
+    "passed": false
+  },
+  "carriage": {
+    "output": "3cc6a2406cbcd7d7a69257678ffadf1777c34e9c7ed8c4ed22ff82673fde97ab",
+    "grade": "1ed32a5fb0b453ee11536740f14eda5682de958040575a7b3aba6e61fd43de04",
+    "original_pass": true,
+    "extra": {
+      "excess": 0,
+      "issues": [
+        "Duplicate moving geometry. Remove coincident parts and give each part a distinct position or size."
+      ]
+    },
+    "issues": [
+      "Duplicate moving geometry. Remove coincident parts and give each part a distinct position or size."
+    ],
+    "passed": false
+  },
+  "liftkite": {
+    "output": "5d4333fe4738aad52fc5b547255b511a95ddcb3ef69eef9df830045cd6e0e9af",
+    "grade": "c03bddcf17c68ea3a3cfada4eb2e57ce037067615247919275784fdff138d836",
+    "original_pass": true,
+    "extra": {
+      "excess": 0,
+      "issues": [
+        "Duplicate moving geometry. Remove coincident parts and give each part a distinct position or size."
+      ]
+    },
+    "issues": [
+      "Duplicate moving geometry. Remove coincident parts and give each part a distinct position or size."
+    ],
+    "passed": false
+  },
+  "barrier": {
+    "output": "29297328d874cf736ff0a16e90b8b8a4a11bfa5e9bf8c57b95edb64515bacb76",
+    "grade": "71a39fa7c706a7febd5a68d0148938a52ada03e972c9546a9fa23783436ec865",
+    "original_pass": true,
+    "extra": {
+      "excess": 0.7190524759317198,
+      "issues": [
+        "Moving subject crosses the frame. Reduce travel or part dimensions and keep the full path in the central image area."
+      ]
+    },
+    "issues": [
+      "Moving subject crosses the frame. Reduce travel or part dimensions and keep the full path in the central image area.",
+      "Pivot should stay fixed during rotation."
+    ],
+    "passed": false
+  }
+}

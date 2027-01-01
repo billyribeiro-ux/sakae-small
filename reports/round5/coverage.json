@@ -1,0 +1,27 @@
+{
+  "receipt": "a0f2205928fdefa584d842046d32641a49ee37832fb8f04ec4e1f6649f60c34f",
+  "single_fence": {
+    "other": 3869,
+    "rust": 732,
+    "glsl": 121,
+    "svelte": 232,
+    "ts": 240,
+    "wgsl": 48,
+    "css": 1,
+    "html": 3
+  },
+  "html": [
+    "studio_aperture",
+    "studio_thread",
+    "studio_chart"
+  ],
+  "total": 5246,
+  "inactive": [
+    "design_radio",
+    "design_lotus",
+    "design_loom",
+    "design_ascent",
+    "design_wall",
+    "design_press"
+  ]
+}

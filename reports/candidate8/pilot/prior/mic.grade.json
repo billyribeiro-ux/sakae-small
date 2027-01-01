@@ -1,0 +1,173 @@
+{
+  "binding": "e9ca18228471d51541d0a6ba43e7b62f4c6f3c67aa53b248360b31d450ffd7a9",
+  "doc": {
+    "runs": [
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "activation",
+          "interruption state"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "mic-chromium-360-motion-initial.png",
+            "sha256": "8e6a50caa33d47aff6cd8d023166d51b19278ad2d8aac354136b88f30f6dda7b"
+          },
+          "mid": {
+            "file": "mic-chromium-360-motion-mid.png",
+            "sha256": "da7ae202b9cfb14482f04fecc061385e4c5977ac5a04b6478bf3a21f02fc8414"
+          },
+          "end": {
+            "file": "mic-chromium-360-motion-end.png",
+            "sha256": "712e99d64dde9dd6713bef5376dba5e55f5c82cd3f990d6f1731939307f7c8c8"
+          },
+          "returning": {
+            "file": "mic-chromium-360-motion-returning.png",
+            "sha256": "4fac653e1768d32d28a3f3b452285c6377b6e94bda541489c2b53d69d3501391"
+          },
+          "recovered": {
+            "file": "mic-chromium-360-motion-recovered.png",
+            "sha256": "712e99d64dde9dd6713bef5376dba5e55f5c82cd3f990d6f1731939307f7c8c8"
+          },
+          "back": {
+            "file": "mic-chromium-360-motion-back.png",
+            "sha256": "9a157f5f22643a604b84dc8a8acafc2955b50729aa98891427507c52d2ef966d"
+          }
+        },
+        "clip": {
+          "x": 14.40625,
+          "y": 68.15625,
+          "width": 331.1875,
+          "height": 186.28125
+        },
+        "audits": {
+          "initial": [],
+          "end": []
+        },
+        "start": {
+          "draws": 8,
+          "instances": 0,
+          "matrices": 6,
+          "perspective": 1
+        },
+        "end": {
+          "draws": 352,
+          "instances": 0,
+          "matrices": 169,
+          "perspective": 1
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "activation",
+          "interruption state"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "mic-chromium-1280-motion-initial.png",
+            "sha256": "7112d7fd9862a51e4a814a7b83d4b7934fc7b059dd530a3646f38276b04ca50c"
+          },
+          "mid": {
+            "file": "mic-chromium-1280-motion-mid.png",
+            "sha256": "1f72cf49b263e2510517a1256b71665922533b105abbe0573daa2be8746f900a"
+          },
+          "end": {
+            "file": "mic-chromium-1280-motion-end.png",
+            "sha256": "83847a665e9a9553fefa953ac9ebf078e2b0aab535131fb8954150a7a14ac7d8"
+          },
+          "returning": {
+            "file": "mic-chromium-1280-motion-returning.png",
+            "sha256": "867546709403494924cfc8c200c795f66d40c9c69910d72baed71549e4d88e8d"
+          },
+          "recovered": {
+            "file": "mic-chromium-1280-motion-recovered.png",
+            "sha256": "83847a665e9a9553fefa953ac9ebf078e2b0aab535131fb8954150a7a14ac7d8"
+          },
+          "back": {
+            "file": "mic-chromium-1280-motion-back.png",
+            "sha256": "79447e0ba7a749740f5248f823a3ea0299d700bd3b5697129678d62d23e8ee38"
+          }
+        },
+        "clip": {
+          "x": 280,
+          "y": 124.1875,
+          "width": 720,
+          "height": 405
+        },
+        "audits": {
+          "initial": [],
+          "end": []
+        },
+        "start": {
+          "draws": 8,
+          "instances": 0,
+          "matrices": 6,
+          "perspective": 1
+        },
+        "end": {
+          "draws": 352,
+          "instances": 0,
+          "matrices": 165,
+          "perspective": 1
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "reduced endpoint",
+          "activation"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "mic-chromium-360-still-initial.png",
+            "sha256": "8e6a50caa33d47aff6cd8d023166d51b19278ad2d8aac354136b88f30f6dda7b"
+          },
+          "early": {
+            "file": "mic-chromium-360-still-early.png",
+            "sha256": "712e99d64dde9dd6713bef5376dba5e55f5c82cd3f990d6f1731939307f7c8c8"
+          },
+          "end": {
+            "file": "mic-chromium-360-still-end.png",
+            "sha256": "712e99d64dde9dd6713bef5376dba5e55f5c82cd3f990d6f1731939307f7c8c8"
+          },
+          "back": {
+            "file": "mic-chromium-360-still-back.png",
+            "sha256": "9a157f5f22643a604b84dc8a8acafc2955b50729aa98891427507c52d2ef966d"
+          }
+        },
+        "clip": {
+          "x": 14.40625,
+          "y": 68.15625,
+          "width": 331.1875,
+          "height": 186.28125
+        },
+        "start": {
+          "draws": 8,
+          "instances": 0,
+          "matrices": 6,
+          "perspective": 1
+        },
+        "end": {
+          "draws": 16,
+          "instances": 0,
+          "matrices": 10,
+          "perspective": 1
+        }
+      }
+    ],
+    "warnings": []
+  }
+}

@@ -1,0 +1,19 @@
+[
+  "sft",
+  "layout",
+  "Create an offline citrus farm handbill, headed Open orchard, in a single html code block. Include a sliced orange drawn with SVG and a Get directions action opening a native, labelled modal with Mill crossing, Bus 7 and Bay B. Keep the launcher usable after Escape. Fit small screens.",
+  {
+    "title": "Open orchard",
+    "button": "Get directions",
+    "output": "Mill crossing",
+    "kind": "toggle",
+    "details": [
+      "Bus 7",
+      "Bay B"
+    ]
+  },
+  [
+    "directions.showModal()",
+    "directions.showModal(); map.disabled = true"
+  ]
+]

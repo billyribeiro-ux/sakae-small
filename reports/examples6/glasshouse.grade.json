@@ -1,0 +1,8 @@
+{
+  "id": "glasshouse",
+  "answer": "1c2efd1de038276eaad94c711ab62759f125710707a806db351103d99c677359",
+  "grade": {
+    "passed": false,
+    "reason": "compile: Optional chaining cannot appear in left-hand side\nhttps://svelte.dev/e/js_parse_error"
+  }
+}

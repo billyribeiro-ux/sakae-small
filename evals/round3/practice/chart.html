@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blue Hour</title>
+<style>
+*{box-sizing:border-box}
+body,h1,p,figure{margin:0}
+button{font:inherit;color:inherit;cursor:pointer;min-height:48px;padding:.7rem 1.6rem;border:0}
+button:focus-visible{outline:2px solid currentColor;outline-offset:-5px}
+body{background:#031b37;color:#effcf8;font:18px/1.5 system-ui}
+main{height:360svh}
+section{display:grid;grid-template-rows:auto auto auto minmax(0,1fr) auto;position:sticky;top:0;height:100svh;padding:5vmin;margin:auto;max-width:1280px;gap:2vh}
+header,footer{display:flex;justify-content:space-between;align-items:center;gap:1rem;font:14px monospace;color:#a3fcff}
+h1{font:normal clamp(3.7rem,11vw,13vh)/1 Georgia;letter-spacing:-.07em}
+p{max-width:44ch}
+svg{overflow:visible;height:100%;min-height:0;width:100%}
+button{white-space:nowrap;font-weight:bold;background:#f6c46e;color:#051b33;padding-inline:1rem}
+footer{border-top:1px solid;padding-block:1rem}
+strong{text-align:right}
+</style>
+</head>
+<body>
+<main>
+ <section>
+  <header><span>NORTH PACIFIC<br/>47° N</span> <button aria-pressed="false">Read depth</button></header>
+  <h1>Blue Hour</h1>
+  <p>From the continental shelf to the deep plain. Scroll to trace the seabed.</p>
+  <svg viewBox="0 0 800 350" role="img" aria-label="A depth sounding traces the seafloor from shore to the abyss">
+   <defs>
+    <linearGradient id="depth" x2="0" y2="1"><stop stop-color="#21c1c6"/><stop offset="1" stop-color="#164fa6"/></linearGradient>
+    <clipPath id="sweep"><rect id="range" width="0" height="350"/></clipPath>
+    <pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M50 0H0V50" stroke="#7897ae" stroke-width="1" fill="none"/></pattern>
+   </defs>
+   <rect width="800" height="350" fill="url(#grid)"/>
+   <path id="guide" stroke="#7897ae" stroke-width="2" stroke-dasharray="4 7" fill="none"/>
+   <g clip-path="url(#sweep)">
+    <path id="sea" fill="url(#depth)"/>
+    <path id="bottom" stroke="#f6c46e" stroke-width="4" fill="none"/>
+   </g>
+   <path id="beam" stroke="#f6c46e" stroke-width="2" stroke-dasharray="6 6"/>
+   <circle id="weight" r="8" fill="#f6c46e"/>
+  </svg>
+  <footer><output>Soundings</output><strong>Shore</strong></footer>
+ </section>
+</main>
+<script>
+const button=document.querySelector('button');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const line=document.querySelector('#bottom');
+const beam=document.querySelector('#beam');
+const weight=document.querySelector('#weight');
+const range=document.querySelector('#range');
+const output=document.querySelector('output');
+const region=document.querySelector('strong');
+const profile=[24,41,32,48,51,54,73,158,170,215,268,227,193,255,294,304,284,292,279,307,302];
+const density=800/(profile.length-1);
+const path=profile.map((y,i)=>(i?'L':'M')+(i*density)+' '+y).join(' ');
+line.setAttribute('d',path);
+document.querySelector('#guide').setAttribute('d',path);
+document.querySelector('#sea').setAttribute('d',path+'L800 0H0Z');
+let units=false;
+function measure(){
+  const distance=document.documentElement.scrollHeight-innerHeight;
+  const progress=Math.min(1,Math.max(0,scrollY/Math.max(1,distance)));
+  const phase=reduced.matches?Math.round(progress*5)/5:progress;
+  const x=phase*800;
+  const i=Math.min(profile.length-2,Math.floor(x/density));
+  const y=profile[i]+(profile[i+1]-profile[i])*(x/density-i);
+  range.setAttribute('width',x);
+  weight.setAttribute('cx',x);
+  weight.setAttribute('cy',y);
+  beam.setAttribute('d','M'+x+' 0V'+y);
+  output.textContent=units?'Depth in metres · '+Math.round(y*14):'Soundings';
+  region.textContent=phase<.28?'Shelf':phase<.71?'Slope':'Deep plain';
+}
+button.onclick=()=>{
+  units=!units;
+  button.setAttribute('aria-pressed',String(units));
+  measure();
+};
+addEventListener('scroll',measure,{passive:true});
+addEventListener('resize',measure);
+reduced.addEventListener('change',measure);
+measure();
+</script>
+</body>
+</html>

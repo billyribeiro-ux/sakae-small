@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Night watch</title>
+<style>
+body{margin:0;color:#f0f6ff;background:#08132c;font:18px/1.5 system-ui;text-align:center}
+main{padding:4vh 6vw;min-height:85vh;background:radial-gradient(ellipse at top,#253657,transparent 68%)}
+.moon{margin:3vh auto;width:min(21rem,68vw,39vh);aspect-ratio:1;border-radius:50%;box-shadow:0 0 46px #fba77070;background:radial-gradient(circle at 34% 43%,#101830 54%,#fb8953 55%,#fee0a9 70%)}
+h1{font:clamp(2.5rem,7vw,5rem)/1 Georgia;margin:.4em 0}
+button{background:#ffd996;border:0;font:inherit;color:#101b39;padding:.7em 1.4em;border-radius:9em}
+dialog{max-width:75vw;background:#142242;border:1px solid #8c9ab9;color:white}
+dialog::backdrop{background:#060810cf}
+dt{color:#bfd9ff}dd{margin:0 0 1em}
+</style></head><body>
+<main><small>FIELD NOTES &nbsp; / &nbsp; 19</small><div aria-hidden="true" class="moon"></div>
+<h1>Night watch</h1><button data-view>View window</button></main>
+<dialog aria-label="Observation times">
+<h2>Eastern ridge</h2>
+<dl><dt>First contact</dt><dd>21:06</dd><dt>Maximum</dt><dd>22:19</dd></dl>
+<button autofocus>Back to sky</button></dialog>
+<script type="module">
+const panel = document.querySelector('dialog')
+const view = document.querySelector('[data-view]')
+view.addEventListener('click', () => panel.showModal())
+panel.querySelector('button').addEventListener('click', () => panel.close())
+panel.addEventListener('close', () => view.focus({preventScroll:true}))
+</script></body></html>

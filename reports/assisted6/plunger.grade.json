@@ -1,0 +1,367 @@
+{
+  "id": "plunger",
+  "answer": "9cb2b8da682ae3c401d1b755f682b14d16bd10c95fefde3b1d3dc328c6e4afd3",
+  "grade": {
+    "passed": false,
+    "reason": "live GSAP tween; activation; interruption state; blocked operation; reduced endpoint",
+    "warnings": [],
+    "runs": [
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "live GSAP tween",
+          "activation",
+          "interruption state",
+          "blocked operation"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "plunger-chromium-360-motion-initial.png",
+            "sha256": "95377c40bf399db47f781626d257fe7505f772e7044a5e372f6f0552cb2666cd"
+          },
+          "mid": {
+            "file": "plunger-chromium-360-motion-mid.png",
+            "sha256": "9b967d05af263358daec99a76bd41f4668b26868e8a3e4a06188402eef432c86"
+          },
+          "end": {
+            "file": "plunger-chromium-360-motion-end.png",
+            "sha256": "9b967d05af263358daec99a76bd41f4668b26868e8a3e4a06188402eef432c86"
+          },
+          "recovered": {
+            "file": "plunger-chromium-360-motion-recovered.png",
+            "sha256": "f6072fd40088aa1528a830ff4012a4807c502f02851072a7121ef7ae8a1f5e11"
+          },
+          "back": {
+            "file": "plunger-chromium-360-motion-back.png",
+            "sha256": "f6072fd40088aa1528a830ff4012a4807c502f02851072a7121ef7ae8a1f5e11"
+          }
+        },
+        "clip": {
+          "x": 0,
+          "y": 185,
+          "width": 360,
+          "height": 450
+        },
+        "violations": []
+      },
+      {
+        "name": "chromium",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "live GSAP tween",
+          "activation",
+          "interruption state",
+          "blocked operation"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "plunger-chromium-1280-motion-initial.png",
+            "sha256": "96ef869383c5fe3aa6edda143d5b5a3ac8cb5ce4509136f86f4c31c84393f8ec"
+          },
+          "mid": {
+            "file": "plunger-chromium-1280-motion-mid.png",
+            "sha256": "b217dd3e644882d95e2a44593515cbb1264b5d1358b4f53a11d9fe3a784346c9"
+          },
+          "end": {
+            "file": "plunger-chromium-1280-motion-end.png",
+            "sha256": "b217dd3e644882d95e2a44593515cbb1264b5d1358b4f53a11d9fe3a784346c9"
+          },
+          "recovered": {
+            "file": "plunger-chromium-1280-motion-recovered.png",
+            "sha256": "cf9d27e669f7b787e47a208102b5410f53a2e0fa7e7576645826f72dd3f81a24"
+          },
+          "back": {
+            "file": "plunger-chromium-1280-motion-back.png",
+            "sha256": "cf9d27e669f7b787e47a208102b5410f53a2e0fa7e7576645826f72dd3f81a24"
+          }
+        },
+        "clip": {
+          "x": 0,
+          "y": 160,
+          "width": 1280,
+          "height": 500
+        },
+        "violations": []
+      },
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "reduced endpoint",
+          "activation",
+          "blocked operation"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "plunger-chromium-360-still-initial.png",
+            "sha256": "95377c40bf399db47f781626d257fe7505f772e7044a5e372f6f0552cb2666cd"
+          },
+          "early": {
+            "file": "plunger-chromium-360-still-early.png",
+            "sha256": "9b967d05af263358daec99a76bd41f4668b26868e8a3e4a06188402eef432c86"
+          },
+          "end": {
+            "file": "plunger-chromium-360-still-end.png",
+            "sha256": "9b967d05af263358daec99a76bd41f4668b26868e8a3e4a06188402eef432c86"
+          },
+          "back": {
+            "file": "plunger-chromium-360-still-back.png",
+            "sha256": "f6072fd40088aa1528a830ff4012a4807c502f02851072a7121ef7ae8a1f5e11"
+          }
+        },
+        "clip": {
+          "x": 0,
+          "y": 185,
+          "width": 360,
+          "height": 450
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "live GSAP tween",
+          "activation",
+          "interruption state",
+          "blocked operation"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "plunger-firefox-360-motion-initial.png",
+            "sha256": "7cbb80a9e4d6fe9f278ad73daaa95fc43da9de63cf5cee495499f9c51948d5b0"
+          },
+          "mid": {
+            "file": "plunger-firefox-360-motion-mid.png",
+            "sha256": "302e77dd54d71214df16c815650e6563a51ad74611d61f81252aa1ed2984cf9d"
+          },
+          "end": {
+            "file": "plunger-firefox-360-motion-end.png",
+            "sha256": "302e77dd54d71214df16c815650e6563a51ad74611d61f81252aa1ed2984cf9d"
+          },
+          "recovered": {
+            "file": "plunger-firefox-360-motion-recovered.png",
+            "sha256": "226f09f4ceb56121ff7be9b2523a7a8deef52abc1b8c9a9dda997da3babdeac1"
+          },
+          "back": {
+            "file": "plunger-firefox-360-motion-back.png",
+            "sha256": "226f09f4ceb56121ff7be9b2523a7a8deef52abc1b8c9a9dda997da3babdeac1"
+          }
+        },
+        "clip": {
+          "x": 0,
+          "y": 185,
+          "width": 360,
+          "height": 450
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "live GSAP tween",
+          "activation",
+          "interruption state",
+          "blocked operation"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "plunger-firefox-1280-motion-initial.png",
+            "sha256": "c9138884aa667d2061b9f8d9ce2033a8d98601f8c178e84109fdfac3678f8332"
+          },
+          "mid": {
+            "file": "plunger-firefox-1280-motion-mid.png",
+            "sha256": "a656330648b41103b8afa23bf855667c11d5141ba104849d08f4bbcbee68dd6b"
+          },
+          "end": {
+            "file": "plunger-firefox-1280-motion-end.png",
+            "sha256": "a656330648b41103b8afa23bf855667c11d5141ba104849d08f4bbcbee68dd6b"
+          },
+          "recovered": {
+            "file": "plunger-firefox-1280-motion-recovered.png",
+            "sha256": "59d42844f4e1bc0919357d159259d6e2c0f6c16aecb8ee527367dd2910c47e3d"
+          },
+          "back": {
+            "file": "plunger-firefox-1280-motion-back.png",
+            "sha256": "59d42844f4e1bc0919357d159259d6e2c0f6c16aecb8ee527367dd2910c47e3d"
+          }
+        },
+        "clip": {
+          "x": 0,
+          "y": 160,
+          "width": 1280,
+          "height": 500
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "reduced endpoint",
+          "activation",
+          "blocked operation"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "plunger-firefox-360-still-initial.png",
+            "sha256": "7cbb80a9e4d6fe9f278ad73daaa95fc43da9de63cf5cee495499f9c51948d5b0"
+          },
+          "early": {
+            "file": "plunger-firefox-360-still-early.png",
+            "sha256": "302e77dd54d71214df16c815650e6563a51ad74611d61f81252aa1ed2984cf9d"
+          },
+          "end": {
+            "file": "plunger-firefox-360-still-end.png",
+            "sha256": "302e77dd54d71214df16c815650e6563a51ad74611d61f81252aa1ed2984cf9d"
+          },
+          "back": {
+            "file": "plunger-firefox-360-still-back.png",
+            "sha256": "226f09f4ceb56121ff7be9b2523a7a8deef52abc1b8c9a9dda997da3babdeac1"
+          }
+        },
+        "clip": {
+          "x": 0,
+          "y": 185,
+          "width": 360,
+          "height": 450
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "live GSAP tween",
+          "activation",
+          "interruption state",
+          "blocked operation"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "plunger-webkit-360-motion-initial.png",
+            "sha256": "938788a77def68a3ac31f21102fec5f1580a303ef4e533b133da45b408c2ce1a"
+          },
+          "mid": {
+            "file": "plunger-webkit-360-motion-mid.png",
+            "sha256": "0cf27ac78ff4a97e1b70bb28d97f31932805f9a3a433698bf4df62b3fdffadf8"
+          },
+          "end": {
+            "file": "plunger-webkit-360-motion-end.png",
+            "sha256": "0cf27ac78ff4a97e1b70bb28d97f31932805f9a3a433698bf4df62b3fdffadf8"
+          },
+          "recovered": {
+            "file": "plunger-webkit-360-motion-recovered.png",
+            "sha256": "7b1fe39b9a7cc5b68d46bfe4138fb2895293077cd73ef2a52f8f80b2c4844bd7"
+          },
+          "back": {
+            "file": "plunger-webkit-360-motion-back.png",
+            "sha256": "7b1fe39b9a7cc5b68d46bfe4138fb2895293077cd73ef2a52f8f80b2c4844bd7"
+          }
+        },
+        "clip": {
+          "x": 0,
+          "y": 185,
+          "width": 360,
+          "height": 450
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "live GSAP tween",
+          "activation",
+          "interruption state",
+          "blocked operation"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "plunger-webkit-1280-motion-initial.png",
+            "sha256": "eb9795dec3c3519ec6938627b72af63ec16a6566953869b0a31fc9ae9d3e0346"
+          },
+          "mid": {
+            "file": "plunger-webkit-1280-motion-mid.png",
+            "sha256": "1d94a021b11e974b8bfbc8b90933e142294b85f9d2ed7324d5ccf95b3fa891e4"
+          },
+          "end": {
+            "file": "plunger-webkit-1280-motion-end.png",
+            "sha256": "1d94a021b11e974b8bfbc8b90933e142294b85f9d2ed7324d5ccf95b3fa891e4"
+          },
+          "recovered": {
+            "file": "plunger-webkit-1280-motion-recovered.png",
+            "sha256": "54d7dcacecc7a90aa24db707eddf2a04eb22f7bf96dc3a0c602c9c0c2a0ae0b5"
+          },
+          "back": {
+            "file": "plunger-webkit-1280-motion-back.png",
+            "sha256": "54d7dcacecc7a90aa24db707eddf2a04eb22f7bf96dc3a0c602c9c0c2a0ae0b5"
+          }
+        },
+        "clip": {
+          "x": 0,
+          "y": 160,
+          "width": 1280,
+          "height": 500
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "reduced endpoint",
+          "activation",
+          "blocked operation"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "plunger-webkit-360-still-initial.png",
+            "sha256": "938788a77def68a3ac31f21102fec5f1580a303ef4e533b133da45b408c2ce1a"
+          },
+          "early": {
+            "file": "plunger-webkit-360-still-early.png",
+            "sha256": "0cf27ac78ff4a97e1b70bb28d97f31932805f9a3a433698bf4df62b3fdffadf8"
+          },
+          "end": {
+            "file": "plunger-webkit-360-still-end.png",
+            "sha256": "0cf27ac78ff4a97e1b70bb28d97f31932805f9a3a433698bf4df62b3fdffadf8"
+          },
+          "back": {
+            "file": "plunger-webkit-360-still-back.png",
+            "sha256": "7b1fe39b9a7cc5b68d46bfe4138fb2895293077cd73ef2a52f8f80b2c4844bd7"
+          }
+        },
+        "clip": {
+          "x": 0,
+          "y": 185,
+          "width": 360,
+          "height": 450
+        }
+      }
+    ]
+  }
+}

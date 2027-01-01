@@ -1,0 +1,34 @@
+{
+  "briefs": "4004f23e1890502ca799689fb61c5bc62d2717b97182a37658e8ee34269b171e",
+  "source": "9d51019d4efb9d443e84ae2235188d6769b8ff1a5cea48e5483cc61a5d261849",
+  "model": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "corpus": "5f6633469008ba98d155404e83c3412b85dd7b0693a84e44ac30cd12cadde3dc",
+  "training_ids": [
+    "craft7_abacus",
+    "craft7_aperture",
+    "craft7_brew",
+    "craft7_eclipse",
+    "craft7_kiln",
+    "craft7_lens",
+    "craft7_lift",
+    "craft7_press",
+    "craft7_pressing",
+    "craft7_queue",
+    "craft7_seed",
+    "craft7_zip"
+  ],
+  "cap": 3072,
+  "seed": 70217,
+  "greedy": true,
+  "thinking": false,
+  "attempts": 1,
+  "corrective_turns": 0,
+  "train": {
+    "last_block": 31,
+    "rank": 64,
+    "scale": 2.0,
+    "epochs": 4,
+    "lr": 0.0002,
+    "batch": 3
+  }
+}

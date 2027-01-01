@@ -1,0 +1,49 @@
+{
+  "binding": "d141c6d16655b89d75b786d4b55d19991efe332842eebf1b8ad407a51c481e87",
+  "grade": {
+    "passed": false,
+    "reason": "Identifier 'baseGeo' has already been declared; locator.boundingBox: Timeout 2100ms exceeded.",
+    "warnings": [],
+    "runs": [
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "locator.boundingBox: Timeout 2100ms exceeded."
+        ],
+        "errors": [
+          "Identifier 'baseGeo' has already been declared"
+        ],
+        "network": [],
+        "frames": {}
+      },
+      {
+        "name": "chromium",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "locator.boundingBox: Timeout 2100ms exceeded."
+        ],
+        "errors": [
+          "Identifier 'baseGeo' has already been declared"
+        ],
+        "network": [],
+        "frames": {}
+      },
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "locator.boundingBox: Timeout 2100ms exceeded."
+        ],
+        "errors": [
+          "Identifier 'baseGeo' has already been declared"
+        ],
+        "network": [],
+        "frames": {}
+      }
+    ]
+  }
+}

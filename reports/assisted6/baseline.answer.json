@@ -1,0 +1,11 @@
+{
+  "id": "baseline",
+  "request": "6c1cf933f904921350bf5e42502cc40a388c9b64cac9bda319faf78f6eb9d6a3",
+  "prompt": "d70124b2d705e465cd52a22503c926bcde01d52d3d726986032cd20cfece10e1",
+  "input_tokens": 605,
+  "response": "b7471f58e66468eacfd46950e672fcb8838d262b6d627456d7a94ab795663dcd",
+  "tokens": 18,
+  "sequence": "a452742b27d037911bfa671908cb64893097c8d9bb0239ce3d5f68e907c17238",
+  "finish": "stop",
+  "text": "{\n  \"verdict\": \"PASS\",\n  \"replacement\": null\n}"
+}

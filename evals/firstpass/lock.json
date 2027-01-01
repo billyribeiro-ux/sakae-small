@@ -1,0 +1,171 @@
+{
+  "briefs": "7a6f6a4873e0ed8689919cb2bd96752ab865a129666204bf115316a8d3f1a4e9",
+  "controls": {
+    "rust": "b054766b86201cc8688d606fd95561faefad1c507b499d3891c0d297c517b47e",
+    "web": "cf527143da4f847fcacca570d2b11bafcf195a91f637eaae11ed92718f1bf827"
+  },
+  "files": {
+    "briefs.jsonl": "7a6f6a4873e0ed8689919cb2bd96752ab865a129666204bf115316a8d3f1a4e9",
+    "controls.py": "556067e84458e9accf944573ddbeaf65a9d844d9c85b5beb6197f4ec5d2525cc",
+    "infer.py": "2bd9ecdd642984e2181e1651783cd768f4f21e0360d9e09972007ba59c439c23",
+    "make_cases.py": "fbd8a97dd41d27ed7e9ac1bc49293bbe8b547378addf1a03e62a82a2fb95ed33",
+    "oracles.json": "999d1e39b6231ac7c2f6bd3aad3c78b5b9f96894ef7f0249c1dd2b99798feba1",
+    "references.py": "0c5c4800172fe3bb608a3fec7091aeb54e35663adc66c3e3552545d7e335af32",
+    "rust_worker.py": "2fe91294020e704f4572a37680f7663aaef95c0d4e7558e572d5f2d4fd27f618",
+    "score.py": "c88a820dfcdd8396f9baf31987fa55fafaae5323fd282d086458e7e4fcd729ef",
+    "seal.py": "3609b64c5c549cb71dba7f19ba2e303d61978f8ee3133c1c3c79d3dfa702b260",
+    "visual.py": "fbcf9ae2e9424ab252c66484eb69ba4aa611979f05ee995d29abc7703f32179a",
+    "web.cjs": "68be4b70c93d8f4c8b269cb956ae77a8cddd6956e421d50cd98a270b467fea23"
+  },
+  "overlap": {
+    "counts": {
+      "dpo_v4_train": 1881,
+      "dpo_v4_train_targets": 1881,
+      "frozen": 300,
+      "long": 3,
+      "open": 12,
+      "other_new": 32,
+      "rejections": 1881,
+      "rlvr_v4_prompts": 192,
+      "sft_train": 5199,
+      "sft_train_targets": 5199,
+      "sft_valid": 547,
+      "sft_valid_targets": 547
+    },
+    "highest": 0.6265822784810127,
+    "nearest": {
+      "agenda": [
+        0.6265822784810127,
+        "other_new#27"
+      ],
+      "bindery": [
+        0.0196078431372549,
+        "sft_valid#18"
+      ],
+      "clasp": [
+        0.5631067961165048,
+        "other_new#23"
+      ],
+      "clay": [
+        0.09693877551020408,
+        "other_new#11"
+      ],
+      "contours": [
+        0.2597402597402597,
+        "other_new#9"
+      ],
+      "copies": [
+        0.31413612565445026,
+        "other_new#31"
+      ],
+      "cursor": [
+        0.27380952380952384,
+        "other_new#14"
+      ],
+      "dispatch": [
+        0.3741935483870968,
+        "other_new#14"
+      ],
+      "editions": [
+        0.25,
+        "other_new#6"
+      ],
+      "ferry": [
+        0.28426395939086296,
+        "other_new#1"
+      ],
+      "flora": [
+        0.30612244897959184,
+        "other_new#31"
+      ],
+      "folio": [
+        0.3741935483870968,
+        "other_new#17"
+      ],
+      "glass": [
+        0.28,
+        "other_new#7"
+      ],
+      "halftone": [
+        0.2597402597402597,
+        "other_new#10"
+      ],
+      "kiln": [
+        0.28426395939086296,
+        "other_new#3"
+      ],
+      "label": [
+        0.09259259259259259,
+        "frozen#279"
+      ],
+      "linen": [
+        0.6265822784810127,
+        "other_new#29"
+      ],
+      "loom": [
+        0.592964824120603,
+        "other_new#22"
+      ],
+      "observatory": [
+        0.592964824120603,
+        "other_new#23"
+      ],
+      "overprint": [
+        0.09693877551020408,
+        "other_new#12"
+      ],
+      "platen": [
+        0.28125,
+        "other_new#6"
+      ],
+      "pressline": [
+        0.30666666666666664,
+        "other_new#14"
+      ],
+      "reel": [
+        0.4057142857142857,
+        "other_new#24"
+      ],
+      "register": [
+        0.4057142857142857,
+        "other_new#25"
+      ],
+      "relay": [
+        0.28125,
+        "other_new#5"
+      ],
+      "reserves": [
+        0.30612244897959184,
+        "other_new#14"
+      ],
+      "rings": [
+        0.28,
+        "other_new#4"
+      ],
+      "seats": [
+        0.31413612565445026,
+        "other_new#30"
+      ],
+      "spools": [
+        0.2268041237113402,
+        "other_new#3"
+      ],
+      "strata": [
+        0.3626373626373626,
+        "other_new#25"
+      ],
+      "tilebank": [
+        0.2781065088757396,
+        "other_new#14"
+      ],
+      "timetable": [
+        0.6073619631901841,
+        "other_new#29"
+      ]
+    }
+  },
+  "release": "34e9872b93e31f5b7d78d00a2b9948461e74c1be546837e22ff7c0deac8a2833",
+  "rule": "one direct, greedy completion, no hints, retries, retrieval or edits. Every task must pass.",
+  "runner": "2bd9ecdd642984e2181e1651783cd768f4f21e0360d9e09972007ba59c439c23",
+  "training": false
+}

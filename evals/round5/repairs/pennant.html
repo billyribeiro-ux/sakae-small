@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Signal Post</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui}
+:root{--paper:#f6f1df;--ink:#152d4c}
+main{max-width:1450px;margin:auto;padding:clamp(16px,4vw,70px)}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header,small,output,figcaption{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.07em}
+header{padding-bottom:16px;border-bottom:1px solid currentColor}
+section{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:center;gap:4vw;padding:3vw 0}
+h1{font-size:clamp(2.25rem,6.9vw,7rem);line-height:1.03;letter-spacing:-.045em;font-weight:500;margin:.23em 0;text-wrap:balance}
+p{max-width:33ch;margin:1.4em 0}
+figure{margin:0;min-width:0;position:relative}
+canvas,svg{width:100%;display:block}
+canvas{height:min(50vw,620px)}
+figcaption{padding:.65em 0;display:flex;justify-content:space-between}
+button{padding:.9rem 1.4rem;background:var(--ink);color:var(--paper);border:0;font:600 1rem system-ui;cursor:pointer;min-height:46px}
+button:focus-visible{outline:3px solid currentColor;outline-offset:5px;outline-color:var(--ink)}
+output{display:block;min-height:1.5em;margin-top:1em}
+@media(max-width:760px){section{grid-template-columns:1fr;gap:16px}figure{grid-row:1}canvas{height:min(88vw,40svh)}svg{max-height:40svh}p{margin:.65em 0 1em}figcaption{font-size:10px}}
+h1{font-weight:800;letter-spacing:-.03em}button{border-radius:3px}
+</style>
+</head><body>
+<main>
+<header><strong>RACE DAY / 01</strong><span>Signal Post</span></header>
+<section>
+<article>
+<h1>Signal Post</h1>
+<p>Raise the vermilion pennant to signal the start of the regatta. Press again to lower it.</p>
+<button type="button" aria-pressed="false">Hoist</button>
+<output></output>
+</article>
+<figure><svg viewBox="0 0 600 500" role="img" aria-label="A red swallowtail pennant on a brass mast">
+        <rect width="600" height="500" fill="#95c6c5"/>
+        <circle cx="441" cy="117" r="64" fill="#fef1b4"/>
+        <path fill="#25617c" d="M0 370Q63 337 162 377T320 364T600 351V500H0Z"/>
+        <path fill="#193452" d="M0 398Q78 436 182 400T381 399T600 408V500H0Z"/>
+        <path fill="#e9c683" d="M76 472H338V500H76Z"/>
+        <path stroke="#182d40" stroke-width="11" d="M189 43V481"/>
+        <path stroke="#d19b33" stroke-width="4" d="M186 43V481"/>
+        <circle cx="189" cy="40" r="14" fill="#985116"/>
+        <g id="flag"><path fill="#cb3927" d="M196 48H475L390 105 475 162H196Z"/>
+        <path fill="#fff6d9" d="M228 48H274V162H228Z"/>
+        <circle cx="328" cy="105" r="22" fill="#fff6d9"/></g></svg>
+        <figcaption>Coastal signals • No. 01</figcaption></figure>
+</section></main>
+<script type="module">
+const action=document.querySelector('button')
+const message=document.querySelector('output')
+const reduce=matchMedia('(prefers-reduced-motion: reduce)')
+let on=false
+function toggle(){
+  on=!on
+  action.setAttribute('aria-pressed',String(on))
+  message.textContent=on?'At masthead':''
+  return on?1:0
+}
+const pennant=document.querySelector('#flag')
+function draw(t){pennant.setAttribute('transform','translate(0 '+(248*(1-t))+')')}
+
+const track={position:0}
+draw(0)
+const timeline=gsap.to(track,{position:1,duration:.65,ease:'power2.inOut',paused:true,onUpdate(){draw(track.position)}})
+function finish(){timeline.pause();timeline.progress(Number(on));draw(Number(on))}
+reduce.addEventListener('change',finish)
+action.addEventListener('click',()=>{
+  toggle()
+  if(reduce.matches)finish()
+  else if(on)timeline.play()
+  else timeline.reverse()
+})
+addEventListener('pagehide',event=>{
+  if(!event.persisted){timeline.kill();reduce.removeEventListener('change',finish)}
+})
+
+</script></body></html>

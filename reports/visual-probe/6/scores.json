@@ -1,0 +1,165 @@
+{
+  "round": 6,
+  "known_tasks": true,
+  "training": false,
+  "first_pass": false,
+  "attempts": 1,
+  "protocol": "d9076de2432c2eb5e76ca94dfa6170151a37965f445bd8df9626a40516bf5e0d",
+  "run": {
+    "count": 16,
+    "plan": "d9076de2432c2eb5e76ca94dfa6170151a37965f445bd8df9626a40516bf5e0d",
+    "seconds": 130.4873948329914,
+    "peak": 21262060278,
+    "device": "Apple M3 Ultra"
+  },
+  "total": 16,
+  "passed": 0,
+  "tracks": {
+    "3d": [
+      0,
+      4
+    ],
+    "motion": [
+      0,
+      4
+    ],
+    "layout": [
+      0,
+      4
+    ],
+    "svelte": [
+      0,
+      4
+    ]
+  },
+  "decisions": {
+    "cargo": {
+      "track": "3d",
+      "passed": false,
+      "reason": "control missing",
+      "answer": "886a7e0ede8e9a9729b729fe26dbd46d4359ce58405a02cad0fdc38a2de86b23",
+      "grade": "25a5ea6b423930577be7df1118ab7952f424a8ac27019b357ad423bdfe8083e2",
+      "frames": 3
+    },
+    "scope": {
+      "track": "3d",
+      "passed": false,
+      "reason": "locator.click: Timeout 2100ms exceeded.",
+      "answer": "38523aebce85d62171ff74ebe04d57790cbe630c3e4901829a9344c242123c31",
+      "grade": "f5472f2968a0d10a0f0f279de5a64fce5b238eefb9a2ec679a36e9e47e2ee308",
+      "frames": 9
+    },
+    "pages": {
+      "track": "3d",
+      "passed": false,
+      "reason": "accessibility; interruption state; return state",
+      "answer": "6545159e4ccb8e9bd14a84d482c8c2d783e7c4feb525e28408a588801205d76a",
+      "grade": "e4ecb05b9230d2483f57d4dac6ae0044253613f77875902295f4941de93080c7",
+      "frames": 14
+    },
+    "plunger": {
+      "track": "motion",
+      "passed": false,
+      "reason": "Cannot read properties of null (reading 'play'); Cannot read properties of null (reading 'reverse'); horizontal overflow; live GSAP tween; can't access property \"play\", animation is null; can't access property \"reverse\", animation is null; null is not an object (evaluating 'animation.play'); null is not an object (evaluating 'animation.reverse')",
+      "answer": "2cb204bd8fa201192ea8c4fea9d8f966273c4db0eaa8f0f0742dbacc439fd50d",
+      "grade": "7cfdcb95d1edfd479d5b503f9df23e68e44a7311224ce5a85dc4917f21229d8a",
+      "frames": 42
+    },
+    "radar": {
+      "track": "motion",
+      "passed": false,
+      "reason": "insufficient progress; insufficient remaining; endpoint drift; endpoint interruption; return state; insufficient change",
+      "answer": "79ff8f298261035eac31a24a3efec5b5312e6745c960dba22c5053683cf4d9a4",
+      "grade": "9ab4aa7bc7aaa99f8e7b6ddebd354ae7f9b66290ddd4222872ac6ab3c2ff677f",
+      "frames": 42
+    },
+    "shaft": {
+      "track": "motion",
+      "passed": false,
+      "reason": "labels; pinned art",
+      "answer": "28d933ed29424a180d35307e802e07c5c877bd47aabcfd8639f30e63986357dc",
+      "grade": "46eee112514c2e1a34588906fc5364da15bb82c7f000158e75529a7ea4556eda",
+      "frames": 45
+    },
+    "clayroom": {
+      "track": "layout",
+      "passed": false,
+      "reason": "named modal; locator.evaluate: Timeout 2100ms exceeded.",
+      "answer": "f66dffcfd8923de4e0457e99a2e86c1b311153294c035ba35606a684ce4f4e68",
+      "grade": "3c649ad2c7fe6946300bbd7e248ee387867ab896ffa6ea8b63fb628088e94305",
+      "frames": 9
+    },
+    "hangar": {
+      "track": "layout",
+      "passed": false,
+      "reason": "named modal; locator.evaluate: Timeout 2100ms exceeded.",
+      "answer": "6eef45774b8a415cfd15d2a8a90465c2c030fce9be0ae74bf5316c4ca1d0a848",
+      "grade": "859906b23a26c25bc38217072a6df1db1450622ea643090752f2b1f04c02533d",
+      "frames": 9
+    },
+    "plum": {
+      "track": "layout",
+      "passed": false,
+      "reason": "endpoint visible initially; named modal; locator.evaluate: Timeout 2100ms exceeded.",
+      "answer": "f3fff12e8e6e84503aefe94cec0c687ee93764d22af64c10c7e715958ff87849",
+      "grade": "4f2d4a786c8aa2414848ec853fb1f589da033770311a2a0c8c9422ae0f85529c",
+      "frames": 9
+    },
+    "onion": {
+      "track": "svelte",
+      "passed": false,
+      "reason": "locator.innerText: Timeout 2100ms exceeded.",
+      "answer": "9b1a35474daead1942142ffb6be356472a869109e019b5928108463076a1ec26",
+      "grade": "b499e804aba0cb1a0ccd0c94c02e3b0e6bdcd5260aae1684237259057f0f0220",
+      "frames": 18
+    },
+    "freeze": {
+      "track": "svelte",
+      "passed": false,
+      "reason": "compile: Expected token }\nhttps://svelte.dev/e/expected_token",
+      "answer": "d689e600f6da78e7ab740df6fb2e5124b001786463f3346bbf3f19ce3fb3187d",
+      "grade": "84487f1029088df3fe4f4cbba9791db70781ea3c3bdb65525c70d042fb0579da",
+      "frames": 0
+    },
+    "spacing": {
+      "track": "svelte",
+      "passed": false,
+      "reason": "compile: Expected token }\nhttps://svelte.dev/e/expected_token",
+      "answer": "662931368b339f63e4b74662dbe6193f0fd3273199210ec74abf2f7d1c800a8e",
+      "grade": "84487f1029088df3fe4f4cbba9791db70781ea3c3bdb65525c70d042fb0579da",
+      "frames": 0
+    },
+    "glasshouse": {
+      "track": "3d",
+      "passed": false,
+      "reason": "event_directive_deprecated; missing visible artwork",
+      "answer": "0f7f2c7e573ad559b3390da714c1b203b9cb896ac4819e12c4b9a362393eac0d",
+      "grade": "4d8002a4316c56990ff6349d8e4ebcc109f249bafdc80fbea73dbb84208bea6c",
+      "frames": 0
+    },
+    "sliderule": {
+      "track": "motion",
+      "passed": false,
+      "reason": "a11y_accesskey; a11y_no_redundant_roles; accessibility; locator.click: Timeout 2100ms exceeded.",
+      "answer": "61fbd1febe0a85987a7f20b79c570787824fdeabdb93658676edfa4cc19f2f92",
+      "grade": "1617f304e93f592f4b06b8fb42118a263854e620c5e4c331d6fb9984a044c4b7",
+      "frames": 27
+    },
+    "tailor": {
+      "track": "layout",
+      "passed": false,
+      "reason": "event_directive_deprecated; handleKeydown is not defined; heading; control missing; Can't find variable: handleKeydown",
+      "answer": "4444a1bfec576b129d826a5a29a0b646e804e1f922abccd08bd895b5a9c785c6",
+      "grade": "1c11cfb4ac47a5ddf92b3450a080bd19c4729514a7f3d97dcdf462aaa1b40898",
+      "frames": 9
+    },
+    "filltool": {
+      "track": "svelte",
+      "passed": false,
+      "reason": "event_directive_deprecated; css_unused_selector; accessibility; live status",
+      "answer": "65316a3b9644baa0382ecc2a203b5d94422decde4c581e9899a4d268ff76b5ca",
+      "grade": "ba0efc2935dfdce255f2667b3bbcf1cc7520031939ec53edb4e3f1ac9baa1fc3",
+      "frames": 18
+    }
+  }
+}

@@ -1,0 +1,227 @@
+{
+  "results": {
+    "examples": {
+      "fox": {
+        "passed": false,
+        "reason": "named modal; locator.evaluate: Timeout 2100ms exceeded.",
+        "frames": 9,
+        "runs": 9,
+        "warnings": [],
+        "prompt": "f6481b180cde1f2e6e506dad5dea745bc0ffbb7db054d6cd457ccd52ee9866f7",
+        "tokens": 1746,
+        "finish": "stop",
+        "output": "921aa05a454ead170467fb3d871f7b53fd8f81175538158ed1c033599c47a8f2",
+        "grade": "f9060464215af1ac5ef0193f40784fcee71b7cbff2840e4a194e817fe327940a"
+      },
+      "gate": {
+        "passed": false,
+        "reason": "return state; control missing",
+        "frames": 33,
+        "runs": 9,
+        "warnings": [],
+        "prompt": "7e98587e534ec5c799615e602078bbfd0b60de32d32098bb8f7dc581f818808a",
+        "tokens": 1721,
+        "finish": "stop",
+        "output": "0355f21b77d46374ad8bae84f952730800575d8ff74bc0784a5fe679d616a199",
+        "grade": "0b37202ee5dbbf764591a768aa98231ed4d92f06601c181d98fd7072c76d75ff"
+      },
+      "plan": {
+        "passed": false,
+        "reason": "event_directive_deprecated; accessibility; live status",
+        "frames": 18,
+        "runs": 9,
+        "warnings": [
+          "event_directive_deprecated",
+          "event_directive_deprecated",
+          "event_directive_deprecated",
+          "event_directive_deprecated"
+        ],
+        "prompt": "28956f4c59b51463a22f5a3e0d540af4dfa3bc60736ea0ef5232c81c0a1c8c62",
+        "tokens": 1269,
+        "finish": "stop",
+        "output": "72977c597555958830c136b38ade418d394406dbc4a15dbe05595b85a8ceee24",
+        "grade": "d8039400fdd18852d2f742edb0e4169de1c32077c9dbfb38635435ea3c154f34"
+      },
+      "bridge": {
+        "passed": false,
+        "reason": "accessibility; activation; interruption state; Cannot set properties of undefined (setting 'y'); reduced endpoint; locator.click: Timeout 2100ms exceeded.",
+        "frames": 13,
+        "runs": 3,
+        "warnings": [],
+        "prompt": "e2430bcceba7f9826914a47886423d41f0ec6118ca1419aea52c1732912093f2",
+        "tokens": 1803,
+        "finish": "stop",
+        "output": "92253c545f45a1ef2286ad90bee65d370061e5563ccb05ec2e65595993a86e46",
+        "grade": "92075e938d079eff020e2d53ee08a707cc11e07ea2c53d5b3e3bdf46cf782583"
+      },
+      "supper": {
+        "passed": false,
+        "reason": "heading; named modal; locator.evaluate: Timeout 2100ms exceeded.",
+        "frames": 9,
+        "runs": 9,
+        "warnings": [],
+        "prompt": "0356550fd680ed882928256c48539134ce6f8a67e3c27c7c634ad30b13f2db8f",
+        "tokens": 1448,
+        "finish": "stop",
+        "output": "b09a4204c7e31b5e59464bccdd7d74d15baaf516b9e38ee87aac53a5c33d6c45",
+        "grade": "45a173ae8fb761515f6b74646b13c720f202f8307f604e4e1b96dd021115ea57"
+      },
+      "light": {
+        "passed": false,
+        "reason": "live GSAP tween; activation; interruption state",
+        "frames": 42,
+        "runs": 9,
+        "warnings": [],
+        "prompt": "4d040567f47473c22478e69ecd5ae49b9257f00db1184117b575c60be350aed1",
+        "tokens": 1689,
+        "finish": "stop",
+        "output": "ce62eb69ff0f9758d0b15a9579eb5c9e42da4af36476df46ac1ff794b3149c04",
+        "grade": "07b4450478807a6df64c1bbb221e3f6ab641571410862cc51694a737b6dfc131"
+      },
+      "pack": {
+        "passed": false,
+        "reason": "class_directive_deprecated; event_directive_deprecated; accessibility; live status; locator.click: Timeout 2100ms exceeded.",
+        "frames": 18,
+        "runs": 9,
+        "warnings": [
+          "class_directive_deprecated",
+          "class_directive_deprecated",
+          "event_directive_deprecated"
+        ],
+        "prompt": "45c027e50703a7687af710460806bb4dd85dbe3eb3f913b85eedff4043ddbead",
+        "tokens": 1740,
+        "finish": "stop",
+        "output": "cf7b6f9dc3e59ec7a07baa18bf23f5eabfe78694a1f92ef0c08fd0277649f21e",
+        "grade": "87950a48802c26301c18c02941e1dc246ba4f488879f7ffb0b8ce8a4467f5356"
+      },
+      "dial": {
+        "passed": false,
+        "reason": "anim.onUpdate is not a function; accessibility; activation; locator.click: Timeout 2100ms exceeded.; reduced endpoint",
+        "frames": 9,
+        "runs": 3,
+        "warnings": [],
+        "prompt": "f31eec96139d051fa6bc4052d7cfaba8fa6ccd686599c1ee9e3d8d2cda12b877",
+        "tokens": 1745,
+        "finish": "stop",
+        "output": "1c3885dac4826c8ab254bd62d7ed06bfd4d63349d57ae15bddccebd144740767",
+        "grade": "d6c5205e0dd37ac495fac71e530f966e5d16c0eddfbdccafe049973c14520bec"
+      }
+    },
+    "combined": {
+      "fox": {
+        "passed": true,
+        "reason": "behavior_verified",
+        "frames": 18,
+        "runs": 9,
+        "warnings": [],
+        "prompt": "f6481b180cde1f2e6e506dad5dea745bc0ffbb7db054d6cd457ccd52ee9866f7",
+        "tokens": 682,
+        "finish": "stop",
+        "output": "b38851b6cb97b12f338b35e192cad9d644b86f24f0e8273577660c818a16e660",
+        "grade": "1325faf4df99b30f529c6a7989840a7c7a22e392ddff06d93cef5fb6927879e2"
+      },
+      "gate": {
+        "passed": false,
+        "reason": "one requested code fence required",
+        "frames": 0,
+        "runs": 0,
+        "warnings": [],
+        "prompt": "7e98587e534ec5c799615e602078bbfd0b60de32d32098bb8f7dc581f818808a",
+        "tokens": 3072,
+        "finish": "length",
+        "output": "01b9f4432bd3a08b94adab0f3c910db7ec6b5bbcd4fda678b81bd8e1bb9ad6c9",
+        "grade": "0fe7966f1bf0cefb3a5c8100e270453e0a431cde2b29698caad901eeefcab100"
+      },
+      "plan": {
+        "passed": false,
+        "reason": "a11y_role_has_required_aria_props; a11y_role_supports_aria_props; Cannot read properties of undefined (reading 'cost'); heading; control missing; can't access property \"cost\", options.find(...) is undefined; undefined is not an object (evaluating 'options.find((o) => o.label === get(selected)).cost')",
+        "frames": 9,
+        "runs": 9,
+        "warnings": [
+          "a11y_role_has_required_aria_props",
+          "a11y_role_supports_aria_props"
+        ],
+        "prompt": "28956f4c59b51463a22f5a3e0d540af4dfa3bc60736ea0ef5232c81c0a1c8c62",
+        "tokens": 444,
+        "finish": "stop",
+        "output": "3e75ec36fbf1871b3bd2dbe048d57b6ea894d1d25b83e2703ebe349cba7f4727",
+        "grade": "056fa9bc9477a4ebafa809fd1d594e98d2279a09f1d3cdf0b05c3c7c9ed43a2d"
+      },
+      "bridge": {
+        "passed": false,
+        "reason": "Invalid or unexpected token; accessibility; activation; perspective draw; interruption state; reduced endpoint",
+        "frames": 14,
+        "runs": 3,
+        "warnings": [],
+        "prompt": "e2430bcceba7f9826914a47886423d41f0ec6118ca1419aea52c1732912093f2",
+        "tokens": 824,
+        "finish": "stop",
+        "output": "f8a3a7876ee09db35d397ebb908ed703b22a236148aba26721f4bd374b755cee",
+        "grade": "fdb19b185e73c276343ee0b6243de9c45d650cf2afeb907e9cca227a85906915"
+      },
+      "supper": {
+        "passed": true,
+        "reason": "behavior_verified",
+        "frames": 18,
+        "runs": 9,
+        "warnings": [],
+        "prompt": "0356550fd680ed882928256c48539134ce6f8a67e3c27c7c634ad30b13f2db8f",
+        "tokens": 378,
+        "finish": "stop",
+        "output": "05207bb1504786f611eba37828f22964a138cdeaf592f1914e3066266188d732",
+        "grade": "bbec36e3cd7bd4db109d7c382cdf09ee712ca0087a7d0399b0b4f7c08f557900"
+      },
+      "light": {
+        "passed": false,
+        "reason": "one requested code fence required",
+        "frames": 0,
+        "runs": 0,
+        "warnings": [],
+        "prompt": "4d040567f47473c22478e69ecd5ae49b9257f00db1184117b575c60be350aed1",
+        "tokens": 3072,
+        "finish": "length",
+        "output": "af1535277c9fbbd9daeefa15cdaa8d5d33639c014c987986c3738bb64e3ba84f",
+        "grade": "2ef6f681cad00e4c0a4502a03d4899078db97465a05b301b74e0e820ff44a0fd"
+      },
+      "pack": {
+        "passed": true,
+        "reason": "behavior_verified",
+        "frames": 18,
+        "runs": 9,
+        "warnings": [],
+        "prompt": "45c027e50703a7687af710460806bb4dd85dbe3eb3f913b85eedff4043ddbead",
+        "tokens": 511,
+        "finish": "stop",
+        "output": "ebfdf7560de415a2d2339e6361f090bb9e96bae0755185d9c0a92ce22acc5891",
+        "grade": "33cf613e158276153367bef78079a2a529eba4e274723ba09a07c07f789c08fe"
+      },
+      "dial": {
+        "passed": false,
+        "reason": "Identifier 'right' has already been declared; activation; perspective draw; interruption state; reduced endpoint",
+        "frames": 14,
+        "runs": 3,
+        "warnings": [],
+        "prompt": "f31eec96139d051fa6bc4052d7cfaba8fa6ccd686599c1ee9e3d8d2cda12b877",
+        "tokens": 1138,
+        "finish": "stop",
+        "output": "99ea44f70bcc05fa914e5ad7d14fc6e4c5b98e50b9a72d82c4b35af19aa5db75",
+        "grade": "3a42be0164e33a4f50924d5d47961ce8b63270a06a7fd80c023a1d4abd2ff5f1"
+      }
+    }
+  },
+  "scores": {
+    "examples": {
+      "passed": 0,
+      "runs": 60,
+      "frames": 151,
+      "tokens": 13161
+    },
+    "combined": {
+      "passed": 3,
+      "runs": 42,
+      "frames": 91,
+      "tokens": 10121
+    }
+  },
+  "seal": "ee53ef77aef1204f88c19755b43498c26e347b1ffd8e8b510291ddd555dbb1fb"
+}

@@ -1,0 +1,28 @@
+{
+  "plan": "ca55ca98102f7811fb3e85c891911cb6eef267aac60c15e718ffdb5c325334c4",
+  "pilot_seed": 20270110,
+  "existing": {
+    "passed": [
+      6,
+      8,
+      8
+    ],
+    "replication_passed": 16,
+    "replication_total": 16,
+    "overall_passed": 22,
+    "overall_total": 24,
+    "unique_answers": 18
+  },
+  "prefill": {
+    "passed": [
+      8,
+      8,
+      7
+    ],
+    "replication_passed": 15,
+    "replication_total": 16,
+    "overall_passed": 23,
+    "overall_total": 24,
+    "unique_answers": 18
+  }
+}

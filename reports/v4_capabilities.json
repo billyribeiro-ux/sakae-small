@@ -1,0 +1,71 @@
+{
+  "published": {
+    "sft_train": {
+      "release": 64,
+      "transaction": 31,
+      "http": 32,
+      "gpu": 48
+    },
+    "dpo_v4_train": {
+      "gpu": 175,
+      "transaction": 18,
+      "http": 224,
+      "release": 224
+    }
+  },
+  "receipt": "05109a71dd39f1f7b51b270a55627c8d485a3b0d10325a2499a7f6aa5129557c",
+  "drivers": {
+    "pipeline/v4_capability_gate.py": "7d48ca6b4c5348ecfc7630c39c4c6b4d976537df9db7215b8f2b002e9f57413e",
+    "pipeline/v4_capabilities.py": "c8f95fba86830cf020281c9b5c43d85bd44fae75e35d20f116317a44ff321e7a",
+    "toolchains/v4/study/transactions.mjs": "dd8f0e51f97cf3d9566dfd958eebf16bf1d3cd7943faa20d2f0f39b69ba6cd62",
+    "toolchains/v4/web/gpu.cjs": "ad4f9b266c78914ee8f5dffd26a9ab43c8ed768abdec63885b40743dd5de72fc",
+    "toolchains/v4/web/pnpm-lock.yaml": "34dc4ac282da8a9a96c51551da7d645882590d17d712ce4a633a1727cd8865f8",
+    "toolchains/v4/study/pnpm-lock.yaml": "7938b012272b7eeac26e6fc36be50fc0445c48c8a1c66bef699f35dd2268d932"
+  },
+  "shipping": {
+    "patched": 256,
+    "caught": 256
+  },
+  "wgsl": [
+    {
+      "browser": "chromium",
+      "version": "161.0.8219.4",
+      "checked": 256,
+      "detected": 256,
+      "worst": 0.00022397333353652016,
+      "worstPlain": 1.5291312926990486e-07,
+      "minBroken": 0.10546875,
+      "adapter": "google",
+      "architecture": "swiftshader",
+      "samples": 67
+    },
+    {
+      "browser": "webkit",
+      "version": "27.2",
+      "checked": 256,
+      "detected": 256,
+      "worst": 2.384185793236071e-07,
+      "worstPlain": 1.5291312926990486e-07,
+      "minBroken": 0.10546875,
+      "adapter": "apple",
+      "architecture": "apple",
+      "samples": 67
+    }
+  ],
+  "postgres": {
+    "checked": 189,
+    "controls": 189,
+    "rollbacks": 189,
+    "races": 189,
+    "tenant": 189,
+    "stale": 189,
+    "denied": 189,
+    "engine": "postgres (PostgreSQL) 18.7"
+  },
+  "axum": {
+    "correct": 256,
+    "controls": 256,
+    "requests": 3584
+  },
+  "passed": true
+}

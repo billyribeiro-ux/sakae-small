@@ -1,0 +1,9 @@
+{
+  "reward": -0.45,
+  "passed": false,
+  "reason": "cargo_test_failed",
+  "diagnostics": [
+    "error[E0382] L86:20: use of moved value: `app` — value used here after move"
+  ],
+  "id": "0e4aeb1e349eb0bbd7f072f8d2371831574a5dff1479cc59089c28405502c1be"
+}

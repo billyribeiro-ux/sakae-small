@@ -1,0 +1,11 @@
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -9,7 +9,7 @@
+ struct Backend { slots: Arc<Semaphore>, counts: Arc<DashMap<String, u64>>, write: Writer }
+ 
+ async fn upload(State(b): State<Backend>, Path(channel): Path<String>, data: Bytes) -> StatusCode {
+-    let Ok(_) = b.slots.clone().try_acquire_owned() else { return StatusCode::TOO_MANY_REQUESTS; };
++    let Ok(_permit) = b.slots.clone().try_acquire_owned() else { return StatusCode::TOO_MANY_REQUESTS; };
+     let _time = jiff::Timestamp::now();
+     if (b.write)(channel.clone(), data.to_vec()).await.is_err() {
+         return StatusCode::INTERNAL_SERVER_ERROR;

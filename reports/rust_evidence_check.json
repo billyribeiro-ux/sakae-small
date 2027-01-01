@@ -1,0 +1,22 @@
+{
+  "trials_recounted": 19,
+  "selected": [
+    "locked11",
+    "second11"
+  ],
+  "compiler_rechecks": 36,
+  "prompt_rechecks": 36,
+  "full_credit": {
+    "locked11": {
+      "build": 8,
+      "bug_fix": 8
+    },
+    "second11": {
+      "build": 8,
+      "bug_fix": 8
+    }
+  },
+  "all_full_credit": true,
+  "guided_behavior_passed": true,
+  "full_training_allowed": false
+}

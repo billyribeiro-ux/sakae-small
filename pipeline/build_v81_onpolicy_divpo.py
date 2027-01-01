@@ -26,8 +26,8 @@ def sha256_file(p: Path) -> str:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--data-dir", default="/Users/billyribeiro/sakae-small/data/sakae_clean_v8")
-    ap.add_argument("--harvest-jsonl", default="/Users/billyribeiro/sakae-small/data/sakae_clean_v8/onpolicy_svelte5_harvest.jsonl")
+    ap.add_argument("--data-dir", default="/Users/billyribeiro/sakae-mini/data/sakae_clean_v8")
+    ap.add_argument("--harvest-jsonl", default="/Users/billyribeiro/sakae-mini/data/sakae_clean_v8/onpolicy_svelte5_harvest.jsonl")
     ap.add_argument("--seed", type=int, default=20261214)
     args = ap.parse_args()
 

@@ -1,0 +1,174 @@
+{
+  "binding": "7afe389969b1bdd676224a8110a806c8d372ea9b3c81288ccafeba2039b80c24",
+  "grade": {
+    "passed": true,
+    "reason": "behavior_verified",
+    "warnings": [],
+    "runs": [
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": false,
+        "issues": [],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_loft-chromium-360-motion-initial.png",
+            "sha256": "850b079c834a2e2bd2fc220cf5c6d307ae25d50ca54217ce406d7e1baba5e4ef"
+          },
+          "end": {
+            "file": "pilot_loft-chromium-360-motion-end.png",
+            "sha256": "374cbdab58904aaabc1e44ac5acd154e0064172515410d2019bbd388f5c7c104"
+          }
+        },
+        "violations": []
+      },
+      {
+        "name": "chromium",
+        "width": 1280,
+        "reduced": false,
+        "issues": [],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_loft-chromium-1280-motion-initial.png",
+            "sha256": "bb7f7d14947f9796d77f65254b068f98636fe7fbbe5ebce4fa0f559b3fec71e6"
+          },
+          "end": {
+            "file": "pilot_loft-chromium-1280-motion-end.png",
+            "sha256": "ab22520aa41460436c105d38059679cdfee6ab33760866ffb12d6d1c553b9e69"
+          }
+        },
+        "violations": []
+      },
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": true,
+        "issues": [],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_loft-chromium-360-still-initial.png",
+            "sha256": "850b079c834a2e2bd2fc220cf5c6d307ae25d50ca54217ce406d7e1baba5e4ef"
+          },
+          "end": {
+            "file": "pilot_loft-chromium-360-still-end.png",
+            "sha256": "374cbdab58904aaabc1e44ac5acd154e0064172515410d2019bbd388f5c7c104"
+          }
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 360,
+        "reduced": false,
+        "issues": [],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_loft-firefox-360-motion-initial.png",
+            "sha256": "eb16b27fdbbb02c0edbb9f72336e0c36b87602ec61228b501105e58b1275a5c0"
+          },
+          "end": {
+            "file": "pilot_loft-firefox-360-motion-end.png",
+            "sha256": "35b81ffeba25d8dfdfaf367aba248a71d01c3eb24fc874841978f85235f0e4a2"
+          }
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 1280,
+        "reduced": false,
+        "issues": [],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_loft-firefox-1280-motion-initial.png",
+            "sha256": "9f4ef518b04dbd6ce867b9d49e4a5296c86ab4ea7f1966562f3ea634bbd82bdc"
+          },
+          "end": {
+            "file": "pilot_loft-firefox-1280-motion-end.png",
+            "sha256": "84c700f34c4636cc4d3b426bb3754a6154a0c5054a64067bb2337f7aa6baa8ff"
+          }
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 360,
+        "reduced": true,
+        "issues": [],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_loft-firefox-360-still-initial.png",
+            "sha256": "eb16b27fdbbb02c0edbb9f72336e0c36b87602ec61228b501105e58b1275a5c0"
+          },
+          "end": {
+            "file": "pilot_loft-firefox-360-still-end.png",
+            "sha256": "35b81ffeba25d8dfdfaf367aba248a71d01c3eb24fc874841978f85235f0e4a2"
+          }
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 360,
+        "reduced": false,
+        "issues": [],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_loft-webkit-360-motion-initial.png",
+            "sha256": "f0fbb50ac397bd7084ebfddd12d3b6df155937104b60816f42bb6c5187233ea4"
+          },
+          "end": {
+            "file": "pilot_loft-webkit-360-motion-end.png",
+            "sha256": "8ff4275b3fd85f03a7d3d7561622879acda26ace7d333c34f395a2c5551a23f5"
+          }
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 1280,
+        "reduced": false,
+        "issues": [],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_loft-webkit-1280-motion-initial.png",
+            "sha256": "908e39715a2f9fdd0c6f84653aba08b11d724e71babe287678009e96a692ba3e"
+          },
+          "end": {
+            "file": "pilot_loft-webkit-1280-motion-end.png",
+            "sha256": "ea28be8a4a2d323c9f479f2799ea35d25f80c38cd425abd0e5526e7ebc38c9f2"
+          }
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 360,
+        "reduced": true,
+        "issues": [],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_loft-webkit-360-still-initial.png",
+            "sha256": "f0fbb50ac397bd7084ebfddd12d3b6df155937104b60816f42bb6c5187233ea4"
+          },
+          "end": {
+            "file": "pilot_loft-webkit-360-still-end.png",
+            "sha256": "8ff4275b3fd85f03a7d3d7561622879acda26ace7d333c34f395a2c5551a23f5"
+          }
+        }
+      }
+    ]
+  }
+}

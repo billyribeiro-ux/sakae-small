@@ -1,0 +1,6 @@
+base oven False ['mid no intermediate frame']
+base barrier False ['Pivot should stay fixed during rotation.']
+base wheel True []
+base koi False ['Moving subject crosses the frame. Reduce travel or part dimensions and keep the full path in the central image area.']
+base delivery False ['mid no intermediate frame']
+base ['rocket', 'wheel', 'carriage', 'liftkite']

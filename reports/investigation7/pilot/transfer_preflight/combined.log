@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/Users/billyribeiro/sakae-mini/reports/investigation7/pilot/transfer.py", line 97, in <module>
+    if k in ('seal','examples','combined'):decode(k)
+                                           ~~~~~~^^^
+  File "/Users/billyribeiro/sakae-mini/reports/investigation7/pilot/transfer.py", line 23, in decode
+    require(pins['snapshot']==spec['model'],'revision')
+                              ~~~~^^^^^^^^^
+KeyError: 'model'

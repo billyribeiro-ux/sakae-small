@@ -1,0 +1,271 @@
+{
+  "targeted": "77 passed in 20.26s",
+  "redteam": "Red-Team Agentic Gate self-test: gold=14/14 PASS, negative=14/14 FAIL",
+  "full_suite": "24 failed, 111 passed, 2 skipped in 25.28s",
+  "failures": [
+    {
+      "test": "test_e2e_gate_catches_all_6_real_sakae_small_live_failures",
+      "file": "evals/test_v18_generators_and_e2e_gate.py",
+      "first_error": "assert 0 >= 1"
+    },
+    {
+      "test": "test_v7_audit_receipt_exit_gate",
+      "file": "pipeline/test_sakae_clean_v7.py",
+      "first_error": "FileNotFoundError: [Errno 2] No such file or directory: 'data/sakae_clean_v7/V7_AUDIT_RECEIPT.json'"
+    },
+    {
+      "test": "test_v7_release_manifest_and_cpu_check_data_receipts",
+      "file": "pipeline/test_sakae_clean_v7.py",
+      "first_error": "FileNotFoundError: [Errno 2] No such file or directory: 'data/sakae_clean_v7/RELEASE_MANIFEST.json'"
+    },
+    {
+      "test": "test_v7_stage2a_config_telemetry_backed_guards",
+      "file": "pipeline/test_sakae_clean_v7.py",
+      "first_error": "FileNotFoundError: [Errno 2] No such file or directory: 'trainer/sakae_small_config_clean_v7.json'"
+    },
+    {
+      "test": "test_v8_config_hyperparameters_within_guards",
+      "file": "pipeline/test_sakae_clean_v8.py",
+      "first_error": "FileNotFoundError: [Errno 2] No such file or directory: 'trainer/sakae_small_config_clean_v8.json'"
+    },
+    {
+      "test": "test_v8_audit_receipt_and_no_shortcuts",
+      "file": "pipeline/test_sakae_clean_v8.py",
+      "first_error": "FileNotFoundError: [Errno 2] No such file or directory: 'data/sakae_clean_v8/V8_AUDIT_RECEIPT.json'"
+    },
+    {
+      "test": "test_v8_cpu_check_data_receipts",
+      "file": "pipeline/test_sakae_clean_v8.py",
+      "first_error": "FileNotFoundError: [Errno 2] No such file or directory: 'data/sakae_clean_v8/SFT_CHECK_DATA_CPU.json'"
+    },
+    {
+      "test": "test_required_deliverables_exist",
+      "file": "pipeline/test_sakae_small_corpus.py",
+      "first_error": "AssertionError: Missing deliverable: data/release_v1/sft_train.jsonl"
+    },
+    {
+      "test": "test_manifest_and_sha256_integrity",
+      "file": "pipeline/test_sakae_small_corpus.py",
+      "first_error": "FileNotFoundError: [Errno 2] No such file or directory: 'data/release_v1/RELEASE_MANIFEST.json'"
+    },
+    {
+      "test": "test_counts_and_9b_domain_mix",
+      "file": "pipeline/test_sakae_small_corpus.py",
+      "first_error": "FileNotFoundError: [Errno 2] No such file or directory: 'data/release_v1/RELEASE_MANIFEST.json'"
+    },
+    {
+      "test": "test_quarantine_accounting_invariant",
+      "file": "pipeline/test_sakae_small_corpus.py",
+      "first_error": "FileNotFoundError: [Errno 2] No such file or directory: 'data/release_v1/QUARANTINE_SUMMARY.json'"
+    },
+    {
+      "test": "test_zero_policy_leaks_independent_rescan",
+      "file": "pipeline/test_sakae_small_corpus.py",
+      "first_error": "FileNotFoundError: [Errno 2] No such file or directory: 'SAKAE_LOCK.json'"
+    },
+    {
+      "test": "test_behavioral_anti_poisoning_gate",
+      "file": "pipeline/test_sakae_small_corpus.py",
+      "first_error": "FileNotFoundError: [Errno 2] No such file or directory: 'data/release_v1/BEHAVIORAL_POISONING_REPORT.json'"
+    },
+    {
+      "test": "test_train_valid_anti_leakage_independent",
+      "file": "pipeline/test_sakae_small_corpus.py",
+      "first_error": "FileNotFoundError: [Errno 2] No such file or directory: 'data/release_v1/LEAKAGE_AND_POLICY_REPORT.json'"
+    },
+    {
+      "test": "test_5axis_per_pool_shortcut_audit",
+      "file": "pipeline/test_sakae_small_corpus.py",
+      "first_error": "FileNotFoundError: [Errno 2] No such file or directory: 'data/release_v1/SHORTCUT_AUDIT.json'"
+    },
+    {
+      "test": "test_targeted_upgrade_pool_and_greenfield_coverage",
+      "file": "pipeline/test_sakae_small_corpus.py",
+      "first_error": "FileNotFoundError: [Errno 2] No such file or directory: 'data/release_v1/sft_train.jsonl'"
+    },
+    {
+      "test": "test_real_tokenizer_budget_and_truncation_gate",
+      "file": "pipeline/test_sakae_small_corpus.py",
+      "first_error": "FileNotFoundError: [Errno 2] No such file or directory: 'data/release_v1/RELEASE_MANIFEST.json'"
+    },
+    {
+      "test": "test_policy_and_behavioral_unit_guards",
+      "file": "pipeline/test_sakae_small_corpus.py",
+      "first_error": "FileNotFoundError: [Errno 2] No such file or directory: 'SAKAE_LOCK.json'"
+    },
+    {
+      "test": "test_multimodal_vlm_integrity_and_image_masking",
+      "file": "pipeline/test_sakae_small_corpus.py",
+      "first_error": "FileNotFoundError: [Errno 2] No such file or directory: 'data/release_v1/RELEASE_MANIFEST.json'"
+    },
+    {
+      "test": "test_stage2_parity_tool_schemas_and_intra_pool_diversity",
+      "file": "pipeline/test_sakae_small_corpus.py",
+      "first_error": "AssertionError: Missing DIVERSITY_AND_PARITY_REPORT.json"
+    },
+    {
+      "test": "test_stage2_redteam_p0_regressions_closed",
+      "file": "pipeline/test_sakae_small_corpus.py",
+      "first_error": "FileNotFoundError: [Errno 2] No such file or directory: 'data/release_v1/sft_train.jsonl'"
+    },
+    {
+      "test": "test_policy_scanner_blocks_rust_prod_unwrap_and_expect",
+      "file": "pipeline/test_sakae_small_corpus.py",
+      "first_error": "FileNotFoundError: [Errno 2] No such file or directory: 'SAKAE_LOCK.json'"
+    },
+    {
+      "test": "TestSakaePipeline.test_redteam_p0_p1_remediations",
+      "file": "test_pipeline.py",
+      "first_error": "AssertionError: 0 not greater than or equal to 96 : v2_staging must be >=50% of 192 prompts, got 0"
+    },
+    {
+      "test": "TestSakaePipeline.test_v2_sft_corpus_and_sab70_alignment_invariants",
+      "file": "test_pipeline.py",
+      "first_error": "FileNotFoundError: [Errno 2] No such file or directory: 'data/sakae_small_v2/sft_train.jsonl'"
+    }
+  ],
+  "skips": [
+    "SKIPPED [1] evals/test_run_sakae_small_extra_suites.py:27: External sibling bundle not present: /Users/billyribeiro/forge-27b-v1/v1/evals/benchmarks/eval_44_bundle_v2.jsonl",
+    "SKIPPED [1] test_pipeline.py:289: local v10 data or Qwen3.5-9B snapshot not present"
+  ],
+  "isolated_replay": {
+    "files": "Working tree test_pipeline.py and current trainers with archived data from 5900511 under temporary root",
+    "summary": "24 passed in 22.22s"
+  },
+  "dry_runs": [
+    {
+      "dry_run_ok": true,
+      "train_rows": 5091,
+      "valid_rows": 547,
+      "grad_accum": 16,
+      "train_mod_grad_accum": 3,
+      "vlm_images_resolved": 314,
+      "density_adjusted_rows": 1475,
+      "batch_conflicts": {
+        "exposures": 7636,
+        "width": 16,
+        "before": 28,
+        "after": 0
+      },
+      "selection_rows": 424,
+      "image_root": "data/sakae_mini_v4_apex/vlm_images",
+      "filtered_contaminated_rust_rows": 0,
+      "filtered_poisoned_reactivity_rows": 0
+    },
+    {
+      "schema": "sakae-v4-dpo-dry-run",
+      "dry_run_ok": true,
+      "num_pairs": 1829,
+      "bad_pairs": 0,
+      "categories": {
+        "xml_tool_hygiene": 262,
+        "ship_auditor_contrastive": 518,
+        "rust_2024_canon": 144,
+        "component_edit": 17,
+        "svelte5_sk37_canon": 471,
+        "webgpu_motion": 175,
+        "drizzle_write": 18,
+        "axum_http": 224
+      },
+      "sha256": "b9159fdeefcf1d3db340f86b126a714cc1edb6cc9f96a59bd3df2cfa76825d08",
+      "density_adjusted_pairs": 0,
+      "batch_conflicts": {
+        "exposures": 1829,
+        "width": 16,
+        "before": 127,
+        "after": 0
+      },
+      "tokenized_pairs": 1829,
+      "max_length": 5286,
+      "config": {
+        "beta": 0.1,
+        "anchor_nll_weight": 0.1,
+        "lr": 1.5e-05,
+        "grad_accum": 16,
+        "epochs": 1.0,
+        "max_seq_len": 20480
+      }
+    },
+    {
+      "schema": "sakae-rlvr-dapo-v3-dry-run",
+      "dry_run_ok": true,
+      "num_prompts": 192,
+      "browser_grounded_audits": 32,
+      "numeric_witnesses": 32,
+      "tracks": [
+        "agentic_grounding",
+        "rust_2024",
+        "ship_auditor",
+        "sk35_ts",
+        "svelte5",
+        "wasm32"
+      ],
+      "first_6_scheduled_tracks": [
+        "agentic_grounding",
+        "rust_2024",
+        "ship_auditor",
+        "sk35_ts",
+        "svelte5",
+        "wasm32"
+      ],
+      "frozen_bench_leaks": [],
+      "xml_malformed_penalty": -2.0,
+      "clean_pr_fp_penalty": -1.5,
+      "config": {
+        "group_size": 8,
+        "max_steps": 64,
+        "save_every": 8,
+        "eps_low": 0.2,
+        "eps_high": 0.28,
+        "kl_beta": 0.04,
+        "max_kl_ema": 0.012,
+        "lr": 2.5e-06
+      }
+    }
+  ],
+  "study": {
+    "tsc": "Passed in separate study fixture with tsconfig and icons declaration under toolchains/v4/study",
+    "rust": "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.69s",
+    "wasm": "    Finished `dev` profile [unoptimized] target(s) in 0.20s",
+    "vp_test": "Tests  3 passed (3)",
+    "build": "passed",
+    "health": 200,
+    "browser": "incident visible, empty title",
+    "console_stream": "mock response",
+    "timing": "Prior local fixture run retained for historical reference"
+  },
+  "repetition": {
+    "forms": "v4_diversity.json",
+    "neighbors": "v4_similarity.json"
+  },
+  "visual": {
+    "all_files": 242,
+    "train_refs": 309,
+    "valid_refs": 5,
+    "distinct_referenced_paths": 176,
+    "distinct_referenced_payloads": 176,
+    "shared_payloads": 0
+  },
+  "receipt": "05109a71dd39f1f7b51b270a55627c8d485a3b0d10325a2499a7f6aa5129557c",
+  "hash_verification": [
+    "32 live files verified",
+    "train b1b5bb105414a07a42d797f6c1c347c4e40ef48c7f9a7ae743b1258b0a6aac6f",
+    "valid d61af23ce5fe1649c4101114fb3b42da0dfe3648ed03ee1eac009a25eab44d7e",
+    "dpo 099671d485ddf63e7ed7f3aecc81b882723047ffa507ca725dc1f7b912a737d1",
+    "rlvr 328e6aa2e5d2197ea3aee3b77891aa4b95e5a8010962536e6c7edae87a73edbc",
+    "142 original images verified"
+  ],
+  "v3_comparison_recheck": {
+    "inputs_matched": 7,
+    "archived_generations": 600,
+    "raw_sha256": "edfcbe43ab4a709ba897d798277b64c4bf6efb74f9ad0af9c0af38de8d4eab35",
+    "response_digests_matched": 600,
+    "method": "Rechecked saved completions and unchanged input files. No new inference."
+  },
+  "package_check": {
+    "python": "3.13.18",
+    "environment": "macos-py313.lock",
+    "checked": 54,
+    "conflicts": 0
+  }
+}

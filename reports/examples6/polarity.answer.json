@@ -1,0 +1,11 @@
+{
+  "id": "polarity",
+  "request": "376cd668b0e923b83d17f3d68292552b9b65eba8c50216e6b879e032adeba736",
+  "prompt": "9b1fdfa2674934e42f9274d2cec1c8f5bd446a78fd80771b88090e1d7f69bfb8",
+  "input_tokens": 544,
+  "response": "82cc2d54788fd895441625c80002c3646dc7fc61bb69103cf44d21f57346a245",
+  "tokens": 167,
+  "sequence": "6535137706d4acdd027c60b674efba98a719d051a48ae384b4f3ce26fdacf033",
+  "finish": "stop",
+  "text": "```rust\nuse wasm_bindgen::prelude::*;\n\n#[wasm_bindgen]\npub fn zero_crossings(signal: &[i16]) -> Vec<u32> {\n    let mut indices = Vec::new();\n    let mut prev_val: Option<i16> = None;\n\n    for (i, &val) in signal.iter().enumerate() {\n        if val == 0 {\n            continue;\n        }\n        if let Some(p) = prev_val {\n            if (p > 0 && val < 0) || (p < 0 && val > 0) {\n                indices.push(i as u32);\n            }\n        }\n        prev_val = Some(val);\n    }\n\n    indices\n}\n```"
+}

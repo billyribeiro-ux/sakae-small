@@ -1,0 +1,9 @@
+{
+  "id": "polarity",
+  "answer": "43e69616a816934f700ea845031e16e726884823c46e8ea80522c889b36db900",
+  "grade": {
+    "passed": false,
+    "reason": "compile",
+    "evidence": "   Compiling sakae_wasm32_canon v0.1.0 (/tmp/wasm32_canon)\nerror[E0425]: cannot find type `Vec` in this scope\n --> src/answer_4eacf13c1a90f74d9b8369438f6340b3bef257eca9d9f5694095c9b5dc9b048d.rs:7:42\n  |\n7 | pub fn zero_crossings(signal: &[i16]) -> Vec<u32> {\n  |                                          ^^^ not found in this scope\n\nerror[E0433]: cannot find type `Vec` in this scope\n --> src/answer_4eacf13c1a90f74d9b8369438f6340b3bef257eca9d9f5694095c9b5dc9b048d.rs:8:22\n  |\n8 |     let mut result = Vec::new();\n  |                      ^^^ use of undeclared type `Vec`\n\nSome errors have detailed explanations: E0425, E0433.\nFor more information about an error, try `rustc --explain E0425`.\nerror: could not compile `sakae_wasm32_canon` (lib test) due to 2 previous errors\n\n"
+  }
+}

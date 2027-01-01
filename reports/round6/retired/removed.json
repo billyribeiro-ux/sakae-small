@@ -1,0 +1,42 @@
+{
+  "files": {
+    "sakae-mini": {
+      "tokenizer_config.json": 1502,
+      "model-00001-of-00002.safetensors": 5358172442,
+      "config.json": 2834,
+      "tokenizer.json": 19989339,
+      "generation_config.json": 210,
+      "EXPORT_RECEIPT.json": 1421,
+      "README.md": 81,
+      "merges.txt": 3353259,
+      "mtp-head.safetensors": 237547964,
+      "chat_template.jinja": 7756,
+      "model-00002-of-00002.safetensors": 1918175495,
+      "vision-tower.safetensors": 912058051,
+      "vocab.json": 6722759,
+      "model.safetensors.index.json": 118239,
+      "video_preprocessor_config.json": 385,
+      "preprocessor_config.json": 390
+    },
+    "sakae-mini-q8": {
+      "tokenizer_config.json": 1502,
+      "model-00001-of-00002.safetensors": 5346607423,
+      "config.json": 2834,
+      "tokenizer.json": 19989339,
+      "generation_config.json": 210,
+      "EXPORT_RECEIPT.json": 1421,
+      "README.md": 81,
+      "merges.txt": 3353259,
+      "mtp-head.safetensors": 289976770,
+      "chat_template.jinja": 7756,
+      "model-00002-of-00002.safetensors": 4167926112,
+      "vision-tower.safetensors": 912058051,
+      "vocab.json": 6722759,
+      "model.safetensors.index.json": 118240,
+      "video_preprocessor_config.json": 385,
+      "preprocessor_config.json": 390
+    }
+  },
+  "before": 5558947840,
+  "after": 24801034240
+}

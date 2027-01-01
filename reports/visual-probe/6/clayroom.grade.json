@@ -1,0 +1,166 @@
+{
+  "id": "clayroom",
+  "answer": "f66dffcfd8923de4e0457e99a2e86c1b311153294c035ba35606a684ce4f4e68",
+  "grade": {
+    "passed": false,
+    "reason": "named modal; locator.evaluate: Timeout 2100ms exceeded.",
+    "warnings": [],
+    "runs": [
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "clayroom-chromium-360-motion-initial.png",
+            "sha256": "0bd33381b0c47a63c8dc93612b7b8df493d32a7b8434b9fc9629f1254fe106f6"
+          }
+        },
+        "violations": []
+      },
+      {
+        "name": "chromium",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "clayroom-chromium-1280-motion-initial.png",
+            "sha256": "c7f7db5cc344c9be0327713dd3beadf0b7cfb38b33944661139beea14eb53baf"
+          }
+        },
+        "violations": []
+      },
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "clayroom-chromium-360-still-initial.png",
+            "sha256": "0bd33381b0c47a63c8dc93612b7b8df493d32a7b8434b9fc9629f1254fe106f6"
+          }
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "clayroom-firefox-360-motion-initial.png",
+            "sha256": "186e5b0964649e36286534fb69e85e2292a777da9f95d5fbd523eeafb5a5e899"
+          }
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "clayroom-firefox-1280-motion-initial.png",
+            "sha256": "65ebe9601526a55683ec601c2cdb256e7c60ca84fa6f7d1ecc1b69359989400b"
+          }
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "clayroom-firefox-360-still-initial.png",
+            "sha256": "186e5b0964649e36286534fb69e85e2292a777da9f95d5fbd523eeafb5a5e899"
+          }
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "clayroom-webkit-360-motion-initial.png",
+            "sha256": "2a2b206d2136e4d5380c8bc83ee0605e6ea6e54764bee1274c93a75724a51ccc"
+          }
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "clayroom-webkit-1280-motion-initial.png",
+            "sha256": "4413d416626d2db9c4858eb042a90d54bb9a52b5f8b3f7cbec2710219629cb6b"
+          }
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "clayroom-webkit-360-still-initial.png",
+            "sha256": "2a2b206d2136e4d5380c8bc83ee0605e6ea6e54764bee1274c93a75724a51ccc"
+          }
+        }
+      }
+    ]
+  }
+}

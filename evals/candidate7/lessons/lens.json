@@ -1,0 +1,18 @@
+[
+  "sft",
+  "svelte",
+  "Return a fenced svelte component called Light table. Render a CSS landscape and a wrapping row of three mutually exclusive buttons, Unfiltered (default), Amber glass and Silver mist. Use Svelte 5 events to change its filter and a status line like “Preview • Unfiltered”. Express selection with aria-pressed.",
+  {
+    "title": "Light table",
+    "button": "Amber glass",
+    "output": "Preview • Amber glass",
+    "kind": "toggle",
+    "details": [],
+    "initial": "Preview • Unfiltered",
+    "undo": "Unfiltered"
+  },
+  [
+    "selected = f}",
+    "selected = filters[0]}"
+  ]
+]

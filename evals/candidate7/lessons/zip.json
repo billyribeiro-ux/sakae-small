@@ -1,0 +1,16 @@
+[
+  "sft",
+  "motion",
+  "Use inline vector art to make a two-door print called Split print. The Slide apart button reveals Sunrise and two handles travel outwards in sync. The next press reverses smoothly even during motion. Use window.gsap, no imports or network. Skip the animation when reduced motion is requested. Return one complete html fence.",
+  {
+    "title": "Split print",
+    "button": "Slide apart",
+    "output": "Sunrise",
+    "kind": "gsap",
+    "details": []
+  },
+  [
+    "ctrl.getAttribute('aria-pressed')!=='true'",
+    "true"
+  ]
+]

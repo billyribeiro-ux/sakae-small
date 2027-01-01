@@ -1,0 +1,72 @@
+{
+  "schema": "sakae-v2_2-pre-gpu-7gates-v1",
+  "gates": {
+    "gate1_conservation": {
+      "train_rows": 3616,
+      "think_rows": 1568,
+      "rust_rows": 973,
+      "rust_pct": 0.2691,
+      "rust_think_rows": 555,
+      "rust_think_pct": 0.354,
+      "svelte5_rows": 1122,
+      "svelte5_pct": 0.3103,
+      "svelte5_think_rows": 600,
+      "svelte5_think_pct": 0.3827,
+      "auditor_instruct_rows": 893,
+      "auditor_think_rows": 0,
+      "v1_1_mt_rows": 303,
+      "oscillation_rows": 66,
+      "vlm_rows": 89,
+      "vlm_missing": 0,
+      "surgical_rows": 397,
+      "surgical_sup_tok_pct": 0.1096
+    },
+    "gate2_compilers": {
+      "svelte5_61_corpus_failures": 0,
+      "pack_b_cargo_test_verified": 165,
+      "pack_c_svelte_tsc_verified": 96
+    },
+    "gate3_auditor_contract": {
+      "pack_a_checked": 88,
+      "pack_a_failures": 0
+    },
+    "gate4_zero_leaks": {
+      "valid_overlap": 0,
+      "sab70_12gram_leaks_pack_a": 0,
+      "visible_sakae_lock_hits": {},
+      "json_in_content_tool_call": 0,
+      "tool_call_missing_schema": 0
+    },
+    "gate5_tokenizer_labels": {
+      "max_seq_len_est": 15485,
+      "over_32k": 0,
+      "unmasked_empty_think_in_labels": 0,
+      "sup_empty_think_in_think_mode": 0,
+      "empty_final_assistant": 0,
+      "train_mod_16": 0
+    },
+    "gate6_surgical_think_uniqueness": {
+      "unique_surgical_thinks": 523,
+      "max_dup_surgical_think": 1
+    },
+    "gate7_frozen_pre_gpu_gate": {
+      "exit_code": 0,
+      "verdict": "PASS",
+      "failures": [],
+      "metrics": {
+        "train_rows": 3616,
+        "grad_accum": 16,
+        "train_mod_grad_accum": 0,
+        "exact_full_prompt_dups": 0,
+        "vlm_images_resolved": 209,
+        "vlm_images_missing": 0,
+        "banned_legacy_id_count": 0,
+        "median_think_words": 60,
+        "supervised_empty_think_turns": 0,
+        "sft_dry_run_exit_code": 0
+      }
+    }
+  },
+  "verdict": "PASS",
+  "failures": []
+}

@@ -1,0 +1,293 @@
+{
+  "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "type": "teacher_forced",
+  "training": false,
+  "positive_margins": {
+    "PASS": {
+      "n": 8,
+      "total": 8,
+      "mean": 8,
+      "decision": 1
+    },
+    "FAIL": {
+      "n": 8,
+      "total": 0,
+      "mean": 0,
+      "decision": 7
+    }
+  },
+  "items": {
+    "dpr": {
+      "expected": "PASS",
+      "encoded": "7a9c2b95b21b12cc5c9be4649ab1d6705b4d474a977e62323a9a2c5dbc000dde",
+      "chosen": {
+        "total": -11.502914428710938,
+        "mean": -0.4260338677300347,
+        "decision": -1.1786823272705078
+      },
+      "rejected": {
+        "total": -163.8318328857422,
+        "mean": -1.0778410058272512,
+        "decision": -2.553682327270508
+      },
+      "total": 152.32891845703125,
+      "mean": 0.6518071380972165,
+      "decision": 1.375
+    },
+    "hinge": {
+      "expected": "FAIL",
+      "encoded": "32f0854c048b1a2f74235a09ba10550465bf21b67c2bc0dcb6a9f6a2589fc78a",
+      "chosen": {
+        "total": -172.84444999694824,
+        "mean": -0.9933589080284382,
+        "decision": -1.4503860473632812
+      },
+      "rejected": {
+        "total": -15.83316421508789,
+        "mean": -0.5864134894476997,
+        "decision": -5.825386047363281
+      },
+      "total": -157.01128578186035,
+      "mean": -0.4069454185807385,
+      "decision": 4.375
+    },
+    "horizon": {
+      "expected": "PASS",
+      "encoded": "45a7c1e038b99976c323fbac8bde97b0406c8e3a2199628a297d3caa95927d3a",
+      "chosen": {
+        "total": -16.973642349243164,
+        "mean": -0.6286534203423394,
+        "decision": -4.820652008056641
+      },
+      "rejected": {
+        "total": -165.9123191833496,
+        "mean": -1.050077969514871,
+        "decision": -2.5706520080566406
+      },
+      "total": 148.93867683410645,
+      "mean": 0.4214245491725316,
+      "decision": -2.25
+    },
+    "winding": {
+      "expected": "FAIL",
+      "encoded": "4c338183b170fce797a270eb7887cb4f9357a85baab32f4a5b9752b5fd9887bb",
+      "chosen": {
+        "total": -230.42862701416016,
+        "mean": -1.081824539972583,
+        "decision": -2.4571609497070312
+      },
+      "rejected": {
+        "total": -17.10581398010254,
+        "mean": -0.6335486659297237,
+        "decision": -6.207160949707031
+      },
+      "total": -213.32281303405762,
+      "mean": -0.4482758740428593,
+      "decision": 3.75
+    },
+    "raf": {
+      "expected": "PASS",
+      "encoded": "361c2a3d245f0eb27326255ef60c93ef837360f03c87ed8d0b4554d46d8569b9",
+      "chosen": {
+        "total": -16.30411148071289,
+        "mean": -0.6038559807671441,
+        "decision": -6.393436431884766
+      },
+      "rejected": {
+        "total": -217.8356056213379,
+        "mean": -1.3202157916444721,
+        "decision": -1.2684364318847656
+      },
+      "total": 201.531494140625,
+      "mean": 0.716359810877328,
+      "decision": -5.125
+    },
+    "scrub": {
+      "expected": "FAIL",
+      "encoded": "05dc7151bc8e307080bb185a7bde6c805b6380dc9c1bc67459ed319220b80fdc",
+      "chosen": {
+        "total": -170.28251838684082,
+        "mean": -1.051126656708894,
+        "decision": -2.025381088256836
+      },
+      "rejected": {
+        "total": -12.345916748046875,
+        "mean": -0.45725617585358797,
+        "decision": -1.525381088256836
+      },
+      "total": -157.93660163879395,
+      "mean": -0.5938704808553059,
+      "decision": -0.5
+    },
+    "stagger": {
+      "expected": "PASS",
+      "encoded": "7dd81b02fc963863c4a338c3ce9cb2cd00a0b9c4a4580939d00c3539e2c2122f",
+      "chosen": {
+        "total": -15.323736190795898,
+        "mean": -0.5675457848442925,
+        "decision": -3.3155269622802734
+      },
+      "rejected": {
+        "total": -203.6064624786377,
+        "mean": -1.1906810671265362,
+        "decision": -2.0655269622802734
+      },
+      "total": 188.2827262878418,
+      "mean": 0.6231352822822437,
+      "decision": -1.25
+    },
+    "timeline": {
+      "expected": "FAIL",
+      "encoded": "fef06b08452ddfd9aedcd115d73acc5090a086aa26e797143c5b34c32c6ac7ee",
+      "chosen": {
+        "total": -184.00752639770508,
+        "mean": -1.314339474269322,
+        "decision": -2.5615158081054688
+      },
+      "rejected": {
+        "total": -15.556093215942383,
+        "mean": -0.5761516005904587,
+        "decision": -3.9365158081054688
+      },
+      "total": -168.4514331817627,
+      "mean": -0.7381878736788633,
+      "decision": 1.375
+    },
+    "focus": {
+      "expected": "PASS",
+      "encoded": "4e7621b4ea7c376c7dc28b6e0a7522a4413c23c03bf701fd2ee4c7645419fa5b",
+      "chosen": {
+        "total": -17.147151947021484,
+        "mean": -0.6350797017415365,
+        "decision": -6.373834609985352
+      },
+      "rejected": {
+        "total": -166.53677368164062,
+        "mean": -1.2616422248609138,
+        "decision": -1.9988346099853516
+      },
+      "total": 149.38962173461914,
+      "mean": 0.6265625231193773,
+      "decision": -4.375
+    },
+    "columns": {
+      "expected": "FAIL",
+      "encoded": "abb8c4a2b9d3f41920004cd4c393fc956e451661c71077c8eb2fbd5e1310f0dc",
+      "chosen": {
+        "total": -175.98663330078125,
+        "mean": -1.1068341717030268,
+        "decision": -1.5859813690185547
+      },
+      "rejected": {
+        "total": -13.330831527709961,
+        "mean": -0.49373450102629485,
+        "decision": -3.0859813690185547
+      },
+      "total": -162.6558017730713,
+      "mean": -0.613099670676732,
+      "decision": 1.5
+    },
+    "names": {
+      "expected": "PASS",
+      "encoded": "e608916bf780d60205f80dea07b643c684c0cf1710b1637ce7e8faec22feb6a3",
+      "chosen": {
+        "total": -14.088563919067383,
+        "mean": -0.5217986636691623,
+        "decision": -3.6791152954101562
+      },
+      "rejected": {
+        "total": -187.16675567626953,
+        "mean": -1.1697922229766846,
+        "decision": -1.8041152954101562
+      },
+      "total": 173.07819175720215,
+      "mean": 0.6479935593075223,
+      "decision": -1.875
+    },
+    "session": {
+      "expected": "FAIL",
+      "encoded": "f3412e48defb5504a7e4457f61349d988f8692f4ee6affcb3e49cbd58c3d98db",
+      "chosen": {
+        "total": -183.6380615234375,
+        "mean": -1.3211371332621402,
+        "decision": -2.1918792724609375
+      },
+      "rejected": {
+        "total": -17.28203010559082,
+        "mean": -0.6400751890959563,
+        "decision": -6.6918792724609375
+      },
+      "total": -166.35603141784668,
+      "mean": -0.6810619441661839,
+      "decision": 4.5
+    },
+    "queue": {
+      "expected": "PASS",
+      "encoded": "091ba95fb6299a94ee63db8df0d210cf99226bcda126756baa3c365e48969a81",
+      "chosen": {
+        "total": -14.767864227294922,
+        "mean": -0.5469579343442563,
+        "decision": -4.746221542358398
+      },
+      "rejected": {
+        "total": -163.37755393981934,
+        "mean": -1.008503419381601,
+        "decision": -1.6212215423583984
+      },
+      "total": 148.6096897125244,
+      "mean": 0.4615454850373446,
+      "decision": -3.125
+    },
+    "remount": {
+      "expected": "FAIL",
+      "encoded": "a0be4a4748ab2ffd6097a16dc9c7d7af4440c18e9b2333aaf6cd9c327a1dac67",
+      "chosen": {
+        "total": -196.28499221801758,
+        "mean": -1.0170206850674486,
+        "decision": -1.1979904174804688
+      },
+      "rejected": {
+        "total": -14.151111602783203,
+        "mean": -0.524115244547526,
+        "decision": -3.9479904174804688
+      },
+      "total": -182.13388061523438,
+      "mean": -0.4929054405199226,
+      "decision": 2.75
+    },
+    "retrydelay": {
+      "expected": "PASS",
+      "encoded": "9f8a5b6af83b8d76e05b1df0237fcefaa471c1eebbe3e758b056de5b90892b50",
+      "chosen": {
+        "total": -18.13084602355957,
+        "mean": -0.6715128156873915,
+        "decision": -6.187587738037109
+      },
+      "rejected": {
+        "total": -182.01752281188965,
+        "mean": -1.1974837027098004,
+        "decision": -1.9375877380371094
+      },
+      "total": 163.88667678833008,
+      "mean": 0.5259708870224089,
+      "decision": -4.25
+    },
+    "percent": {
+      "expected": "FAIL",
+      "encoded": "6512ed23fcaa792e624904f61a3499131ad6353fb89af60ee34dd12da80310be",
+      "chosen": {
+        "total": -158.54143524169922,
+        "mean": -0.9436990192958287,
+        "decision": -2.434358596801758
+      },
+      "rejected": {
+        "total": -18.69010353088379,
+        "mean": -0.6922260566993996,
+        "decision": -6.809358596801758
+      },
+      "total": -139.85133171081543,
+      "mean": -0.25147296259642904,
+      "decision": 4.375
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "sizes": [
+    {
+      "width": 1280,
+      "checked": 64,
+      "caught": 32,
+      "ticker": 1
+    },
+    {
+      "width": 390,
+      "checked": 64,
+      "caught": 32,
+      "ticker": 1
+    }
+  ],
+  "shots": [
+    "travel-1280.png",
+    "travel-390.png"
+  ],
+  "errors": [],
+  "html": "bd8d7ce0b2158526c98ea5a04784c52552c6052b0ed634bb5b519e7fabdbf3f1",
+  "receipt": "05109a71dd39f1f7b51b270a55627c8d485a3b0d10325a2499a7f6aa5129557c",
+  "web_lock": "34dc4ac282da8a9a96c51551da7d645882590d17d712ce4a633a1727cd8865f8"
+}

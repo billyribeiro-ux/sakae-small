@@ -1,0 +1,39 @@
+{
+  "active": false,
+  "held_out": false,
+  "source": "V4 SFT train only",
+  "examples": 44,
+  "families": 22,
+  "source_sha256": "a16b29a70f99c3e7c2def7658147d8dc8b0550300ce705a4994b03120b986335",
+  "processor_sha256": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+  "min_labels": 20,
+  "max_tokens": 1652,
+  "recorded_codes": [
+    "E0308",
+    "E0382",
+    "E0433",
+    "E0596",
+    "E0599",
+    "E0609",
+    "E0614",
+    "E0624"
+  ],
+  "exercised_codes": [
+    "E0061",
+    "E0277",
+    "E0308",
+    "E0369",
+    "E0382",
+    "E0433",
+    "E0596",
+    "E0599",
+    "E0609",
+    "E0614",
+    "E0624"
+  ],
+  "sha256": {
+    "candidate_patches.jsonl": "aec873c2822036522bd11c086a35517d558f9e5e6ebc621366741f3c4d291463",
+    "cargo.json": "bdc7c178f3f001460121477942980f113ff8cdab0883e5df140e7462d99b990d",
+    "cases.jsonl": "64f0846c0f091e9e439f2ec0a7dd6f11aa0769a959dc12ab4a5df64211d63ba0"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "verdict": "FAIL",
+  "escalation_reason": null,
+  "findings": [
+    {
+      "file": "src/lib/channel.ts",
+      "evidence": "Math.floor(i/channels) returns the frame number. In stereo the channel for sample 1 must be 1, but division yields 0."
+    }
+  ],
+  "patches": [
+    {
+      "file": "src/lib/channel.ts",
+      "search": "Math.floor(i/channels)",
+      "replace": "i % channels"
+    }
+  ],
+  "regression_test_patch": "if (channel(1, 2) !== 1 || channel(2, 2) !== 0 || channel(8, 3) !== 2) throw new Error('Interleaved channel mismatch')"
+}

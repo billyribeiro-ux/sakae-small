@@ -23,7 +23,7 @@ from collections import Counter
 from pathlib import Path
 from typing import Any
 
-PROJECT_ROOT = Path("/Users/billyribeiro/sakae-small")
+PROJECT_ROOT = Path("/Users/billyribeiro/sakae-mini")
 sys.path.insert(0, str(PROJECT_ROOT / "evals"))
 
 import run_svelte5_probe_3seed as probe3  # noqa: E402

@@ -1,0 +1,11 @@
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -39,7 +39,7 @@
+         let counts = Arc::new(DashMap::new());
+         let slots = Arc::new(Semaphore::new(1));
+         let fail: Writer = |_, _| Box::pin(async { Err(()) });
+-        let svc = router(counts, slots, fail);
++        let svc = router(counts, slots.clone(), fail);
+ 
+         for _ in 0..2 {
+             let req = Request::post("/v4rl/v4r_01/demo")

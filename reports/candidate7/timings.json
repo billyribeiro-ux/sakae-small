@@ -1,0 +1,16 @@
+{
+  "sft_seconds": 5029.0,
+  "first_step_seconds": 650,
+  "last_step_seconds": 4947,
+  "gpu": "NVIDIA A100-SXM4-80GB (79.3GB)",
+  "train_rows": 3442,
+  "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "val_scans": 6,
+  "rl_updates": 33,
+  "rl_seconds": 5639,
+  "source_sha256": {
+    "exports/sakae_small_v1/v3_google_sft_r64_adapter/SFT_RECEIPT.json": "e9ba13535ed888471b79ee2f8e98237d928a31374ff2c5e51e2c7a223a2815d2",
+    "exports/sakae_small_v1/v3_google_dapo_r64_adapter/v3_pipeline.log": "b73cdb0196d523d478041d0a3b922ac4de7f1cc9da665978cb87451d997eb6f5",
+    "exports/sakae_small_v1/v3_google_dapo_r64_adapter/v3_rlvr_stage2.log": "6d86d1d273968c8fffdb8a0d50054d12ea130050d39cf74ab1cc08d9423ab198"
+  }
+}

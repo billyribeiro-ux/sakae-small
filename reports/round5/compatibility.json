@@ -1,0 +1,35 @@
+{
+  "post_hoc": true,
+  "affects_score": false,
+  "examined": 18,
+  "results": {
+    "toolbox": {
+      "panel": "retry",
+      "passed": false,
+      "reason": "horizontal overflow; activation; locator.click: Timeout 2100ms exceeded.; return state; reduced endpoint",
+      "frames": 11,
+      "hash": "8f28411932e5807408ae6a49eafbb05ce4777a8bfbf6a3665c6dbd3e6a4b5cb5"
+    },
+    "beacon": {
+      "panel": "fresh",
+      "passed": false,
+      "reason": "control missing",
+      "frames": 3,
+      "hash": "3f7d783a8d1cfa99f03d8dda3b1f1fd2f001adca4e031cf9ac09274b93dbeb80"
+    },
+    "rail": {
+      "panel": "fresh",
+      "passed": false,
+      "reason": "locator.click: Timeout 2100ms exceeded.; endpoint visible initially; return state",
+      "frames": 10,
+      "hash": "0367f7ac93e3c71850921d3262790d06b2c981bdfa310bbfef6cb4483c2c2b09"
+    },
+    "vault": {
+      "panel": "fresh",
+      "passed": false,
+      "reason": "activation; locator.click: Timeout 2100ms exceeded.; reduced endpoint",
+      "frames": 10,
+      "hash": "1e6de441e7449735a05e969c0a8106336f091a3384cd0b3db174e6dbe3f817fd"
+    }
+  }
+}

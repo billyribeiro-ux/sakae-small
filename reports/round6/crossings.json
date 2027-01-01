@@ -1,0 +1,20 @@
+{
+  "sources": {
+    "polarity": "7ff95b1b8e0074367bd0ffa05de63580ba59aadde42cad9a7bcb1b9662e02921"
+  },
+  "cases": {
+    "zero_crossings": 9841
+  },
+  "tool": "wasm-bindgen 0.2.132",
+  "rust": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+  "node": "v26.15.1",
+  "test": "e61b631b46220688d0392cd51f708a945aeaedd6388f493f199f6c05baa9904f",
+  "lock": "4286622653d12a9e34f5f4ac7ec5b01b8539425af5bd05fd16ab8972127b752c",
+  "raw": "6d9c80d957d4ce4b0e0f92939f3f2ac3a5c78b1cbc59351697b7062e4a802a7e",
+  "js": {
+    "check.d.ts": "c6dd815954937fac06763d19ace02f4a0c9184c080f6ba313a0d9095f64b52cf",
+    "check.js": "9c6b6bde443cad9e667777eb71b02cf3c43b40b25ea5f7c391ecd3549bc1eaec",
+    "check_bg.wasm": "d68d893c8c217b1c8f2a57992d1c8fcc95422ad99d9677960fb3092b7260ba0f",
+    "check_bg.wasm.d.ts": "1d2fb576d27bca9d031b2c4d4cac2070fdcf4f6b4694c8ffe5e9b1cdccd7853d"
+  }
+}

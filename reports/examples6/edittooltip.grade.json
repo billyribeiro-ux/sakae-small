@@ -1,0 +1,8 @@
+{
+  "id": "edittooltip",
+  "answer": "2fac1c28422579babe37461931048cc396fe88c944fed029aa629d902d5746f3",
+  "grade": {
+    "passed": true,
+    "reason": "correct_action"
+  }
+}

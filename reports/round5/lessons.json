@@ -1,0 +1,427 @@
+{
+  "receipt": "a0f2205928fdefa584d842046d32641a49ee37832fb8f04ec4e1f6649f60c34f",
+  "supervised": {
+    "studio_watch": "d05297592c77f88e5d8bad16e13d5aa6742ccf1f2a346b5f52dd8223db0259d7",
+    "studio_signals": "737d7f796bb376c7483d24646cadf3c9474c2ef314863b20e353b38ccb40a144",
+    "studio_quorum": "6d544ba27b586fc31c913d0c89d9d90ef50d0c6571394f8c861c959249d0ad2a",
+    "studio_packets": "75e1e5709034707954c80d43c2cb243b0a1a921e8f06a23a3297529d93d900d9",
+    "studio_cull": "f36e8c25caca44ec31738ff851dcdcddadfb7dcfa72fe6f94058bda7dd1eebe8",
+    "studio_commit": "bff25f73f6319520ce0a65e7ff82c17aa24deb70f17203aae2c4ac75f58b74e1",
+    "studio_xy": "b71dbf6648f3c638502b4db4c4fd0310377dbb2360ad7a9353f7ea68e54c94de",
+    "studio_merge": "3261badad588909797fc5f60a89fb6297a48517ffc996f93b10f2a47d71888fb",
+    "studio_blend": "501c83d51a739613b76f09f88d498ab3adab8139c7d22b7db75b8add0f88d8b3",
+    "studio_ease": "6bfbc89705c117eaf753df4bff7e7d174022d908d4e39210f46e15e29d3e28e2",
+    "studio_pixels": "890a320f817fce365919f555dc1a5e935015fd154fb59ef7a37c3d7073ade590",
+    "studio_phase": "686c94e0c7811287c32d721f06252224c77744e9a34b41a6c3a0438cd30202aa",
+    "studio_aperture": "fdf7c29213b13c14d6c93af303314b8ffea1b3f2e3fed3d4d8cff0c01202be44",
+    "studio_spiral": "e09216ca76a070f14dae463b201a90ed6e5c6ac999dd1cc0954789a06e7ee953",
+    "studio_thread": "f6db5fda3642bd5451e0e3048a51c95f915cd8d49beb6c27210ec0f393ab60c5",
+    "studio_chart": "ab89208f0162ad3ac146b985e5e26b17a8bbbe4e9a7639146c19df5bfa5ca9ce",
+    "studio_studio": "d8f0b7ddad6d6e5d0268c465e1d3761f6bfe54916659f8917ae7ecd671dab9cb",
+    "studio_tempo": "43047297a39912f9dfcd963d8abcbf1e1d29920a8a81fbaa1634f4407af938de",
+    "atelier_lease": "ae1c147ef785d421224b3f8b3e1b8de5debb5b78daf58d4006a62d9ec7473196",
+    "atelier_merge_stream": "233e22596a677ab3d96c18b78a462522128909985bcad421939d6140a6b2e0bc",
+    "atelier_snapshot": "2fc9cd3d3aa80692410561007389f711f476bab19574e5b3bca8a692a54c9364",
+    "atelier_cue_sheet": "3474b6b9c8b8695bfe734452b9f372012105cf808eb2c204dc15e712ade64c47",
+    "atelier_evict": "c3d68d04c6bf7466d299f76d6e6e1ba68c7f4e424007fc5688fe3aa383dde123",
+    "atelier_variation": "e5d5fd135b845aba70e96089f96b9e0c2bc13a4a81efd6364a726383cb8a85e6",
+    "atelier_popover": "ecd52e1ec294c0e135014061de398b6f81e75b2de7cb164c11f9c00d12771441",
+    "atelier_flush": "018d7e9a0a59b4d60d7c097b01554a2852b31ade774b1f3f0a02433f1b70bc3f",
+    "atelier_bounds_rgba": "39f29ca265dd48deb4c11b471c5b266f6175bfa884b38251b3d8d2850706c119",
+    "atelier_quantize": "0c59d8ef5129991180de40962304390940a63023b389f7cfa29d8616c4256cde",
+    "atelier_optic": "091889cef6380926008be9c41cfb72e64fe4f5d16ed7a4e4c8c46f0f0b78387c",
+    "atelier_basin": "e2851ee57fddafedd2de82665d26cdcfc4f7a8ab24752c01dcbeec885cdf21e6",
+    "atelier_folio": "e2429ff190dfd78acb1f7a395ddc78d1a8cda2c4e5d1f12a2a29356af0003d63"
+  },
+  "preferences": {
+    "v4_review_dpr": "37635bbf68cc5bcbee2ca7684a9e78454e00ab89ebcdd13ff3cf09e19795d578",
+    "v4_review_hinge": "6cccdc1f77454820e9a66aaac3c4251a07de844b371b453dec1ee01acee7cf39",
+    "v4_review_horizon": "807ed4a90dc6aee375518e20d711c935eb3fc27c6806cb9bad4d98881e8b814e",
+    "v4_review_winding": "b73b1f192a4357b54a423caecb66022cc4d3be68afa9c745657c91193359d082",
+    "v4_review_raf": "de47325e0a87d9a7245b11e98a1b0bd119d0b1e326681d623cd7bf863566d1b2",
+    "v4_review_scrub": "26e96790c6667af06d53f32a521c12d4122c6bb8d233105d064dfa02ef343a4f",
+    "v4_review_stagger": "b0776b34d0abe42dd73b4ac5bebe88f98e8930210dbcaee1fa303e253bf08f9d",
+    "v4_review_timeline": "e0d17ef819fa28fd8b1953265a672db335c748fe60ceef34d0b20acbe4c24de8",
+    "v4_review_focus": "b817c5ed826f8998e4846dfdf7200ac59cdb17b1ef04a933dd2f472d025e4419",
+    "v4_review_columns": "2765e5e9fd81b5b3f1101f99b417429e13fb63c9b0a047ee7ef80fc0541a161d",
+    "v4_review_names": "0a357ebd990bd46feace2b77fc6f1d6b24edaf6ad169544010617de382c58295",
+    "v4_review_session": "78bcb859fbc3be4147e8a47db61b7aeb03dbe5eb655571040a03550ce185c54d",
+    "v4_review_queue": "0596cf33b9a146a8d4c75190a342cf8ac20cffa838c5d8d6cd4c841210603b69",
+    "v4_review_remount": "0f571ef8172fb0c13b37192d58b5304da8e3f9d331c2c1cad457f8edc935b3e6",
+    "v4_review_retrydelay": "0f41b45afbb6f2b9d678e45d9a6656fe9f6695220121285401cbe89a5e184b14",
+    "v4_review_percent": "7de6223994be10c239804ca22bd9ad7f5662a414b657cee33d22fc31744b36c0"
+  },
+  "checks": {
+    "dpr": {
+      "sha256": "5c12764a5a5d6af1049d523a840cd6bf1c844b7e0c8157b216c070c6d5c1145f",
+      "accept": "PASS",
+      "verified": true
+    },
+    "hinge": {
+      "sha256": "94f832102b7bfab0417184432686da2960c96ad835d0b06ac168271b9e1e38ba",
+      "accept": "FAIL",
+      "verified": true
+    },
+    "horizon": {
+      "sha256": "58fca9b8597e3d8ccf2ba219745297ed60591c59cdd8468ee511d9165653eefa",
+      "accept": "PASS",
+      "verified": true
+    },
+    "winding": {
+      "sha256": "39c9f4e851bad6e443e4f3f624a816daba39da6065ec340977c5fbd38b7f5383",
+      "accept": "FAIL",
+      "verified": true
+    },
+    "raf": {
+      "sha256": "9dd6067c4480cd7dcc9abb7ff1145957fd81e77c8f07be9c894c091d7c3f3318",
+      "accept": "PASS",
+      "verified": true
+    },
+    "scrub": {
+      "sha256": "62d7467e65fb18be550e7810c6c1bb2f5cd838b6c860604bdf53532881ed8d87",
+      "accept": "FAIL",
+      "verified": true
+    },
+    "stagger": {
+      "sha256": "061e377e37154d7f58243d80188f21aee6b7e382e0ffbd156f5d5b74ce883a2b",
+      "accept": "PASS",
+      "verified": true
+    },
+    "timeline": {
+      "sha256": "d1ce27ba5956d42934ee02033381a04d9b9352a907e22487e770c2054f82c289",
+      "accept": "FAIL",
+      "verified": true
+    },
+    "focus": {
+      "sha256": "5fe4c7ce1b46a224092d2dabe52df77bdb71e22a8f45da3650c1b6309b918880",
+      "accept": "PASS",
+      "verified": true
+    },
+    "columns": {
+      "sha256": "2bd1f038d2148f9ce2b35d7ff4556da5123933dc812d460cd89faa58746b2a7e",
+      "accept": "FAIL",
+      "verified": true
+    },
+    "names": {
+      "sha256": "b8728d53afdf5492de2c5fecc12fe6cf9cd3ac9fc69b298a17a5f0c47846913e",
+      "accept": "PASS",
+      "verified": true
+    },
+    "session": {
+      "sha256": "d4a114dcfb918e40075960c75159ba4cc312792bfe50e1e62a86a6d518211034",
+      "accept": "FAIL",
+      "verified": true
+    },
+    "queue": {
+      "sha256": "f984d85a29e1abe1253c6f6b8e9c19d996da451a6ae455b178125b7737c27e60",
+      "accept": "PASS",
+      "verified": true
+    },
+    "remount": {
+      "sha256": "9ef9b645171e8167322b1a261632bf023629008971cf8fe281813e76c453a5e8",
+      "accept": "FAIL",
+      "verified": true
+    },
+    "retrydelay": {
+      "sha256": "3beb12f3fd17095cbe619016190d3ac014dc6fa01b0b3d12a2ff3c33a2c38244",
+      "accept": "PASS",
+      "verified": true
+    },
+    "percent": {
+      "sha256": "458b18ecc39f88761c411b7de84a6911fb4e1a936b69926edaf41bc23954fcca",
+      "accept": "FAIL",
+      "verified": true
+    }
+  },
+  "previous": {
+    "watch": {
+      "sha256": "8417791d8f717cfadf424611cf7ccc6853c52d22094609ae6039ae2dfdfd781e",
+      "positive": {
+        "reason": "cargo_test",
+        "runs": 0,
+        "frames": 0
+      },
+      "negative": {
+        "reason": "test",
+        "runs": 0,
+        "frames": 0
+      }
+    },
+    "signals": {
+      "sha256": "de2f40c770e0e95e63f76d1a9a7f2bcb3659999e4fe8a3a6b8639df3e35a9fd6",
+      "positive": {
+        "reason": "cargo_test",
+        "runs": 0,
+        "frames": 0
+      },
+      "negative": {
+        "reason": "test",
+        "runs": 0,
+        "frames": 0
+      }
+    },
+    "quorum": {
+      "sha256": "c3f10461c2d3d7f66a5a5d30106b4360946ce368ad777adc580b12fbea64a1c8",
+      "positive": {
+        "reason": "cargo_test",
+        "runs": 0,
+        "frames": 0
+      },
+      "negative": {
+        "reason": "test",
+        "runs": 0,
+        "frames": 0
+      }
+    },
+    "packets": {
+      "sha256": "7219670e554792be5a9027c751279271e4dd86310b86b27d08e7168c1619b718",
+      "positive": {
+        "reason": "cargo_test",
+        "runs": 0,
+        "frames": 0
+      },
+      "negative": {
+        "reason": "test",
+        "runs": 0,
+        "frames": 0
+      }
+    },
+    "cull": {
+      "sha256": "d330cb8827d76b6f8e9d9a4aa6354b344d05c2246f1fde135d4bd06636de7d6d",
+      "positive": {
+        "reason": "cargo_test",
+        "runs": 0,
+        "frames": 0
+      },
+      "negative": {
+        "reason": "test",
+        "runs": 0,
+        "frames": 0
+      }
+    },
+    "commit": {
+      "sha256": "e96071165bac4ace392d96bf9ef03893611d856b763969ea899c822e2f7a57a4",
+      "positive": {
+        "reason": "cargo_test",
+        "runs": 0,
+        "frames": 0
+      },
+      "negative": {
+        "reason": "compile",
+        "runs": 0,
+        "frames": 0
+      }
+    },
+    "xy": {
+      "sha256": "315d2a91b7b42e905dae28c0d95ae2f42ba9f87b3d35f254a8ae5a42776dac86",
+      "positive": {
+        "reason": "native_test_and_wasm_export",
+        "runs": 0,
+        "frames": 0
+      },
+      "negative": {
+        "reason": "test",
+        "runs": 0,
+        "frames": 0
+      }
+    },
+    "merge": {
+      "sha256": "d01796e059e814c2f62ebf84c220f3e9ac0348531854a1428bf973b474769caa",
+      "positive": {
+        "reason": "behavior_verified",
+        "runs": 1,
+        "frames": 0
+      },
+      "negative": {
+        "reason": "behavior",
+        "runs": 1,
+        "frames": 0
+      }
+    },
+    "blend": {
+      "sha256": "e0fca3b72a9c7a07ea8eb6d0256937a554e76c3fc14b126081e9d112ff918cd1",
+      "positive": {
+        "reason": "behavior_verified",
+        "runs": 1,
+        "frames": 0
+      },
+      "negative": {
+        "reason": "base; page.evaluate: TypeError: Cannot read properties of undefined (reading 'mix')",
+        "runs": 1,
+        "frames": 0
+      }
+    },
+    "ease": {
+      "sha256": "2de415f2943225ade7f90991445e35f27b445e1c6ac664b76a0fc7de863b6a5e",
+      "positive": {
+        "reason": "behavior_verified",
+        "runs": 1,
+        "frames": 0
+      },
+      "negative": {
+        "reason": "behavior",
+        "runs": 1,
+        "frames": 0
+      }
+    },
+    "pixels": {
+      "sha256": "a2b55166dabecbd5a6d34627092094cd5962f8b96c15de2ed8b4d1809fc3c0ff",
+      "positive": {
+        "reason": "behavior_verified",
+        "runs": 1,
+        "frames": 0
+      },
+      "negative": {
+        "reason": "clipped raster; page.evaluate: TypeError: Cannot read properties of undefined (reading 'area')",
+        "runs": 1,
+        "frames": 0
+      }
+    },
+    "phase": {
+      "sha256": "e104c98856d6addfcfa38ea584431e982dcb1e794abfa68dd8d460fd8b80c318",
+      "positive": {
+        "reason": "behavior_verified",
+        "runs": 1,
+        "frames": 0
+      },
+      "negative": {
+        "reason": "duplicate endpoint; page.evaluate: TypeError: Cannot read properties of undefined (reading 'index')",
+        "runs": 1,
+        "frames": 0
+      }
+    },
+    "aperture": {
+      "sha256": "7881a004e384cb5c33d10e7727df2f2f760a8bede79d920ded2b5a5d4815337c",
+      "positive": {
+        "reason": "behavior_verified",
+        "runs": 3,
+        "frames": 14
+      },
+      "negative": {
+        "reason": "activation; interruption state; reduced endpoint",
+        "runs": 3,
+        "frames": 14
+      }
+    },
+    "spiral": {
+      "sha256": "08c7a53590e86e75c52663c727558aaf7860752a97f182a201d3d6f2d2a4ce1f",
+      "positive": {
+        "reason": "behavior_verified",
+        "runs": 3,
+        "frames": 14
+      },
+      "negative": {
+        "reason": "activation; interruption state; reduced endpoint",
+        "runs": 3,
+        "frames": 14
+      }
+    },
+    "thread": {
+      "sha256": "bbf60dfe2e57b4183e1804a8067b911281d0b8bd443ea7915ea04b5ed249f0d8",
+      "positive": {
+        "reason": "behavior_verified",
+        "runs": 9,
+        "frames": 42
+      },
+      "negative": {
+        "reason": "live GSAP tween; activation; interruption state; reduced endpoint",
+        "runs": 9,
+        "frames": 42
+      }
+    },
+    "chart": {
+      "sha256": "4dfd63c0dd2bf422b506b37d07a0bf82935ecfb2fe39dd725e660a81d05f34d7",
+      "positive": {
+        "reason": "behavior_verified",
+        "runs": 9,
+        "frames": 45
+      },
+      "negative": {
+        "reason": "labels",
+        "runs": 9,
+        "frames": 45
+      }
+    },
+    "studio": {
+      "sha256": "28fa9810ca2e8eced6004319fc18b81894cad076c43590d0765b92d1ae66409a",
+      "positive": {
+        "reason": "behavior_verified",
+        "runs": 9,
+        "frames": 18
+      },
+      "negative": {
+        "reason": "named modal; locator.evaluate: Timeout 2100ms exceeded.",
+        "runs": 9,
+        "frames": 9
+      }
+    },
+    "tempo": {
+      "sha256": "596e39cb3f826130b65c614860861918e2254cd944a6d40b84d4603327565a43",
+      "positive": {
+        "reason": "behavior_verified",
+        "runs": 9,
+        "frames": 42
+      },
+      "negative": {
+        "reason": "activation; interruption state; reduced endpoint",
+        "runs": 9,
+        "frames": 42
+      }
+    }
+  },
+  "files": {
+    "atelier/basin.json": "467c32daec52e3ee0daebfea5aa8e9eecbf1fdb49bbcf13f15e6cd4a222af986",
+    "atelier/folio.json": "80c3f7db7ff3d2f12afa6d6f7e681e2846c1085119af92ca263d2e45d3670d05",
+    "atelier/optic.json": "6e384b710c31e177559db7601258554a1d7c321b40b1d718dfd419c1bd2aefe2",
+    "audit-pairs/columns.json": "2bd1f038d2148f9ce2b35d7ff4556da5123933dc812d460cd89faa58746b2a7e",
+    "audit-pairs/dpr.json": "5c12764a5a5d6af1049d523a840cd6bf1c844b7e0c8157b216c070c6d5c1145f",
+    "audit-pairs/focus.json": "5fe4c7ce1b46a224092d2dabe52df77bdb71e22a8f45da3650c1b6309b918880",
+    "audit-pairs/hinge.json": "94f832102b7bfab0417184432686da2960c96ad835d0b06ac168271b9e1e38ba",
+    "audit-pairs/horizon.json": "58fca9b8597e3d8ccf2ba219745297ed60591c59cdd8468ee511d9165653eefa",
+    "audit-pairs/names.json": "b8728d53afdf5492de2c5fecc12fe6cf9cd3ac9fc69b298a17a5f0c47846913e",
+    "audit-pairs/percent.json": "458b18ecc39f88761c411b7de84a6911fb4e1a936b69926edaf41bc23954fcca",
+    "audit-pairs/queue.json": "f984d85a29e1abe1253c6f6b8e9c19d996da451a6ae455b178125b7737c27e60",
+    "audit-pairs/raf.json": "9dd6067c4480cd7dcc9abb7ff1145957fd81e77c8f07be9c894c091d7c3f3318",
+    "audit-pairs/remount.json": "9ef9b645171e8167322b1a261632bf023629008971cf8fe281813e76c453a5e8",
+    "audit-pairs/retrydelay.json": "3beb12f3fd17095cbe619016190d3ac014dc6fa01b0b3d12a2ff3c33a2c38244",
+    "audit-pairs/scrub.json": "62d7467e65fb18be550e7810c6c1bb2f5cd838b6c860604bdf53532881ed8d87",
+    "audit-pairs/session.json": "d4a114dcfb918e40075960c75159ba4cc312792bfe50e1e62a86a6d518211034",
+    "audit-pairs/stagger.json": "061e377e37154d7f58243d80188f21aee6b7e382e0ffbd156f5d5b74ce883a2b",
+    "audit-pairs/timeline.json": "d1ce27ba5956d42934ee02033381a04d9b9352a907e22487e770c2054f82c289",
+    "audit-pairs/winding.json": "39c9f4e851bad6e443e4f3f624a816daba39da6065ec340977c5fbd38b7f5383",
+    "studio/aperture.json": "7881a004e384cb5c33d10e7727df2f2f760a8bede79d920ded2b5a5d4815337c",
+    "studio/blend.json": "e0fca3b72a9c7a07ea8eb6d0256937a554e76c3fc14b126081e9d112ff918cd1",
+    "studio/chart.json": "4dfd63c0dd2bf422b506b37d07a0bf82935ecfb2fe39dd725e660a81d05f34d7",
+    "studio/commit.json": "e96071165bac4ace392d96bf9ef03893611d856b763969ea899c822e2f7a57a4",
+    "studio/cull.json": "d330cb8827d76b6f8e9d9a4aa6354b344d05c2246f1fde135d4bd06636de7d6d",
+    "studio/ease.json": "2de415f2943225ade7f90991445e35f27b445e1c6ac664b76a0fc7de863b6a5e",
+    "studio/merge.json": "d01796e059e814c2f62ebf84c220f3e9ac0348531854a1428bf973b474769caa",
+    "studio/packets.json": "7219670e554792be5a9027c751279271e4dd86310b86b27d08e7168c1619b718",
+    "studio/phase.json": "e104c98856d6addfcfa38ea584431e982dcb1e794abfa68dd8d460fd8b80c318",
+    "studio/pixels.json": "a2b55166dabecbd5a6d34627092094cd5962f8b96c15de2ed8b4d1809fc3c0ff",
+    "studio/quorum.json": "c3f10461c2d3d7f66a5a5d30106b4360946ce368ad777adc580b12fbea64a1c8",
+    "studio/signals.json": "de2f40c770e0e95e63f76d1a9a7f2bcb3659999e4fe8a3a6b8639df3e35a9fd6",
+    "studio/spiral.json": "08c7a53590e86e75c52663c727558aaf7860752a97f182a201d3d6f2d2a4ce1f",
+    "studio/studio.json": "28fa9810ca2e8eced6004319fc18b81894cad076c43590d0765b92d1ae66409a",
+    "studio/tempo.json": "596e39cb3f826130b65c614860861918e2254cd944a6d40b84d4603327565a43",
+    "studio/thread.json": "bbf60dfe2e57b4183e1804a8067b911281d0b8bd443ea7915ea04b5ed249f0d8",
+    "studio/watch.json": "8417791d8f717cfadf424611cf7ccc6853c52d22094609ae6039ae2dfdfd781e",
+    "studio/xy.json": "315d2a91b7b42e905dae28c0d95ae2f42ba9f87b3d35f254a8ae5a42776dac86",
+    "systems/bounds_rgba.json": "af3098c2536af95071f3ea1a7876934784967c8301137cb0015d632a912f4835",
+    "systems/cue_sheet.json": "d480995c19f81995662552135ff941807207c5ff3f5978d6520d4c0f52219ac8",
+    "systems/evict.json": "e5957eb9cdef95ac9f42234322757b04a65fc0e31c9acd9d5a2e0b60e4c284b8",
+    "systems/flush.json": "266fc799cdb5f1e6b2f6805122b3ec6aff0224866c11cf55be13bff4c5741225",
+    "systems/lease.json": "32e36d6c907d1f353d40093e25e23315c447fe918753c5e3be384d11bcc528f2",
+    "systems/merge_stream.json": "cd294dcdb0ad1ba1f95dfddcbf409f62106c41115299bc1ccbeb97b3d92d4b80",
+    "systems/popover.json": "26adddba56bdd6265c4a1d4a646d2acaa5d06ef3bcffcd8e4c375fe0021560c2",
+    "systems/quantize.json": "80c8e851825823645d56ec8a625e9637d725bf54c92c4603848eb70fa37266fe",
+    "systems/snapshot.json": "467cf2b0428a2a7f3e454ae01a876b44d78a233152bbf05f96a88f4948c45486",
+    "systems/variation.json": "aeca60473865f331becb529db7794ce89a2ad45174b9ff04c81f839952240e32"
+  },
+  "production": {
+    "routes": 10,
+    "interactions": 50,
+    "frames": 100,
+    "sha256": "f5cc964dafdf527596267eee225b7639ae5b1254d4fd031e977f0bfd8e4581b6"
+  }
+}

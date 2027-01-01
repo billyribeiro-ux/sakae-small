@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "bindings": [
+    "advance_w14",
+    "peak_w19",
+    "ac_rms_w23",
+    "cosine_w25",
+    "stereo_rms_w27",
+    "squared_length_w29",
+    "camera_w30",
+    "circular_w32"
+  ],
+  "bank": "dec2ac01c18e292e9885ea5a18b9b28230de6d14f26eaf09c4409848490e1275",
+  "source": "4982037553ab3e667847e2f6f70d679be07fff145fe5bd088c8a3d8fa01cfc8f",
+  "native": 72,
+  "wasm": 72,
+  "active": "f948e269100660bc7ceb33e0727fa0cb430cda72cb485856e26c18abff27c8e8",
+  "contracts": "c453afe4c9d8ed1f5de221eb140a04a15df7e03e366308e36cfd4703bc4fa0fb",
+  "partial": [],
+  "secondary": [
+    "rlvr3_wasm_14_lerp_buf",
+    "rlvr3_wasm_19_clamp_rms",
+    "rlvr3_wasm_23_clamp_rms",
+    "rlvr3_wasm_25_dot_prod",
+    "rlvr3_wasm_27_clamp_rms",
+    "rlvr3_wasm_29_dot_prod",
+    "rlvr3_wasm_30_lerp_buf",
+    "rlvr3_wasm_32_moving_avg"
+  ],
+  "binary": "dbf66517bcf35ce035d045b8ebe5842e72c5c8313eabf23336838b1a2935f6dd"
+}

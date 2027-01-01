@@ -1,0 +1,155 @@
+{
+  "builds": {
+    "Carry": {
+      "answer": "ebfdf7560de415a2d2339e6361f090bb9e96bae0755185d9c0a92ce22acc5891",
+      "source": "fb1b62f11e23fc9c214eb52443fb66876b4bb0db0669f709e9e2504a5413681e",
+      "html": "9dbb7c0fbd87384493c8882c57e4b17780355d0ea0542b8fd7d4920b3c4f1720"
+    },
+    "Fox": {
+      "answer": "b38851b6cb97b12f338b35e192cad9d644b86f24f0e8273577660c818a16e660",
+      "html": "a4eb92a97ea37ebfd47da88ec33f9500dfb3736c263657eb2cdcb5c82aa094cb"
+    },
+    "Supper": {
+      "answer": "05207bb1504786f611eba37828f22964a138cdeaf592f1914e3066266188d732",
+      "html": "d803ced6975c1838e718e7da01cb9f8e9d3d449ab50423fbfdafc9740fc2ace9"
+    }
+  },
+  "checks": [
+    {
+      "width": 360,
+      "key": "Print",
+      "issues": [],
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "width": 360,
+      "key": "Pasta",
+      "issues": [],
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "width": 360,
+      "key": "Fox",
+      "issues": [],
+      "violations": [
+        {
+          "element": [
+            "#note"
+          ],
+          "checks": [
+            {
+              "fgColor": "#f7f7f0",
+              "bgColor": "#ffffff",
+              "contrastRatio": 1.07,
+              "fontSize": "18.0pt (24px)",
+              "fontWeight": "bold",
+              "messageKey": null,
+              "expectedContrastRatio": "3:1"
+            }
+          ]
+        },
+        {
+          "element": [
+            "p"
+          ],
+          "checks": [
+            {
+              "fgColor": "#f7f7f0",
+              "bgColor": "#ffffff",
+              "contrastRatio": 1.07,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1"
+            }
+          ]
+        }
+      ],
+      "incomplete": []
+    },
+    {
+      "width": 360,
+      "key": "Supper",
+      "issues": [],
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "width": 360,
+      "key": "Carry",
+      "issues": [],
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "width": 1280,
+      "key": "Print",
+      "issues": [],
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "width": 1280,
+      "key": "Pasta",
+      "issues": [],
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "width": 1280,
+      "key": "Fox",
+      "issues": [],
+      "violations": [
+        {
+          "element": [
+            "#note"
+          ],
+          "checks": [
+            {
+              "fgColor": "#f7f7f0",
+              "bgColor": "#ffffff",
+              "contrastRatio": 1.07,
+              "fontSize": "18.0pt (24px)",
+              "fontWeight": "bold",
+              "messageKey": null,
+              "expectedContrastRatio": "3:1"
+            }
+          ]
+        },
+        {
+          "element": [
+            "p"
+          ],
+          "checks": [
+            {
+              "fgColor": "#f7f7f0",
+              "bgColor": "#ffffff",
+              "contrastRatio": 1.07,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1"
+            }
+          ]
+        }
+      ],
+      "incomplete": []
+    },
+    {
+      "width": 1280,
+      "key": "Supper",
+      "issues": [],
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "width": 1280,
+      "key": "Carry",
+      "issues": [],
+      "violations": [],
+      "incomplete": []
+    }
+  ]
+}

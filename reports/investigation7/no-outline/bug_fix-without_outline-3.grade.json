@@ -1,0 +1,9 @@
+{
+  "reward": -0.45,
+  "passed": false,
+  "reason": "cargo_test_failed",
+  "diagnostics": [
+    "error[E0308] L79:13: mismatched types — expected `RefMulti<'_, String, u64>`, found `(_, _)`"
+  ],
+  "id": "a72c2eda617c4d272eff30a770922088d932e32b48c276e86265628a236ba29e"
+}

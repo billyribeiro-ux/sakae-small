@@ -1,0 +1,12 @@
+{
+  "reward": -0.6,
+  "passed": false,
+  "reason": "cargo_test_failed",
+  "diagnostics": [
+    "error[E0433] L81:35: cannot find type `AtomicBool` in this scope — use of undeclared type `AtomicBool`",
+    "error[E0599] L35:45: no method named `path_segments` found for reference `&Uri` in the current scope — method not found in `&Uri`",
+    "error[E0599] L45:48: no method named `utc` found for struct `jiff::Timestamp` in the current scope — method not found in `jiff::Timestamp`",
+    "error[E0277] L30:18: the trait bound `{closure@answer_811e247a4f55e6439945ddc1e6a42d628833294542897aa68839ea5c4388ea1a.rs:30:18}: Handler<_, _>` is not satisfied — unsatisfied trait bound"
+  ],
+  "id": "e09d8c251be912a9690732c244cd3d1a9abd6958a08fc3baa6a3eecfdf0a0790"
+}

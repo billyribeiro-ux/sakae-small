@@ -1,0 +1,164 @@
+{
+  "binding": "d7101154bf6a5633ecf9da9ef96dc9e1432e73dc20aefa0e20ceff6ee3d280e4",
+  "doc": {
+    "runs": [
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": false,
+        "issues": [],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "windmill-chromium-360-motion-initial.png",
+            "sha256": "faf3fd2e9eda413c157e5d17ab775c83595632fee73102cca960f0170fdfab7d"
+          },
+          "mid": {
+            "file": "windmill-chromium-360-motion-mid.png",
+            "sha256": "ec6e2f46f7d65a5b06076156e98d29c5f5e9c984cfb34c2e07a20fa1ac37407d"
+          },
+          "end": {
+            "file": "windmill-chromium-360-motion-end.png",
+            "sha256": "ff85b868efd30612d4417c71f8c49051a61485f2bca6bcaa30c9624529b53d74"
+          },
+          "returning": {
+            "file": "windmill-chromium-360-motion-returning.png",
+            "sha256": "c9b926c949c0be28136d3b51285ffa015a8e03234ad85c05c58b102d575655ca"
+          },
+          "recovered": {
+            "file": "windmill-chromium-360-motion-recovered.png",
+            "sha256": "ff85b868efd30612d4417c71f8c49051a61485f2bca6bcaa30c9624529b53d74"
+          },
+          "back": {
+            "file": "windmill-chromium-360-motion-back.png",
+            "sha256": "faf3fd2e9eda413c157e5d17ab775c83595632fee73102cca960f0170fdfab7d"
+          }
+        },
+        "clip": {
+          "x": 16.203125,
+          "y": 71.1875,
+          "width": 327.59375,
+          "height": 184.265625
+        },
+        "audits": {
+          "initial": [],
+          "end": []
+        },
+        "start": {
+          "draws": 12,
+          "instances": 0,
+          "matrices": 5,
+          "perspective": 2
+        },
+        "end": {
+          "draws": 270,
+          "instances": 0,
+          "matrices": 173,
+          "perspective": 2
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 1280,
+        "reduced": false,
+        "issues": [],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "windmill-chromium-1280-motion-initial.png",
+            "sha256": "52548e50de570ce61c810af5004368144beb9a6094cdd4a38235c339956548bf"
+          },
+          "mid": {
+            "file": "windmill-chromium-1280-motion-mid.png",
+            "sha256": "d07565711e2ce0a807e9e5637e764c9400127c0aaefbbedfee4db37751b6650f"
+          },
+          "end": {
+            "file": "windmill-chromium-1280-motion-end.png",
+            "sha256": "cd87d5097818621c034ca102e492fd46f5624f5ae1fb64a942de3d2e15f9e893"
+          },
+          "returning": {
+            "file": "windmill-chromium-1280-motion-returning.png",
+            "sha256": "1729f1fe1a92bcbddd4ace8df32540bb55342b5a21d3178875e061abd79b7db7"
+          },
+          "recovered": {
+            "file": "windmill-chromium-1280-motion-recovered.png",
+            "sha256": "cd87d5097818621c034ca102e492fd46f5624f5ae1fb64a942de3d2e15f9e893"
+          },
+          "back": {
+            "file": "windmill-chromium-1280-motion-back.png",
+            "sha256": "52548e50de570ce61c810af5004368144beb9a6094cdd4a38235c339956548bf"
+          }
+        },
+        "clip": {
+          "x": 265,
+          "y": 146.15625,
+          "width": 750,
+          "height": 421.875
+        },
+        "audits": {
+          "initial": [],
+          "end": []
+        },
+        "start": {
+          "draws": 12,
+          "instances": 0,
+          "matrices": 5,
+          "perspective": 2
+        },
+        "end": {
+          "draws": 270,
+          "instances": 0,
+          "matrices": 169,
+          "perspective": 2
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": true,
+        "issues": [],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "windmill-chromium-360-still-initial.png",
+            "sha256": "faf3fd2e9eda413c157e5d17ab775c83595632fee73102cca960f0170fdfab7d"
+          },
+          "early": {
+            "file": "windmill-chromium-360-still-early.png",
+            "sha256": "ff85b868efd30612d4417c71f8c49051a61485f2bca6bcaa30c9624529b53d74"
+          },
+          "end": {
+            "file": "windmill-chromium-360-still-end.png",
+            "sha256": "ff85b868efd30612d4417c71f8c49051a61485f2bca6bcaa30c9624529b53d74"
+          },
+          "back": {
+            "file": "windmill-chromium-360-still-back.png",
+            "sha256": "faf3fd2e9eda413c157e5d17ab775c83595632fee73102cca960f0170fdfab7d"
+          }
+        },
+        "clip": {
+          "x": 16.203125,
+          "y": 71.1875,
+          "width": 327.59375,
+          "height": 184.265625
+        },
+        "start": {
+          "draws": 12,
+          "instances": 0,
+          "matrices": 5,
+          "perspective": 2
+        },
+        "end": {
+          "draws": 18,
+          "instances": 0,
+          "matrices": 9,
+          "perspective": 2
+        }
+      }
+    ],
+    "warnings": []
+  }
+}

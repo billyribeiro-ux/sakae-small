@@ -27,7 +27,7 @@ from evals.run_svelte5_probe_3seed import verify_svelte5_snippet
 
 WASM_CANON_DIR = Path("/tmp/sakae_v19_wasm_canon")
 SVELTE_COMPILER_JS = Path("/tmp/sakae_clean_v1_toolchain/web_sk35/node_modules/svelte/compiler")
-V3_CLEAN_SFT = Path("/Users/billyribeiro/sakae/trainer/releases/sakae_v3_clean/sft_train.jsonl")
+V3_CLEAN_SFT = Path("/Users/billyribeiro/sakae-max/trainer/releases/sakae_v3_clean/sft_train.jsonl")
 OUT_PATH = REPO_ROOT / "data/v19_staging/v19_rust_wasm_fullstack.jsonl"
 
 FENCE_RE = re.compile(r"```([^\n]*)\n(.*?)```", re.DOTALL)

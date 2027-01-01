@@ -1,0 +1,205 @@
+{
+  "receipt": "d69c9c667b3681224baa4c69afab704db3a54bea27409e50e471b7eb44d8028c",
+  "model": "Qwen/Qwen3.5-9B",
+  "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "attempts": 1,
+  "guided": false,
+  "controls": 64,
+  "decisions": [
+    {
+      "prompt": "c16097a96e3014ae916526337cc55ab3d32a8de52348da6c19cdf24a02d9d686",
+      "submission": "17976a42cae31d5797276511f58fe6aeb5cadbc02e6ae6aa3c0ca806c7b06820",
+      "track": "rust_build",
+      "passed": false
+    },
+    {
+      "prompt": "3b4d19cbf7f7d0b50e5e2c34dcebea4c51c6fed14d0bb1ee709e8cb20f3f358d",
+      "submission": "fd597a6ec5e86c12ce27e1f21c03143709c5799ee22d1fdfcdae36faf424e5b0",
+      "track": "rust_build",
+      "passed": false
+    },
+    {
+      "prompt": "15950ec1b037cb0d3704f4e13c25e59b8f2d5c7fb26ef5b19fe78f14caf84c3a",
+      "submission": "80d29415ec76e20ed5af39fb321a53f4936344290b8f6549513d719dbffd80e3",
+      "track": "rust_build",
+      "passed": false
+    },
+    {
+      "prompt": "13897c1e3827270a968151434fec99d965e5da44e83efab1d7136294e119c782",
+      "submission": "625a2c23d4a8f336c3c9ec141541715d8da324dc450157ab7e69c793a3b34f34",
+      "track": "rust_build",
+      "passed": false
+    },
+    {
+      "prompt": "40f6d178ce1e76f4be775fb7829754491f471269d1088c12e81693a28d799cc9",
+      "submission": "ec90d2edef0e63cfb1fecc90940497dd1b1d72503e7b54b60410063e9f2f0036",
+      "track": "rust_repair",
+      "passed": false
+    },
+    {
+      "prompt": "f17e8faddca3afcf8dec72d2727172eb78f2e7321cdc176a9e78ed12f48e6795",
+      "submission": "a7f2ecc88d684a5732cdb8d35d064c816e2fc3d0213b1a028a16527345356587",
+      "track": "rust_repair",
+      "passed": false
+    },
+    {
+      "prompt": "a876cb9eb3ea3aafb818a9b5b368f54b2fc0508ddbdb6d8d9bf2aafe540233c7",
+      "submission": "3568a76b10815b6f8d42a3ff421e3f2b3d48d602e755a3202229bfb32cc4b977",
+      "track": "rust_repair",
+      "passed": false
+    },
+    {
+      "prompt": "8cf54e86fceaee299f74634c4b8803e810f84d6a1402d848520f17141030fa28",
+      "submission": "2b24b44b40bcb20f7313e6cd87cf2a8b53871c2c62cf11f3737e71e17381359e",
+      "track": "rust_repair",
+      "passed": false
+    },
+    {
+      "prompt": "78347acb4b6c94598a58761b8a7a536004b05c6188b992d8d47a9d265bf79cc6",
+      "submission": "d060fb34510c58b39f75d6b9ad6fd83b2b24e978a1750bd621b265775ec24645",
+      "track": "wasm32",
+      "passed": false
+    },
+    {
+      "prompt": "de8f0d094162ea1cab9009acdec4726f0bd83c3734575262f4804645b6769680",
+      "submission": "814e78f0f465c3b2f02b4af5f60f48e34b94d5d114cf36601f773bfa33ace46a",
+      "track": "wasm32",
+      "passed": true
+    },
+    {
+      "prompt": "27f1704ae20dcc21fea5470fdd5a7d1f303f441435a3f358e8e1b4e8e404db56",
+      "submission": "552b2eac52f30b3d75bdecb76784c7462dcb62057d88ec829e438a1a56a4ae61",
+      "track": "ts_repair",
+      "passed": false
+    },
+    {
+      "prompt": "acab4af3a5ec3a625820e11d78f5572667f95567b49884329ebc84c209a99ef7",
+      "submission": "0be3ba7e3c6dd3750937cb933ab7e8a22efeb8d912da6864d85366c0c946aac3",
+      "track": "ts_repair",
+      "passed": true
+    },
+    {
+      "prompt": "11ba50bdc90761f0999f122142fe26e41bd530a347d62cabeb00e7853f5f0896",
+      "submission": "b25c0e8da45297e490d53af4a092753c218d8995119717688bccf7fdc9b220cf",
+      "track": "shipping",
+      "passed": true
+    },
+    {
+      "prompt": "065f09bef44549b49247cca1a8ad0a9d770939866d8a2d889369bd9ebfae584c",
+      "submission": "c39e062e8f72ca9a9ccad8ed48c453c673d2f1bb558c4d6cfe586aae60e7e2eb",
+      "track": "shipping",
+      "passed": false
+    },
+    {
+      "prompt": "bb5a7258825964ece02261b41513082499148b94718c1f0f81770e9b466108d5",
+      "submission": "63b61c8a0009a61f10adba8a4cde2e278f0f4a10def8126206befaeb320a2c14",
+      "track": "shipping",
+      "passed": true
+    },
+    {
+      "prompt": "91198a56f0ab4ebfb54cb6b67533a3232ae1d7bd048f1f0eb4c0508550d98a57",
+      "submission": "f3de450cbb4e27d4bb0a84d06d52b1f3bc4d0599643bdb4226dd36857c436272",
+      "track": "shipping",
+      "passed": false
+    },
+    {
+      "prompt": "8a70545a77f0d892fee6a0c1644c809b5a580670ab903126047b7982853a101a",
+      "submission": "f82aaf878649473c39800e72d3039ebdff22c6cbf9932150cf9280ae9844b199",
+      "track": "shipping",
+      "passed": false
+    },
+    {
+      "prompt": "f535fccd20fefde47442de777cac2a9ee57cf2d35bcaa58750aa8d32bf906b7e",
+      "submission": "c26b75474b572d8123f06c343f737159a8cc62a9b55bd967a1f2d40ff919c30d",
+      "track": "shipping",
+      "passed": false
+    },
+    {
+      "prompt": "cb103ce9c77df3314b5da5e19ad5614afc66ee32bd00e1a5e8cc0d5e830a1a48",
+      "submission": "b7e23363f95386e2a50f7d7160f28a228bd86666c19018b6a899ebfaed2b3590",
+      "track": "agent",
+      "passed": true
+    },
+    {
+      "prompt": "b2abea2cb615dd9eddd41b24c069568202b74eb1a87ce780dba024eda830509e",
+      "submission": "9c487c1d02c0dcec4e3081279af1d2940b808b5a7325fa59b72fc898deb3854d",
+      "track": "agent",
+      "passed": true
+    },
+    {
+      "prompt": "d9744504c7221edb58c8fdd727dfbfe6cf93cfcb2a71112d1636ea4a11e51925",
+      "submission": "4ef7c5540179196aff9e44c0d5541051cdceac506e11747cfbb4714847a402c2",
+      "track": "3d",
+      "passed": false
+    },
+    {
+      "prompt": "5baf80cc0334d2d5b79c1138f5fc613e74d34062e48f5c866f7915ba51b67d8d",
+      "submission": "a84881773efe10e789d43528130292c19ac4c59ca9b505fdcd4c4f8ded21fd2a",
+      "track": "3d",
+      "passed": false
+    },
+    {
+      "prompt": "669674726595e2a73a7290512051eedbf8eaa8b9151521ab2f0c7de6d93a081c",
+      "submission": "904053bcc328e0f16db87e96e7c7cabeb071f8d7e9fe36f3812b4a985323dc2e",
+      "track": "3d",
+      "passed": false
+    },
+    {
+      "prompt": "09b1d7feaeab1f845df518bd520172026fdb971b0c77c8f6c63c16ead294bcae",
+      "submission": "21b7cb4975f6ef8c84f3804d14a16bbda40295f9dd397974eedcd4414a2ff087",
+      "track": "motion",
+      "passed": false
+    },
+    {
+      "prompt": "8c91de8ecf16d11e6c76e704d2420b85d386283ab994e83655b420d6270a917c",
+      "submission": "3aebc9d80dede3871be84b4003b2ef0d90c4a8c06b8ec8c58b66801061413273",
+      "track": "motion",
+      "passed": false
+    },
+    {
+      "prompt": "803eb6ef48e1e32832720927a5f987d22beaab605b0b308eda96be035fddbcde",
+      "submission": "fd1e33409e2f2ee75bab387e52b6dad028e470c240e0f6a4c055dea16df7d3ed",
+      "track": "motion",
+      "passed": false
+    },
+    {
+      "prompt": "9931d62ee8ca8a6b02a0c7e3977e313a207a3aac70acae3b88cad631e506a8d0",
+      "submission": "07f7710b3a7b8e0ff20f44ca1ba6651e790f96ae65f98ef6b0b36f6af9552e55",
+      "track": "layout",
+      "passed": false
+    },
+    {
+      "prompt": "00de3bbeddcdfe525bf434ed48e5322efdb758c4345fa11d9c58f07435205d72",
+      "submission": "ded87ea74239c0b6172946324311e34ef2208a4b1920634406d1be1949cf2012",
+      "track": "layout",
+      "passed": false
+    },
+    {
+      "prompt": "1eabc51c8112182176aaa405848aa5160fca5e05c8c7f0445ef95ace782c10e8",
+      "submission": "087246f88351b7beed283b2762282afa052615f1d32f8d31525165ce94a9abcb",
+      "track": "layout",
+      "passed": false
+    },
+    {
+      "prompt": "98dd4c50ff0e9d9dba98da148d1dd0ef032b33bb2314426b5b18a54f3243dcd4",
+      "submission": "3dd05d9ba319df8b5a21b776319df41264b528f904ee5b539a6ad7568ad1ec26",
+      "track": "svelte",
+      "passed": false
+    },
+    {
+      "prompt": "23b7d47361a0536466a7146ead305a15bc3354460e60783762c20ecda1fd8448",
+      "submission": "aecba1275c53916908f3de1cb9ba0b3495f7f664d72d9db837b4cf76cc3cd1f5",
+      "track": "svelte",
+      "passed": false
+    },
+    {
+      "prompt": "079b4888789f27cf276a162cd9d66b699f1a5e3d6f869cd2ede442990ba783d7",
+      "submission": "da35f1490b03efe8eff803ff2e6c136233c283d6e080f2305af4bc671f11dafd",
+      "track": "svelte",
+      "passed": false
+    }
+  ],
+  "panel": "b95640b6087fb59cc5528cdc11644cc386b8bfbb781a38599a39fcbd3d246bca",
+  "results": "99c2c78d43fb7f536303d5e2eed4cd86f2cc78294f2ce4954968fdce426d6fac",
+  "responses": "02257c254778c167ad294fa923538512134954299c438db3124d7e349bfe63dd"
+}

@@ -1,0 +1,21 @@
+{
+  "dpo": {
+    "hash": "76384ea5825c76d8bce75b3c3c983e068eb3c508193f1d8fdb10f852ac67ba59",
+    "pairs": 1905,
+    "tokens": 3120612
+  },
+  "train": {
+    "exposures": 7896,
+    "hash": "d3a37cc5f0a20cc588c2cc8087b4563cbf4f65afd7ff2f65c02ea5e27b25a3c8",
+    "peak": 22356,
+    "rows": 5264,
+    "tokens": 13228820
+  },
+  "valid": {
+    "exposures": 547,
+    "hash": "a7f52884da0a7377edeed3f9887af75fc619fabca983729ec407c9fdddd2d11f",
+    "peak": 15447,
+    "rows": 547,
+    "tokens": 1055046
+  }
+}

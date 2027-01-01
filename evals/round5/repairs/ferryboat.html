@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Harbor Line</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui}
+:root{--paper:#0a2d39;--ink:#d3f6ee}
+main{max-width:1450px;margin:auto;padding:clamp(16px,4vw,70px)}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header,small,output,figcaption{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.07em}
+header{padding-bottom:16px;border-bottom:1px solid currentColor}
+section{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:center;gap:4vw;padding:3vw 0}
+h1{font-size:clamp(2.25rem,6.9vw,7rem);line-height:1.03;letter-spacing:-.045em;font-weight:500;margin:.23em 0;text-wrap:balance}
+p{max-width:33ch;margin:1.4em 0}
+figure{margin:0;min-width:0;position:relative}
+canvas,svg{width:100%;display:block}
+canvas{height:min(50vw,620px)}
+figcaption{padding:.65em 0;display:flex;justify-content:space-between}
+button{padding:.9rem 1.4rem;background:var(--ink);color:var(--paper);border:0;font:600 1rem system-ui;cursor:pointer;min-height:46px}
+button:focus-visible{outline:3px solid currentColor;outline-offset:5px;outline-color:var(--ink)}
+output{display:block;min-height:1.5em;margin-top:1em}
+@media(max-width:760px){section{grid-template-columns:1fr;gap:16px}figure{grid-row:1}canvas{height:min(88vw,40svh)}svg{max-height:40svh}p{margin:.65em 0 1em}figcaption{font-size:10px}}
+h1{font-family:Georgia,serif}button{border-radius:3em}
+</style>
+</head><body>
+<main>
+<header><strong>ISLAND TRANSIT</strong><span>Harbor Line</span></header>
+<section>
+<article>
+<h1>Harbor Line</h1>
+<p>Cross from South Pier to North Dock. A second activation reverses the crossing from the current position.</p>
+<button type="button" aria-pressed="false">Depart</button>
+<output></output>
+</article>
+<figure><svg viewBox="0 0 520 500" role="img" aria-label="Plan view of a passenger ferry crossing a channel">
+        <defs><pattern id="waves" width="60" height="33" patternUnits="userSpaceOnUse"><path d="M0 15Q15 9 30 15T60 15" fill="none" stroke="#5ba7af" opacity=".5"/></pattern></defs>
+        <rect width="520" height="500" fill="#15617a"/><rect width="520" height="500" fill="url(#waves)"/>
+        <path fill="#acd6a7" d="M0 0H520L454 68 322 41 156 58 0 120ZM0 500V432L163 385 228 467 520 401V500Z"/>
+        <path stroke="#e8be7d" stroke-width="19" fill="none" d="M211 12V54H306M211 478V441H306"/>
+        <path stroke="#99d9ea" stroke-dasharray="5 10" d="M260 65V428"/>
+        <g id="ship" transform="translate(0 290)"><path d="M260 67Q309 91 292 145H228Q211 91 260 67Z" fill="#f9f6ee"/>
+        <rect x="239" y="97" width="42" height="37" rx="9" fill="#e65b37"/>
+        <path d="M243 106H277" stroke="#212c3e" stroke-width="8"/></g></svg>
+        <figcaption>South Pier → North Dock</figcaption></figure>
+</section></main>
+<script type="module">
+const action=document.querySelector('button')
+const message=document.querySelector('output')
+const reduce=matchMedia('(prefers-reduced-motion: reduce)')
+let on=false
+function toggle(){
+  on=!on
+  action.setAttribute('aria-pressed',String(on))
+  message.textContent=on?'At north dock':''
+  return on?1:0
+}
+const ship=document.querySelector('#ship')
+function draw(t){ship.setAttribute('transform','translate(0 '+(290*(1-t))+')')}
+
+const track={position:0}
+draw(0)
+const timeline=gsap.to(track,{position:1,duration:.65,ease:'power2.inOut',paused:true,onUpdate(){draw(track.position)}})
+function finish(){timeline.pause();timeline.progress(Number(on));draw(Number(on))}
+reduce.addEventListener('change',finish)
+action.addEventListener('click',()=>{
+  toggle()
+  if(reduce.matches)finish()
+  else if(on)timeline.play()
+  else timeline.reverse()
+})
+addEventListener('pagehide',event=>{
+  if(!event.persisted){timeline.kill();reduce.removeEventListener('change',finish)}
+})
+
+</script></body></html>

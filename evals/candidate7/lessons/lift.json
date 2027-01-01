@@ -1,0 +1,16 @@
+[
+  "sft",
+  "motion",
+  "Create Sky line, an offline SVG alpine tram poster. Ride up carries a red cabin up a sloped cable in 640 ms and switches the status to Summit. Keep it touching the cable, even when reversing halfway through a ride. Drive one playhead using the preinstalled window.gsap. Under reduced motion jump to the destination. Respond with an html fence.",
+  {
+    "title": "Sky line",
+    "button": "Ride up",
+    "output": "Summit",
+    "kind": "gsap",
+    "details": []
+  },
+  [
+    "else if(top) ride.play()",
+    "else if(top) ride.pause()"
+  ]
+]

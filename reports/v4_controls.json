@@ -1,0 +1,12 @@
+{
+  "sakae_bench_200_v1": {
+    "sha256": "6b693b18801cf9adb10935ad36aaf43815c84b8fcb0249998b0ebe4fe4ba99e1",
+    "pairs": 200,
+    "failures": []
+  },
+  "sakae_stack_100_v4": {
+    "sha256": "50aefb42673757f0a79b97fa7bd17db2a6a01d3c6545f1e4d4eb53d56693364c",
+    "pairs": 100,
+    "failures": []
+  }
+}

@@ -1,0 +1,174 @@
+{
+  "protocol": "2f56429e8ce161ab2e07e8f02fa0d862c3139388fa7f31b6420f77a4c09b21dd",
+  "known_training_problem": true,
+  "training": false,
+  "first_pass": false,
+  "results": {
+    "bug_fix": {
+      "existing": {
+        "passed": 8,
+        "total": 8,
+        "distinct_texts": 6,
+        "reasons": {
+          "cargo_test_ok": 8
+        },
+        "items": [
+          {
+            "answer": "c3fe0402dcaf8c336107e0ea42d3ac0b0801a3117d64827b1f8ac2a79d7af7de",
+            "grade": "9b15ee5efed8a382ece7a7ffa38c8427678e2012165d14fd4018812fa92fbc5c",
+            "passed": true,
+            "reason": "cargo_test_ok",
+            "text": "fc63a410cecf348597c1da4a66e27e299dc8d949769bd4504ad79d390c5c279b",
+            "tokens": 699,
+            "finish": "stop"
+          },
+          {
+            "answer": "0cd3161bfb735b132f06ca521d677bee16758a91337ee339d9a734730d472ce4",
+            "grade": "d15cf376bf130f378b5edea1a5c84f9907a044940071f60e58ada662adc5e322",
+            "passed": true,
+            "reason": "cargo_test_ok",
+            "text": "637fe76175079a686e8d0424c29fb040b15fa38e4c51b71aa9c28d7f3b57ca95",
+            "tokens": 699,
+            "finish": "stop"
+          },
+          {
+            "answer": "ec30b1a598783b50594cfe32452081668f72e3fa17de6d4e9ed24571d16d041b",
+            "grade": "9b15ee5efed8a382ece7a7ffa38c8427678e2012165d14fd4018812fa92fbc5c",
+            "passed": true,
+            "reason": "cargo_test_ok",
+            "text": "fc63a410cecf348597c1da4a66e27e299dc8d949769bd4504ad79d390c5c279b",
+            "tokens": 699,
+            "finish": "stop"
+          },
+          {
+            "answer": "a3429cb57df4a0eea65d86ed3586be958c831fd32d473017458d4de25df470e6",
+            "grade": "24e96948313bd4f95fe058f3037eaa83d95b0f339a3a26d1a7deedaa99729235",
+            "passed": true,
+            "reason": "cargo_test_ok",
+            "text": "15e287489ad692281d884d028f9bdab383e6f66f89f7302e2f5c17c65d323133",
+            "tokens": 705,
+            "finish": "stop"
+          },
+          {
+            "answer": "e0589b5a7742edbaf3078eef1a966365f67592e6b97bfcf10899653934721980",
+            "grade": "24e96948313bd4f95fe058f3037eaa83d95b0f339a3a26d1a7deedaa99729235",
+            "passed": true,
+            "reason": "cargo_test_ok",
+            "text": "15e287489ad692281d884d028f9bdab383e6f66f89f7302e2f5c17c65d323133",
+            "tokens": 705,
+            "finish": "stop"
+          },
+          {
+            "answer": "253440cfc37c52f7877b9d5f4200dea1b12797512122800c681c60dc694457e0",
+            "grade": "1434f51c9d0e0f09c61f498c01ed6cd34813579ac11cba67426585aa364765bb",
+            "passed": true,
+            "reason": "cargo_test_ok",
+            "text": "cfdc31cb8c4822e1c4d37570518e0c222189d990a4b9da9824ae3f2c3711234c",
+            "tokens": 786,
+            "finish": "stop"
+          },
+          {
+            "answer": "8389f326581b89d6424f5d92ca72877466b1f6bf32629defc51f03b0a247d16b",
+            "grade": "1dcd0f0514242adc8e8ec9101e970ce3052ee31d36c1b217c95a3dd96cceb691",
+            "passed": true,
+            "reason": "cargo_test_ok",
+            "text": "4ef95da8d1d9ec2c8b6948a42d708aa842620d091f43f61783042035b6fd47be",
+            "tokens": 705,
+            "finish": "stop"
+          },
+          {
+            "answer": "f4e97f037c14c41fc313cfd0ee7d84cdca2c57c9d89fb5785b975401543d1ac2",
+            "grade": "14eb82b95189b701651a6666da77a6a7589fa72d4c7d55bcdd5ae9396e345a9e",
+            "passed": true,
+            "reason": "cargo_test_ok",
+            "text": "656bff45538cb993c708a03639eb9498fa92390fe56b492a9320d1e304897b95",
+            "tokens": 699,
+            "finish": "stop"
+          }
+        ]
+      },
+      "prefill": {
+        "passed": 8,
+        "total": 8,
+        "distinct_texts": 7,
+        "reasons": {
+          "cargo_test_ok": 8
+        },
+        "items": [
+          {
+            "answer": "140a9126fbf966de68eca8d7f9b8c9a1e1833348465372a1e3fd1fdb32b22d72",
+            "grade": "24e96948313bd4f95fe058f3037eaa83d95b0f339a3a26d1a7deedaa99729235",
+            "passed": true,
+            "reason": "cargo_test_ok",
+            "text": "15e287489ad692281d884d028f9bdab383e6f66f89f7302e2f5c17c65d323133",
+            "tokens": 702,
+            "finish": "stop"
+          },
+          {
+            "answer": "1d064973c4bd8c4f27def42b36d67090cae582f613ede74ac3f570a884a890f1",
+            "grade": "2c9c342c04a69ffbd09dec4e5e3ade9b111d6939134ccce0c09fbcac74e2283c",
+            "passed": true,
+            "reason": "cargo_test_ok",
+            "text": "3b47510ee71b554d9d400f8c72cf5b9e17353064b47987db67a699f13c3d1765",
+            "tokens": 696,
+            "finish": "stop"
+          },
+          {
+            "answer": "5df81e1af23920f1a9214c3111dcdb9cac2291cb803febb7cc477964e7e4f979",
+            "grade": "b1dd21d92abbd1e9d7c01272d2700995f88ce56f9ab40403ed2e16498550841b",
+            "passed": true,
+            "reason": "cargo_test_ok",
+            "text": "84984eb746acc0d4c906e45cdbd8a21d9c87ebd01d5ee3e9da50eaf50eb07406",
+            "tokens": 702,
+            "finish": "stop"
+          },
+          {
+            "answer": "ac57191a5ebe6a346b3abe4554517d9a13d45fcc75640b70db7e972fcd47885b",
+            "grade": "14eb82b95189b701651a6666da77a6a7589fa72d4c7d55bcdd5ae9396e345a9e",
+            "passed": true,
+            "reason": "cargo_test_ok",
+            "text": "656bff45538cb993c708a03639eb9498fa92390fe56b492a9320d1e304897b95",
+            "tokens": 696,
+            "finish": "stop"
+          },
+          {
+            "answer": "959fce29f9c56b3e0577de607f90976330359fea9b28690777bdb1a17c1707bf",
+            "grade": "24e96948313bd4f95fe058f3037eaa83d95b0f339a3a26d1a7deedaa99729235",
+            "passed": true,
+            "reason": "cargo_test_ok",
+            "text": "15e287489ad692281d884d028f9bdab383e6f66f89f7302e2f5c17c65d323133",
+            "tokens": 702,
+            "finish": "stop"
+          },
+          {
+            "answer": "37ef1a840c55671b29412ceb9a2b34366d23ff4a1166eafb1f813d1d17bcb659",
+            "grade": "48088fcb69330a4cf7d3877bd3fd35bd11f509835d364500a6644009907a5473",
+            "passed": true,
+            "reason": "cargo_test_ok",
+            "text": "72bfc184028610eb2e8b4da569785496006ffb17f685601b311936f574adef5a",
+            "tokens": 698,
+            "finish": "stop"
+          },
+          {
+            "answer": "a81508bf2885e4eafaf924dcee144a50e4fd2516566f775c0c5e97aac850d2a3",
+            "grade": "18cd8c167ecbc4235744d8d84f5a9777c452a887603a63311d526239f7031899",
+            "passed": true,
+            "reason": "cargo_test_ok",
+            "text": "27275e49d3d0924e83e5ecd0cc56097285a85219045c03f04eadfcbbd79c9c95",
+            "tokens": 696,
+            "finish": "stop"
+          },
+          {
+            "answer": "28cd31db3e93df8513ded9abab6b3d6a9f634e961c97be90cac6b11e4b571139",
+            "grade": "728da6eb413834eefe9e89d5808bad8424c2d042242080745501283bcd0a97c6",
+            "passed": true,
+            "reason": "cargo_test_ok",
+            "text": "51f3e08f2639199f32682218449221ad251467bd4aed11eb93950104dcb0b961",
+            "tokens": 700,
+            "finish": "stop"
+          }
+        ]
+      }
+    }
+  }
+}

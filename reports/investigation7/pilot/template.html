@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Sakae Mini · Qwen visual pilot</title>
+<style>
+*{box-sizing:border-box}
+:root{color:#142320;background:#f6f5ef;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--line:#c8cec7;--muted:#53635d;--green:#086249;--red:#9c381e}
+body{margin:0}main{max-width:1540px;margin:auto;padding:26px 4vw 48px}
+header,.line,.top,.meta,.pair{display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap}
+header{border-bottom:1px solid #142320;padding-bottom:12px}
+strong{font-weight:650}
+.tag,small,.status{font:600 11px/1.5 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
+.tag{color:var(--green)}h1,h2{font:normal clamp(34px,4.1vw,64px)/1.1 Georgia,serif;margin:20px 0 6px;letter-spacing:-.038em}
+h2{font-size:clamp(28px,3vw,44px);margin:0}p{margin:.3em 0 1em;color:var(--muted);max-width:84ch}button,select,summary{cursor:pointer;color:inherit;font:inherit}
+button,select{background:transparent;border:1px solid var(--line);padding:.46rem .7rem;border-radius:6px}
+select{font-size:14px;max-width:100%}
+button:hover,select:hover{background:#e8ebe4}button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #0a8261;outline-offset:3px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+#totals{margin:20px 0 24px;border-block:1px solid var(--line);padding:15px 0}
+#totals section{display:grid;align-content:space-between;gap:.18rem}
+#totals b{font:normal 32px/1.2 Georgia,serif}#totals div{color:var(--muted);font-size:13px}
+#cases{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:22px}
+#cases button{font-size:14px}button[aria-pressed=true]{background:#163f34;color:#fff;border-color:#163f34}
+#rail{margin-bottom:14px}#sub{margin:6px 0 5px}
+#prompt{margin:10px 0 20px}details{font-size:14px}summary{color:var(--green);font-weight:550}details p{margin:.8rem 0}
+article{min-width:0;overflow-wrap:anywhere}article h3{font-size:15px;font-weight:650;margin:0}
+.top{min-height:38px;gap:4px;padding:6px 0}
+.status{border-radius:4px;padding:.15rem .38rem;color:var(--red);background:#f5e0d8}
+.pass{color:var(--green);background:#d7eddf}
+.frame{display:flex;align-items:center;justify-content:center;width:100%;height:clamp(355px,48vh,600px);border:1px solid var(--line);border-radius:3px;background:#e5e8e0;padding:0;overflow:hidden}
+.frame img{display:block;width:100%;height:100%;object-fit:contain;cursor:zoom-in}
+.wide .frame{height:auto;aspect-ratio:1280/820}
+.empty{text-align:center;color:var(--muted);padding:22px;background:repeating-linear-gradient(135deg,#f1f0ea 0 10px,#ebeae3 10px 11px)}
+.reason{font-size:14px;margin:8px 0;line-height:1.42}
+.meta{font-size:12px;color:var(--muted);margin:10px 0 6px}
+footer{margin-top:26px;border-top:1px solid var(--line);padding-top:16px;font-size:14px}
+pre{margin:.4rem 0;white-space:pre-wrap;overflow-wrap:anywhere;max-height:380px;overflow:auto;font:12px/1.5 ui-monospace,monospace;background:#fff;padding:12px}
+dialog{width:fit-content;max-width:96vw;border:0;max-height:96vh;background:#f6f5ef;padding:12px;border-radius:6px}
+dialog img{max-width:88vw;max-height:79vh;display:block;margin:8px auto 0}
+dialog::backdrop{background:#081613cc}
+.preview main{max-width:1040px;padding:20px 26px 24px}
+.preview #intro,.preview #totals,.preview #cases,.preview #prompt,.preview footer,.preview #filters,.preview article details,.preview .meta,.preview .reason{display:none}
+.preview #rail{margin:16px 0 8px}.preview h2{font-size:35px}
+.preview #cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.preview article:nth-child(2),.preview article:nth-child(3){display:none}
+.preview .frame{height:auto;aspect-ratio:1280/820}
+@media(max-width:960px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.frame{height:395px}}
+@media(max-width:560px){main{padding:16px}#cards{grid-template-columns:minmax(0,1fr);gap:28px}#totals{font-size:14px;gap:12px}#cases{gap:4px}#cases button{font-size:13px;padding:.36rem .5rem}.frame{height:460px}#filters{justify-content:flex-start}#sub{font-size:10px}.tag,small{font-size:10px}}
+</style></head><body><main>
+<header><strong>SAKAE MINI &nbsp; / &nbsp; V4</strong><span class="tag">Qwen3.5-9B &nbsp; · &nbsp; Local pilot &nbsp; / &nbsp; 01 Jan 2027</span></header>
+<section id="intro"><h1>What changed on screen?</h1><p>Eight new briefs, four ways of answering. Each score counts complete tasks that passed every original browser check. Select a task and enlarge any original browser capture.</p></section>
+<div class="grid" id="totals"></div>
+<nav id="cases" aria-label="Choose a brief"></nav>
+<div id="rail" class="line"><div><div class="tag" id="sub"></div><h2 id="title"></h2></div>
+<div class="pair" id="filters"><select id="width" aria-label="Viewport"><option value="360">Phone · 360 px</option><option value="1280">Desktop · 1280 px</option><option value="360r">Phone · reduced motion</option></select>
+<select id="state" aria-label="Captured state"></select></div></div>
+<details id="prompt"><summary>Read the brief</summary><p></p></details>
+<div class="grid" id="cards" aria-live="polite"></div>
+<footer><p><strong>How to read this.</strong> The first pair used only the brief. The other pair added a short instruction and one verified project example for each task type, chosen after the first comparison. Each pair uses identical inputs with and without the adapter. All 32 answers used one greedy attempt, thinking off and a 3,072-token cap.</p><p>The local adapter tuned only the final decoder block on 12 project examples. These eight exploratory tasks have no role in the 38-task promotion score. Automated passes cover the checks implemented in the repository. Visual polish and every detail of each brief still need human judgment.</p>
+<p>Images come from Chromium. Motion and WebGL captures show the artwork region. Missing frames stay blank. The behavior tests also use Firefox and WebKit except for WebGL. Code is displayed as text.</p></footer>
+</main>
+<dialog id="zoom"><div class="pair"><strong></strong><button type="button">Close</button></div><img alt=""></dialog>
+<script>
+const data=__SEALED_DATA__;
+const id=x=>document.getElementById(x),el=(tag,t,cls)=>{const e=document.createElement(tag);if(t!==undefined)e.textContent=t;if(cls)e.className=cls;return e}
+let chosen=0
+const size=id('width'),state=id('state'),cards=id('cards'),zoom=id('zoom')
+const preview=new URLSearchParams(location.search).has('preview')
+if(preview){document.body.classList.add('preview');size.value='1280'}
+for(const stat of data.scores){
+  const s=el('section')
+  s.append(el('strong',stat.name),el('b',stat.passed+' / 8'),el('div',stat.length+' reached the token limit'))
+  id('totals').append(s)
+}
+const labs={initial:'Initial view',mid:'Mid-animation',early:'Early frame',end:'After action',recovered:'Interrupted',back:'Reversed'}
+const groups={layout:'Layout',motion:'Motion',svelte:'Svelte 5','3d':'Three.js'}
+data.cases.forEach((c,i)=>{
+  const b=el('button',c.title)
+  b.onclick=()=>{chosen=i;state.value='initial';refresh()}
+  id('cases').append(b)
+})
+function refresh(){
+  const c=data.cases[chosen],old=state.value
+  Array.from(id('cases').children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===chosen)))
+  id('title').textContent=c.title
+  id('sub').textContent=groups[c.track]+'   /   '+(preview?'Chromium · 1280 px · original captures':'Brief '+String(chosen+1).padStart(2,'0')+' of 08')
+  document.querySelector('#prompt p').textContent=c.prompt
+  state.replaceChildren()
+  for(const [k,v] of Object.entries(labs))if(k==='initial'||c.results.some(r=>r.shots[size.value+'-'+k]))state.add(new Option(v,k))
+  if([...state.options].some(o=>o.value===old))state.value=old
+  state.disabled=state.options.length===1
+  draw()
+}
+function draw(){
+  cards.replaceChildren()
+  cards.classList.toggle('wide',size.value==='1280')
+  for(const r of data.cases[chosen].results){
+    const col=el('article'),top=el('div',undefined,'top'),h=r.shots[size.value+'-'+state.value]
+    const short=r.finish==='length'
+    const status=r.passed?'Pass':short?'Cut off':'Fail'
+    top.append(el('h3',r.label),el('span',status,'status'+(r.passed?' pass':'')))
+    col.append(top)
+    if(h){
+      const open=el('button',undefined,'frame'),img=el('img')
+      img.src='data:image/png;base64,'+data.images[h]
+      img.alt=data.cases[chosen].title+' · '+r.label+' · '+labs[state.value]
+      open.setAttribute('aria-label','Enlarge '+img.alt)
+      open.onclick=()=>{zoom.querySelector('img').src=img.src;zoom.querySelector('img').alt=img.alt;zoom.querySelector('strong').textContent=img.alt;zoom.showModal()}
+      open.append(img);col.append(open)
+    }else col.append(el('div',short?'Incomplete answer. No page rendered.':'No capture for this state.','frame empty'))
+    const meta=el('div',undefined,'meta')
+    meta.append(el('span',r.tokens.toLocaleString('en-US')+' tokens'),el('span',r.runs+' browser runs'))
+    col.append(meta,el('p',r.passed?'Passed the original browser checks.':short?'The answer reached 3,072 tokens before it finished.':r.reason,'reason'))
+    if(r.passed){
+      const note={fox:'Additional check failed. The open dialog has pale text on white at 1.07 to 1 contrast.',pack:'The answer used SVG for the requested CSS illustration.',pasta:'The minimum serving displays “1 guests.”',loft:'The interaction works. The eye resembles a target.'}[data.cases[chosen].key]
+      if(note)col.append(el('p',note,'reason'))
+    }
+    const d=el('details')
+    d.append(el('summary','Original answer'),el('pre',r.text))
+    col.append(d);cards.append(col)
+  }
+}
+zoom.querySelector('button').onclick=()=>zoom.close()
+size.onchange=refresh;state.onchange=draw;refresh()
+</script></body></html>

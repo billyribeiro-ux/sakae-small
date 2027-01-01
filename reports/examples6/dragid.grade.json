@@ -1,0 +1,20 @@
+{
+  "id": "dragid",
+  "answer": "05e229ff68f98d8e2e57847337305f88b3b0b69f733484b4e8ec99703829a9e0",
+  "grade": {
+    "passed": true,
+    "reason": "behavior_verified",
+    "warnings": [],
+    "runs": [
+      {
+        "name": "chromium",
+        "width": 1280,
+        "reduced": false,
+        "issues": [],
+        "errors": [],
+        "network": [],
+        "frames": {}
+      }
+    ]
+  }
+}

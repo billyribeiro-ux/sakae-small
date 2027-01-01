@@ -1,0 +1,17 @@
+{
+  "protocol": "paired follow-up on known bug fix only, without retries",
+  "seeds": [
+    20270111,
+    20270112
+  ],
+  "pilot": "3d66915082c0446b2577e9c18aef925d38d920f33191a2704b3541f5b04c877f",
+  "source": "1fc3c330a06f21fee0ecd171af58aee9d4ee0ddf00e3eb6aaf503977385a045c",
+  "driver": "fb6b3e4b36e49aa73d89ffa0a6b854c98a8fb0af4c33126dbabe20a584cb3318",
+  "task": "c9efd739b044853697a5452e9787e2c25aa710de3117bc7c31efd2ae6eb8b5b4",
+  "temperature": 0.4,
+  "samples_per_arm": 8,
+  "arms": {
+    "existing": "",
+    "prefill": "```rust\n"
+  }
+}

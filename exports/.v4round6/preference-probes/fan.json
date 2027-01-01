@@ -1,0 +1,319 @@
+{
+  "inputs": "4ef558d22d15a63678fcef209cbf56685c9fbe9a07cfd8aab718e67c81f07a71",
+  "tests": {
+    "False": {
+      "grade": {
+        "passed": false,
+        "reason": "insufficient change; insufficient progress; insufficient remaining",
+        "runs": [
+          {
+            "clip": {
+              "height": 280.796875,
+              "width": 317.59375,
+              "x": 21.203125,
+              "y": 55.796875
+            },
+            "errors": [],
+            "frames": {
+              "back": {
+                "file": "interaction_fan-chromium-360-motion-back.png",
+                "sha256": "586aad11cd4863021e6e800d4596a0b540147e53913edc1690b13e3925e84c12"
+              },
+              "end": {
+                "file": "interaction_fan-chromium-360-motion-end.png",
+                "sha256": "338e7c091c4e3846685d3bec12ff8e3c27af5863d1fc732800c0d227feb79044"
+              },
+              "initial": {
+                "file": "interaction_fan-chromium-360-motion-initial.png",
+                "sha256": "3d1d645e80a81f4f222fcd4b95c9d4709c3f96d39b91b23d408b1a305cca891f"
+              },
+              "mid": {
+                "file": "interaction_fan-chromium-360-motion-mid.png",
+                "sha256": "586aad11cd4863021e6e800d4596a0b540147e53913edc1690b13e3925e84c12"
+              },
+              "recovered": {
+                "file": "interaction_fan-chromium-360-motion-recovered.png",
+                "sha256": "586aad11cd4863021e6e800d4596a0b540147e53913edc1690b13e3925e84c12"
+              }
+            },
+            "gl": {
+              "draws": 94,
+              "instances": 0,
+              "matrices": 18,
+              "perspective": 1
+            },
+            "issues": [
+              "insufficient change",
+              "insufficient progress",
+              "insufficient remaining"
+            ],
+            "name": "chromium",
+            "network": [],
+            "pixel_change": {
+              "change": 0.0,
+              "drift": 0.0,
+              "interruption": 0.0,
+              "progress": 0.0,
+              "remaining": 0.0
+            },
+            "reduced": false,
+            "violations": [],
+            "width": 360
+          },
+          {
+            "clip": {
+              "height": 524.796875,
+              "width": 649.8125,
+              "x": 531.796875,
+              "y": 104.984375
+            },
+            "errors": [],
+            "frames": {
+              "back": {
+                "file": "interaction_fan-chromium-1280-motion-back.png",
+                "sha256": "20270d1817fbc68389c4bbfb8b0edeb0768e06ee74d6eb944b1495bf5dfa9b89"
+              },
+              "end": {
+                "file": "interaction_fan-chromium-1280-motion-end.png",
+                "sha256": "20270d1817fbc68389c4bbfb8b0edeb0768e06ee74d6eb944b1495bf5dfa9b89"
+              },
+              "initial": {
+                "file": "interaction_fan-chromium-1280-motion-initial.png",
+                "sha256": "bb29f55399987261ba28fd11deab051ed45d02fc23d5c6557f2902fd27f3e154"
+              },
+              "mid": {
+                "file": "interaction_fan-chromium-1280-motion-mid.png",
+                "sha256": "20270d1817fbc68389c4bbfb8b0edeb0768e06ee74d6eb944b1495bf5dfa9b89"
+              },
+              "recovered": {
+                "file": "interaction_fan-chromium-1280-motion-recovered.png",
+                "sha256": "20270d1817fbc68389c4bbfb8b0edeb0768e06ee74d6eb944b1495bf5dfa9b89"
+              }
+            },
+            "gl": {
+              "draws": 94,
+              "instances": 0,
+              "matrices": 18,
+              "perspective": 1
+            },
+            "issues": [
+              "insufficient change",
+              "insufficient progress",
+              "insufficient remaining"
+            ],
+            "name": "chromium",
+            "network": [],
+            "pixel_change": {
+              "change": 0.0,
+              "drift": 0.0,
+              "interruption": 0.0,
+              "progress": 0.0,
+              "remaining": 0.0
+            },
+            "reduced": false,
+            "violations": [],
+            "width": 1280
+          },
+          {
+            "clip": {
+              "height": 280.796875,
+              "width": 317.59375,
+              "x": 21.203125,
+              "y": 55.796875
+            },
+            "errors": [],
+            "frames": {
+              "back": {
+                "file": "interaction_fan-chromium-360-still-back.png",
+                "sha256": "586aad11cd4863021e6e800d4596a0b540147e53913edc1690b13e3925e84c12"
+              },
+              "early": {
+                "file": "interaction_fan-chromium-360-still-early.png",
+                "sha256": "d9b0a79c1636375a8be56cd09eb88d0ebad09dfd0d7c3ea83e091e4405e56478"
+              },
+              "end": {
+                "file": "interaction_fan-chromium-360-still-end.png",
+                "sha256": "57ef2d2a2bdd181d41d27f16d94f5732aff08700079c7993845ef6ac11c5b36e"
+              },
+              "initial": {
+                "file": "interaction_fan-chromium-360-still-initial.png",
+                "sha256": "3d1d645e80a81f4f222fcd4b95c9d4709c3f96d39b91b23d408b1a305cca891f"
+              }
+            },
+            "gl": {
+              "draws": 141,
+              "instances": 0,
+              "matrices": 34,
+              "perspective": 1
+            },
+            "issues": [],
+            "name": "chromium",
+            "network": [],
+            "pixel_change": {
+              "change": 0.307672,
+              "drift": 0.0,
+              "settling": 0.0
+            },
+            "reduced": true,
+            "width": 360
+          }
+        ],
+        "warnings": []
+      },
+      "source": "19d02bcc0db4cf2d3f721a145b645efd8c9a51131880840b109c20b8f150a54c"
+    },
+    "True": {
+      "grade": {
+        "passed": true,
+        "reason": "behavior_verified",
+        "runs": [
+          {
+            "clip": {
+              "height": 280.796875,
+              "width": 317.59375,
+              "x": 21.203125,
+              "y": 55.796875
+            },
+            "errors": [],
+            "frames": {
+              "back": {
+                "file": "interaction_fan-chromium-360-motion-back.png",
+                "sha256": "586aad11cd4863021e6e800d4596a0b540147e53913edc1690b13e3925e84c12"
+              },
+              "end": {
+                "file": "interaction_fan-chromium-360-motion-end.png",
+                "sha256": "57ef2d2a2bdd181d41d27f16d94f5732aff08700079c7993845ef6ac11c5b36e"
+              },
+              "initial": {
+                "file": "interaction_fan-chromium-360-motion-initial.png",
+                "sha256": "586aad11cd4863021e6e800d4596a0b540147e53913edc1690b13e3925e84c12"
+              },
+              "mid": {
+                "file": "interaction_fan-chromium-360-motion-mid.png",
+                "sha256": "fe374c27a3c0a6e03b6681da71d1a71ca26f774b4175fba13498e301a68bc47a"
+              },
+              "recovered": {
+                "file": "interaction_fan-chromium-360-motion-recovered.png",
+                "sha256": "d9b0a79c1636375a8be56cd09eb88d0ebad09dfd0d7c3ea83e091e4405e56478"
+              }
+            },
+            "gl": {
+              "draws": 1833,
+              "instances": 0,
+              "matrices": 587,
+              "perspective": 1
+            },
+            "issues": [],
+            "name": "chromium",
+            "network": [],
+            "pixel_change": {
+              "change": 0.307684,
+              "drift": 0.0,
+              "interruption": 0.0,
+              "progress": 0.054833,
+              "remaining": 0.300642
+            },
+            "reduced": false,
+            "violations": [],
+            "width": 360
+          },
+          {
+            "clip": {
+              "height": 524.796875,
+              "width": 649.8125,
+              "x": 531.796875,
+              "y": 104.984375
+            },
+            "errors": [],
+            "frames": {
+              "back": {
+                "file": "interaction_fan-chromium-1280-motion-back.png",
+                "sha256": "20270d1817fbc68389c4bbfb8b0edeb0768e06ee74d6eb944b1495bf5dfa9b89"
+              },
+              "end": {
+                "file": "interaction_fan-chromium-1280-motion-end.png",
+                "sha256": "4441c8d1799c356a3d2c8ed4b55ecf54506fe49529687c8a8e864658446d935a"
+              },
+              "initial": {
+                "file": "interaction_fan-chromium-1280-motion-initial.png",
+                "sha256": "bb29f55399987261ba28fd11deab051ed45d02fc23d5c6557f2902fd27f3e154"
+              },
+              "mid": {
+                "file": "interaction_fan-chromium-1280-motion-mid.png",
+                "sha256": "19a6f9e276dd1bb20a518efc1efe5b5c65248a6c1402ea36e5c2a63044d05d2c"
+              },
+              "recovered": {
+                "file": "interaction_fan-chromium-1280-motion-recovered.png",
+                "sha256": "4441c8d1799c356a3d2c8ed4b55ecf54506fe49529687c8a8e864658446d935a"
+              }
+            },
+            "gl": {
+              "draws": 1833,
+              "instances": 0,
+              "matrices": 589,
+              "perspective": 1
+            },
+            "issues": [],
+            "name": "chromium",
+            "network": [],
+            "pixel_change": {
+              "change": 0.330879,
+              "drift": 0.0,
+              "interruption": 0.0,
+              "progress": 0.064233,
+              "remaining": 0.323407
+            },
+            "reduced": false,
+            "violations": [],
+            "width": 1280
+          },
+          {
+            "clip": {
+              "height": 280.796875,
+              "width": 317.59375,
+              "x": 21.203125,
+              "y": 55.796875
+            },
+            "errors": [],
+            "frames": {
+              "back": {
+                "file": "interaction_fan-chromium-360-still-back.png",
+                "sha256": "586aad11cd4863021e6e800d4596a0b540147e53913edc1690b13e3925e84c12"
+              },
+              "early": {
+                "file": "interaction_fan-chromium-360-still-early.png",
+                "sha256": "d9b0a79c1636375a8be56cd09eb88d0ebad09dfd0d7c3ea83e091e4405e56478"
+              },
+              "end": {
+                "file": "interaction_fan-chromium-360-still-end.png",
+                "sha256": "57ef2d2a2bdd181d41d27f16d94f5732aff08700079c7993845ef6ac11c5b36e"
+              },
+              "initial": {
+                "file": "interaction_fan-chromium-360-still-initial.png",
+                "sha256": "3d1d645e80a81f4f222fcd4b95c9d4709c3f96d39b91b23d408b1a305cca891f"
+              }
+            },
+            "gl": {
+              "draws": 141,
+              "instances": 0,
+              "matrices": 34,
+              "perspective": 1
+            },
+            "issues": [],
+            "name": "chromium",
+            "network": [],
+            "pixel_change": {
+              "change": 0.307672,
+              "drift": 0.0,
+              "settling": 0.0
+            },
+            "reduced": true,
+            "width": 360
+          }
+        ],
+        "warnings": []
+      },
+      "source": "6f4e9f1ba363c9ce57a454c20b47bce5e2a88db2bb5655e8f62cde9c3a806655"
+    }
+  }
+}

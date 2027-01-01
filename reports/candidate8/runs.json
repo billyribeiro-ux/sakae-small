@@ -1,0 +1,102 @@
+{
+  "receipt": "2da782c63fa31928edf9e9a2f809d4e9c1f7f0188ec0ef6c8764df9f1c6c081c",
+  "tokens": "a031986f1b91ae78efd69428aa6bbae88662b4748061d4db66a227b38cd15aca",
+  "runs": [
+    {
+      "dry_run_ok": true,
+      "train_rows": 5280,
+      "valid_rows": 547,
+      "grad_accum": 16,
+      "train_mod_grad_accum": 0,
+      "vlm_images_resolved": 340,
+      "density_adjusted_rows": 0,
+      "batch_conflicts": {
+        "exposures": 7920,
+        "width": 16,
+        "before": 0,
+        "after": 0,
+        "tail_rows": 2640,
+        "original_tail_edges": 0,
+        "tail_edges": 0,
+        "core_rows": 5280,
+        "tail_outside_core": 0
+      },
+      "selection_rows": 424,
+      "image_root": "data/sakae_mini_v4_candidate8/vlm_images",
+      "filtered_contaminated_rust_rows": 0,
+      "filtered_poisoned_reactivity_rows": 0
+    },
+    {
+      "schema": "sakae-v4-dpo-dry-run",
+      "dry_run_ok": true,
+      "num_pairs": 1920,
+      "bad_pairs": 0,
+      "categories": {
+        "xml_tool_hygiene": 262,
+        "ship_auditor_contrastive": 586,
+        "rust_2024_canon": 144,
+        "component_edit": 17,
+        "svelte5_sk37_canon": 471,
+        "webgpu_motion": 175,
+        "drizzle_write": 18,
+        "axum_http": 224,
+        "visual_interaction": 23
+      },
+      "sha256": "004734212e195c01b4c8cec431ea2bb587f023e0433625a06b6c6578a97f021b",
+      "density_adjusted_pairs": 0,
+      "batch_conflicts": {
+        "exposures": 1920,
+        "width": 16,
+        "before": 33,
+        "after": 0
+      },
+      "tokenized_pairs": 1920,
+      "max_length": 4622,
+      "config": {
+        "beta": 0.1,
+        "anchor_nll_weight": 0.1,
+        "lr": 1.5e-05,
+        "grad_accum": 16,
+        "epochs": 1.0,
+        "max_seq_len": 20480
+      }
+    },
+    {
+      "schema": "sakae-rlvr-dapo-v3-dry-run",
+      "bank_sha256": "f948e269100660bc7ceb33e0727fa0cb430cda72cb485856e26c18abff27c8e8",
+      "dry_run_ok": true,
+      "num_prompts": 192,
+      "browser_grounded_audits": 32,
+      "numeric_witnesses": 32,
+      "tracks": [
+        "agentic_grounding",
+        "rust_2024",
+        "ship_auditor",
+        "sk35_ts",
+        "svelte5",
+        "wasm32"
+      ],
+      "first_6_scheduled_tracks": [
+        "agentic_grounding",
+        "rust_2024",
+        "ship_auditor",
+        "sk35_ts",
+        "svelte5",
+        "wasm32"
+      ],
+      "frozen_bench_leaks": [],
+      "xml_malformed_penalty": -2.0,
+      "clean_pr_fp_penalty": -1.5,
+      "config": {
+        "group_size": 8,
+        "max_steps": 64,
+        "save_every": 8,
+        "eps_low": 0.2,
+        "eps_high": 0.28,
+        "kl_beta": 0.04,
+        "max_kl_ema": 0.012,
+        "lr": 2.5e-06
+      }
+    }
+  ]
+}

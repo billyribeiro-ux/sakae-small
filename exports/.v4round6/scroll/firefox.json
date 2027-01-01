@@ -1,0 +1,1322 @@
+[
+  {
+    "key": "sail",
+    "source": "974e9c7d7d56ad9b2dd6b7d966586602457438e1c62320e4808ea571996f5135",
+    "variant": 0,
+    "width": 360,
+    "reduced": false,
+    "samples": [
+      {
+        "p": 0,
+        "value": 136,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2296
+      },
+      {
+        "p": 0.16999855440252748,
+        "value": 241.22911071777344,
+        "decoration": -12.579893112182617,
+        "pinned": true,
+        "extent": 2296
+      },
+      {
+        "p": 0.3899971034884037,
+        "value": 377.408203125,
+        "decoration": -28.859785079956055,
+        "pinned": true,
+        "extent": 2296
+      },
+      {
+        "p": 0.6100028965115962,
+        "value": 513.591796875,
+        "decoration": -45.14021301269531,
+        "pinned": true,
+        "extent": 2296
+      },
+      {
+        "p": 0.8300014588891006,
+        "value": 649.7708740234375,
+        "decoration": -61.420108795166016,
+        "pinned": true,
+        "extent": 2296
+      },
+      {
+        "p": 1,
+        "value": 755,
+        "decoration": -74,
+        "pinned": true,
+        "extent": 2296
+      },
+      {
+        "p": 0.5,
+        "value": 445.5,
+        "decoration": -37,
+        "pinned": true,
+        "extent": 2296
+      },
+      {
+        "p": 0,
+        "value": 136,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2296
+      }
+    ],
+    "passed": true
+  },
+  {
+    "key": "sail",
+    "source": "974e9c7d7d56ad9b2dd6b7d966586602457438e1c62320e4808ea571996f5135",
+    "variant": 0,
+    "width": 360,
+    "reduced": true,
+    "samples": [
+      {
+        "p": 0,
+        "value": 136,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2296
+      },
+      {
+        "p": 0.16999855440252748,
+        "value": 241.22911071777344,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2296
+      },
+      {
+        "p": 0.3899971034884037,
+        "value": 377.408203125,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2296
+      },
+      {
+        "p": 0.6100028965115962,
+        "value": 513.591796875,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2296
+      },
+      {
+        "p": 0.8300014588891006,
+        "value": 649.7708740234375,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2296
+      },
+      {
+        "p": 1,
+        "value": 755,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2296
+      },
+      {
+        "p": 0.5,
+        "value": 445.5,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2296
+      },
+      {
+        "p": 0,
+        "value": 136,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2296
+      }
+    ],
+    "passed": true
+  },
+  {
+    "key": "sail",
+    "source": "974e9c7d7d56ad9b2dd6b7d966586602457438e1c62320e4808ea571996f5135",
+    "variant": 0,
+    "width": 1280,
+    "reduced": false,
+    "samples": [
+      {
+        "p": 0,
+        "value": 136,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2296
+      },
+      {
+        "p": 0.16999855440252748,
+        "value": 241.22911071777344,
+        "decoration": -12.579893112182617,
+        "pinned": true,
+        "extent": 2296
+      },
+      {
+        "p": 0.3899971034884037,
+        "value": 377.408203125,
+        "decoration": -28.859785079956055,
+        "pinned": true,
+        "extent": 2296
+      },
+      {
+        "p": 0.6100028965115962,
+        "value": 513.591796875,
+        "decoration": -45.14021301269531,
+        "pinned": true,
+        "extent": 2296
+      },
+      {
+        "p": 0.8300014588891006,
+        "value": 649.7708740234375,
+        "decoration": -61.420108795166016,
+        "pinned": true,
+        "extent": 2296
+      },
+      {
+        "p": 1,
+        "value": 755,
+        "decoration": -74,
+        "pinned": true,
+        "extent": 2296
+      },
+      {
+        "p": 0.5,
+        "value": 445.5,
+        "decoration": -37,
+        "pinned": true,
+        "extent": 2296
+      },
+      {
+        "p": 0,
+        "value": 136,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2296
+      }
+    ],
+    "passed": true
+  },
+  {
+    "key": "sail",
+    "source": "974e9c7d7d56ad9b2dd6b7d966586602457438e1c62320e4808ea571996f5135",
+    "variant": 0,
+    "width": 1280,
+    "reduced": true,
+    "samples": [
+      {
+        "p": 0,
+        "value": 136,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2296
+      },
+      {
+        "p": 0.16999855440252748,
+        "value": 241.22911071777344,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2296
+      },
+      {
+        "p": 0.3899971034884037,
+        "value": 377.408203125,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2296
+      },
+      {
+        "p": 0.6100028965115962,
+        "value": 513.591796875,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2296
+      },
+      {
+        "p": 0.8300014588891006,
+        "value": 649.7708740234375,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2296
+      },
+      {
+        "p": 1,
+        "value": 755,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2296
+      },
+      {
+        "p": 0.5,
+        "value": 445.5,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2296
+      },
+      {
+        "p": 0,
+        "value": 136,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2296
+      }
+    ],
+    "passed": true
+  },
+  {
+    "key": "sail",
+    "source": "9d2a82db3df6e21c3a9a305799c29fc4c148185d08ecb40f5cfebf668c7625cd",
+    "variant": 1,
+    "width": 360,
+    "reduced": false,
+    "samples": [
+      {
+        "p": 0,
+        "value": 136,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2296
+      },
+      {
+        "p": 0.16999855440252748,
+        "value": 136,
+        "decoration": -12.579893112182617,
+        "pinned": true,
+        "extent": 2296
+      },
+      {
+        "p": 0.3899971034884037,
+        "value": 136,
+        "decoration": -28.859785079956055,
+        "pinned": true,
+        "extent": 2296
+      },
+      {
+        "p": 0.6100028965115962,
+        "value": 136,
+        "decoration": -45.14021301269531,
+        "pinned": true,
+        "extent": 2296
+      },
+      {
+        "p": 0.8300014588891006,
+        "value": 136,
+        "decoration": -61.420108795166016,
+        "pinned": true,
+        "extent": 2296
+      },
+      {
+        "p": 1,
+        "value": 755,
+        "decoration": -74,
+        "pinned": true,
+        "extent": 2296
+      },
+      {
+        "p": 0.5,
+        "value": 136,
+        "decoration": -37,
+        "pinned": true,
+        "extent": 2296
+      },
+      {
+        "p": 0,
+        "value": 136,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2296
+      }
+    ],
+    "passed": false
+  },
+  {
+    "key": "sail",
+    "source": "9d2a82db3df6e21c3a9a305799c29fc4c148185d08ecb40f5cfebf668c7625cd",
+    "variant": 1,
+    "width": 360,
+    "reduced": true,
+    "samples": [
+      {
+        "p": 0,
+        "value": 136,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2296
+      },
+      {
+        "p": 0.16999855440252748,
+        "value": 136,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2296
+      },
+      {
+        "p": 0.3899971034884037,
+        "value": 136,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2296
+      },
+      {
+        "p": 0.6100028965115962,
+        "value": 136,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2296
+      },
+      {
+        "p": 0.8300014588891006,
+        "value": 136,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2296
+      },
+      {
+        "p": 1,
+        "value": 755,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2296
+      },
+      {
+        "p": 0.5,
+        "value": 136,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2296
+      },
+      {
+        "p": 0,
+        "value": 136,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2296
+      }
+    ],
+    "passed": false
+  },
+  {
+    "key": "sail",
+    "source": "9d2a82db3df6e21c3a9a305799c29fc4c148185d08ecb40f5cfebf668c7625cd",
+    "variant": 1,
+    "width": 1280,
+    "reduced": false,
+    "samples": [
+      {
+        "p": 0,
+        "value": 136,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2296
+      },
+      {
+        "p": 0.16999855440252748,
+        "value": 136,
+        "decoration": -12.579893112182617,
+        "pinned": true,
+        "extent": 2296
+      },
+      {
+        "p": 0.3899971034884037,
+        "value": 136,
+        "decoration": -28.859785079956055,
+        "pinned": true,
+        "extent": 2296
+      },
+      {
+        "p": 0.6100028965115962,
+        "value": 136,
+        "decoration": -45.14021301269531,
+        "pinned": true,
+        "extent": 2296
+      },
+      {
+        "p": 0.8300014588891006,
+        "value": 136,
+        "decoration": -61.420108795166016,
+        "pinned": true,
+        "extent": 2296
+      },
+      {
+        "p": 1,
+        "value": 755,
+        "decoration": -74,
+        "pinned": true,
+        "extent": 2296
+      },
+      {
+        "p": 0.5,
+        "value": 136,
+        "decoration": -37,
+        "pinned": true,
+        "extent": 2296
+      },
+      {
+        "p": 0,
+        "value": 136,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2296
+      }
+    ],
+    "passed": false
+  },
+  {
+    "key": "sail",
+    "source": "9d2a82db3df6e21c3a9a305799c29fc4c148185d08ecb40f5cfebf668c7625cd",
+    "variant": 1,
+    "width": 1280,
+    "reduced": true,
+    "samples": [
+      {
+        "p": 0,
+        "value": 136,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2296
+      },
+      {
+        "p": 0.16999855440252748,
+        "value": 136,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2296
+      },
+      {
+        "p": 0.3899971034884037,
+        "value": 136,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2296
+      },
+      {
+        "p": 0.6100028965115962,
+        "value": 136,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2296
+      },
+      {
+        "p": 0.8300014588891006,
+        "value": 136,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2296
+      },
+      {
+        "p": 1,
+        "value": 755,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2296
+      },
+      {
+        "p": 0.5,
+        "value": 136,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2296
+      },
+      {
+        "p": 0,
+        "value": 136,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2296
+      }
+    ],
+    "passed": false
+  },
+  {
+    "key": "ascent",
+    "source": "0eb646105f74c157f3e81edd2f23245e392d6515781b0dbee614e76ffe87fa18",
+    "variant": 0,
+    "width": 360,
+    "reduced": false,
+    "samples": [
+      {
+        "p": 0,
+        "value": 370,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2132
+      },
+      {
+        "p": 0.1699968663657584,
+        "value": 325.8008117675781,
+        "decoration": 7.6498589515686035,
+        "pinned": true,
+        "extent": 2132
+      },
+      {
+        "p": 0.3900015653857147,
+        "value": 268.5995788574219,
+        "decoration": 17.55006980895996,
+        "pinned": true,
+        "extent": 2132
+      },
+      {
+        "p": 0.6099984632424074,
+        "value": 211.40040588378906,
+        "decoration": 27.44993019104004,
+        "pinned": true,
+        "extent": 2132
+      },
+      {
+        "p": 0.8300031193201806,
+        "value": 154.19918823242188,
+        "decoration": 37.35013961791992,
+        "pinned": true,
+        "extent": 2132
+      },
+      {
+        "p": 1,
+        "value": 110,
+        "decoration": 45,
+        "pinned": true,
+        "extent": 2132
+      },
+      {
+        "p": 0.5,
+        "value": 240,
+        "decoration": 22.5,
+        "pinned": true,
+        "extent": 2132
+      },
+      {
+        "p": 0,
+        "value": 370,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2132
+      }
+    ],
+    "passed": true
+  },
+  {
+    "key": "ascent",
+    "source": "0eb646105f74c157f3e81edd2f23245e392d6515781b0dbee614e76ffe87fa18",
+    "variant": 0,
+    "width": 360,
+    "reduced": true,
+    "samples": [
+      {
+        "p": 0,
+        "value": 370,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2132
+      },
+      {
+        "p": 0.1699968663657584,
+        "value": 325.8008117675781,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2132
+      },
+      {
+        "p": 0.3900015653857147,
+        "value": 268.5995788574219,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2132
+      },
+      {
+        "p": 0.6099984632424074,
+        "value": 211.40040588378906,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2132
+      },
+      {
+        "p": 0.8300031193201806,
+        "value": 154.19918823242188,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2132
+      },
+      {
+        "p": 1,
+        "value": 110,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2132
+      },
+      {
+        "p": 0.5,
+        "value": 240,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2132
+      },
+      {
+        "p": 0,
+        "value": 370,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2132
+      }
+    ],
+    "passed": true
+  },
+  {
+    "key": "ascent",
+    "source": "0eb646105f74c157f3e81edd2f23245e392d6515781b0dbee614e76ffe87fa18",
+    "variant": 0,
+    "width": 1280,
+    "reduced": false,
+    "samples": [
+      {
+        "p": 0,
+        "value": 370,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2132
+      },
+      {
+        "p": 0.1699968663657584,
+        "value": 325.8008117675781,
+        "decoration": 7.6498589515686035,
+        "pinned": true,
+        "extent": 2132
+      },
+      {
+        "p": 0.3900015653857147,
+        "value": 268.5995788574219,
+        "decoration": 17.55006980895996,
+        "pinned": true,
+        "extent": 2132
+      },
+      {
+        "p": 0.6099984632424074,
+        "value": 211.40040588378906,
+        "decoration": 27.44993019104004,
+        "pinned": true,
+        "extent": 2132
+      },
+      {
+        "p": 0.8300031193201806,
+        "value": 154.19918823242188,
+        "decoration": 37.35013961791992,
+        "pinned": true,
+        "extent": 2132
+      },
+      {
+        "p": 1,
+        "value": 110,
+        "decoration": 45,
+        "pinned": true,
+        "extent": 2132
+      },
+      {
+        "p": 0.5,
+        "value": 240,
+        "decoration": 22.5,
+        "pinned": true,
+        "extent": 2132
+      },
+      {
+        "p": 0,
+        "value": 370,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2132
+      }
+    ],
+    "passed": true
+  },
+  {
+    "key": "ascent",
+    "source": "0eb646105f74c157f3e81edd2f23245e392d6515781b0dbee614e76ffe87fa18",
+    "variant": 0,
+    "width": 1280,
+    "reduced": true,
+    "samples": [
+      {
+        "p": 0,
+        "value": 370,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2132
+      },
+      {
+        "p": 0.1699968663657584,
+        "value": 325.8008117675781,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2132
+      },
+      {
+        "p": 0.3900015653857147,
+        "value": 268.5995788574219,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2132
+      },
+      {
+        "p": 0.6099984632424074,
+        "value": 211.40040588378906,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2132
+      },
+      {
+        "p": 0.8300031193201806,
+        "value": 154.19918823242188,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2132
+      },
+      {
+        "p": 1,
+        "value": 110,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2132
+      },
+      {
+        "p": 0.5,
+        "value": 240,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2132
+      },
+      {
+        "p": 0,
+        "value": 370,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2132
+      }
+    ],
+    "passed": true
+  },
+  {
+    "key": "shaft",
+    "source": "8b61f0e4d2d34ba15859397367cf88394baa21e51898b20f96551087dcf07508",
+    "variant": 0,
+    "width": 360,
+    "reduced": false,
+    "samples": [
+      {
+        "p": 0,
+        "value": 0,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2132
+      },
+      {
+        "p": 0.1699968663657584,
+        "value": 55.078983306884766,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2132
+      },
+      {
+        "p": 0.3900015653857147,
+        "value": 126.36050415039062,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2132
+      },
+      {
+        "p": 0.6099984632424074,
+        "value": 197.63949584960938,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2132
+      },
+      {
+        "p": 0.8300031193201806,
+        "value": 268.9210205078125,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2132
+      },
+      {
+        "p": 1,
+        "value": 324,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2132
+      },
+      {
+        "p": 0.5,
+        "value": 162,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2132
+      },
+      {
+        "p": 0,
+        "value": 0,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2132
+      }
+    ],
+    "passed": true
+  },
+  {
+    "key": "shaft",
+    "source": "8b61f0e4d2d34ba15859397367cf88394baa21e51898b20f96551087dcf07508",
+    "variant": 0,
+    "width": 360,
+    "reduced": true,
+    "samples": [
+      {
+        "p": 0,
+        "value": 0,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2132
+      },
+      {
+        "p": 0.1699968663657584,
+        "value": 55.078983306884766,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2132
+      },
+      {
+        "p": 0.3900015653857147,
+        "value": 126.36050415039062,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2132
+      },
+      {
+        "p": 0.6099984632424074,
+        "value": 197.63949584960938,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2132
+      },
+      {
+        "p": 0.8300031193201806,
+        "value": 268.9210205078125,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2132
+      },
+      {
+        "p": 1,
+        "value": 324,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2132
+      },
+      {
+        "p": 0.5,
+        "value": 162,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2132
+      },
+      {
+        "p": 0,
+        "value": 0,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2132
+      }
+    ],
+    "passed": true
+  },
+  {
+    "key": "shaft",
+    "source": "8b61f0e4d2d34ba15859397367cf88394baa21e51898b20f96551087dcf07508",
+    "variant": 0,
+    "width": 1280,
+    "reduced": false,
+    "samples": [
+      {
+        "p": 0,
+        "value": 0,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2132
+      },
+      {
+        "p": 0.1699968663657584,
+        "value": 55.078983306884766,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2132
+      },
+      {
+        "p": 0.3900015653857147,
+        "value": 126.36050415039062,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2132
+      },
+      {
+        "p": 0.6099984632424074,
+        "value": 197.63949584960938,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2132
+      },
+      {
+        "p": 0.8300031193201806,
+        "value": 268.9210205078125,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2132
+      },
+      {
+        "p": 1,
+        "value": 324,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2132
+      },
+      {
+        "p": 0.5,
+        "value": 162,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2132
+      },
+      {
+        "p": 0,
+        "value": 0,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2132
+      }
+    ],
+    "passed": true
+  },
+  {
+    "key": "shaft",
+    "source": "8b61f0e4d2d34ba15859397367cf88394baa21e51898b20f96551087dcf07508",
+    "variant": 0,
+    "width": 1280,
+    "reduced": true,
+    "samples": [
+      {
+        "p": 0,
+        "value": 0,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2132
+      },
+      {
+        "p": 0.1699968663657584,
+        "value": 55.078983306884766,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2132
+      },
+      {
+        "p": 0.3900015653857147,
+        "value": 126.36050415039062,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2132
+      },
+      {
+        "p": 0.6099984632424074,
+        "value": 197.63949584960938,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2132
+      },
+      {
+        "p": 0.8300031193201806,
+        "value": 268.9210205078125,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2132
+      },
+      {
+        "p": 1,
+        "value": 324,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2132
+      },
+      {
+        "p": 0.5,
+        "value": 162,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2132
+      },
+      {
+        "p": 0,
+        "value": 0,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2132
+      }
+    ],
+    "passed": true
+  },
+  {
+    "key": "terrain",
+    "source": "1f5dea694965afa6f0c6b82854318b68a797a8fc7060ef1b1a6422f3b86939ec",
+    "variant": 0,
+    "width": 360,
+    "reduced": false,
+    "samples": [
+      {
+        "p": 0,
+        "value": 130,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2132
+      },
+      {
+        "p": 0.1699968663657584,
+        "value": 175.89915466308594,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2132
+      },
+      {
+        "p": 0.3900015653857147,
+        "value": 235.3004150390625,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2132
+      },
+      {
+        "p": 0.6099984632424074,
+        "value": 294.6995849609375,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2132
+      },
+      {
+        "p": 0.8300031193201806,
+        "value": 354.100830078125,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2132
+      },
+      {
+        "p": 1,
+        "value": 400,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2132
+      },
+      {
+        "p": 0.5,
+        "value": 265,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2132
+      },
+      {
+        "p": 0,
+        "value": 130,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2132
+      }
+    ],
+    "passed": true
+  },
+  {
+    "key": "terrain",
+    "source": "1f5dea694965afa6f0c6b82854318b68a797a8fc7060ef1b1a6422f3b86939ec",
+    "variant": 0,
+    "width": 360,
+    "reduced": true,
+    "samples": [
+      {
+        "p": 0,
+        "value": 130,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2132
+      },
+      {
+        "p": 0.1699968663657584,
+        "value": 175.89915466308594,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2132
+      },
+      {
+        "p": 0.3900015653857147,
+        "value": 235.3004150390625,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2132
+      },
+      {
+        "p": 0.6099984632424074,
+        "value": 294.6995849609375,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2132
+      },
+      {
+        "p": 0.8300031193201806,
+        "value": 354.100830078125,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2132
+      },
+      {
+        "p": 1,
+        "value": 400,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2132
+      },
+      {
+        "p": 0.5,
+        "value": 265,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2132
+      },
+      {
+        "p": 0,
+        "value": 130,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2132
+      }
+    ],
+    "passed": true
+  },
+  {
+    "key": "terrain",
+    "source": "1f5dea694965afa6f0c6b82854318b68a797a8fc7060ef1b1a6422f3b86939ec",
+    "variant": 0,
+    "width": 1280,
+    "reduced": false,
+    "samples": [
+      {
+        "p": 0,
+        "value": 130,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2132
+      },
+      {
+        "p": 0.1699968663657584,
+        "value": 175.89915466308594,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2132
+      },
+      {
+        "p": 0.3900015653857147,
+        "value": 235.3004150390625,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2132
+      },
+      {
+        "p": 0.6099984632424074,
+        "value": 294.6995849609375,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2132
+      },
+      {
+        "p": 0.8300031193201806,
+        "value": 354.100830078125,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2132
+      },
+      {
+        "p": 1,
+        "value": 400,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2132
+      },
+      {
+        "p": 0.5,
+        "value": 265,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2132
+      },
+      {
+        "p": 0,
+        "value": 130,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2132
+      }
+    ],
+    "passed": true
+  },
+  {
+    "key": "terrain",
+    "source": "1f5dea694965afa6f0c6b82854318b68a797a8fc7060ef1b1a6422f3b86939ec",
+    "variant": 0,
+    "width": 1280,
+    "reduced": true,
+    "samples": [
+      {
+        "p": 0,
+        "value": 130,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2132
+      },
+      {
+        "p": 0.1699968663657584,
+        "value": 175.89915466308594,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2132
+      },
+      {
+        "p": 0.3900015653857147,
+        "value": 235.3004150390625,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2132
+      },
+      {
+        "p": 0.6099984632424074,
+        "value": 294.6995849609375,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2132
+      },
+      {
+        "p": 0.8300031193201806,
+        "value": 354.100830078125,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2132
+      },
+      {
+        "p": 1,
+        "value": 400,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2132
+      },
+      {
+        "p": 0.5,
+        "value": 265,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2132
+      },
+      {
+        "p": 0,
+        "value": 130,
+        "decoration": 0,
+        "pinned": true,
+        "extent": 2132
+      }
+    ],
+    "passed": true
+  }
+]

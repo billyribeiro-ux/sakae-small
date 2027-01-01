@@ -1,0 +1,11 @@
+{
+  "id": "dragid",
+  "request": "78b60280f1fc7190c461bcd1771a178e579e3afe4bf0288d40cadd275c276951",
+  "prompt": "25381134dd4220c0f7cea6c9b227d95052595720f8364e39bae76343b73884d9",
+  "input_tokens": 377,
+  "response": "162d1ef0ffed264ec81d6c0699efaa1a890331cbcadb63b6211175476be9a97d",
+  "tokens": 32,
+  "sequence": "af7f3ee950554396821895e169c91a4b68002d8907c68a7915c1ff85a3048026",
+  "finish": "stop",
+  "text": "```ts\nexport function latch(active: number | null, id: number): number {\n  return active !== null ? active : id\n}\n```"
+}

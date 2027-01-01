@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/Users/billyribeiro/sakae-mini/evals/candidate8/agent8.py", line 81, in <module>
+    else:decode(sys.argv[1])
+         ~~~~~~^^^^^^^^^^^^^
+  File "/Users/billyribeiro/sakae-mini/evals/candidate8/agent8.py", line 25, in decode
+    need(pins['snapshot']==spec['model'],'revision')
+                           ~~~~^^^^^^^^^
+KeyError: 'model'

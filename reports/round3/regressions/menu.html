@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saffron Table</title>
+<style>
+*{box-sizing:border-box}
+body,h1,p,figure{margin:0}
+button{font:inherit;color:inherit;cursor:pointer;min-height:48px;padding:.7rem 1.6rem;border:0}
+button:focus-visible{outline:2px solid currentColor;outline-offset:-5px}
+main{box-sizing:border-box;padding:4vmin;height:100svh;min-height:500px;margin:auto;max-width:1170px;display:grid;gap:1rem;grid-template-rows:auto auto minmax(0,1fr) auto}
+h1{font:clamp(42px,10vw,14vh)/1 Georgia;letter-spacing:-.055em}
+header,footer{font:15px monospace;display:flex;align-items:center;border-top:1px solid;padding-top:1rem}
+p{font:18px/1.45 system-ui;margin:1em 0}
+button{font:600 17px system-ui}
+dialog{color:#151718;background:#fcf4db;border:0;padding:clamp(20px,4vw,42px);width:min(92vw,32rem);max-height:92dvh}
+dialog::backdrop{background:#151001b3}
+h2{font:36px Georgia;margin:1rem 0;padding-top:1rem;border-top:1px solid}
+form,footer{justify-content:end;display:flex}
+@media(prefers-reduced-motion:no-preference){dialog[open]{animation:enter .19s ease-out}@keyframes enter{from{opacity:0;transform:translateY(18px)}}}
+body{color:#ffe7b8;background:#642a1c}article{display:grid;place-content:center;text-align:center;border:1px solid;border-radius:250px 250px 0 0;background:radial-gradient(ellipse at 50% 30%,#87371c,transparent 72%)}article div{font:clamp(29px,7vw,85px)/1.2 Georgia}button{background:#ffe7b8;color:#542013;border-radius:40px}h1{font-style:italic}
+</style>
+</head>
+<body>
+<main>
+<header>YOUR RESERVATION</header>
+<h1>Saffron Table</h1>
+<article><div>Friday, 19 June<br><i>Two places</i></div><p>19:30 · Garden room</p></article>
+<footer><button id="open" aria-haspopup="dialog">Supper</button></footer>
+</main>
+<dialog aria-labelledby="details">
+<form method="dialog"><button>Close</button></form>
+<h2 id="details">The summer menu</h2>
+<p><b>19:30 · First course</b><br>Fennel and pear, with hazelnuts. Contains tree nuts.</p><p><b>20:00 · Main course</b><br>Roasted squash and rye. Contains gluten.</p><p><b>20:40 · Third course</b><br>Saffron custard. Contains eggs and milk.</p>
+</dialog>
+<script>
+const trigger=document.querySelector('#open'),dialog=document.querySelector('dialog');
+trigger.onclick=()=>dialog.showModal();
+dialog.onclose=()=>trigger.focus();
+</script>
+</body>
+</html>

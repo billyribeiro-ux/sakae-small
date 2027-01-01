@@ -1,0 +1,166 @@
+{
+  "fallback": true,
+  "passed": true,
+  "chromium": "161.0.8219.4",
+  "results": [
+    {
+      "width": 1440,
+      "reduced": false,
+      "depths": [
+        1.62,
+        2.007,
+        2.86,
+        3.712,
+        4.1,
+        2.86,
+        1.62
+      ],
+      "positions": [
+        -420,
+        -35.2507,
+        0
+      ],
+      "frames": 6,
+      "violations": [],
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "reduced": true,
+      "depths": [
+        1.62,
+        2.86,
+        2.86,
+        4.1,
+        4.1,
+        2.86,
+        1.62
+      ],
+      "positions": [],
+      "frames": 2,
+      "violations": [],
+      "errors": []
+    },
+    {
+      "width": 390,
+      "reduced": false,
+      "depths": [
+        1.62,
+        2.008,
+        2.86,
+        3.712,
+        4.1,
+        2.86,
+        1.62
+      ],
+      "positions": [
+        -420,
+        -35.2507,
+        0
+      ],
+      "frames": 6,
+      "violations": [],
+      "errors": []
+    },
+    {
+      "width": 390,
+      "reduced": true,
+      "depths": [
+        1.62,
+        2.86,
+        2.86,
+        4.1,
+        4.1,
+        2.86,
+        1.62
+      ],
+      "positions": [],
+      "frames": 2,
+      "violations": [],
+      "errors": []
+    },
+    {
+      "width": 320,
+      "reduced": false,
+      "depths": [
+        1.62,
+        2.008,
+        2.86,
+        3.712,
+        4.1,
+        2.86,
+        1.62
+      ],
+      "positions": [
+        -420,
+        -35.2507,
+        0
+      ],
+      "frames": 6,
+      "violations": [],
+      "errors": []
+    },
+    {
+      "width": 320,
+      "reduced": true,
+      "depths": [
+        1.62,
+        2.86,
+        2.86,
+        4.1,
+        4.1,
+        2.86,
+        1.62
+      ],
+      "positions": [],
+      "frames": 2,
+      "violations": [],
+      "errors": []
+    },
+    {
+      "width": 768,
+      "reduced": false,
+      "depths": [
+        1.62,
+        2.008,
+        2.86,
+        3.712,
+        4.1,
+        2.86,
+        1.62
+      ],
+      "positions": [
+        -420,
+        -35.2507,
+        0
+      ],
+      "frames": 6,
+      "violations": [],
+      "errors": []
+    },
+    {
+      "width": 768,
+      "reduced": true,
+      "depths": [
+        1.62,
+        2.86,
+        2.86,
+        4.1,
+        4.1,
+        2.86,
+        1.62
+      ],
+      "positions": [],
+      "frames": 2,
+      "violations": [],
+      "errors": []
+    }
+  ],
+  "files": {
+    "Recovery.svelte": "3e532e7fa5e71da66bc1ce0c013be83babb1ec5a50c227f6f7413ee66ed2d8ff",
+    "Optic.svelte": "7bf435a1d5b4fdbac7399f2c18173955635bbf8ac79100b6adb20ffe3fc6bff7",
+    "Pulse.svelte": "47ce663336d81e2c246997fc5cc0c9d27e021e4dbd0a9358b1a0431b45373db8",
+    "Dispatch.svelte": "a277dda2813dc5833b5ece962988e8ec3652c14ea323a113e9df051435573e47"
+  },
+  "html": "059bf16cef149412b41542d0921381c93db28b7a1ffc34a52bf0f9f916a85cc9"
+}

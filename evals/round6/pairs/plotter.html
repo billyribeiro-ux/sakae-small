@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One stroke</title>
+<style>
+body{font:16px/1.45 system-ui;background:#faf4e7;color:#1c2a55;margin:0}
+main{max-width:990px;margin:auto;padding:clamp(16px,3vw,38px)}
+header,footer{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:12px}
+h1{font-size:clamp(3rem,8vw,6.5rem);letter-spacing:-.08em;line-height:1;margin:.25em 0}
+header span,output{font:700 13px monospace;letter-spacing:.05em}
+svg{display:block;width:100%;max-height:56svh;background:#c8e7ee;margin:20px 0}
+button{color:white;background:#1c2a55;padding:16px 26px;min-height:48px;font:bold 1rem system-ui;cursor:pointer;border:0}
+button:focus-visible{outline:3px solid #913310;outline-offset:4px}
+p{max-width:51ch}
+</style>
+</head>
+<body><main>
+<header><h1>One stroke</h1><span>XY PLOTTER / 01</span></header>
+<svg viewBox="0 0 780 430" role="img" aria-label="An orange pen carriage drawing a blue looping curve on graph paper">
+<defs>
+<pattern id="rule" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M0 24V0H24" fill="none" stroke="#78b4c7" stroke-width="2"/></pattern>
+</defs>
+<rect x="40" y="48" width="700" height="334" fill="url(#rule)"/>
+<path d="M30 32H750M30 398H750" stroke="#172340" stroke-width="22" stroke-linecap="round"/>
+<path d="M30 32H750M30 398H750" stroke="#bdd2ce" stroke-width="8"/>
+<path id="track" d="M85 273C147 39 334 105 266 233S105 240 239 149S359 384 502 267S435 63 448 180S581 395 684 162" stroke="#163c9b" stroke-width="14" fill="none" stroke-linecap="round"/>
+<g id="rail"><path stroke="#859aa2" stroke-width="22" d="M0 32V398"/><path stroke="#d0dade" stroke-width="8" d="M0 32V398"/>
+<g id="pen"><rect x="-34" y="-72" width="68" height="79" rx="12" fill="#ef6322" stroke="#202452" stroke-width="5"/>
+<circle r="18" cy="-39" fill="#f8d448"/><path d="M-12 -16H12L0 0Z" fill="#1b2164"/></g></g>
+</svg>
+<footer><button type="button" aria-pressed="false">Run plot</button><output>Pen ready</output></footer>
+<p>Trace the curve in a single pass. Press again to send the pen back along the same path.</p>
+</main>
+<script>
+const pick=id=>document.getElementById(id);
+const ink=pick('track'),rail=pick('rail'),nib=pick('pen');
+const pen={distance:0},length=ink.getTotalLength();
+ink.style.strokeDasharray=String(length);
+function trace(){
+  const p=ink.getPointAtLength(pen.distance);
+  rail.setAttribute('transform','translate('+p.x+' 0)');
+  nib.setAttribute('transform','translate(0 '+p.y+')');
+  ink.style.strokeDashoffset=String(length-pen.distance);
+}
+trace();
+const stroke=window.gsap.timeline({paused:true}).to(pen,{distance:length,ease:'sine.inOut',duration:.65,onUpdate:trace});
+const instant=matchMedia('(prefers-reduced-motion: reduce)');
+const button=document.querySelector('button');
+let forward=false;
+function sync(){
+  if(instant.matches){stroke.pause().progress(Number(forward));trace()}
+  else stroke.reversed(!forward).paused(false);
+}
+button.addEventListener('click',()=>{
+  forward=!forward;
+  document.querySelector('output').value=forward?'Line drawn':'Pen ready';
+  button.setAttribute('aria-pressed',String(forward));
+  sync();
+});
+instant.addEventListener('change',sync);
+</script></body></html>

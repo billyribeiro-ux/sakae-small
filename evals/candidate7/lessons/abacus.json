@@ -1,0 +1,16 @@
+[
+  "sft",
+  "3d",
+  "Build a perspective Three.js abacus study with Counting frame as the heading. Seat three rows of five beads on metal rods inside a wooden frame. Move five slides just the middle row across and announces Five moved. Reverse even mid-animation. Use a bare three import, window.gsap, on-demand renders and instant reduced-motion updates. Supply one html code block, no remote files.",
+  {
+    "title": "Counting frame",
+    "button": "Move five",
+    "output": "Five moved",
+    "kind": "toggle",
+    "details": []
+  },
+  [
+    "right=!right",
+    "right=false"
+  ]
+]

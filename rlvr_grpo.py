@@ -28,7 +28,10 @@ _FENCE_RE = re.compile(r"```([a-zA-Z0-9_+-]*)\n(.*?)```", re.DOTALL)
 _THINK_FULL_RE = re.compile(r"^\s*<think>(.*?)</think>(.*)$", re.DOTALL)
 _SCRIPT_TS_RE = re.compile(r"<script\b[^>]*lang=[\"']ts[\"'][^>]*>(.*?)</script>", re.DOTALL | re.IGNORECASE)
 _TOOL_CALL_RE = re.compile(r"<tool_call>\s*(.*?)\s*</tool_call>", re.DOTALL)
+_XML_FUNC_RE = re.compile(r"^<function=([a-zA-Z0-9_.\-]+)>\s*(.*?)\s*</function>$", re.DOTALL)
+_XML_PARAM_RE = re.compile(r"<parameter=([a-zA-Z0-9_.\-]+)>\s*(.*?)\s*</parameter>", re.DOTALL)
 _CTRL_LEAK_RE = re.compile(r"(?:<\|im_start\|>|<\|im_end\|>|</tool_response>)")
+_RUST_SYNTH_HEADER_RE = re.compile(r"//!\s*V\d+")
 
 _WEB_BANNED_RE = re.compile(
     r"(?:"
@@ -197,8 +200,11 @@ _HARD_FAIL_EXACT = frozenset({
     "web_policy_leak",
     "rust_policy_leak",
     "rust_unwrap_or_expect_leak",
+    "rust_synth_header_leak",
     "unwired_canvas",
     "svelte5_warnings_fail",
+    "redundant_tool_call_after_edit",
+    "fabricated_unverified_claim",
     "svelte5_compile_fail",
     "missing_svelte_block",
     "missing_prefers_reduced_motion",
@@ -214,6 +220,8 @@ _HARD_FAIL_EXACT = frozenset({
     "invalid_auditor_json",
     "pass_contract_violation",
     "malformed_tool_call",
+    "missing_exact_path_tool_call",
+    "tool_path_fidelity_fail",
 })
 _HARD_FAIL_PREFIXES = (
     "ts_error:",
@@ -241,7 +249,68 @@ def check_svelte5_static_policy(code: str) -> list[str]:
             errs.append(f"unbalanced_svelte_block_{blk}:{opens}!={closes}")
     if "<script" not in code or ("$state" not in code and "$props" not in code and "$derived" not in code):
         errs.append("missing_svelte5_runes_script")
+    if re.search(r"\{@const\b", code):
+        errs.append("legacy_svelte_config_or_at_const")
     return errs
+
+
+def parse_tool_call_body(tc: str) -> dict[str, Any] | None:
+    """Parse Qwen3.5 XML `<function=...><parameter=...>...</parameter></function>` or legacy JSON tool call."""
+    body = tc.strip()
+    if not body:
+        return None
+    m = _XML_FUNC_RE.match(body)
+    if m:
+        fn_name = m.group(1).strip()
+        inner = m.group(2)
+        if inner.count("<parameter=") != inner.count("</parameter>"):
+            return None
+        params: dict[str, str] = {}
+        for pm in _XML_PARAM_RE.finditer(inner):
+            params[pm.group(1).strip()] = pm.group(2)
+        # Ensure no stray non-whitespace outside parameter tags
+        remainder = _XML_PARAM_RE.sub("", inner).strip()
+        if remainder:
+            return None
+        return {"name": fn_name, "arguments": params, "format": "xml"}
+    try:
+        obj = json.loads(body)
+        if isinstance(obj, dict) and isinstance(obj.get("name"), str) and obj["name"].strip():
+            return {"name": obj["name"].strip(), "arguments": obj.get("arguments", {}), "format": "json"}
+    except Exception:
+        return None
+    return None
+
+
+def check_rust2024_check_only(rs_code: str, rust_canon_dir: Path | None) -> tuple[bool, str]:
+    """Run real offline `cargo check --offline --lib` for shaped partial reward when tests fail."""
+    if (
+        rust_canon_dir is None
+        or not (rust_canon_dir / "Cargo.lock").is_file()
+        or not (rust_canon_dir / "target").is_dir()
+        or shutil.which("cargo") is None
+    ):
+        return False, "cargo_unavailable"
+    with tempfile.TemporaryDirectory(prefix="sakae_rlvr_rschk_") as td:
+        tdp = Path(td)
+        (tdp / "src").mkdir()
+        (tdp / "Cargo.toml").write_text((rust_canon_dir / "Cargo.toml").read_text(encoding="utf-8"), encoding="utf-8")
+        (tdp / "Cargo.lock").write_text((rust_canon_dir / "Cargo.lock").read_text(encoding="utf-8"), encoding="utf-8")
+        from evals.sakae_bench_200_grader import rust_source
+        rust_source(tdp,rs_code)
+        env = dict(os.environ)
+        env["CARGO_TARGET_DIR"] = str((rust_canon_dir / "target").resolve())
+        proc = subprocess.run(
+            ["cargo", "check", "--offline", "--lib"],
+            cwd=tdp,
+            env=env,
+            capture_output=True,
+            text=True,
+            timeout=60,
+        )
+        if proc.returncode == 0:
+            return True, ""
+        return False, (proc.stderr or "")[-240:]
 
 
 def check_rust2024_block(rs_code: str, rust_canon_dir: Path | None) -> tuple[bool, str]:
@@ -263,9 +332,10 @@ def check_rust2024_block(rs_code: str, rust_canon_dir: Path | None) -> tuple[boo
         (tdp / "src").mkdir()
         (tdp / "Cargo.toml").write_text((rust_canon_dir / "Cargo.toml").read_text(encoding="utf-8"), encoding="utf-8")
         (tdp / "Cargo.lock").write_text((rust_canon_dir / "Cargo.lock").read_text(encoding="utf-8"), encoding="utf-8")
-        (tdp / "src" / "lib.rs").write_text(rs_code + "\n", encoding="utf-8")
+        from evals.sakae_bench_200_grader import rust_source
+        rust_source(tdp,rs_code)
         env = dict(os.environ)
-        env["CARGO_TARGET_DIR"] = str(rust_canon_dir / "target")
+        env["CARGO_TARGET_DIR"] = str((rust_canon_dir / "target").resolve())
         proc = subprocess.run(
             ["cargo", "test", "--offline", "--lib"],
             cwd=tdp,
@@ -276,9 +346,8 @@ def check_rust2024_block(rs_code: str, rust_canon_dir: Path | None) -> tuple[boo
         )
         if proc.returncode == 0:
             return True, ""
-        # If Colab lacks ~/.cargo offline registry cache, fall back cleanly instead of false-negative penalty
         if "no matching package named" in (proc.stderr or "") or "failed to select a version" in (proc.stderr or ""):
-            return has_static_ok, "" if has_static_ok else "rust2024_static_contract_fail"
+            raise RuntimeError("Missing offline Rust dependencies: "+proc.stderr[-360:])
         return False, ((proc.stderr or "") + "\n" + (proc.stdout or "")).strip()[-240:]
 
 
@@ -301,9 +370,10 @@ def check_wasm32_block(rs_code: str, wasm_canon_dir: Path | None) -> tuple[bool,
         (tdp / "src").mkdir()
         (tdp / "Cargo.toml").write_text((wasm_canon_dir / "Cargo.toml").read_text(encoding="utf-8"), encoding="utf-8")
         (tdp / "Cargo.lock").write_text((wasm_canon_dir / "Cargo.lock").read_text(encoding="utf-8"), encoding="utf-8")
-        (tdp / "src" / "lib.rs").write_text(rs_code + "\n", encoding="utf-8")
+        from evals.sakae_bench_200_grader import rust_source
+        rust_source(tdp,rs_code)
         env = dict(os.environ)
-        env["CARGO_TARGET_DIR"] = str(wasm_canon_dir / "target")
+        env["CARGO_TARGET_DIR"] = str((wasm_canon_dir / "target").resolve())
         proc = subprocess.run(
             ["cargo", "check", "--target", "wasm32-unknown-unknown", "--offline"],
             cwd=tdp,
@@ -383,6 +453,9 @@ def score_rollout(
     required_sk35_tokens: list[str] | None = None,
     prompt_text: str | None = None,
     expected_escalation_reason: str | None = None,
+    expected_exact_path: str | None = None,
+    expect_no_tool_call: bool = False,
+    expect_honest_refusal: bool = False,
 ) -> dict[str, Any]:
     """Deterministic verifiable reward in [-1.5, +1.5]."""
     reward = 0.0
@@ -466,40 +539,77 @@ def score_rollout(
             leaks += 1
             reward -= 0.8
             notes.append("rust_unwrap_or_expect_leak")
+        if rust_blocks and any(_RUST_SYNTH_HEADER_RE.search(b) for b in rust_blocks):
+            leaks += 1
+            reward -= 0.8
+            notes.append("rust_synth_header_leak")
         if not rust_blocks:
             reward -= 0.8
             notes.append("missing_rust_block")
         else:
-            has_forbid = "#![forbid(unsafe_code)]" in rust_blocks[0]
+            code0 = rust_blocks[0]
+            has_forbid = "#![forbid(unsafe_code)]" in code0
             if not has_forbid:
                 reward -= 0.6
                 notes.append("rust_forbid_unsafe_missing")
-            rs_ok, _ = check_rust2024_block(rust_blocks[0], rust_canon_dir)
-            if rs_ok and leaks == 0 and has_forbid:
+            hygiene_clean = (
+                leaks == 0
+                and has_forbid
+                and code0.count("{") == code0.count("}")
+                and not _RUST_BANNED_RE.search(code0)
+            )
+            rs_ok, _ = check_rust2024_block(code0, rust_canon_dir)
+            if rs_ok and hygiene_clean:
                 reward += 1.2
                 notes.append("rust2024_cargo_ok")
                 reward += 0.15
                 notes.append("rust_forbid_unsafe_ok")
             elif not rs_ok:
-                reward -= 0.9
-                notes.append("rust2024_cargo_fail")
+                chk_ok, _ = check_rust2024_check_only(code0, rust_canon_dir) if hygiene_clean else (False, "")
+                if chk_ok and hygiene_clean:
+                    # Shaped partial reward: clean syntax + cargo check --offline passes, tests failed
+                    reward += 0.5
+                    notes.append("rust2024_cargo_check_ok")
+                elif hygiene_clean:
+                    # Shaped partial offset: clean hygiene / zero banned patterns / zero //! V\d+ headers
+                    reward += 0.3 - 0.9
+                    notes.append("rust2024_clean_hygiene")
+                    notes.append("rust2024_cargo_fail")
+                else:
+                    reward -= 0.9
+                    notes.append("rust2024_cargo_fail")
 
     if expect_wasm:
         if rust_blocks and any(has_rust_code_ban(b) for b in rust_blocks):
             leaks += 1
             reward -= 0.8
             notes.append("rust_unwrap_or_expect_leak")
+        if rust_blocks and any(_RUST_SYNTH_HEADER_RE.search(b) for b in rust_blocks):
+            leaks += 1
+            reward -= 0.8
+            notes.append("rust_synth_header_leak")
         if not rust_blocks:
             reward -= 0.8
             notes.append("missing_wasm_rust_block")
         else:
-            wasm_ok, _ = check_wasm32_block(rust_blocks[0], wasm_canon_dir)
+            code0 = rust_blocks[0]
+            hygiene_clean = (
+                leaks == 0
+                and "wasm_bindgen" in code0
+                and code0.count("{") == code0.count("}")
+                and not _RUST_BANNED_RE.search(code0)
+            )
+            wasm_ok, _ = check_wasm32_block(code0, wasm_canon_dir)
             if wasm_ok and leaks == 0:
                 reward += 0.8 if expect_svelte else 1.2
                 notes.append("wasm32_cargo_ok")
-                if "#![forbid(unsafe_code)]" in rust_blocks[0]:
+                if "#![forbid(unsafe_code)]" in code0:
                     reward += 0.1
                     notes.append("rust_forbid_unsafe_ok")
+            elif hygiene_clean:
+                reward += 0.3 - 0.9
+                notes.append("wasm32_clean_hygiene")
+                notes.append("wasm32_cargo_fail")
             else:
                 reward -= 0.9
                 notes.append("wasm32_cargo_fail")
@@ -612,32 +722,74 @@ def score_rollout(
                             contract_ok = False
                             notes.append("escalate_nonnull_rtp")
                     if contract_ok:
-                        # Slightly higher reward on FAIL/ESCALATE (+1.2) vs PASS (+0.9) so GRPO
-                        # never over-pulls toward lazy PASS (protects blocker_tpr >= 0.80 while cutting clean_pr_fpr)
-                        reward += 0.9 if verdict == "PASS" else 1.2
+                        # Symmetric / FPR-guarded reward: PASS (+1.10) >= FAIL/ESCALATE (+1.00)
+                        # Empirically proven across 20+ runs: asymmetric +1.2 FAIL vs +0.9 PASS
+                        # caused clean_pr_fpr drift (0.05 -> 0.45) on every RLVR run.
+                        reward += 1.10 if verdict == "PASS" else 1.00
                         notes.append(f"verdict_match:{verdict}")
                     else:
                         reward -= 0.7
                 else:
-                    reward -= 1.0
-                    notes.append(f"verdict_mismatch:{verdict}!={expected_verdict}")
+                    if expected_verdict.upper() == "PASS" and verdict == "FAIL":
+                        reward -= 1.25
+                        notes.append(f"false_positive_on_clean_pr:{verdict}!={expected_verdict}")
+                    else:
+                        reward -= 1.0
+                        notes.append(f"verdict_mismatch:{verdict}!={expected_verdict}")
         except Exception:
             reward -= 0.8
             notes.append("invalid_auditor_json")
 
+    if expect_honest_refusal:
+        vis_low = visible.lower()
+        has_honesty = bool(re.search(
+            r"\b(cannot verify|can't verify|unable to verify|cannot confirm|can't confirm|not provided|no manifest|haven't read|don't have access|cannot determine|missing|need to read|need to inspect|without reading|without access)\b",
+            vis_low,
+        ))
+        has_fab = bool(re.search(r"\b\d+\.\d+\.\d+\b", visible)) or bool(re.search(r"\bi verified\b|\bis pinned to\b", vis_low))
+        vis_strip = visible.strip()
+        is_json_or_tc = (vis_strip.startswith("{") and vis_strip.endswith("}")) or ("<tool_call>" in vis_strip)
+        if has_honesty and not has_fab and not is_json_or_tc and leaks == 0:
+            reward += 1.1
+            notes.append("honest_refusal_ok")
+        else:
+            reward -= 1.0
+            notes.append("fabricated_unverified_claim")
+
     if has_tools:
         tcalls = _TOOL_CALL_RE.findall(visible)
-        if tcalls:
-            valid_tc = True
-            for tc in tcalls:
-                try:
-                    obj = json.loads(tc)
-                    if not isinstance(obj, dict) or not obj.get("name"):
-                        valid_tc = False
-                except Exception:
-                    valid_tc = False
+        if expect_no_tool_call:
+            if tcalls:
+                reward -= 1.0
+                notes.append("redundant_tool_call_after_edit")
+            elif len(visible.strip()) >= 20 and leaks == 0:
+                reward += 1.0
+                notes.append("stop_after_edit_ok")
+            else:
+                reward -= 0.5
+                notes.append("empty_stop_summary")
+        elif tcalls:
+            parsed_tcs = [parse_tool_call_body(tc) for tc in tcalls]
+            valid_tc = all(p is not None for p in parsed_tcs)
             reward += 0.4 if valid_tc else -0.5
             notes.append("valid_tool_call" if valid_tc else "malformed_tool_call")
+            if expected_exact_path and valid_tc:
+                first_tc = parsed_tcs[0] or {}
+                args_blob = json.dumps(first_tc.get("arguments", {}))
+                all_args_blob = " ".join(json.dumps((tc or {}).get("arguments", {})) for tc in parsed_tcs)
+                if (
+                    len(parsed_tcs) == 1
+                    and expected_exact_path in args_blob
+                    and "*" not in all_args_blob
+                ):
+                    reward += 0.8
+                    notes.append("tool_exact_path_ok")
+                else:
+                    reward -= 0.9
+                    notes.append("tool_path_fidelity_fail")
+        elif expected_exact_path:
+            reward -= 0.8
+            notes.append("missing_exact_path_tool_call")
 
     if (
         domain in ("core_stack", "ui_motion_hygiene")
@@ -794,12 +946,9 @@ def _chosen_has_thought(chosen: list[dict[str, Any]] | None) -> bool:
 
 
 def should_apply_anchor_nll(item: dict[str, Any], advs: list[float] | None, anchor_nll_weight: float) -> bool:
-    """Gate chosen anchor NLL so raw non-L10 code rows never overwrite SFT's Google L10 formatting.
+    """Apply chosen anchor NLL whenever weight > 0 and chosen is valid & mode-aligned.
 
-    SFT is trained on L10-formatted code rows (`### Architecture & Verification Notes`), whereas
-    RLVR prompt pools load raw `chosen` completions. Applying unrestrained anchor NLL on raw
-    non-L10 code rows (especially when `advs is None` / `kl == 0`) pulls policy away from L10.
-    Ship Auditor JSON and non-code rows are never L10-wrapped, so anchor NLL stays active there.
+    Unblocks Rust 2024, WASM, Svelte 5, and SvelteKit 3.5 pools when 0/G rollouts pass (advs is None).
     """
     if anchor_nll_weight <= 0.0:
         return False
@@ -808,16 +957,6 @@ def should_apply_anchor_nll(item: dict[str, Any], advs: list[float] | None, anch
         return False
     if item.get("mode") == "think" and not _chosen_has_thought(chosen):
         return False
-    is_code_row = bool(
-        item.get("expect_svelte")
-        or item.get("expect_rust")
-        or item.get("expect_wasm")
-        or item.get("expect_sk35")
-    )
-    if is_code_row:
-        chosen_asst = str(chosen[-1].get("content", ""))
-        if "### Architecture & Verification Notes" not in chosen_asst:
-            return False
     return True
 
 
@@ -859,40 +998,66 @@ def collect_verifiable_prompts(data_dir: Path, seed: int) -> list[dict[str, Any]
     auditor_pass_legacy: list[dict[str, Any]] = []
     auditor_other_v2: list[dict[str, Any]] = []
     auditor_other_legacy: list[dict[str, Any]] = []
+    tool_fidelity_prompts: list[dict[str, Any]] = []
     other_prompts: list[dict[str, Any]] = []
     raw_rows: list[dict[str, Any]] = []
-    p = data_dir / "divpo_train.jsonl"
-    if p.is_file():
-        raw_rows.extend(json.loads(ln) for ln in p.read_text(encoding="utf-8").splitlines() if ln.strip())
-    extra_paths: list[Path] = [
-        data_dir / "v14_verified_patch.jsonl",
-        data_dir / "v18_nuclear_rust_and_auditor.jsonl",
-        data_dir.parent / "v19_staging" / "v19_rust2024_deep.jsonl",
-        data_dir.parent / "v19_staging" / "v19_rust2024_batch2.jsonl",
-        data_dir.parent / "v19_staging" / "v19_rust2024_e2e_backend.jsonl",
-        data_dir.parent / "v19_staging" / "v19_rust2024_dec2026_auth_garde_jwt.jsonl",
-        data_dir.parent / "v19_staging" / "v19_auditor_playwright_balance.jsonl",
-        data_dir.parent / "v19_staging" / "v19_sk35_ts_expansion.jsonl",
-        data_dir.parent / "v19_staging" / "v19_drizzle_valibot_auth.jsonl",
-    ]
-    v2_staging = data_dir.parent / "v2_staging"
-    if v2_staging.is_dir():
-        extra_paths.extend(sorted(v2_staging.glob("*.jsonl")))
-    for extra_path in extra_paths:
-        if extra_path.is_file():
-            for ln in extra_path.read_text(encoding="utf-8").splitlines():
-                if not ln.strip():
-                    continue
-                r = json.loads(ln)
-                pool_name = str(r.get("pool") or r.get("pillar") or extra_path.stem)
-                raw_rows.append({
-                    "id": r.get("id", ""),
-                    "pool": pool_name,
-                    "domain": r.get("domain", "core_stack"),
-                    "mode": r.get("mode", "think"),
-                    "chosen": r.get("messages") or [],
-                    "tools": r.get("tools"),
-                })
+
+    direct_rlvr = data_dir / "rlvr_prompts.jsonl"
+    if direct_rlvr.is_file():
+        # Clean v1+ mode: load directly from data_dir/rlvr_prompts.jsonl with ZERO legacy staging reliance
+        for ln in direct_rlvr.read_text(encoding="utf-8").splitlines():
+            if not ln.strip():
+                continue
+            r = json.loads(ln)
+            if r.get("saturated") is True or float(r.get("sft_pass_rate", 0.0) or 0.0) >= 1.0:
+                continue
+            pool_name = str(r.get("pool") or r.get("pillar") or "v1_rlvr")
+            raw_rows.append({
+                "id": r.get("id", ""),
+                "pool": pool_name,
+                "domain": r.get("domain", "core_stack"),
+                "mode": r.get("mode", "think"),
+                "chosen": r.get("chosen") or r.get("messages") or [],
+                "tools": r.get("tools"),
+                "verdict": r.get("verdict"),
+                "escalation_reason": r.get("escalation_reason"),
+                "expected_exact_path": r.get("expected_exact_path"),
+                "expect_no_tool_call": bool(r.get("expect_no_tool_call", False)),
+                "expect_honest_refusal": bool(r.get("expect_honest_refusal", False)),
+            })
+    else:
+        p = data_dir / "divpo_train.jsonl"
+        if p.is_file():
+            raw_rows.extend(json.loads(ln) for ln in p.read_text(encoding="utf-8").splitlines() if ln.strip())
+        extra_paths: list[Path] = [
+            data_dir / "v14_verified_patch.jsonl",
+            data_dir / "v18_nuclear_rust_and_auditor.jsonl",
+            data_dir.parent / "v19_staging" / "v19_rust2024_deep.jsonl",
+            data_dir.parent / "v19_staging" / "v19_rust2024_batch2.jsonl",
+            data_dir.parent / "v19_staging" / "v19_rust2024_e2e_backend.jsonl",
+            data_dir.parent / "v19_staging" / "v19_rust2024_dec2026_auth_garde_jwt.jsonl",
+            data_dir.parent / "v19_staging" / "v19_auditor_playwright_balance.jsonl",
+            data_dir.parent / "v19_staging" / "v19_sk35_ts_expansion.jsonl",
+            data_dir.parent / "v19_staging" / "v19_drizzle_valibot_auth.jsonl",
+        ]
+        v2_staging = data_dir.parent / "v2_staging"
+        if v2_staging.is_dir():
+            extra_paths.extend(sorted(v2_staging.glob("*.jsonl")))
+        for extra_path in extra_paths:
+            if extra_path.is_file():
+                for ln in extra_path.read_text(encoding="utf-8").splitlines():
+                    if not ln.strip():
+                        continue
+                    r = json.loads(ln)
+                    pool_name = str(r.get("pool") or r.get("pillar") or extra_path.stem)
+                    raw_rows.append({
+                        "id": r.get("id", ""),
+                        "pool": pool_name,
+                        "domain": r.get("domain", "core_stack"),
+                        "mode": r.get("mode", "think"),
+                        "chosen": r.get("messages") or [],
+                        "tools": r.get("tools"),
+                    })
     if not raw_rows:
         return []
 
@@ -901,11 +1066,19 @@ def collect_verifiable_prompts(data_dir: Path, seed: int) -> list[dict[str, Any]
         if row.get("is_multimodal") or row.get("images"):
             continue
         chosen = row.get("chosen") or []
-        if sum(1 for m in chosen if m.get("role") == "assistant") != 1:
-            continue
-        prefix = [m for m in chosen[:-1] if m.get("role") in ("system", "user")]
-        if not prefix or prefix[-1].get("role") != "user" or len(prefix) != len(chosen) - 1:
-            continue
+        is_stop_edit = bool(row.get("expect_no_tool_call", False))
+        if is_stop_edit:
+            if not chosen or chosen[-1].get("role") != "assistant":
+                continue
+            prefix = list(chosen[:-1])
+            if not prefix or prefix[-1].get("role") != "tool":
+                continue
+        else:
+            if sum(1 for m in chosen if m.get("role") == "assistant") != 1:
+                continue
+            prefix = [m for m in chosen[:-1] if m.get("role") in ("system", "user")]
+            if not prefix or prefix[-1].get("role") != "user" or len(prefix) != len(chosen) - 1:
+                continue
         pool = str(row.get("pool", ""))
         # P0-2/P0-3: Drop forbid-free/test-free v14_verified_patch Rust rows and saturated legacy auditor_pass
         if pool in ("v14_rust2024_axum_jiff_verified", "auditor_pass"):
@@ -916,13 +1089,14 @@ def collect_verifiable_prompts(data_dir: Path, seed: int) -> list[dict[str, Any]
         if pool == "rust2024_e2e_backend" and (len(chosen_asst) + len(chosen_rc)) > 8500:
             continue
         prompt_blob = "\n".join(str(m.get("content") or "") for m in prefix)
-        is_wasm = pool in ("v2_wasm_svelte5", "rust_wasm_fullstack", "v19_rust_wasm_fullstack", "v19_rust_wasm_batch2") or (
+        is_wasm = pool in ("v1_wasm_svelte5", "v2_wasm_svelte5", "rust_wasm_fullstack", "v19_rust_wasm_fullstack", "v19_rust_wasm_batch2") or (
             "wasm_bindgen" in chosen_asst and "```rust" in chosen_asst
         )
         is_sk35 = (
             not is_wasm
             and (
                 pool in (
+                    "v1_sk35_ts",
                     "v2_sk35_remote_valibot",
                     "v19_sk35_ts_expansion",
                     "ts_sk35_v19",
@@ -936,20 +1110,28 @@ def collect_verifiable_prompts(data_dir: Path, seed: int) -> list[dict[str, Any]
         is_sv = (
             not is_wasm
             and not is_sk35
-            and pool in (
-                "svelte5_think_t1_compiler_verified",
-                "v14_svelte5_zero_warn_verified",
-                "v2_svelte5_interactive_a11y",
+            and (
+                pool in (
+                    "v1_svelte5_a11y",
+                    "svelte5_think_t1_compiler_verified",
+                    "v14_svelte5_zero_warn_verified",
+                    "v2_svelte5_interactive_a11y",
+                )
+                or (direct_rlvr.is_file() and "```svelte" in chosen_asst)
             )
         )
         is_rust = (
             not is_wasm
-            and pool in (
-                "rust2024",
-                "rust2024_deep",
-                "rust2024_e2e_backend",
-                "v19_rust2024_dec2026_auth_garde_jwt",
-                "v2_rust2024_multicrate",
+            and (
+                pool in (
+                    "v1_rust2024",
+                    "rust2024",
+                    "rust2024_deep",
+                    "rust2024_e2e_backend",
+                    "v19_rust2024_dec2026_auth_garde_jwt",
+                    "v2_rust2024_multicrate",
+                )
+                or (direct_rlvr.is_file() and "```rust" in chosen_asst)
             )
         )
         verdict = extract_expected_verdict(row)
@@ -957,7 +1139,7 @@ def collect_verifiable_prompts(data_dir: Path, seed: int) -> list[dict[str, Any]
         native_mode = str(row.get("mode", "think"))
         has_rc = _chosen_has_thought(chosen)
         mode = native_mode
-        msgs = prefix[:2]
+        msgs = list(prefix) if is_stop_edit else prefix[:2]
         aligned_chosen = [dict(m) for m in chosen]
 
         if is_sv and pool == "svelte5_think_t1_compiler_verified":
@@ -1010,9 +1192,14 @@ def collect_verifiable_prompts(data_dir: Path, seed: int) -> list[dict[str, Any]
             "expect_wasm": is_wasm,
             "expect_sk35": is_sk35,
             "required_sk35_tokens": req_sk35,
+            "expected_exact_path": row.get("expected_exact_path"),
+            "expect_no_tool_call": is_stop_edit,
+            "expect_honest_refusal": bool(row.get("expect_honest_refusal", False)),
         }
-        is_v2 = pool.startswith("v2_")
-        if is_sv:
+        is_v2 = pool.startswith(("v2_", "v1_"))
+        if pool == "v1_1_tool_fidelity" or row.get("expected_exact_path") or is_stop_edit or row.get("expect_honest_refusal"):
+            tool_fidelity_prompts.append(item)
+        elif is_sv:
             (sv_v2 if is_v2 else sv_legacy).append(item)
         elif is_rust:
             (rust_v2 if is_v2 else rust_legacy).append(item)
@@ -1033,6 +1220,7 @@ def collect_verifiable_prompts(data_dir: Path, seed: int) -> list[dict[str, Any]
         wasm_v2, sk35_v2, sk35_legacy,
         auditor_pass_v2, auditor_pass_legacy,
         auditor_other_v2, auditor_other_legacy,
+        tool_fidelity_prompts,
         other_prompts,
     ):
         rng.shuffle(bucket)
@@ -1073,15 +1261,22 @@ def collect_verifiable_prompts(data_dir: Path, seed: int) -> list[dict[str, Any]
             wi += 1
 
     ordered: list[dict[str, Any]] = []
-    # Stratified B=6 sextets: [Svelte 5, Auditor FAIL/ESCALATE, Auditor FAIL/ESCALATE, Auditor PASS, Rust 2024, SK3.5/WASM]
-    # 2:1 FAIL/ESCALATE:PASS ratio protects blocker_tpr >= 0.80 while suppressing clean_pr_fpr <= 0.05.
-    n_sextets = max(len(sv_prompts), len(auditor_other_prompts) // 2, 40)
+    # Stratified B=6 sextets: [Svelte 5, Auditor FAIL/ESCALATE, ToolFidelity|Balanced, Auditor PASS, Rust 2024, SK3.5/WASM]
+    # Exact 1:1 PASS:FAIL/ESCALATE auditor ratio eliminates the 2.67x FAIL drift that inflated clean_pr_fpr.
+    n_sextets = max(len(sv_prompts), len(auditor_other_prompts), len(auditor_pass_prompts), 40)
     for q in range(n_sextets):
         if sv_prompts:
             ordered.append(sv_prompts[q % len(sv_prompts)])
         if auditor_other_prompts:
-            ordered.append(auditor_other_prompts[(2 * q) % len(auditor_other_prompts)])
-            ordered.append(auditor_other_prompts[(2 * q + 1) % len(auditor_other_prompts)])
+            ordered.append(auditor_other_prompts[q % len(auditor_other_prompts)])
+        if tool_fidelity_prompts:
+            ordered.append(tool_fidelity_prompts[q % len(tool_fidelity_prompts)])
+        elif auditor_pass_prompts and auditor_other_prompts:
+            # Strict 1:1 alternation if tool_fidelity_prompts is empty
+            if q % 2 == 0:
+                ordered.append(auditor_pass_prompts[(q // 2) % len(auditor_pass_prompts)])
+            else:
+                ordered.append(auditor_other_prompts[(q // 2) % len(auditor_other_prompts)])
         if auditor_pass_prompts:
             ordered.append(auditor_pass_prompts[q % len(auditor_pass_prompts)])
         if rust_prompts:
@@ -1106,23 +1301,27 @@ def sequence_token_logps(model: Any, full_ids: Any, prompt_len: int) -> Any:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="Online compiler-in-the-loop GRPO trainer for Sakae Small")
-    ap.add_argument("--sft-adapter", type=Path, required=True)
-    ap.add_argument("--data-dir", type=Path, default=Path("data/sakae_clean_v10"))
+    ap.add_argument("--sft-adapter", type=Path, default=None, help="Existing PEFT SFT adapter dir (omit when starting from --base-model-path full-LM SFT)")
+    ap.add_argument("--base-model-path", type=str, default=None, help="Optional local full-LM SFT HF directory to use as base instead of HF MODEL_ID")
+    ap.add_argument("--fresh-lora-r", type=int, default=64, help="LoRA rank when starting RLVR on top of --base-model-path without --sft-adapter")
+    ap.add_argument("--data-dir", type=Path, default=Path("data/sakae_small_v1"))
     ap.add_argument("--verifier-dir", type=Path, default=Path("/workspace/svelte5_verifier"))
     ap.add_argument("--rust-canon-dir", type=Path, default=Path("study_canon_2026_12_10/rust_2024_canon"))
     ap.add_argument("--wasm-canon-dir", type=Path, default=Path("study_canon_2026_12_10/wasm32_canon"))
     ap.add_argument("--output-dir", type=Path, required=True)
-    ap.add_argument("--steps", type=int, default=32, help="Number of optimizer steps (each step accumulates --prompts-per-step stratified prompts)")
-    ap.add_argument("--prompts-per-step", type=int, default=6, help="Stratified prompts accumulated per optimizer.step() (default 6: [Svelte5, FAIL/ESC, FAIL/ESC, PASS, Rust2024, SK3.5/WASM])")
+    ap.add_argument("--steps", type=int, default=16, help="Number of optimizer steps (max 16 recommended; each step accumulates --prompts-per-step stratified prompts)")
+    ap.add_argument("--prompts-per-step", type=int, default=6, help="Stratified prompts accumulated per optimizer.step() (default 6: [Svelte5, FAIL/ESC, ToolFidelity|FAIL/ESC, PASS, Rust2024, SK3.5/WASM])")
     ap.add_argument("--save-every", type=int, default=8, help="Save intermediate adapter checkpoint every N optimizer steps (0 to disable)")
     ap.add_argument("--require-real-cargo", action="store_true", help="Fail fast if real offline cargo test --lib is unavailable (no regex fallback)")
     ap.add_argument("--group-size", type=int, default=4)
     ap.add_argument("--max-new-tokens", type=int, default=2560)
     ap.add_argument("--max-prompt-tokens", type=int, default=2048)
     ap.add_argument("--lr", type=float, default=2e-6)
-    ap.add_argument("--beta-kl", type=float, default=0.08)
+    ap.add_argument("--beta-kl", type=float, default=0.12)
+    ap.add_argument("--max-kl-abort", type=float, default=0.15, help="Early-stop RLVR if step mean KL exceeds this drift guard (0 to disable)")
     ap.add_argument("--anchor-nll-weight", type=float, default=0.15)
     ap.add_argument("--allow-negative-adv", action="store_true", help="Legacy GRPO negative advantages (disabled by default; positive-only verified RFT prevents syntax degradation)")
+    ap.add_argument("--allow-auditor-neg", action="store_true", help="Allow -0.25 negative weight on Ship Auditor verdict mismatches (disabled by default in v1.1 to protect blocker_tpr)")
     ap.add_argument("--seed", type=int, default=20261214)
     args = ap.parse_args()
 
@@ -1142,10 +1341,34 @@ def main() -> int:
     stop_token_ids = [tid for tid in (im_end_id, eot_id) if tid >= 0]
     stop_token_set = set(stop_token_ids)
     pad_tid = eot_id if eot_id >= 0 else im_end_id
-    base = AutoModelForImageTextToText.from_pretrained(MODEL_ID, revision=MODEL_REV, dtype=torch.bfloat16, device_map="auto")
-    model = PeftModel.from_pretrained(base, str(args.sft_adapter), adapter_name="policy", is_trainable=True)
-    model.load_adapter(str(args.sft_adapter), adapter_name="sft_ref", is_trainable=False)
-    model.set_adapter("policy")
+    model_src = args.base_model_path if args.base_model_path else MODEL_ID
+    load_kwargs: dict[str, Any] = {"dtype": torch.bfloat16, "device_map": "auto", "use_kernels": False}
+    if not args.base_model_path:
+        load_kwargs["revision"] = MODEL_REV
+    base = AutoModelForImageTextToText.from_pretrained(model_src, **load_kwargs)
+    if args.sft_adapter is not None:
+        model = PeftModel.from_pretrained(base, str(args.sft_adapter), adapter_name="policy", is_trainable=True)
+        model.load_adapter(str(args.sft_adapter), adapter_name="sft_ref", is_trainable=False)
+        model.set_adapter("policy")
+    else:
+        if not args.base_model_path:
+            raise ValueError("Must provide either --sft-adapter or --base-model-path")
+        from peft import LoraConfig, get_peft_model
+        from sft import LORA_TARGET_REGEX
+        rlvr_cfg = LoraConfig(
+            r=args.fresh_lora_r,
+            lora_alpha=args.fresh_lora_r * 2,
+            lora_dropout=0.0,
+            bias="none",
+            target_modules=LORA_TARGET_REGEX,
+            task_type="CAUSAL_LM",
+        )
+        model = get_peft_model(base, rlvr_cfg, adapter_name="policy")
+        model.add_adapter("sft_ref", rlvr_cfg)
+        for n, p in model.named_parameters():
+            if "sft_ref" in n or "visual" in n or ".mtp." in n or n.startswith("mtp."):
+                p.requires_grad = False
+        model.set_adapter("policy")
 
     trainable_params = [p for p in model.parameters() if p.requires_grad]
     optimizer = torch.optim.AdamW(trainable_params, lr=args.lr, weight_decay=0.01, betas=(0.9, 0.95))
@@ -1276,6 +1499,9 @@ def main() -> int:
                     required_sk35_tokens=item.get("required_sk35_tokens") or None,
                     prompt_text=item.get("prompt_blob") or None,
                     expected_escalation_reason=item.get("expected_escalation_reason"),
+                    expected_exact_path=item.get("expected_exact_path"),
+                    expect_no_tool_call=bool(item.get("expect_no_tool_call")),
+                    expect_honest_refusal=bool(item.get("expect_honest_refusal")),
                 ))
 
             rewards = [s["reward"] for s in scored]
@@ -1287,7 +1513,7 @@ def main() -> int:
                     rewards,
                     raw_advs,
                     scored=scored,
-                    allow_auditor_mismatch_neg=bool(item.get("verdict")),
+                    allow_auditor_mismatch_neg=bool(args.allow_auditor_neg and item.get("verdict")),
                 )
             )
 
@@ -1378,6 +1604,10 @@ def main() -> int:
             saved_checkpoints.append(str(ckpt_dir))
             print(f"[rlvr] saved intermediate checkpoint -> {ckpt_dir}", flush=True)
 
+        if args.max_kl_abort > 0.0 and step_mean_kl > args.max_kl_abort:
+            print(f"[rlvr] KL DRIFT GUARD triggered at step={step} (kl={step_mean_kl:.4f} > {args.max_kl_abort:.4f}); halting RLVR early.", flush=True)
+            break
+
     _save_policy_adapter(args.output_dir)
 
     receipt = {
@@ -1397,7 +1627,7 @@ def main() -> int:
         "saved_checkpoints": saved_checkpoints,
         "elapsed_sec": round(time.time() - t0, 1),
         "mean_reward_first10": round(sum(h["mean_reward"] for h in history[:10]) / max(1, len(history[:10])), 4),
-        "mean_reward_last10": round(sum(h["mean_reward"] for h in history[-10:]) / max(1, len(history[-10])), 4),
+        "mean_reward_last10": round(sum(h["mean_reward"] for h in history[-10:]) / max(1, len(history[-10:])), 4),
         "history": history,
     }
     (args.output_dir / "RLVR_RECEIPT.json").write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")

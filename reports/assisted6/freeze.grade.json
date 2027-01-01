@@ -1,0 +1,158 @@
+{
+  "id": "freeze",
+  "answer": "c15fa31dbc16bb7af004678d8017eff4d6b8deb421d8cbeb078b6d0e544d2953",
+  "grade": {
+    "passed": false,
+    "reason": "event_directive_deprecated; legacy_mode_deprecated; control missing",
+    "warnings": [
+      "event_directive_deprecated",
+      "legacy_mode_deprecated"
+    ],
+    "runs": [
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "control missing"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "freeze-chromium-360-motion-initial.png",
+            "sha256": "825f8567ad7623795228f188a10500310ae95894d1471edf5c74b7c3b2f440e3"
+          }
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "control missing"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "freeze-chromium-1280-motion-initial.png",
+            "sha256": "dbe70f652c824e31ecee6b6d2e23316470e9af0202229f4ef3add9e0f3f79c7f"
+          }
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "control missing"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "freeze-chromium-360-still-initial.png",
+            "sha256": "a292b1157170ca66d944b1363c3c8b8685d09a9c86cfebbed6580eca076cde96"
+          }
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "control missing"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "freeze-firefox-360-motion-initial.png",
+            "sha256": "0fa0a426ab3e24ea68f42e185a1629adb985695a5bf2baff80158ca138705053"
+          }
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "control missing"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "freeze-firefox-1280-motion-initial.png",
+            "sha256": "bdb33945aea1bb4f74bd60ad3420e1f471f1e059a65ae1d61227cec4b0c5310e"
+          }
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "control missing"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "freeze-firefox-360-still-initial.png",
+            "sha256": "6aee15f207d1bbe24abf98922caa0ca1e374796599aeb2ec94528d5e9f0fc5fd"
+          }
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "control missing"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "freeze-webkit-360-motion-initial.png",
+            "sha256": "a90651fc3756f6a717264cc35c2e833d51dfa724b130859ceba9efe523ac71f8"
+          }
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "control missing"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "freeze-webkit-1280-motion-initial.png",
+            "sha256": "c77f1ca7b93b64c5e40017d2a9b0ac146c84935edf22887434d7eace07a6ace9"
+          }
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "control missing"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "freeze-webkit-360-still-initial.png",
+            "sha256": "28440c24e16b5639ffedc511e31edd82e2b045a52d3c235cfb424f37f1de49fb"
+          }
+        }
+      }
+    ]
+  }
+}

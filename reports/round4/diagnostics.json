@@ -1,0 +1,355 @@
+{
+  "post_hoc": true,
+  "advisory_only": true,
+  "controls": 36,
+  "control_alerts": [],
+  "flagged_failures": [
+    "epochs",
+    "chord",
+    "parts",
+    "replay",
+    "fanout",
+    "deltas",
+    "mono",
+    "saturn",
+    "toolbox",
+    "ferryboat",
+    "foundry",
+    "observing",
+    "bistro",
+    "tickets",
+    "curtain",
+    "swatches",
+    "tiles",
+    "pointer",
+    "habitat",
+    "capture",
+    "sheets"
+  ],
+  "missed_failures": [
+    "credits",
+    "reorder",
+    "shutters",
+    "pennant",
+    "survey"
+  ],
+  "false_alarms": [],
+  "unflagged_passes": [
+    "window",
+    "broadcast",
+    "unsubscribe",
+    "coordinates",
+    "overlays",
+    "tickmath",
+    "muteall",
+    "centering",
+    "compaction",
+    "nearclip"
+  ],
+  "records": {
+    "credits": {
+      "contract": "rust",
+      "control": [],
+      "source": "4011a386791a56f2f64fc7f77eb9b96ef7fecd0d2ed855930b5a301915f34106",
+      "submission": "4b96ade11cacd62b0ff223d98242a695dc7f389e06c0c0189e9277f8b75adf2f",
+      "issues": []
+    },
+    "epochs": {
+      "contract": "rust",
+      "control": [],
+      "source": "0fdad054063a2e35e8f9ce910c721834201115859645c489ab6d0f56c997b7a3",
+      "submission": "2dfe76b9ca490350ff060c89a6dcfeafee00537acdbac97808b5414a51363258",
+      "issues": [
+        "error E0308 mismatched types",
+        "compile_failed"
+      ]
+    },
+    "chord": {
+      "contract": "rust",
+      "control": [],
+      "source": "366cde4ae8a1424c9480dd7509569977ab49b98c9455c31019fe0cdda005975f",
+      "submission": "4cfeeb606169b337a64753e66f026022c81921fa95af880f3492e0f4ac7600f6",
+      "issues": [
+        "Expected one rust fence"
+      ]
+    },
+    "parts": {
+      "contract": "rust",
+      "control": [],
+      "source": "719c021e5386b0c091121ccbb404e0a4bb99dd6018d9ce1ae0c3361de928d848",
+      "submission": "669c69cdf9452480a982bf4fac4895f796ac02d82fe65ee759ccea046e7578e9",
+      "issues": [
+        "error E0753 expected outer doc comment",
+        "error E0753 expected outer doc comment",
+        "error E0753 expected outer doc comment",
+        "compile_failed"
+      ]
+    },
+    "window": {
+      "contract": "rust",
+      "control": [],
+      "source": "59cfc6cd5ec8bfe7d67f21e126477965089780952f410989263b2ac7ec15d17c",
+      "submission": "cf857111b52b5da5e76f6f6378305686101f819c6bebb726fd0d1cb9f66fe753",
+      "issues": []
+    },
+    "replay": {
+      "contract": "rust",
+      "control": [],
+      "source": "4ff29d63253445d485c46f7f8cdbaf21d7aea0cd683a0b9c86bcbf9728b58117",
+      "submission": "dd28b76f89fbb627b702d24e290890417c8e22667e14919ef4b02486ed2da231",
+      "issues": [
+        "error E0500 closure requires unique access to `*stack` but it is already borrowed",
+        "compile_failed"
+      ]
+    },
+    "fanout": {
+      "contract": "rust",
+      "control": [],
+      "source": "c7d15afd2b442d5db378702c8882cbc10a31bbeeb2e991bfef1bebcc437c31b6",
+      "submission": "207594c83382dbfc7069a88cb570611fdc9239a52ebd0f94f4e4b5c0e46eeb2a",
+      "issues": [
+        "Expected one rust fence"
+      ]
+    },
+    "broadcast": {
+      "contract": "rust",
+      "control": [],
+      "source": "7c4de4d0e12a6e864d2caddac8b53de75ed62bb402a09258ca777e59bd7c0dd7",
+      "submission": "398ba26920cceaf1d07be0a4aef1efa09a693d9f9e28a2c9e0153b4b2b97d2b9",
+      "issues": []
+    },
+    "deltas": {
+      "contract": "wasm32",
+      "control": [],
+      "source": "943d0fc92956d591dd71c8dc63f2724747d57c16dc5fe78f7887473bf8f28b44",
+      "submission": "0196784be438c101d2bc4e65a33aa9bf40020e509f69708fcbb512778f79e517",
+      "issues": [
+        "error E0614 type `i16` cannot be dereferenced",
+        "error E0614 type `i16` cannot be dereferenced",
+        "compile_failed"
+      ]
+    },
+    "mono": {
+      "contract": "wasm32",
+      "control": [],
+      "source": "41e49be5889e3c061c50cbad9d2ccb4225ac759a0e07a1081789b71a3978c3a1",
+      "submission": "99112558917cf7fe8c0c470e4fb741ddada4464f8a449da700133f207af878e5",
+      "issues": [
+        "error E0308 mismatched types",
+        "error E0308 mismatched types",
+        "compile_failed"
+      ]
+    },
+    "reorder": {
+      "contract": "ts",
+      "control": [],
+      "source": "29925a5119cb8635765bdb4fca6833062b7fe46236155a6e4dbeacfd284b9272",
+      "submission": "4e819074144974b8c4542cb58d08fb617670e486aec77c9be261f699800c6e6a",
+      "issues": []
+    },
+    "unsubscribe": {
+      "contract": "ts",
+      "control": [],
+      "source": "f1e8a9635496b3c30afac0f7f7b82f1ecc3fa233f7a31a0abb5a17c80167eac1",
+      "submission": "0ed90b5026b72beebd35694985428c222d7e2c96c8f12e1bacf4a82858f95c65",
+      "issues": []
+    },
+    "coordinates": {
+      "contract": "replacement",
+      "control": [],
+      "source": "54e62f9336c4f1195399126dfab13b6823df87a27ca8d0641cabba75a48caafb",
+      "submission": "6de4f70fa28899ebb5f7e699c4ac81d6623eab92ed6ce5f81f7cf54a49b1c6db",
+      "issues": []
+    },
+    "overlays": {
+      "contract": "replacement",
+      "control": [],
+      "source": "6eae18625e9c8eaac7bd4f153fb34593183fd44cac6749fd6a8a064d464d62f3",
+      "submission": "d8e04292e4596cf23d05ea381626248c1b539960ecf185e83a668335742908d5",
+      "issues": []
+    },
+    "tickmath": {
+      "contract": "replacement",
+      "control": [],
+      "source": "a6ddb9c49727a3f2d0a2f7a3308b398033d54b34ff3cacb0c2db6a6878c367a8",
+      "submission": "918f321f80937c88558c1930b2246e887cdfdb836ee3c16cfdc9586af85c6d0d",
+      "issues": []
+    },
+    "muteall": {
+      "contract": "replacement",
+      "control": [],
+      "source": "6eae18625e9c8eaac7bd4f153fb34593183fd44cac6749fd6a8a064d464d62f3",
+      "submission": "ae00c8f28e9c454f78861067c4a2926cc887467f90cdfbf09f2093b6426bc626",
+      "issues": []
+    },
+    "centering": {
+      "contract": "replacement",
+      "control": [],
+      "source": "5b0a5a0a63774d7a1c2953da89f42346e2aeccae207aa51d3555feb95b5bd824",
+      "submission": "c01b8005cf4b2c652ebfe609ee5795c841f9ae633daeeae547654c2c177c9ee4",
+      "issues": []
+    },
+    "compaction": {
+      "contract": "replacement",
+      "control": [],
+      "source": "6eae18625e9c8eaac7bd4f153fb34593183fd44cac6749fd6a8a064d464d62f3",
+      "submission": "46e47e9f5b131284ee08ed8098b301a68dcf6435a852b1d8a513d621539e9d77",
+      "issues": []
+    },
+    "shutters": {
+      "contract": "html",
+      "control": [],
+      "source": "bd924e14cd213bc467ac94d24b7e2e4be1bedd469e802d617d1e711d8cee34b0",
+      "submission": "d5f4d8d7b4527517714fb03e54e76da7e768296409ef0b57b76e942f015dbfc0",
+      "issues": []
+    },
+    "saturn": {
+      "contract": "html",
+      "control": [],
+      "source": "d8f66248c12b7558d007d2d8b33e77ef1e6b8341d89a8d0d8157db5e1a9fb1d9",
+      "submission": "5eae79eb9e495e421b1747459ff8d73e3657af5ca4227ca8ef3af9b07ba79554",
+      "issues": [
+        "Remote import map"
+      ]
+    },
+    "toolbox": {
+      "contract": "html",
+      "control": [],
+      "source": "d14d769e5e259cdd8610840b331df6f405ce4634a751d256c38d9bdb4a385b80",
+      "submission": "317a7862ea6f58ea5b3f3620d94d4a1b483b7a06be55088c582c9768bce008d0",
+      "issues": [
+        "Remote asset in offline document"
+      ]
+    },
+    "pennant": {
+      "contract": "html",
+      "control": [],
+      "source": "4f95908fce7c51930309f1148bfbad62ce6cd9fbf96caa8628fde9f8d83db286",
+      "submission": "d9abb36bf033a9967b4f71933eddc424f85110874ff7053c65436fbaf8fe88c2",
+      "issues": []
+    },
+    "ferryboat": {
+      "contract": "html",
+      "control": [],
+      "source": "5d663bcee70298301efca91d37ac20b9caf37e620ed2b738fb44abacb06d5db3",
+      "submission": "43af1a4abdbb52f4a8aee4273f0c9727d701060a45bb22a051172da99f28e037",
+      "issues": [
+        "Remote asset in offline document"
+      ]
+    },
+    "survey": {
+      "contract": "html",
+      "control": [],
+      "source": "2d2ba73099eabe131d10d92dd1e012dcb789059d767290e2c13a1f8a9f0e0ec5",
+      "submission": "07c9e23f22a104685ad93474c74b6154e113d6739c976dace87cb237bdebcf59",
+      "issues": []
+    },
+    "foundry": {
+      "contract": "html",
+      "control": [],
+      "source": "e6e983d0dd95c7bfad54ddb8dffd8d24b31344350b961b26d4a2415bfe70ff82",
+      "submission": "a4673291d01766518d89a52f766caffe9d235da9e7b5695046acaed0d4465d59",
+      "issues": [
+        "Remote asset in offline document"
+      ]
+    },
+    "observing": {
+      "contract": "html",
+      "control": [],
+      "source": "e1a69e9dd5a28b7ae15cf0f193fff6f22c88a292db4e4247aeafa5e466825a23",
+      "submission": "8e4d0a9be1ac65c24583cfe63297f8876ba1ba347c41f321daa72fbc3a62a774",
+      "issues": [
+        "Remote asset in offline document"
+      ]
+    },
+    "bistro": {
+      "contract": "html",
+      "control": [],
+      "source": "b753b20631e2b835b1d30d81728ebc69a3b2e781c83a668a1ea2a5faee33e69f",
+      "submission": "bb2f88ff3873b72ff476c637b075b12151091ce879ed766ba7bd2ec3dbb16f0a",
+      "issues": [
+        "Remote asset in offline document"
+      ]
+    },
+    "tickets": {
+      "contract": "svelte",
+      "control": [],
+      "source": "46e4a14e5762178a458f61a15e8d0c3b0bfb6a21c2f4f206dbd21765a516e775",
+      "submission": "587f7d3f9cbdcd130ed6609c0d1f50fcd2920a51df17bbf395830de1a71a444a",
+      "issues": [
+        "Expected one svelte fence"
+      ]
+    },
+    "curtain": {
+      "contract": "svelte",
+      "control": [],
+      "source": "d3745e88544399cf741e957d165df7af9b69414ddf99f9bfd14b641c909c38be",
+      "submission": "21c096c0738bc0de766f42dd0142dd0527b05c9423bd225aa2d326557e140b4c",
+      "issues": [
+        "Expected one svelte fence"
+      ]
+    },
+    "swatches": {
+      "contract": "svelte",
+      "control": [],
+      "source": "6ca2f6cd3e9e0411b20c81d0624c3d9bce43e060f6de6a322c1a7d29237defbb",
+      "submission": "8271b0af4a95bc5e73917d51def9072b972aa7f68b269f4e77b9d1939a5c7d27",
+      "issues": [
+        "Svelte script_duplicate at line 351"
+      ]
+    },
+    "tiles": {
+      "contract": "svelte",
+      "control": [],
+      "source": "ce3bd6fde905539c1bcc4497703cc6f17e7645387102a8feba2ea69c143394ca",
+      "submission": "e6dd5225efeecb37a17f62cd729922108f24eaba147f0baac663b5e7e27d9047",
+      "issues": [
+        "Expected one svelte fence"
+      ]
+    },
+    "pointer": {
+      "contract": "svelte",
+      "control": [],
+      "source": "ff099a75d9f112c1aac52221d08bfbe57eb90ed7b937a36608c68946ec86390f",
+      "submission": "de44650cb05efae763d94dd7002ce9a3972fd08971679e293671c5106aade2b1",
+      "issues": [
+        "Svelte global_reference_invalid at line 9"
+      ]
+    },
+    "habitat": {
+      "contract": "svelte",
+      "control": [],
+      "source": "edf3fdadabeeb2b0eb2ba08e385809d0f381413620addd2f64f5d35e39292b3d",
+      "submission": "62f849d718441449e204c14300ad4baf3607ae6a5485d9260e26bf4cffff1eb1",
+      "issues": [
+        "Svelte svelte_options_unknown_attribute at line 210"
+      ]
+    },
+    "capture": {
+      "contract": "svelte",
+      "control": [],
+      "source": "cd80ff24b4f2f27f7406311795d730c2c5dcc52ee3adad206e44593fb26d7fc9",
+      "submission": "b574189f918a5348f78769bd10b651f72dc37b93594221c807ae38e86c402ed3",
+      "issues": [
+        "Svelte global_reference_invalid at line 16"
+      ]
+    },
+    "nearclip": {
+      "contract": "review",
+      "control": [],
+      "source": "bf7a528307307fcb7967ca02393e986f0eb61a3ea863d71299436ad81e53d3e5",
+      "submission": "79e3595c26050f15156129304a18fe5feccfe75474538c588da6c85304cb28a6",
+      "issues": []
+    },
+    "sheets": {
+      "contract": "review",
+      "control": [],
+      "source": "d2080af19958f08f872ed0a4c1d3593f192520c25830f499abc1951d8badeac4",
+      "submission": "f2e4519e8d6b46feba53c589764d5a52e7c3bbe6ca65bbcaa96905a89352fdac",
+      "issues": [
+        "Missing evidence on a finding",
+        "Regression must run in the module scope without a filename or imports"
+      ]
+    }
+  }
+}

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ice Shelf</title>
+<style>
+*{box-sizing:border-box}
+body{background:var(--base);color:var(--ink);font:16px/1.55 system-ui;margin:0}
+main{max-width:1220px;margin:auto;padding:clamp(16px,4vw,56px)}
+header,footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header,output{font:700 .8rem/1.35 ui-monospace,monospace;letter-spacing:.06em}
+header{text-transform:uppercase;border-bottom:1px solid;padding-bottom:1em}
+h1{font:var(--weight,600) clamp(2.6rem,7.2vw,6.7rem)/1 var(--font,system-ui);letter-spacing:-.058em;margin:.26em 0}
+section{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr);gap:4vw;align-items:center;padding:22px 0}
+p{max-width:35ch;margin:1.1rem 0 1.7rem}
+button{background:var(--ink);color:var(--base);font:700 1rem system-ui;cursor:pointer;border:0;border-radius:var(--radius,0);padding:14px 22px}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:5px}
+svg,canvas{display:block;width:100%}
+canvas{height:clamp(290px,49vw,570px)}
+figure{margin:0}
+dialog{border:1px solid var(--ink);background:var(--base);color:var(--ink);padding:clamp(21px,4vw,42px);width:min(90vw,29rem)}
+dialog::backdrop{background:#111b22ba}
+h2{font:500 2.3rem/1.1 var(--font,system-ui);margin:10px 0}
+@media(prefers-reduced-motion:no-preference){dialog[open]{animation:arrive .18s ease-out}@keyframes arrive{from{opacity:0;transform:translateY(10px)}}}
+@media(max-width:740px){
+ section{grid-template-columns:minmax(0,1fr);gap:14px;padding-top:18px}
+ figure{grid-row:1}
+ canvas{height:min(85vw,43svh)}
+ svg{max-height:42svh}
+ p{margin:.55em 0 1em}
+ footer{gap:9px}
+}
+:root{--base:#172d4b;--ink:#f2f4ec;--font:Georgia,serif;--weight:400;}
+body{min-height:360vh}main{position:sticky;top:0}svg{max-height:53vh}@media(max-width:740px){svg{max-height:38vh}}
+</style></head>
+<body>
+<main>
+<header><strong>Polar Survey</strong><span>Transect 06</span></header>
+<section>
+<article><h1>Ice Shelf</h1><p>Scroll to trace the lower shelf beneath the waterline. Add depth labels to the transect.</p>
+<footer><button type="button" aria-pressed="false">Show depth</button><output></output></footer></article>
+<figure><svg role="img" viewBox="0 0 480 400" aria-label="Cutaway of the shelf above and below the sea">
+        <defs><linearGradient id="sea" x2="0" y2="1"><stop stop-color="#147495"/><stop offset="1" stop-color="#061c37"/></linearGradient>
+        <clipPath id="scan"><rect width="480" height="130"/></clipPath></defs>
+        <rect width="480" height="400" fill="#d0ebec"/><circle cx="370" cy="68" r="32" fill="#f6b355"/>
+        <path fill="#f9faf3" d="M0 111L72 67L164 80L258 30L353 103L469 130H0Z"/>
+        <path fill="#99cfff" d="M160 110L258 30L235 102L312 130H50Z"/>
+        <path fill="url(#sea)" d="M0 130H480V400H0Z"/>
+        <g clip-path="url(#scan)">
+        <path fill="#75d7e1" d="M0 130H469L376 192L345 242L286 255L253 330L199 364L128 287L65 261Z"/>
+        <path fill="#3197b7" d="M0 130L115 212L199 364L128 287L65 261Z M199 364L236 252L366 194L345 242L286 255L253 330Z"/>
+        <path fill="#c1e8e5" d="M0 130H469L234 155L124 161Z"/>
+        </g>
+        <g id="notes" visibility="hidden" font-family="monospace" font-size="19" fill="white">
+        <path stroke="#fff" d="M355 138H460M355 230H460M355 332H460"/>
+        <text x="382" y="164">0 m</text><text x="382" y="256">50 m</text><text x="382" y="358">100 m</text></g>
+        </svg></figure>
+</section>
+</main>
+
+<script type="module">
+const control=document.querySelector('main button');
+const status=document.querySelector('output');
+const reveal=document.querySelector('#scan rect');
+const notes=document.querySelector('#notes');
+let scheduled=false;
+function paint(){
+ scheduled=false;
+ const distance=document.documentElement.scrollHeight-innerHeight;
+ const t=Math.min(1,Math.max(0,scrollY/Math.max(1,distance)));
+ reveal.setAttribute('height',String(130+t*270));
+}
+function requestPaint(){if(!scheduled){scheduled=true;requestAnimationFrame(paint)}}
+addEventListener('scroll',requestPaint,{passive:true});
+addEventListener('resize',requestPaint);
+addEventListener('pageshow',requestPaint);
+paint();
+control.onclick=()=>{
+ const visible=control.getAttribute('aria-pressed')==='false';
+ control.setAttribute('aria-pressed',String(visible));
+ notes.setAttribute('visibility',visible?'visible':'hidden');
+ status.value=visible?'Depth visible':'';
+};
+</script>
+</body></html>

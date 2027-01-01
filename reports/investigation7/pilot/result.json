@@ -1,0 +1,238 @@
+{
+  "scores": {
+    "before": {
+      "passed": 0,
+      "runs": 57,
+      "frames": 54,
+      "tokens": 19668
+    },
+    "after": {
+      "passed": 0,
+      "runs": 18,
+      "frames": 27,
+      "tokens": 21520
+    }
+  },
+  "results": {
+    "before": {
+      "loft": {
+        "passed": false,
+        "reason": "control missing",
+        "frames": 9,
+        "runs": 9,
+        "warnings": [],
+        "prompt": "481e86436a96035712e63107a241b8207d6d561cc57b844a67223f4550468f31",
+        "tokens": 1752,
+        "finish": "stop",
+        "output": "ca25395c10a4ddb470da4ded2a279ec1d68ef3defe5d2499a1eebffab22ecdf1",
+        "grade": "8102f62c72ce908b8908e30a05c874f5bfe6ad69e98958bebf461738ba243f93"
+      },
+      "comet": {
+        "passed": false,
+        "reason": "control missing",
+        "frames": 9,
+        "runs": 9,
+        "warnings": [],
+        "prompt": "b50b1ac467513a76501a3123cddf7890ceb0d5be1fb18d72b3d9aa25944720c8",
+        "tokens": 2428,
+        "finish": "stop",
+        "output": "a96c7aee0824732da0edc4c10c7752a5420cbe6931b2100af77446edc99e6f23",
+        "grade": "d56944cb6f8f623e39c675408d9f70bf4c0694f2e3b16b9ca6f105bdfaf3e407"
+      },
+      "pasta": {
+        "passed": false,
+        "reason": "event_directive_deprecated; css_unused_selector; accessibility; initial value; update; live status; cancellation",
+        "frames": 18,
+        "runs": 9,
+        "warnings": [
+          "event_directive_deprecated",
+          "event_directive_deprecated",
+          "css_unused_selector",
+          "css_unused_selector",
+          "css_unused_selector",
+          "css_unused_selector"
+        ],
+        "prompt": "d2d9c5495e9ae86af54de68fc0add0859904e56a8557f49cb0f3954ed85f0ec8",
+        "tokens": 1419,
+        "finish": "stop",
+        "output": "147cb59f805ddfb19d6b72669c61a6d569911f69a4d2423a34074c7a672a91f0",
+        "grade": "7289c80a9b000252ef071d7bad062e0a1503d415ceb91fbefa6676449f716099"
+      },
+      "drawer": {
+        "passed": false,
+        "reason": "one requested code fence required",
+        "frames": 0,
+        "runs": 0,
+        "warnings": [],
+        "prompt": "cf84b0db95b73695ae763b6f597aa38e1372c425194b0b59d7d927bcccb478b8",
+        "tokens": 3072,
+        "finish": "length",
+        "output": "b88ebed2c6876b13bec8fc6f5789437d0532041d1c6a1a0a6bb9fe2c2bd72516",
+        "grade": "07698f8b6dd74d3fd21174c82aaf0fe66f606cda667ddc728b53bd8522df3d60"
+      },
+      "florist": {
+        "passed": false,
+        "reason": "control missing",
+        "frames": 9,
+        "runs": 9,
+        "warnings": [],
+        "prompt": "1bf5fa8109b8da33e4e1590ecf83081a8b592c6ca3f1ca99233688676e2b0427",
+        "tokens": 2676,
+        "finish": "stop",
+        "output": "7c9f90da9cd5b0c700a31de4515d7d6d1c77a27001d472d10c682ff1cc1c6fab",
+        "grade": "2cc0c6a6f35deb23c379ebb898f897ee4750835d4ec91f299f3186d3722224ba"
+      },
+      "ferry": {
+        "passed": false,
+        "reason": "locator.boundingBox: Timeout 2100ms exceeded.",
+        "frames": 0,
+        "runs": 9,
+        "warnings": [],
+        "prompt": "0c65474692b1aa18fbd1b9bed84e40f2c5a113f17c143d472eb955f5405c1e69",
+        "tokens": 2924,
+        "finish": "stop",
+        "output": "0a050a4360e9dc1eb4ab3adbab3f7411f622c2b118de84709ba35232ef06a35b",
+        "grade": "a029877d62cb183a7dfb10a9689b36aa086626b3814064bd3f57c27730bed53c"
+      },
+      "proof": {
+        "passed": false,
+        "reason": "event_directive_deprecated; css_unused_selector; heading; control missing",
+        "frames": 9,
+        "runs": 9,
+        "warnings": [
+          "event_directive_deprecated",
+          "event_directive_deprecated",
+          "css_unused_selector"
+        ],
+        "prompt": "048ce135a235919bd64fc5ed30c25bba918e9dfa17d480572bb431ec34bcdf31",
+        "tokens": 2805,
+        "finish": "stop",
+        "output": "30fc87f700f44d64c617425834c173f460e1e0e1b99241a4688ec0cc2741964a",
+        "grade": "9ec16cfbba942cc1ac6c565449c5e6ef9a5699f77bc1c720766d84117c35841a"
+      },
+      "turntable": {
+        "passed": false,
+        "reason": "Identifier 'baseGeo' has already been declared; locator.boundingBox: Timeout 2100ms exceeded.",
+        "frames": 0,
+        "runs": 3,
+        "warnings": [],
+        "prompt": "e99a6d24c701246f1f85fa2ec91d4c27f6df2ac6aa3662c1743709e922ac2f3b",
+        "tokens": 2592,
+        "finish": "stop",
+        "output": "6a33713ebc361e2e83aabf749ee523dbc3a329381d7eb45b603530f89cb2d430",
+        "grade": "eb6f72c43ada37abd2b7f714294454f9410b929bd10d50ac9cd1e92ddef3a22b"
+      }
+    },
+    "after": {
+      "loft": {
+        "passed": false,
+        "reason": "one requested code fence required",
+        "frames": 0,
+        "runs": 0,
+        "warnings": [],
+        "prompt": "481e86436a96035712e63107a241b8207d6d561cc57b844a67223f4550468f31",
+        "tokens": 3072,
+        "finish": "length",
+        "output": "158a13dd37d75a01b258934fb5636bda1ceae3bb038874024e5e0602812851f6",
+        "grade": "2a6382ba58f9d03bfc38b56df504822cee4c0f81650c0ca1e186de567c010a3b"
+      },
+      "comet": {
+        "passed": false,
+        "reason": "one requested code fence required",
+        "frames": 0,
+        "runs": 0,
+        "warnings": [],
+        "prompt": "b50b1ac467513a76501a3123cddf7890ceb0d5be1fb18d72b3d9aa25944720c8",
+        "tokens": 3072,
+        "finish": "length",
+        "output": "5428f4e30ea455dc4ae15b6f5fe3efe95c3416c38f158ab9fb9ee55a1b33ee18",
+        "grade": "f1a5dd5715c46b8911036b27368bc7ac3180a431ac6d36bbe74361025b523aa7"
+      },
+      "pasta": {
+        "passed": false,
+        "reason": "accessibility; live status",
+        "frames": 18,
+        "runs": 9,
+        "warnings": [],
+        "prompt": "d2d9c5495e9ae86af54de68fc0add0859904e56a8557f49cb0f3954ed85f0ec8",
+        "tokens": 580,
+        "finish": "stop",
+        "output": "440237ee07fde34f9e0178266f9d746957d963b27ab1ee20cc3b421410ec253d",
+        "grade": "6d8f549706591c81538f66e71d52e9d0662b4148a4dacdbe2ebc9ac2c660c852"
+      },
+      "drawer": {
+        "passed": false,
+        "reason": "one requested code fence required",
+        "frames": 0,
+        "runs": 0,
+        "warnings": [],
+        "prompt": "cf84b0db95b73695ae763b6f597aa38e1372c425194b0b59d7d927bcccb478b8",
+        "tokens": 3072,
+        "finish": "length",
+        "output": "576e7268d3b3c7b02d31f1621ae582e495f8bcabc741c4d6d2b574aa5818fb38",
+        "grade": "06b8aee6dfb60ae2fda431333192762074659ad85e467df4859e2f4ed6b8d4c7"
+      },
+      "florist": {
+        "passed": false,
+        "reason": "Cannot read properties of null (reading 'addEventListener'); horizontal overflow; named modal; locator.evaluate: Timeout 2100ms exceeded.; can't access property \"addEventListener\", trigger is null; null is not an object (evaluating 'trigger.addEventListener')",
+        "frames": 9,
+        "runs": 9,
+        "warnings": [],
+        "prompt": "1bf5fa8109b8da33e4e1590ecf83081a8b592c6ca3f1ca99233688676e2b0427",
+        "tokens": 2508,
+        "finish": "stop",
+        "output": "089341578e4a2378dfa7a187778d884e4981c57e8df1ab29dcd928f5b752896b",
+        "grade": "160509b285ca138cc8e6065d831cd29e147255400c935e8bd1dc3dfed94c1b9f"
+      },
+      "ferry": {
+        "passed": false,
+        "reason": "one requested code fence required",
+        "frames": 0,
+        "runs": 0,
+        "warnings": [],
+        "prompt": "0c65474692b1aa18fbd1b9bed84e40f2c5a113f17c143d472eb955f5405c1e69",
+        "tokens": 3072,
+        "finish": "length",
+        "output": "0afb69b10f0e6b7be8b026674fa497c998bba97400bd256c65ce8c1947b4a066",
+        "grade": "77be184bb2793c266b49d5ab4a694b261a0e8456c19f31c2c1c52cefd8fd1e81"
+      },
+      "proof": {
+        "passed": false,
+        "reason": "one requested code fence required",
+        "frames": 0,
+        "runs": 0,
+        "warnings": [],
+        "prompt": "048ce135a235919bd64fc5ed30c25bba918e9dfa17d480572bb431ec34bcdf31",
+        "tokens": 3072,
+        "finish": "length",
+        "output": "ec97efc0e187037c4b4a1e210aefa8ac1456608bf89b1289ed24e886e09ebf96",
+        "grade": "0911bd47660cf48f09eea32e6c0fc8b9d31ad73163795fea1d8c8e65b01004bc"
+      },
+      "turntable": {
+        "passed": false,
+        "reason": "one requested code fence required",
+        "frames": 0,
+        "runs": 0,
+        "warnings": [],
+        "prompt": "e99a6d24c701246f1f85fa2ec91d4c27f6df2ac6aa3662c1743709e922ac2f3b",
+        "tokens": 3072,
+        "finish": "length",
+        "output": "6073855aba6c3611d315e6f4150045f6f86c3cb966def650e2b7f4f300adfd59",
+        "grade": "fda1e02ba6f4dda46374607ea587f90b4080a9d59659532f08a7209117aa06e1"
+      }
+    }
+  },
+  "fit": "8ce05617aea1ecee044550f82969743cefc572720d4fd113d7705f3701e5df95",
+  "grader": "3ea6fa5f36b2d0e812d4d09bd83387e12502675f7bf06329dd821c052c2f6f05",
+  "harness": "fb7556470c5ddd1112dca9b4346a240613f64efa50edc97d321704be168148c8",
+  "changed": [
+    "loft",
+    "comet",
+    "pasta",
+    "drawer",
+    "florist",
+    "ferry",
+    "proof",
+    "turntable"
+  ]
+}

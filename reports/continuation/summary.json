@@ -1,0 +1,99 @@
+{
+  "gpu": {
+    "stages": {
+      "sft": true,
+      "dpo": true
+    },
+    "complete": true,
+    "accepted": false,
+    "groups": {
+      "build": {
+        "passed": 2,
+        "size": 8,
+        "varied": true
+      },
+      "revision": {
+        "passed": 6,
+        "size": 6,
+        "varied": false
+      },
+      "bug_fix": {
+        "passed": 3,
+        "size": 8,
+        "varied": true
+      },
+      "bug_revision": {
+        "passed": 4,
+        "size": 5,
+        "varied": true
+      }
+    },
+    "estimated_continuation": 1.38313058751192,
+    "estimated_including_earlier": 4.029673942081304,
+    "all_terminated": true,
+    "acceptance": {
+      "build": {
+        "first_pass": 2,
+        "recovered": 6,
+        "after_retry": 8,
+        "count": 8
+      },
+      "bug_fix": {
+        "first_pass": 3,
+        "recovered": 4,
+        "after_retry": 7,
+        "count": 8
+      }
+    },
+    "positive_update_group": true,
+    "updates": [
+      {
+        "norm": 0.1706036627292633,
+        "loss": -0.005761444568634033,
+        "kl": 0.0009705940402835007,
+        "kl_ema": 0.0009705940402835007
+      },
+      {
+        "norm": 0.07868305593729019,
+        "loss": -0.006593458354473114,
+        "kl": 0.003823890849813062,
+        "kl_ema": 0.0012559237212364568
+      }
+    ],
+    "temporary_adapter_removed": true,
+    "blocked_by": "require 8/8 in both Rust exercises within one feedback turn"
+  },
+  "mini": {
+    "train": {
+      "rows": 32,
+      "before": 1.0644997433845194,
+      "after": 1.063961930201957,
+      "lower": 22
+    },
+    "validation": {
+      "rows": 4,
+      "before": 1.032160194116096,
+      "after": 1.0320500414665432,
+      "lower": 2
+    }
+  },
+  "scope": "activation; interruption state; return state; reduced endpoint",
+  "permits": {
+    "pilot": {
+      "total": 16,
+      "passed": 14,
+      "alerts": 2,
+      "passed_with_alert": 0,
+      "early_release": 2,
+      "early_release_with_alert": 2
+    },
+    "replication": {
+      "total": 32,
+      "passed": 31,
+      "alerts": 1,
+      "passed_with_alert": 0,
+      "early_release": 1,
+      "early_release_with_alert": 1
+    }
+  }
+}

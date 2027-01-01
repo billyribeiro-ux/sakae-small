@@ -1,0 +1,52 @@
+{
+  "binding": "a1eb9dc79c5f028fc96eb5b094875acbeb49629a8f681dbe497c523c3379c51d",
+  "doc": {
+    "runs": [
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "boundary 1 guest · 90 g"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pasta-chromium-360-motion-initial.png",
+            "sha256": "9046cb66d24523adb1b9a045a125a977ed86b1666994dce1ed0917dfa082e86b"
+          },
+          "end": {
+            "file": "pasta-chromium-360-motion-end.png",
+            "sha256": "794bc69d44d673a605f60fe7988d78db2ddcc9f47bc8471d2cec4546002ed944"
+          }
+        },
+        "audits": {
+          "initial": [],
+          "updated": []
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "boundary 1 guest · 90 g"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pasta-chromium-360-still-initial.png",
+            "sha256": "9046cb66d24523adb1b9a045a125a977ed86b1666994dce1ed0917dfa082e86b"
+          },
+          "end": {
+            "file": "pasta-chromium-360-still-end.png",
+            "sha256": "794bc69d44d673a605f60fe7988d78db2ddcc9f47bc8471d2cec4546002ed944"
+          }
+        }
+      }
+    ],
+    "warnings": []
+  }
+}

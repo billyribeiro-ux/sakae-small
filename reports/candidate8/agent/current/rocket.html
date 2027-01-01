@@ -1,0 +1,62 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Launch pad</title><style>
+body{margin:0;background:#f4f1e9;color:#18302e;font:18px system-ui}
+main{width:min(91vw,750px);margin:auto}
+h1{font:clamp(2rem,6vw,4.1rem) Georgia;margin:.55em 0}
+canvas,svg{display:block;width:100%;aspect-ratio:16/9;background:#fff6df;border-radius:8px}
+button{border:0;color:white;background:#17473d;padding:.8em 1.5em;margin:1em 1em 0 0;border-radius:50px;font:inherit}
+output{display:inline-block}
+</style></head><body><main><h1>Launch pad</h1><canvas aria-label="Launch pad"></canvas>
+<button aria-pressed="false">Lift off</button><output></output></main>
+<script type="module">
+const study={"start": [0, -2.5, 0], "end": [0, 2.5, 0], "degrees": [0, 0, 0], "fixed": [["box", 0, -2.2, 0, 4.5, 0.8, 4.5, "#555555"], ["box", 0, -2.0, 0, 4.2, 0.1, 4.2, "#777777"], ["box", -1.8, -1.8, 0, 0.4, 0.4, 0.4, "#333333"], ["box", 1.8, -1.8, 0, 0.4, 0.4, 0.4, "#333333"]], "moving": [["cone", 0, -0.5, 0, 0.6, 1.2, "#CC0000"], ["sphere", 0, 0.4, 0, 0.35, "#888888"], ["cylinder", 0, 0.75, 0, 0.3, 0.3, "#444444"], ["box", -0.8, 0.75, 0, 0.6, 0.1, 0.6, "#444444"], ["box", 0.8, 0.75, 0, 0.6, 0.1, 0.6, "#444444"]]}, message="Cleared pad"
+import * as T from 'three'
+const canvas=document.querySelector('canvas'), renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:true})
+const scene=new T.Scene(), group=new T.Group(), eye=new T.PerspectiveCamera(35,16/9,.1,80)
+eye.position.set(4,3.3,10)
+eye.lookAt(0,0,0)
+const key=new T.DirectionalLight(0xffecd1,3)
+key.position.set(-3,6,5)
+scene.add(group,key,new T.HemisphereLight(0xfffffa,0x8397ae,2))
+const rad=n=>n*Math.PI/180
+function fill(parent,shapes){
+  for(const [type,x,y,z,...d] of shapes){
+    const rot=Array.isArray(d.at(-1))?d.pop():[0,0,0], color=d.pop()
+    const g=type==='box'?new T.BoxGeometry(...d):type==='sphere'?new T.SphereGeometry(d[0],40,26):
+      type==='cone'?new T.ConeGeometry(...d,48):new T.CylinderGeometry(d[0],d[0],d[1],48)
+    const part=new T.Mesh(g,new T.MeshStandardMaterial({color,roughness:.46}))
+    part.position.set(x,y,z)
+    part.rotation.set(...rot.map(rad))
+    parent.add(part)
+  }
+}
+fill(scene,study.fixed)
+fill(group,study.moving)
+const draw=()=>renderer.render(scene,eye)
+new ResizeObserver(()=>{
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2))
+  renderer.setSize(canvas.clientWidth,canvas.clientHeight,false)
+  eye.aspect=canvas.clientWidth/canvas.clientHeight
+  eye.updateProjectionMatrix()
+  draw()
+}).observe(canvas)
+function pose(p){
+  group.position.set(...study.start.map((x,i)=>x+p*(study.end[i]-x)))
+  group.rotation.set(...study.degrees.map(d=>p*rad(d)))
+  draw()
+}
+
+const ctrl=document.querySelector('button'), note=document.querySelector('output')
+const clock={t:0}, media=matchMedia('(prefers-reduced-motion: reduce)')
+function render(){pose(clock.t);note.value=clock.t===1?message:''}
+render()
+const tween=window.gsap.to(clock,{t:1,duration:.68,ease:'sine.inOut',paused:true,onUpdate:render})
+let on=false
+function align(){
+  if(media.matches)tween.pause().progress(+on)
+  else if(on)tween.play()
+  else tween.reverse()
+}
+ctrl.onclick=()=>{on=!on;ctrl.setAttribute('aria-pressed',String(on));align()}
+media.onchange=align
+</script></body></html>

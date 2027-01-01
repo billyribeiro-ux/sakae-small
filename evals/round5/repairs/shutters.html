@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lightwell</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui}
+:root{--paper:#f5eee0;--ink:#352817}
+main{max-width:1450px;margin:auto;padding:clamp(16px,4vw,70px)}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header,small,output,figcaption{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.07em}
+header{padding-bottom:16px;border-bottom:1px solid currentColor}
+section{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:center;gap:4vw;padding:3vw 0}
+h1{font-size:clamp(2.25rem,6.9vw,7rem);line-height:1.03;letter-spacing:-.045em;font-weight:500;margin:.23em 0;text-wrap:balance}
+p{max-width:33ch;margin:1.4em 0}
+figure{margin:0;min-width:0;position:relative}
+canvas,svg{width:100%;display:block}
+canvas{height:min(50vw,620px)}
+figcaption{padding:.65em 0;display:flex;justify-content:space-between}
+button{padding:.9rem 1.4rem;background:var(--ink);color:var(--paper);border:0;font:600 1rem system-ui;cursor:pointer;min-height:46px}
+button:focus-visible{outline:3px solid currentColor;outline-offset:5px;outline-color:var(--ink)}
+output{display:block;min-height:1.5em;margin-top:1em}
+@media(max-width:760px){section{grid-template-columns:1fr;gap:16px}figure{grid-row:1}canvas{height:min(88vw,40svh)}svg{max-height:40svh}p{margin:.65em 0 1em}figcaption{font-size:10px}}
+h1{font-family:Georgia,serif}button{border-radius:30px}figure{background:linear-gradient(115deg,#edd9b6,#c7ad85)}figcaption{padding-left:1em}
+</style>
+</head><body>
+<main>
+<header><strong>MATERIALS / 06</strong><span>Lightwell</span></header>
+<section>
+<article>
+<h1>Lightwell</h1>
+<p>Six pivoting ash panels screen a wall of pale plaster. Open them to trace the rhythm of the reveals.</p>
+<button type="button" aria-pressed="false">Open slats</button>
+<output></output>
+</article>
+<figure><canvas aria-label="Oiled ash and plaster" role="img"></canvas><figcaption>Oiled ash and plaster</figcaption></figure>
+</section></main>
+<script type="module">
+const action=document.querySelector('button')
+const message=document.querySelector('output')
+const reduce=matchMedia('(prefers-reduced-motion: reduce)')
+let on=false
+function toggle(){
+  on=!on
+  action.setAttribute('aria-pressed',String(on))
+  message.textContent=on?'Slats open':''
+  return on?1:0
+}
+
+import * as T from 'three'
+const canvas=document.querySelector('canvas')
+const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:true})
+renderer.toneMapping=T.ACESFilmicToneMapping
+renderer.toneMappingExposure=1.14
+const world=new T.Scene()
+const camera=new T.PerspectiveCamera(37,1,.1,85)
+const sun=new T.DirectionalLight(0xffebd8,3.1)
+sun.position.set(-3,6,4)
+const edge=new T.DirectionalLight(0xd3e5ff,2.4)
+edge.position.set(3,2,-4)
+world.add(sun,edge,new T.HemisphereLight(0xfff2de,0x7186aa,1.5))
+function solid(group,geo,color,x,y,z,metalness=.15){
+  const m=new T.Mesh(geo,new T.MeshStandardMaterial({color,metalness,roughness:.43}))
+  m.position.set(x,y,z)
+  group.add(m)
+  return m
+}
+function box(group,w,h,d,color,x,y,z,metalness){
+  return solid(group,new T.BoxGeometry(w,h,d),color,x,y,z,metalness)
+}
+
+const view=new T.Vector3(2.25,1.7,9)
+box(world,5.18,3.9,.26,0xf5d392,0,0,-.71)
+box(world,5.54,.18,1.76,0x80543c,0,-1.94,0)
+box(world,5.54,.18,1.76,0x80543c,0,1.94,0)
+for(const x of [-2.67,2.67])box(world,.16,3.81,1.76,0x643823,x,0,0)
+const slats=Array.from({length:6},(_,i)=>{
+  const axis=new T.Group()
+  world.add(axis)
+  axis.position.x=(i-2.5)*.85
+  box(axis,.81,3.61,.13,[0xba6336,0xb25729,0xc37237][i%3],0,0,0)
+  for(const y of [-1.61,1.61])box(axis,.67,.038,.15,0x63391d,0,y,0)
+  for(let j=0;j<5;j++)box(axis,.014,3.14,.014,0x7c3f20,j*.13-.26,0,.065)
+  return axis
+})
+function pose(t){for(const slat of slats)slat.rotation.y=t*1.48}
+
+let p=0,frame
+function paint(u){
+  p=u
+  const t=u*u*(3-2*u)
+  pose(t)
+  renderer.render(world,camera)
+}
+function resize(){
+  const w=canvas.clientWidth,h=canvas.clientHeight
+  if(!w||!h)return
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1,2))
+  renderer.setSize(w,h,false)
+  camera.aspect=w/h
+  camera.position.copy(view).multiplyScalar(1/Math.min(camera.aspect,1))
+  camera.lookAt(0,0,0)
+  camera.updateProjectionMatrix()
+  paint(p)
+}
+const observer=new ResizeObserver(resize)
+observer.observe(canvas)
+function stop(){
+  if(frame!==undefined) cancelAnimationFrame(frame)
+  frame=undefined
+}
+function seek(goal){
+  stop()
+  if(reduce.matches||p===goal){paint(goal);return}
+  const initial=p, start=performance.now(), direction=Math.sign(goal-p)
+  function advance(now){
+    const u=initial+direction*Math.max(0,now-start)/600
+    const finished=direction>0?u>=goal:u<=goal
+    paint(finished?goal:u)
+    frame=finished?undefined:requestAnimationFrame(advance)
+  }
+  frame=requestAnimationFrame(advance)
+}
+function settle(){stop();paint(Number(on))}
+action.addEventListener('click',()=>seek(toggle()))
+reduce.addEventListener('change',settle)
+resize()
+window.addEventListener('pagehide',event=>{
+  if(event.persisted)return
+  stop()
+  observer.disconnect()
+  reduce.removeEventListener('change',settle)
+  world.traverse(node=>{node.geometry?.dispose();node.material?.dispose()})
+  renderer.dispose()
+})
+
+</script></body></html>

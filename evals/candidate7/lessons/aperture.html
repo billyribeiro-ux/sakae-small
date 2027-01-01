@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signal test</title>
+<style>
+body{margin:0;background:#181831;color:#faf7d9;text-align:center;font:18px system-ui}
+h1{letter-spacing:-.045em}svg{height:min(50vh,85vw);display:block;margin:auto}
+button{font:inherit;background:#f8ea92;color:#17172d;padding:.7em 1.25em;border-radius:4px;border:none}
+output{display:block;margin:.7em}
+</style></head><body>
+<h1>Signal test</h1>
+<svg viewBox="-160 -160 320 320" role="img" aria-label="Concentric illuminated range rings around a radar sweep">
+<defs><linearGradient id="a"><stop stop-color="#63f3d1"/><stop offset="1" stop-color="#181831"/></linearGradient></defs>
+<g stroke="#918fbb" fill="none"><circle r="132"/><circle r="100"/><circle r="68"/><circle r="36"/>
+<path d="M0 -140V140M-140 0H140"/></g>
+<g id="beam"><path d="M0 0V-132A132 132 0 0 1 132 0Z" fill="url(#a)" opacity=".68"/>
+<path d="M0 0V-132" stroke="#ebffec" stroke-width="4"/></g>
+<circle id="echo" cx="-90" cy="0" r="13" fill="#ffb445" opacity="0"/>
+</svg>
+<output>Idle</output><button>Scan sector</button>
+<script>
+const radar = document.querySelector('#beam')
+const sweep = {deg:0}
+const animation = window.gsap.timeline({paused:true})
+animation.to(sweep,{deg:270,duration:.52,ease:'none',onUpdate:()=>{
+  radar.setAttribute('transform','rotate('+sweep.deg+')')
+}}).to('#echo',{opacity:1,duration:.12})
+const key=document.querySelector('button')
+let active=false
+key.addEventListener('click',()=>{
+  active=!active
+  key.setAttribute('aria-pressed',String(active))
+  document.querySelector('output').textContent=active?'Echo found':'Idle'
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) animation.progress(+active).pause()
+  else animation.reversed(!active).paused(false)
+})
+</script></body></html>

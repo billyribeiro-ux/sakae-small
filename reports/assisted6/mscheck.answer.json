@@ -1,0 +1,11 @@
+{
+  "id": "mscheck",
+  "request": "610e6a15f121aa2221e9e2379089e25b606ef10ea7f866dd07233a2438d8d9f4",
+  "prompt": "28b48d5121b5ff29f3555c8ace232bd58ba6227f0a3ef422f8bc16907419bc2e",
+  "input_tokens": 812,
+  "response": "828dc5b41f7f81985454b97931d6b807728ec44fa7accdcca8692bd3eb2154ea",
+  "tokens": 43,
+  "sequence": "b6867ac8c827ca1ee4c579e1201a606fa0dba3d143d3f0ac705ed60f15629ef9",
+  "finish": "stop",
+  "text": "{\n  \"verdict\": \"PASS\",\n  \"escalation_reason\": null,\n  \"findings\": [],\n  \"patches\": [],\n  \"regression_test_patch\": null\n}"
+}

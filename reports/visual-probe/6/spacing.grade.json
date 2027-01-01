@@ -1,0 +1,8 @@
+{
+  "id": "spacing",
+  "answer": "662931368b339f63e4b74662dbe6193f0fd3273199210ec74abf2f7d1c800a8e",
+  "grade": {
+    "passed": false,
+    "reason": "compile: Expected token }\nhttps://svelte.dev/e/expected_token"
+  }
+}

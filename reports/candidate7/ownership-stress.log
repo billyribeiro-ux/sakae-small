@@ -1,0 +1,29 @@
+Changed build prompts 8
+Retries 16 ['stress-build-0', 'stress-build-1', 'stress-build-2', 'stress-build-3', 'stress-build-4', 'stress-build-5', 'stress-build-6', 'stress-build-7', 'stress-bug_fix-0', 'stress-bug_fix-1', 'stress-bug_fix-2', 'stress-bug_fix-3', 'stress-bug_fix-4', 'stress-bug_fix-5', 'stress-bug_fix-6', 'stress-bug_fix-7']
+step 512 16 20238471048
+stress-build-1 545 stop
+stress-build-2 545 stop
+stress-build-6 545 stop
+stress-build-7 545 stop
+stress-build-0 546 stop
+stress-build-5 546 stop
+stress-build-4 548 stop
+stress-build-3 553 stop
+stress-bug_fix-0 711 stop
+stress-bug_fix-1 711 stop
+stress-bug_fix-2 711 stop
+stress-bug_fix-4 711 stop
+stress-bug_fix-5 711 stop
+stress-bug_fix-7 711 stop
+stress-bug_fix-6 779 stop
+stress-bug_fix-3 798 stop
+Traceback (most recent call last):
+  File "/Users/billyribeiro/sakae-mini/evals/candidate7/compare7.py", line 40, in <module>
+    scorer(live)
+    ~~~~~~^^^^^^
+  File "/Users/billyribeiro/sakae-mini/evals/candidate7/prospective7.py", line 42, in score
+    require(spec==read(fix.OUT/'plan.json') and read(fix.OUT/'done.json')['spec']==digest(spec),'stale plan')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/billyribeiro/sakae-mini/evals/round4/experiment.py", line 43, in require
+    raise ValueError(reason)
+ValueError: stale plan

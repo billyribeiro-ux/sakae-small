@@ -1,0 +1,192 @@
+{
+  "model": "Qwen/Qwen3.5-9B",
+  "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "device": "Apple M3 Ultra",
+  "attempts": 1,
+  "mode": "limited",
+  "controls": 76,
+  "primary": {
+    "passed": 6,
+    "total": 32,
+    "percent": 18.75,
+    "tracks": {
+      "rust_build": [
+        0,
+        4
+      ],
+      "rust_repair": [
+        0,
+        4
+      ],
+      "wasm32": [
+        1,
+        2
+      ],
+      "ts_repair": [
+        1,
+        2
+      ],
+      "shipping": [
+        3,
+        6
+      ],
+      "agent": [
+        1,
+        2
+      ],
+      "3d": [
+        0,
+        3
+      ],
+      "motion": [
+        0,
+        3
+      ],
+      "layout": [
+        0,
+        3
+      ],
+      "svelte": [
+        0,
+        3
+      ]
+    }
+  },
+  "project": {
+    "passed": 1,
+    "total": 6,
+    "percent": 16.666666666666668,
+    "tracks": {
+      "3d": [
+        0,
+        1
+      ],
+      "motion": [
+        0,
+        1
+      ],
+      "layout": [
+        0,
+        1
+      ],
+      "svelte": [
+        0,
+        1
+      ],
+      "review": [
+        1,
+        2
+      ]
+    }
+  },
+  "total": {
+    "passed": 7,
+    "total": 38,
+    "percent": 18.42105263157895,
+    "tracks": {
+      "rust_build": [
+        0,
+        4
+      ],
+      "rust_repair": [
+        0,
+        4
+      ],
+      "wasm32": [
+        1,
+        2
+      ],
+      "ts_repair": [
+        1,
+        2
+      ],
+      "shipping": [
+        3,
+        6
+      ],
+      "agent": [
+        1,
+        2
+      ],
+      "3d": [
+        0,
+        4
+      ],
+      "motion": [
+        0,
+        4
+      ],
+      "layout": [
+        0,
+        4
+      ],
+      "svelte": [
+        0,
+        4
+      ],
+      "review": [
+        1,
+        2
+      ]
+    }
+  },
+  "passed_threshold": false,
+  "training_started": false,
+  "observations": {
+    "runs": 87,
+    "frames": 195
+  },
+  "limit": [
+    "permit",
+    "channel",
+    "index",
+    "lease",
+    "swap",
+    "caption",
+    "units"
+  ],
+  "no_final": [],
+  "results": "9cf4dfaabbf1f40dbf5e6f5239c620e27c2dee67f75ccd3cc8d75c9bfa0d54d3",
+  "answers": "d42cccf8a2a7df02f5c42834201e4a4aaa9190a594692170e5fc22d1bf3ddc45",
+  "panel": "98c37972986725dd6a5c97e6e46cbb40681f49b4fa9e46f8aaeb0ff2ffa54301",
+  "outcomes": {
+    "permit": "wrong format. single_rust_block_required",
+    "claim": "compile",
+    "scale": "single_rust_block_required",
+    "channel": "wrong format. single_rust_block_required",
+    "index": "wrong format. compile",
+    "lease": "wrong format. single_rust_block_required",
+    "crop": "single_rust_block_required",
+    "swap": "wrong format. single_rust_block_required",
+    "premultiply": "test",
+    "peaks": "native_test_and_wasm_export",
+    "pad": "behavior_verified",
+    "caption": "wrong format. expected one file",
+    "exposure": "behavior_verified",
+    "clip": "behavior_verified",
+    "teardown": "behavior_verified",
+    "anchor": "invalid JSON",
+    "viewbox": "behavior",
+    "range": "invalid JSON",
+    "read": "correct_action",
+    "change": "action_mismatch",
+    "chime": "gsap.globalTimeline.hasPausedChildren is not a function; activation; interruption state; reduced endpoint",
+    "lens": "locator.click: Timeout 2100ms exceeded.; reduced endpoint; activation; blocked operation",
+    "spine": "locator.click: Timeout 2100ms exceeded.; endpoint visible initially",
+    "tide": "activation; interruption state; blocked operation; reduced endpoint",
+    "stamp": "accessibility; activation; locator.click: Timeout 2100ms exceeded.; endpoint visible initially; return state; blocked operation",
+    "grade": "labels; scroll range; locator.boundingBox: Timeout 2100ms exceeded.",
+    "press": "dialog focus; dismiss; blocked operation",
+    "house": "named modal; dialog focus; dismiss; focus restoration; reopen; blocked operation",
+    "menu": "horizontal overflow; named modal; locator.evaluate: Timeout 2100ms exceeded.",
+    "cups": "compile: A top-level `:global {...}` block can only contain rules, not declarations\nhttps://svelte.dev/e/css_global_block_invalid_declaration",
+    "audio": "event_directive_deprecated; initial state; live status; cancellation",
+    "route": "event_directive_deprecated; legacy_mode_deprecated; css_unused_selector; accessibility; locator.innerText: Timeout 2100ms exceeded.",
+    "steps": "compile: 'return' outside of function\nhttps://svelte.dev/e/js_parse_error",
+    "switch": "wrong format. compile: The $ prefix is reserved, and cannot be used for variables and imports\nhttps://svelte.dev/e/dollar_prefix_invalid",
+    "letters": "compile: Mixing old (on:click) and new syntaxes for event handling is not allowed. Use only the onclick syntax\nhttps://svelte.dev/e/mixed_event_handler_syntaxes",
+    "pin": "compile: `$:` is not allowed in runes mode, use `$derived` or `$effect` instead\nhttps://svelte.dev/e/legacy_reactive_statement_invalid",
+    "units": "invalid JSON",
+    "frames": "behavior_verified"
+  }
+}

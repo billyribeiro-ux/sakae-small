@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motion studies · Sakae Mini</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#121313;color:#f8f8ec;font:normal 16px/1.45 system-ui,sans-serif}
+#shell{max-width:1510px;margin:0 auto;padding:0 clamp(16px,5vw,80px) 36px}
+#mast,.toolbar,.transport,.marks,#controlBar,.topline,#tabs{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#mast{padding:26px 0;border-bottom:1px solid #404142}
+#brand{display:flex;align-items:center;gap:10px;font-size:19px;letter-spacing:-.06em;font-weight:700}
+#stamp{display:flex;gap:3px;transform:skew(-15deg);margin-right:2px}
+#stamp i{background:#ff7048;width:6px;height:22px}
+#shell .meta,#shell #origin,summary{font:500 12px/1.5 ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase}
+#shell .meta{color:#b7bbb8}
+#mast .meta{font-size:11px}
+#shell h1{font:550 clamp(44px,6.25vw,94px)/1 system-ui;letter-spacing:-.078em;margin:.42em 0 .5em}
+#layout{display:grid;grid-template-columns:clamp(264px,27%,360px) minmax(0,1fr);align-items:start;gap:clamp(24px,5vw,88px)}
+#tabs button,.transport button,#controls button,#controls select,#catalog button,#panel select{font:inherit;color:inherit;background:transparent;border:0;cursor:pointer;min-height:44px}
+#tabs{justify-content:flex-start;gap:22px;border-bottom:1px solid #444646;margin-bottom:15px}
+#tabs button{padding:0 0 5px;color:#b4b7b6;font-weight:550;letter-spacing:-.025em}
+#tabs button[aria-pressed=true]{box-shadow:inset 0 -2px #ff7048;color:white}
+#catalog{max-height:min(44vh,490px);overflow:auto;scrollbar-width:thin;scrollbar-color:#545656 transparent;padding-right:6px}
+#catalog button{width:100%;display:grid;grid-template-columns:30px 1fr 18px;align-items:center;text-align:left;border-bottom:1px solid #343737;padding:12px 4px;text-transform:capitalize;gap:13px;font-weight:500}
+#catalog button span{font:12px ui-monospace,monospace;color:#979d9d}
+#catalog button b{font-size:20px;font-weight:400;letter-spacing:-.035em}
+#catalog button[aria-current=true],#catalog button[aria-current=true] span,#catalog button:hover,.transport button:hover{color:#ff885f}
+#panel{min-width:0}
+#shell .topline{padding:0 0 14px;gap:12px}
+#panel label{display:flex;flex-direction:column;align-items:stretch;margin-top:28px;gap:8px}
+#panel select{background:#242727;color:#fafafa;padding:9px 10px;border:1px solid #4d5253;max-width:100%}
+#stage{min-width:0;max-width:100%}
+#mount{min-width:0;overflow:hidden}
+#mount section{padding:clamp(18px,3vw,46px)}
+#mount section svg{max-height:43svh}
+#mount section strong{font-size:clamp(2rem,8cqw,4.2rem)}
+#mount section footer{margin-top:12px}
+#shell #origin{color:#b7bbb8;overflow-wrap:anywhere}
+#shell :focus-visible{outline:3px solid #ec8959;outline-offset:-3px}
+#controlBar{border:1px solid #474848;border-top:none;padding:9px 16px;flex-wrap:wrap}
+.transport button{border-radius:50%;border:1px solid #6c706f;width:44px;line-height:1;font-size:21px}
+.transport{gap:8px}
+#stage details{margin-top:16px;max-width:100%}
+#stage summary{cursor:pointer;min-height:44px;color:#efefea;display:flex;gap:9px;align-items:center}
+#stage summary::before{content:"+";font-size:18px;color:#ff8057}
+#stage details[open] summary::before{content:"−"}
+#stage pre{max-height:450px;overflow:auto;padding:18px;background:#202222;color:#d5eddf;font:13px/1.55 ui-monospace,monospace}
+#gpu{width:100%;aspect-ratio:4/3;display:block;touch-action:pan-y}
+#gpu[hidden],#controls[hidden]{display:none}
+#controls{display:flex;gap:15px;background:#272a2b;align-items:center;padding:0 16px}
+#phase{width:100%;accent-color:#ff8057;min-width:0}
+#controls button{width:86px}
+#caption{color:#a4aba8;font-size:14px;margin:24px 0 6px;max-width:30ch}
+@media(max-width:760px){
+#layout{grid-template-columns:minmax(0,1fr);gap:18px}
+#mast{padding:16px 0}#mast .meta{letter-spacing:0;max-width:13ch;text-align:right}
+#catalog{display:flex;padding:0;gap:14px;max-height:none}
+#catalog button{display:flex;gap:6px;min-width:max-content;padding:4px 2px;border:0}
+#catalog button b{font-size:17px}
+#catalog button i,#caption{display:none}
+#tabs{margin-bottom:5px}
+#panel label{margin-top:8px;flex-direction:row;align-items:center;justify-content:space-between}
+#panel select{max-width:69%;min-width:0}
+#shell h1{font-size:clamp(38px,11vw,66px);margin:.55em 0 .36em}
+#controlBar{padding:8px}#shell #origin{font-size:10px;letter-spacing:0}
+}
+</style></head>
+<body>
+<div id="shell">
+<header id="mast"><div id="brand"><span id="stamp" aria-hidden="true"><i></i><i></i><i></i></span>Sakae Mini</div><span class="meta">V4 / Training collection</span></header>
+<h1>Motion studies</h1>
+<main id="layout">
+<div id="panel">
+<nav id="tabs" aria-label="Medium"><button aria-pressed="true">2D prints</button><button aria-pressed="false">3D forms</button><button aria-pressed="false">Shaders</button></nav>
+<div id="catalog"></div>
+<label><span id="parameter" class="meta">Response</span><select id="variant"></select></label>
+<p id="caption">Change the controls in the artwork to see how the selected response maps input to motion.</p>
+</div>
+<div id="stage">
+<div id="mount"></div>
+<canvas id="gpu" width="960" height="720" aria-label="Animated shader study" hidden></canvas>
+<div id="controls" hidden><button id="play">Play</button><input type="range" min="0" max="6.28" step="0.01" id="phase" aria-label="Animation phase"></div>
+<div id="controlBar"><span id="origin" aria-live="polite"></span><div class="transport"><button id="prev" aria-label="Previous artwork">←</button><button id="next" aria-label="Next artwork">→</button></div></div>
+<details><summary>View training source</summary><pre tabindex="0" id="code"></pre></details>
+</div>
+</main>
+</div>
+<script type="module">
+import {mount,unmount} from 'svelte'
+const $=id=>document.getElementById(id)
+let tab=0,art=2,variant=0,view,gl,prog,raf,last=0,t=1.1
+const reduce=matchMedia('(prefers-reduced-motion: reduce)')
+const tabs=[...$('tabs').children]
+const lists=[labels.prints.slice(0,12),labels.prints.slice(12),labels.fields]
+const clampList=()=>lists[tab].length
+function stop(){
+  cancelAnimationFrame(raf)
+  raf=0
+  $('play').textContent='Play'
+}
+function clear(){
+  if(view){unmount(view);view=null}
+  stop()
+  if(prog){gl.deleteProgram(prog);prog=null}
+  $('mount').replaceChildren()
+}
+function draw(){
+  if(!prog)return
+  gl.uniform1f(gl.getUniformLocation(prog,'phase'),t)
+  gl.drawArrays(gl.TRIANGLES,0,3)
+  $('phase').value=t
+}
+function play(){
+  if(!prog||raf||document.hidden)return
+  $('play').textContent='Pause'
+  last=performance.now()
+  function frame(now){
+    t=(t+Math.min(50,now-last)*.001)%(2*Math.PI)
+    last=now;draw();raf=requestAnimationFrame(frame)
+  }
+  raf=requestAnimationFrame(frame)
+}
+function shader(fragment){
+  const gpu=$('gpu')
+  gl??=gpu.getContext('webgl2',{preserveDrawingBuffer:true})
+  if(!gl){gpu.hidden=true;$('controls').hidden=true;$('mount').textContent='WebGL 2 is unavailable. The shader source is below.';return}
+  prog=gl.createProgram()
+  for(const [stage,code] of [[gl.VERTEX_SHADER,'#version 300 es\nvoid main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(p*2.-1.,0.,1.);}'],[gl.FRAGMENT_SHADER,fragment]]){
+    const s=gl.createShader(stage);gl.shaderSource(s,code);gl.compileShader(s)
+    if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s))
+    gl.attachShader(prog,s);gl.deleteShader(s)
+  }
+  gl.linkProgram(prog)
+  if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(prog))
+  gl.useProgram(prog)
+  gl.uniform2f(gl.getUniformLocation(prog,'resolution'),gpu.width,gpu.height)
+  draw()
+  if(!reduce.matches)play()
+}
+function show(scroll=false){
+  clear()
+  const isGL=tab===2
+  const key=isGL?'v4_shader_'+(art*12+variant):'v4_print_'+(tab===0?art:art+12)+'_'+(15+variant)
+  $('gpu').hidden=$('controls').hidden=!isGL
+  $('origin').textContent=key.replaceAll('_',' / ')
+  $('code').textContent=source[key]
+  if(isGL)shader(source[key])
+  else view=mount(programs[key],{target:$('mount')})
+  for(const [i,button] of [...$('catalog').children].entries()){
+    button.setAttribute('aria-current',String(i===art))
+    button.lastChild.textContent=i===art?'↗':''
+    if(scroll&&i===art)button.scrollIntoView({block:'nearest',inline:'nearest'})
+  }
+}
+function choose(i){
+  tab=i
+  tabs.forEach((button,j)=>button.setAttribute('aria-pressed',String(i===j)))
+  $('catalog').replaceChildren(...lists[i].map((name,j)=>{
+    const b=document.createElement('button')
+    b.innerHTML='<span>'+String(j+1).padStart(2,'0')+'</span><b></b><i aria-hidden="true"></i>'
+    b.children[1].textContent=name
+    b.onclick=()=>{art=j;show()}
+    return b
+  }))
+  $('parameter').textContent=tab===2?'Distortion':'Response'
+  $('caption').textContent=tab===2?'Drag the phase control to inspect a frame. Use Play to run the shader.':'Change the controls in the artwork to see how the selected response maps input to motion.'
+  $('variant').replaceChildren(...(i===2?labels.warps:labels.curves).map((name,j)=>new Option(name,j)))
+  variant=0
+  show()
+}
+tabs.forEach((button,i)=>button.onclick=()=>{art=i===1?2:0;choose(i)})
+$('variant').onchange=e=>{variant=+e.target.value;show()}
+$('phase').oninput=e=>{stop();t=+e.target.value;draw()}
+$('play').onclick=()=>raf?stop():play()
+$('next').onclick=()=>{art=(art+1)%clampList();show(true)}
+$('prev').onclick=()=>{art=(art+clampList()-1)%clampList();show(true)}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
+reduce.addEventListener('change',stop)
+choose(0)
+</script></body></html>

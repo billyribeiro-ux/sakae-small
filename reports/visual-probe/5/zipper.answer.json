@@ -1,0 +1,11 @@
+{
+  "id": "zipper",
+  "request": "2ce2eb3d219e5c6f7569d3ba6ab8765adaf973ac1790ffb68c879a5374c60fb9",
+  "prompt": "d2cc48512784882f9c76afd7d6240875584a0b4e299b398f77d096a9de2a3129",
+  "input_tokens": 675,
+  "response": "4e63345619d6045572dc39762841117009195a8bc0d53555a4d06c3e3f180214",
+  "tokens": 632,
+  "sequence": "e9a3fedd5ca7222df39176c120ffc0485c648cd2d6d3eb9633fc621de87c4566",
+  "finish": "stop",
+  "text": "```svelte\n<script lang=\"ts\">\n\timport { onMount } from 'svelte';\n\timport { gsap } from 'gsap';\n\n\tlet isOpen = $state(false);\n\tlet progress = $state(0);\n\tlet reducedMotion = $state(false);\n\n\tfunction toggle() {\n\t\tif (reducedMotion) {\n\t\t\tisOpen = !isOpen;\n\t\t\tprogress = isOpen ? 1 : 0;\n\t\t\treturn;\n\t\t}\n\n\t\tconst target = isOpen ? 1 : 0;\n\t\tconst direction = target - progress;\n\n\t\tgsap.to(progress, {\n\t\t\tduration: 0.65,\n\t\t\tease: 'power2.inOut',\n\t\t\tto: target,\n\t\t\tonUpdate: () => {\n\t\t\t\t// Update state synchronously for immediate UI feedback if needed\n\t\t\t\t// though the visual is driven by the tween\n\t\t\t},\n\t\t\tonComplete: () => {\n\t\t\t\tisOpen = target;\n\t\t\t}\n\t\t});\n\t}\n\n\tonMount(() => {\n\t\treducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;\n\t});\n</script>\n\n<h1>Trail Pack</h1>\n\n<button type=\"button\" on:click={toggle}>\n\t{#if isOpen}\n\t\tZip released\n\t{:else}\n\t\tUnzip\n\t{/if}\n</button>\n\n<svg\n\tviewBox=\"0 0 400 200\"\n\twidth=\"100%\"\n\theight=\"200\"\n\tstyle=\"display: block; margin-top: 20px;\"\n>\n\t<!-- Static Teeth Background -->\n\t<g fill=\"#333\">\n\t\t{#each Array.from({ length: 12 }).map((_, i) => i) as i}\n\t\t\t<rect\n\t\t\t\tx={i * 30 + 10}\n\t\t\t\ty=\"100\"\n\t\t\t\twidth=\"20\"\n\t\t\t\theight=\"100\"\n\t\t\t/>\n\t\t{/each}\n\t</g>\n\n\t<!-- Moving Pull Tab Group -->\n\t<g\n\t\ttransform={`translate(0, ${100 - 150 * progress})`}\n\t>\n\t\t<!-- Tab Body -->\n\t\t<rect x=\"150\" y=\"0\" width=\"100\" height=\"150\" fill=\"#e74c3c\" />\n\t\t<!-- Tab Hole -->\n\t\t<circle cx=\"200\" cy=\"75\" r=\"15\" fill=\"#c0392b\" />\n\t\t<!-- Tab Text -->\n\t\t<text x=\"200\" y=\"90\" text-anchor=\"middle\" fill=\"white\" font-size=\"14\" font-family=\"sans-serif\">PULL</text>\n\t</g>\n</svg>\n```"
+}

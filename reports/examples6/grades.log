@@ -1,0 +1,39 @@
+tilebytes True cargo_test
+queueframes True cargo_test
+flight False single_rust_block_required
+foldclip True cargo_test
+thumbs False compile
+readchunk False test
+lane False compile
+handles False compiler_warning
+unpackmask True native_test_and_wasm_export
+polarity True native_test_and_wasm_export
+dragid True behavior_verified
+pinvalue False behavior
+ratiobox False wrong release decision or missing replacement
+buckets False wrong release decision or missing replacement
+equalrgb True behavior_verified
+repaint True behavior_verified
+baseline True behavior_verified
+solo True behavior_verified
+readcamera False action_mismatch
+edittooltip True correct_action
+cargo False horizontal overflow; activation; interruption state; reduced endpoint
+scope False lensGroup is not defined; accessibility; activation; perspective draw; interruption state;
+pages False locator.click: Timeout 2100ms exceeded.
+plunger False locator.boundingBox: Timeout 2100ms exceeded.
+radar False activation; locator.click: Timeout 2100ms exceeded.; control missing
+shaft False scroll range
+clayroom False locator.isVisible: Error: strict mode violation: getByRole('button', { name: 'Check firing
+hangar False horizontal overflow; named modal; locator.evaluate: Timeout 2100ms exceeded.
+plum False horizontal overflow; named modal; locator.evaluate: Timeout 2100ms exceeded.
+onion False event_directive_deprecated; Cannot read properties of undefined (reading 'position'); cont
+freeze False event_directive_deprecated; legacy_mode_deprecated; Cannot set properties of undefined (se
+spacing False event_directive_deprecated; control missing
+glasshouse False compile: Optional chaining cannot appear in left-hand side
+sliderule False event_directive_deprecated; Cannot read properties of undefined (reading 'setAttribute'); 
+tailor False compile: Build failed with 2 errors:
+filltool False event_directive_deprecated; legacy_mode_deprecated; horizontal overflow; accessibility; up
+mscheck True behavior_verified
+bands False verdict or review protocol
+{'total': 38, 'passed': 12, 'gained': 4, 'lost': 4} {'3d': {'total': 4, 'passed': 0, 'gained': 0, 'lost': 0}, 'agent': {'total': 2, 'passed': 1, 'gained': 0, 'lost': 1}, 'layout': {'total': 4, 'passed': 0, 'gained': 0, 'lost': 0}, 'motion': {'total': 4, 'passed': 0, 'gained': 0, 'lost': 0}, 'review': {'total': 2, 'passed': 1, 'gained': 1, 'lost': 0}, 'rust_build': {'total': 4, 'passed': 3, 'gained': 1, 'lost': 0}, 'rust_repair': {'total': 4, 'passed': 0, 'gained': 0, 'lost': 1}, 'shipping': {'total': 6, 'passed': 4, 'gained': 1, 'lost': 1}, 'svelte': {'total': 4, 'passed': 0, 'gained': 0, 'lost': 0}, 'ts_repair': {'total': 2, 'passed': 1, 'gained': 0, 'lost': 1}, 'wasm32': {'total': 2, 'passed': 2, 'gained': 1, 'lost': 0}}

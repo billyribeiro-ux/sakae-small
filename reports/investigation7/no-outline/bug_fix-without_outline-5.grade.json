@@ -1,0 +1,10 @@
+{
+  "reward": -0.45,
+  "passed": false,
+  "reason": "cargo_test_failed",
+  "diagnostics": [
+    "error[E0308] L76:13: mismatched types — expected fn pointer, found closure",
+    "error[E0599] L118:49: no method named `get` found for struct `dashmap::mapref::one::Ref<'_, String, u64>` in the current scope"
+  ],
+  "id": "07de37e01cc82eff14ff3d100942006b97843d8af0f4be03e7cd41669cb06634"
+}

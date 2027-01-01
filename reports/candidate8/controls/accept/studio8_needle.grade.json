@@ -1,0 +1,352 @@
+{
+  "binding": "cb386e95066f1aad06c9b1e9daf839bc1c26b07b514f0d360205848ca4383051",
+  "doc": {
+    "runs": [
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": false,
+        "issues": [],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "studio8_needle-chromium-360-motion-initial.png",
+            "sha256": "ade9cb9943f43a570571d283bcf529e43aa1b5306fa01d2457dbdd84b0844f24"
+          },
+          "mid": {
+            "file": "studio8_needle-chromium-360-motion-mid.png",
+            "sha256": "bef312956f0066d1bd65345335a103a68aeea420befe94066d195cc8bbd4bde9"
+          },
+          "end": {
+            "file": "studio8_needle-chromium-360-motion-end.png",
+            "sha256": "b2eec9182c8258a3baade6247e2c1fe75e77f37026e0189f109dcf5ad5e889f6"
+          },
+          "returning": {
+            "file": "studio8_needle-chromium-360-motion-returning.png",
+            "sha256": "c4982bfc6ef6d25831fa24257b59bdc1eddabc4764ae567e3221724ea18eec48"
+          },
+          "recovered": {
+            "file": "studio8_needle-chromium-360-motion-recovered.png",
+            "sha256": "b2eec9182c8258a3baade6247e2c1fe75e77f37026e0189f109dcf5ad5e889f6"
+          },
+          "back": {
+            "file": "studio8_needle-chromium-360-motion-back.png",
+            "sha256": "84fe8f9d099c4c9e9b975e7242755c24f5b548883a1a802c27d11f5b7ddf99a9"
+          }
+        },
+        "clip": {
+          "x": 14.40625,
+          "y": 68.15625,
+          "width": 331.1875,
+          "height": 186.28125
+        },
+        "audits": {
+          "initial": [],
+          "end": []
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 1280,
+        "reduced": false,
+        "issues": [],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "studio8_needle-chromium-1280-motion-initial.png",
+            "sha256": "2c514f1c579fea2df2704efabcbb199756452814bab110cf9498d0f3c66a60f4"
+          },
+          "mid": {
+            "file": "studio8_needle-chromium-1280-motion-mid.png",
+            "sha256": "54f8d4617163c6ff13f510c7f0ab973414a150afa3e08e41c0f91ba70650d790"
+          },
+          "end": {
+            "file": "studio8_needle-chromium-1280-motion-end.png",
+            "sha256": "691e07eb63a3f9d775160512901c32deb101d2df20b3e0f6a0dd76ef3578ebba"
+          },
+          "returning": {
+            "file": "studio8_needle-chromium-1280-motion-returning.png",
+            "sha256": "0f11953613355f1a0005950bbdca7ba1e91bb735128d5a790d1caf3480b30b38"
+          },
+          "recovered": {
+            "file": "studio8_needle-chromium-1280-motion-recovered.png",
+            "sha256": "691e07eb63a3f9d775160512901c32deb101d2df20b3e0f6a0dd76ef3578ebba"
+          },
+          "back": {
+            "file": "studio8_needle-chromium-1280-motion-back.png",
+            "sha256": "2c514f1c579fea2df2704efabcbb199756452814bab110cf9498d0f3c66a60f4"
+          }
+        },
+        "clip": {
+          "x": 280,
+          "y": 125.1875,
+          "width": 720,
+          "height": 405
+        },
+        "audits": {
+          "initial": [],
+          "end": []
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": true,
+        "issues": [],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "studio8_needle-chromium-360-still-initial.png",
+            "sha256": "ade9cb9943f43a570571d283bcf529e43aa1b5306fa01d2457dbdd84b0844f24"
+          },
+          "early": {
+            "file": "studio8_needle-chromium-360-still-early.png",
+            "sha256": "b2eec9182c8258a3baade6247e2c1fe75e77f37026e0189f109dcf5ad5e889f6"
+          },
+          "end": {
+            "file": "studio8_needle-chromium-360-still-end.png",
+            "sha256": "b2eec9182c8258a3baade6247e2c1fe75e77f37026e0189f109dcf5ad5e889f6"
+          },
+          "back": {
+            "file": "studio8_needle-chromium-360-still-back.png",
+            "sha256": "84fe8f9d099c4c9e9b975e7242755c24f5b548883a1a802c27d11f5b7ddf99a9"
+          }
+        },
+        "clip": {
+          "x": 14.40625,
+          "y": 68.15625,
+          "width": 331.1875,
+          "height": 186.28125
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 360,
+        "reduced": false,
+        "issues": [],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "studio8_needle-firefox-360-motion-initial.png",
+            "sha256": "10b3fefa84d295e767487614d1b113f0cf55a2abb8a95c2910bba89e5c1de2cd"
+          },
+          "mid": {
+            "file": "studio8_needle-firefox-360-motion-mid.png",
+            "sha256": "6c414364f104bf05c0a2af41be57ee013eae1d623b84ed7e44b9ec8b541f6b31"
+          },
+          "end": {
+            "file": "studio8_needle-firefox-360-motion-end.png",
+            "sha256": "83305449cfcd6be3a278c86849b08258b433737d0215e0003c0a71471ff873a7"
+          },
+          "returning": {
+            "file": "studio8_needle-firefox-360-motion-returning.png",
+            "sha256": "be15cb69ea3f7b33149ea3a96679d24472913a55e77c0f0471923d69d865e069"
+          },
+          "recovered": {
+            "file": "studio8_needle-firefox-360-motion-recovered.png",
+            "sha256": "83305449cfcd6be3a278c86849b08258b433737d0215e0003c0a71471ff873a7"
+          },
+          "back": {
+            "file": "studio8_needle-firefox-360-motion-back.png",
+            "sha256": "10b3fefa84d295e767487614d1b113f0cf55a2abb8a95c2910bba89e5c1de2cd"
+          }
+        },
+        "clip": {
+          "x": 14.399999618530273,
+          "y": 64.16666412353516,
+          "width": 331.20000648498535,
+          "height": 186.30001068115234
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 1280,
+        "reduced": false,
+        "issues": [],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "studio8_needle-firefox-1280-motion-initial.png",
+            "sha256": "e7b25876067507def881fc00b1384912ef6fe6a54f7fb2f7fb1d86738762a4cf"
+          },
+          "mid": {
+            "file": "studio8_needle-firefox-1280-motion-mid.png",
+            "sha256": "bc7753ccd788a04a0263fe815751858dbaea30b69ccd4124ef43008f590c3f35"
+          },
+          "end": {
+            "file": "studio8_needle-firefox-1280-motion-end.png",
+            "sha256": "5a50f20807c3fb97371e6a7b72865a77bfc5a04eca0d9de5d3548baf4abf36f5"
+          },
+          "returning": {
+            "file": "studio8_needle-firefox-1280-motion-returning.png",
+            "sha256": "cd711956e24bf2be8a4c6c9f92cb394cb05bc18b418f7de5d7f1b1df58cc92ec"
+          },
+          "recovered": {
+            "file": "studio8_needle-firefox-1280-motion-recovered.png",
+            "sha256": "5a50f20807c3fb97371e6a7b72865a77bfc5a04eca0d9de5d3548baf4abf36f5"
+          },
+          "back": {
+            "file": "studio8_needle-firefox-1280-motion-back.png",
+            "sha256": "e7b25876067507def881fc00b1384912ef6fe6a54f7fb2f7fb1d86738762a4cf"
+          }
+        },
+        "clip": {
+          "x": 280,
+          "y": 128,
+          "width": 720,
+          "height": 405
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 360,
+        "reduced": true,
+        "issues": [],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "studio8_needle-firefox-360-still-initial.png",
+            "sha256": "10b3fefa84d295e767487614d1b113f0cf55a2abb8a95c2910bba89e5c1de2cd"
+          },
+          "early": {
+            "file": "studio8_needle-firefox-360-still-early.png",
+            "sha256": "83305449cfcd6be3a278c86849b08258b433737d0215e0003c0a71471ff873a7"
+          },
+          "end": {
+            "file": "studio8_needle-firefox-360-still-end.png",
+            "sha256": "83305449cfcd6be3a278c86849b08258b433737d0215e0003c0a71471ff873a7"
+          },
+          "back": {
+            "file": "studio8_needle-firefox-360-still-back.png",
+            "sha256": "10b3fefa84d295e767487614d1b113f0cf55a2abb8a95c2910bba89e5c1de2cd"
+          }
+        },
+        "clip": {
+          "x": 14.399999618530273,
+          "y": 64.16666412353516,
+          "width": 331.20000648498535,
+          "height": 186.30001068115234
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 360,
+        "reduced": false,
+        "issues": [],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "studio8_needle-webkit-360-motion-initial.png",
+            "sha256": "3e5bf6a6c3f9184816eb3f2195a91178fc0658d1bec14c6f249548e3a52537f3"
+          },
+          "mid": {
+            "file": "studio8_needle-webkit-360-motion-mid.png",
+            "sha256": "6df603bbba251d8892370edcd2ab84202a44ecdfcc71b5de441b0a98aa2c7df1"
+          },
+          "end": {
+            "file": "studio8_needle-webkit-360-motion-end.png",
+            "sha256": "5146521402fe2c3dfe0b4c84b0cd605bb509124e1dd33c044ad6f741c068ab27"
+          },
+          "returning": {
+            "file": "studio8_needle-webkit-360-motion-returning.png",
+            "sha256": "237382f4420feb8a5d42ac38487d8b76f3cc0e1adf73c82159e2fc57ecab4237"
+          },
+          "recovered": {
+            "file": "studio8_needle-webkit-360-motion-recovered.png",
+            "sha256": "5146521402fe2c3dfe0b4c84b0cd605bb509124e1dd33c044ad6f741c068ab27"
+          },
+          "back": {
+            "file": "studio8_needle-webkit-360-motion-back.png",
+            "sha256": "3e5bf6a6c3f9184816eb3f2195a91178fc0658d1bec14c6f249548e3a52537f3"
+          }
+        },
+        "clip": {
+          "x": 14.40625,
+          "y": 69.15625,
+          "width": 331.1875,
+          "height": 186.28125
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 1280,
+        "reduced": false,
+        "issues": [],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "studio8_needle-webkit-1280-motion-initial.png",
+            "sha256": "af0be4acb31f90848e561efed0f9a249c3748d245e68b96e87cbea7273c9f44a"
+          },
+          "mid": {
+            "file": "studio8_needle-webkit-1280-motion-mid.png",
+            "sha256": "efd471f2d04eb58cf726bfecdd0cfb341bc79a7a996af4260742335c7ba77e47"
+          },
+          "end": {
+            "file": "studio8_needle-webkit-1280-motion-end.png",
+            "sha256": "529870a9757e327509893eabed07c2ce6cee8e53c3189aea4e1913934a4d113d"
+          },
+          "returning": {
+            "file": "studio8_needle-webkit-1280-motion-returning.png",
+            "sha256": "28fe392fddd09f74826efd7815853912d960dfdb66df9bfdd1b7e5908d88e012"
+          },
+          "recovered": {
+            "file": "studio8_needle-webkit-1280-motion-recovered.png",
+            "sha256": "529870a9757e327509893eabed07c2ce6cee8e53c3189aea4e1913934a4d113d"
+          },
+          "back": {
+            "file": "studio8_needle-webkit-1280-motion-back.png",
+            "sha256": "af0be4acb31f90848e561efed0f9a249c3748d245e68b96e87cbea7273c9f44a"
+          }
+        },
+        "clip": {
+          "x": 280,
+          "y": 127.1875,
+          "width": 720,
+          "height": 405
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 360,
+        "reduced": true,
+        "issues": [],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "studio8_needle-webkit-360-still-initial.png",
+            "sha256": "3e5bf6a6c3f9184816eb3f2195a91178fc0658d1bec14c6f249548e3a52537f3"
+          },
+          "early": {
+            "file": "studio8_needle-webkit-360-still-early.png",
+            "sha256": "5146521402fe2c3dfe0b4c84b0cd605bb509124e1dd33c044ad6f741c068ab27"
+          },
+          "end": {
+            "file": "studio8_needle-webkit-360-still-end.png",
+            "sha256": "5146521402fe2c3dfe0b4c84b0cd605bb509124e1dd33c044ad6f741c068ab27"
+          },
+          "back": {
+            "file": "studio8_needle-webkit-360-still-back.png",
+            "sha256": "3e5bf6a6c3f9184816eb3f2195a91178fc0658d1bec14c6f249548e3a52537f3"
+          }
+        },
+        "clip": {
+          "x": 14.40625,
+          "y": 69.15625,
+          "width": 331.1875,
+          "height": 186.28125
+        }
+      }
+    ],
+    "warnings": []
+  }
+}

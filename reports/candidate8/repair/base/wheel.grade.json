@@ -1,0 +1,352 @@
+{
+  "binding": "19d40a51be53d0d0b37113dbb0bf26f42fd05f398e59118c5a046f7f0795c948",
+  "doc": {
+    "runs": [
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": false,
+        "issues": [],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "wheel-chromium-360-motion-initial.png",
+            "sha256": "05fe755e7747c5a0b83298d372436ada32765e3024ec400f51202ec863b1dc2d"
+          },
+          "mid": {
+            "file": "wheel-chromium-360-motion-mid.png",
+            "sha256": "0bdd641425d8e288fbadcd38fe3d0ee4e50d1514e78fca09ae9ece830a5c7d79"
+          },
+          "end": {
+            "file": "wheel-chromium-360-motion-end.png",
+            "sha256": "de2b6d7d06d37fb022b759429b021f5a5c45a0d76619ccf48c1e04354c15103d"
+          },
+          "returning": {
+            "file": "wheel-chromium-360-motion-returning.png",
+            "sha256": "040d93c5e37946827d9f67543cbf7f0d2d813f60b167a5ed0e1a2a062a56511a"
+          },
+          "recovered": {
+            "file": "wheel-chromium-360-motion-recovered.png",
+            "sha256": "de2b6d7d06d37fb022b759429b021f5a5c45a0d76619ccf48c1e04354c15103d"
+          },
+          "back": {
+            "file": "wheel-chromium-360-motion-back.png",
+            "sha256": "05fe755e7747c5a0b83298d372436ada32765e3024ec400f51202ec863b1dc2d"
+          }
+        },
+        "clip": {
+          "x": 16.203125,
+          "y": 71.1875,
+          "width": 327.59375,
+          "height": 184.265625
+        },
+        "audits": {
+          "initial": [],
+          "end": []
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 1280,
+        "reduced": false,
+        "issues": [],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "wheel-chromium-1280-motion-initial.png",
+            "sha256": "f9c4517426ab478de262a826edf7e467a1fc336fd1bfec8b6cda0c0ad7175e84"
+          },
+          "mid": {
+            "file": "wheel-chromium-1280-motion-mid.png",
+            "sha256": "32711b718a746c396d6f6918bfbef40f26e1f617458e0ceea6755011f0149d10"
+          },
+          "end": {
+            "file": "wheel-chromium-1280-motion-end.png",
+            "sha256": "ce099c1757be3885c3068572025c31178fe5ed2c0f499f46145cd1ef4262f78d"
+          },
+          "returning": {
+            "file": "wheel-chromium-1280-motion-returning.png",
+            "sha256": "fcd74fc5aae7de7a6e84848b60c93f5e3a64b2b478eee83055f6a550d7de6799"
+          },
+          "recovered": {
+            "file": "wheel-chromium-1280-motion-recovered.png",
+            "sha256": "ce099c1757be3885c3068572025c31178fe5ed2c0f499f46145cd1ef4262f78d"
+          },
+          "back": {
+            "file": "wheel-chromium-1280-motion-back.png",
+            "sha256": "f9c4517426ab478de262a826edf7e467a1fc336fd1bfec8b6cda0c0ad7175e84"
+          }
+        },
+        "clip": {
+          "x": 265,
+          "y": 146.15625,
+          "width": 750,
+          "height": 421.875
+        },
+        "audits": {
+          "initial": [],
+          "end": []
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": true,
+        "issues": [],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "wheel-chromium-360-still-initial.png",
+            "sha256": "05fe755e7747c5a0b83298d372436ada32765e3024ec400f51202ec863b1dc2d"
+          },
+          "early": {
+            "file": "wheel-chromium-360-still-early.png",
+            "sha256": "de2b6d7d06d37fb022b759429b021f5a5c45a0d76619ccf48c1e04354c15103d"
+          },
+          "end": {
+            "file": "wheel-chromium-360-still-end.png",
+            "sha256": "de2b6d7d06d37fb022b759429b021f5a5c45a0d76619ccf48c1e04354c15103d"
+          },
+          "back": {
+            "file": "wheel-chromium-360-still-back.png",
+            "sha256": "05fe755e7747c5a0b83298d372436ada32765e3024ec400f51202ec863b1dc2d"
+          }
+        },
+        "clip": {
+          "x": 16.203125,
+          "y": 71.1875,
+          "width": 327.59375,
+          "height": 184.265625
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 360,
+        "reduced": false,
+        "issues": [],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "wheel-firefox-360-motion-initial.png",
+            "sha256": "71af3e943a606cbcb20d90443a9d8580d615a0aa07e0bc4843f94f2e3d59d165"
+          },
+          "mid": {
+            "file": "wheel-firefox-360-motion-mid.png",
+            "sha256": "56abb366e97652591942e5186f1b882414b45ce74ead8d43d00e3ecdb7963893"
+          },
+          "end": {
+            "file": "wheel-firefox-360-motion-end.png",
+            "sha256": "e9f5f05968da5d7ddb2a7efe6896be3b2287597b0c3e95fa571c8c8b35c46a66"
+          },
+          "returning": {
+            "file": "wheel-firefox-360-motion-returning.png",
+            "sha256": "aa0b86c62eebb53e74517f9f61e874168a7b4da26c704cb829d7d04f24adf091"
+          },
+          "recovered": {
+            "file": "wheel-firefox-360-motion-recovered.png",
+            "sha256": "e9f5f05968da5d7ddb2a7efe6896be3b2287597b0c3e95fa571c8c8b35c46a66"
+          },
+          "back": {
+            "file": "wheel-firefox-360-motion-back.png",
+            "sha256": "71af3e943a606cbcb20d90443a9d8580d615a0aa07e0bc4843f94f2e3d59d165"
+          }
+        },
+        "clip": {
+          "x": 16.200000762939453,
+          "y": 73.19999694824219,
+          "width": 327.6000175476074,
+          "height": 184.28334045410156
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 1280,
+        "reduced": false,
+        "issues": [],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "wheel-firefox-1280-motion-initial.png",
+            "sha256": "74b764e7955d94707083d9b9f0de0ea3c794e11847cf690605cd0d0cadfb0419"
+          },
+          "mid": {
+            "file": "wheel-firefox-1280-motion-mid.png",
+            "sha256": "2277c32b27ecb235bf869fcd43b601d5244fe0c9412d16188a0da560a5087de7"
+          },
+          "end": {
+            "file": "wheel-firefox-1280-motion-end.png",
+            "sha256": "57ac806e2196244368aa3246b217d427c23bdbbe5b5b7887e0bb540618ba80f1"
+          },
+          "returning": {
+            "file": "wheel-firefox-1280-motion-returning.png",
+            "sha256": "a624ab6412025f4d52e51cb610bb4800288ab677be0b07a872c09987ee7783aa"
+          },
+          "recovered": {
+            "file": "wheel-firefox-1280-motion-recovered.png",
+            "sha256": "57ac806e2196244368aa3246b217d427c23bdbbe5b5b7887e0bb540618ba80f1"
+          },
+          "back": {
+            "file": "wheel-firefox-1280-motion-back.png",
+            "sha256": "74b764e7955d94707083d9b9f0de0ea3c794e11847cf690605cd0d0cadfb0419"
+          }
+        },
+        "clip": {
+          "x": 265,
+          "y": 148.1666717529297,
+          "width": 750,
+          "height": 421.88331604003906
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 360,
+        "reduced": true,
+        "issues": [],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "wheel-firefox-360-still-initial.png",
+            "sha256": "71af3e943a606cbcb20d90443a9d8580d615a0aa07e0bc4843f94f2e3d59d165"
+          },
+          "early": {
+            "file": "wheel-firefox-360-still-early.png",
+            "sha256": "e9f5f05968da5d7ddb2a7efe6896be3b2287597b0c3e95fa571c8c8b35c46a66"
+          },
+          "end": {
+            "file": "wheel-firefox-360-still-end.png",
+            "sha256": "e9f5f05968da5d7ddb2a7efe6896be3b2287597b0c3e95fa571c8c8b35c46a66"
+          },
+          "back": {
+            "file": "wheel-firefox-360-still-back.png",
+            "sha256": "71af3e943a606cbcb20d90443a9d8580d615a0aa07e0bc4843f94f2e3d59d165"
+          }
+        },
+        "clip": {
+          "x": 16.200000762939453,
+          "y": 73.19999694824219,
+          "width": 327.6000175476074,
+          "height": 184.28334045410156
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 360,
+        "reduced": false,
+        "issues": [],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "wheel-webkit-360-motion-initial.png",
+            "sha256": "5500b37255079f67e9edcaa0550f3e5d925a767f119d4f7debba93ab4a4c80fe"
+          },
+          "mid": {
+            "file": "wheel-webkit-360-motion-mid.png",
+            "sha256": "7a240d6b6a0f14e6b3f8e9bfd1d2d0d9518c3fe12620ce04e077eac3b0821dd7"
+          },
+          "end": {
+            "file": "wheel-webkit-360-motion-end.png",
+            "sha256": "732c4eda84124935284129593da8a190b9f35fde71d3d63b7ad3d46c227bb102"
+          },
+          "returning": {
+            "file": "wheel-webkit-360-motion-returning.png",
+            "sha256": "c18d8887466837b91998678ad3fea19be0c169c4ac4b144d21a162514bada41d"
+          },
+          "recovered": {
+            "file": "wheel-webkit-360-motion-recovered.png",
+            "sha256": "732c4eda84124935284129593da8a190b9f35fde71d3d63b7ad3d46c227bb102"
+          },
+          "back": {
+            "file": "wheel-webkit-360-motion-back.png",
+            "sha256": "5500b37255079f67e9edcaa0550f3e5d925a767f119d4f7debba93ab4a4c80fe"
+          }
+        },
+        "clip": {
+          "x": 16.203125,
+          "y": 71.1875,
+          "width": 327.59375,
+          "height": 184.265625
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 1280,
+        "reduced": false,
+        "issues": [],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "wheel-webkit-1280-motion-initial.png",
+            "sha256": "1d5484dfde163bd6b83c3f0e8ea7d6fe421cc612f29acf677aa283b389fe3468"
+          },
+          "mid": {
+            "file": "wheel-webkit-1280-motion-mid.png",
+            "sha256": "78d8a636caf8ef6c606a2a384128af917ca2845142e11c2c83627a89d849878c"
+          },
+          "end": {
+            "file": "wheel-webkit-1280-motion-end.png",
+            "sha256": "b28f95d2a0f894096648fb8e7e049e3cf4b777b2460847864fd38600a10ff2c7"
+          },
+          "returning": {
+            "file": "wheel-webkit-1280-motion-returning.png",
+            "sha256": "5d01c1e65d70d3074318a7b9cd6360224da5f875464dbe6a12de67c8bb63e5b4"
+          },
+          "recovered": {
+            "file": "wheel-webkit-1280-motion-recovered.png",
+            "sha256": "b28f95d2a0f894096648fb8e7e049e3cf4b777b2460847864fd38600a10ff2c7"
+          },
+          "back": {
+            "file": "wheel-webkit-1280-motion-back.png",
+            "sha256": "1d5484dfde163bd6b83c3f0e8ea7d6fe421cc612f29acf677aa283b389fe3468"
+          }
+        },
+        "clip": {
+          "x": 265,
+          "y": 146.15625,
+          "width": 750,
+          "height": 421.875
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 360,
+        "reduced": true,
+        "issues": [],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "wheel-webkit-360-still-initial.png",
+            "sha256": "5500b37255079f67e9edcaa0550f3e5d925a767f119d4f7debba93ab4a4c80fe"
+          },
+          "early": {
+            "file": "wheel-webkit-360-still-early.png",
+            "sha256": "732c4eda84124935284129593da8a190b9f35fde71d3d63b7ad3d46c227bb102"
+          },
+          "end": {
+            "file": "wheel-webkit-360-still-end.png",
+            "sha256": "732c4eda84124935284129593da8a190b9f35fde71d3d63b7ad3d46c227bb102"
+          },
+          "back": {
+            "file": "wheel-webkit-360-still-back.png",
+            "sha256": "5500b37255079f67e9edcaa0550f3e5d925a767f119d4f7debba93ab4a4c80fe"
+          }
+        },
+        "clip": {
+          "x": 16.203125,
+          "y": 71.1875,
+          "width": 327.59375,
+          "height": 184.265625
+        }
+      }
+    ],
+    "warnings": []
+  }
+}

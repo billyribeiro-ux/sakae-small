@@ -1,0 +1,25 @@
+{
+  "development_only": true,
+  "decisions": {
+    "permit": false,
+    "claim": false,
+    "index": false,
+    "crop": false,
+    "premultiply": false,
+    "caption": false,
+    "teardown": false,
+    "range": false,
+    "chime": false,
+    "stamp": false,
+    "house": false,
+    "steps": false,
+    "switch": false,
+    "pin": false,
+    "frames": false,
+    "clip": true,
+    "audio": false,
+    "letters": false
+  },
+  "passed": 1,
+  "total": 18
+}

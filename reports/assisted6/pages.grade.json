@@ -1,0 +1,44 @@
+{
+  "id": "pages",
+  "answer": "106267660e3006e13fbe09fbb26ff5fbfe1c6dcbf3539e31f082181d4a3fb6f8",
+  "grade": {
+    "passed": false,
+    "reason": "locator.boundingBox: Timeout 2100ms exceeded.",
+    "warnings": [],
+    "runs": [
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "locator.boundingBox: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {}
+      },
+      {
+        "name": "chromium",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "locator.boundingBox: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {}
+      },
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "locator.boundingBox: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {}
+      }
+    ]
+  }
+}

@@ -3,7 +3,7 @@
 
 Combines:
   1. Stratified Motion/WebGL/Editorial Design slice from
-     /Users/billyribeiro/forge-design-27b/data/release_v9/train_v9_nuclear_v10_ts7_annealed.jsonl
+     /Users/billyribeiro/sakae-design/data/release_v9/train_v9_nuclear_v10_ts7_annealed.jsonl
      (OGL/GLSL shaders, GSAP/ScrollTrigger/Lenis, Three.js WebGL2, wired Canvas 2D),
      strictly filtered through real svelte@5.61.0 (runes:true, 0 errors, 0 warnings),
      evals.run_svelte5_probe_3seed.verify_svelte5_snippet (0 static errors),
@@ -31,7 +31,7 @@ sys.path.insert(0, str(REPO_ROOT))
 
 from evals.run_svelte5_probe_3seed import verify_svelte5_snippet
 
-FORGE_SRC = Path("/Users/billyribeiro/forge-design-27b/data/release_v9/train_v9_nuclear_v10_ts7_annealed.jsonl")
+FORGE_SRC = Path("/Users/billyribeiro/sakae-design/data/release_v9/train_v9_nuclear_v10_ts7_annealed.jsonl")
 OUT_PATH = REPO_ROOT / "data/sakae_clean_v10/v18_nuclear_motion_and_svelte_fixes.jsonl"
 SVELTE_COMPILER_JS = Path("/tmp/sakae_clean_v1_toolchain/web_sk35/node_modules/svelte/compiler")
 

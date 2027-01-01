@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pier 17</title>
+<style>
+*{box-sizing:border-box}
+body,h1,p,figure{margin:0}
+button{font:inherit;color:inherit;cursor:pointer;min-height:48px;padding:.7rem 1.6rem;border:0}
+button:focus-visible{outline:2px solid currentColor;outline-offset:-5px}
+main{max-width:1260px;margin:auto;min-height:100svh;padding:clamp(24px,5vw,72px);display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:1.5rem}
+.mark{font:13px/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.11em}
+dialog{width:min(32rem,94vw);max-height:94svh;color:inherit;border:none;padding:clamp(20px,4vw,42px)}
+dialog::backdrop{background:#0b110fc4}
+dialog h2{font:inherit;font-size:clamp(1.65rem,5vw,2.6rem);margin:0 0 1em}
+dialog form{margin-top:2rem}
+button{font-weight:bold}
+@media(prefers-reduced-motion:no-preference){
+  dialog[open]{animation:reveal .18s ease-out}
+  @keyframes reveal{from{opacity:0;transform:translateY(1rem)}}
+}
+body{font:18px/1.5 ui-monospace,monospace;background:#092c39;color:#fffae6}
+h1{font:900 clamp(4rem,18vw,23vh)/.92 Arial,sans-serif;letter-spacing:-.08em;color:#ffce38}
+.board{width:100%}
+.board p{display:grid;align-items:center;grid-template-columns:4.5em 1fr auto;padding:1rem 0;border-top:1px solid #a1bbb8;font-size:clamp(15px,2.7vw,34px)}
+.board span{text-transform:uppercase;font-size:.8em;color:#aee4d2}
+.board p:first-child span{color:#ffce38}
+.stripe{height:1rem;width:100%;background:repeating-linear-gradient(120deg,#ffce38 0 14px,transparent 14px 24px)}
+button,dialog{background:#ffce38;color:#092c39}
+dialog button{background:#092c39;color:#fff8db}
+dialog{border:5px solid;padding:2rem 1rem}
+dialog .mark{margin-bottom:2rem}
+hr{border:none;border-bottom:2px dashed;margin:2rem 0}
+</style>
+</head>
+<body>
+<main>
+  <div class="mark">Harbor Authority &nbsp; / &nbsp; Departures</div>
+  <h1>Pier 17</h1>
+  <div class="board">
+  <p><time>17:40</time> North Sound <span>Boarding</span></p>
+  <p><time>18:10</time> West Point <span>On time</span></p>
+  <p><time>18:55</time> Long Bay <span>On time</span></p></div>
+  <div class="stripe" aria-hidden="true"></div>
+  <button id="reveal" aria-haspopup="dialog" aria-controls="detail">Next sailing</button>
+</main>
+<dialog id="detail" aria-labelledby="heading">
+  <div class="mark">Boarding now &nbsp; / &nbsp; Route N4</div>
+  <h2 id="heading">Pier 4 at 17:40</h2>
+  <p>North Sound &nbsp; ↗</p><hr>
+  <p>Foot passengers &nbsp; · &nbsp; Gate C<br>Have this ticket ready before boarding.</p>
+  <form method="dialog"><button autofocus>Close</button></form>
+</dialog>
+<script>
+const panel = document.getElementById('detail');
+const launch = document.getElementById('reveal');
+launch.addEventListener('click', () => panel.showModal());
+panel.addEventListener('close', () => launch.focus({preventScroll:true}));
+</script>
+</body>
+</html>

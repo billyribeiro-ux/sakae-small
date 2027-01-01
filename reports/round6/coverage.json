@@ -1,0 +1,53 @@
+{
+  "receipt": "ddaa42176efc4a6553918b2a4da88e710d298cc8923142f470602603a4829ca0",
+  "single_fence": {
+    "other": 3869,
+    "rust": 732,
+    "glsl": 121,
+    "svelte": 232,
+    "ts": 240,
+    "wgsl": 48,
+    "css": 1,
+    "html": 9
+  },
+  "html": [
+    "studio_aperture",
+    "studio_thread",
+    "studio_chart",
+    "design_radio",
+    "design_lotus",
+    "design_loom",
+    "design_ascent",
+    "design_wall",
+    "design_press"
+  ],
+  "total": 5252,
+  "activated": [
+    "design_radio",
+    "design_lotus",
+    "design_loom",
+    "design_ascent",
+    "design_wall",
+    "design_press"
+  ],
+  "markers": {
+    "sft_train": {
+      "HTML fence": 9,
+      "WebGLRenderer": 62,
+      "GSAP to or timeline": 10,
+      "showModal": 11
+    },
+    "dpo_v4_train": {
+      "HTML fence": 0,
+      "WebGLRenderer": 0,
+      "GSAP to or timeline": 0,
+      "showModal": 1
+    }
+  },
+  "staged": [
+    "interaction_fan",
+    "interaction_plotter",
+    "interaction_sail",
+    "interaction_tides"
+  ]
+}

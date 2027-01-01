@@ -1,0 +1,152 @@
+{
+  "receipt": "05109a71dd39f1f7b51b270a55627c8d485a3b0d10325a2499a7f6aa5129557c",
+  "apps": {
+    "current": [
+      {
+        "engine": "chromium",
+        "version": "161.0.8219.4",
+        "width": 1440,
+        "errors": [],
+        "passed": true
+      },
+      {
+        "engine": "chromium",
+        "version": "161.0.8219.4",
+        "width": 390,
+        "errors": [],
+        "passed": true
+      },
+      {
+        "engine": "chromium",
+        "version": "161.0.8219.4",
+        "width": 320,
+        "errors": [],
+        "passed": true
+      },
+      {
+        "engine": "webkit",
+        "version": "27.2",
+        "width": 1440,
+        "errors": [],
+        "passed": true
+      },
+      {
+        "engine": "webkit",
+        "version": "27.2",
+        "width": 390,
+        "errors": [],
+        "passed": true
+      },
+      {
+        "engine": "webkit",
+        "version": "27.2",
+        "width": 320,
+        "errors": [],
+        "passed": true
+      },
+      {
+        "engine": "firefox",
+        "version": "162.0.1",
+        "width": 1440,
+        "errors": [],
+        "passed": true
+      },
+      {
+        "engine": "firefox",
+        "version": "162.0.1",
+        "width": 390,
+        "errors": [],
+        "passed": true
+      },
+      {
+        "engine": "firefox",
+        "version": "162.0.1",
+        "width": 320,
+        "errors": [],
+        "passed": true
+      }
+    ],
+    "beacon": [
+      {
+        "engine": "chromium",
+        "version": "161.0.8219.4",
+        "width": 1440,
+        "errors": [],
+        "passed": true
+      },
+      {
+        "engine": "chromium",
+        "version": "161.0.8219.4",
+        "width": 390,
+        "errors": [],
+        "passed": true
+      },
+      {
+        "engine": "chromium",
+        "version": "161.0.8219.4",
+        "width": 320,
+        "errors": [],
+        "passed": true
+      },
+      {
+        "engine": "webkit",
+        "version": "27.2",
+        "width": 1440,
+        "errors": [],
+        "passed": true
+      },
+      {
+        "engine": "webkit",
+        "version": "27.2",
+        "width": 390,
+        "errors": [],
+        "passed": true
+      },
+      {
+        "engine": "webkit",
+        "version": "27.2",
+        "width": 320,
+        "errors": [],
+        "passed": true
+      },
+      {
+        "engine": "firefox",
+        "version": "162.0.1",
+        "width": 1440,
+        "errors": [],
+        "passed": true
+      },
+      {
+        "engine": "firefox",
+        "version": "162.0.1",
+        "width": 390,
+        "errors": [],
+        "passed": true
+      },
+      {
+        "engine": "firefox",
+        "version": "162.0.1",
+        "width": 320,
+        "errors": [],
+        "passed": true
+      }
+    ]
+  },
+  "shots": {
+    "current-home-320.png": "e8a71f89b5daac10233f84f535c24834b8e5df647b9e371da700f5e67480fa1c",
+    "current-detail-1440.png": "8c81525ae42d54808b2f0eb298bc18373c3437bc2d285057d585867d3b4ca340",
+    "current-home-390.png": "ab674f36eec5757560b6bb36ea2b529e65e9f3a3d2f3a71b4195d78e9a89c5f0",
+    "current-detail-320.png": "60436e85921e06fb74f03140c747217c421d4c6c9af56483c509f09be0763d67",
+    "current-home-1440.png": "c6d268848c7e9d28e73e8933cde132e80078a80983a17f46d3fcfc038de3bee8",
+    "current-detail-390.png": "2f491c65f8c5642aa642fe3d5c3875f4d40722a1bf13209ac0292663c0d12660",
+    "beacon-detail-390.png": "632a10be6772e012402f70c7e45136d0d5a8956f29b8b09a5c7b708d49685edd",
+    "beacon-home-1440.png": "4a188aaf35603348da166b39ef9321f05a90a317bf77ee191bc20fb622662770",
+    "beacon-home-390.png": "9fa980458de259c51b4bff2dd5c4a9d7456e3719408fd39626d5b769b7a76c1e",
+    "beacon-detail-1440.png": "fa9e569ae81f48806557a7110ce35b3e9e6a3d32bd0700b7d8fe49a7d57cd62b",
+    "beacon-home-320.png": "26751ff88ab2789192aced3bcccf3e1fb05176d6bfb590610a86758be3793395",
+    "beacon-detail-320.png": "2cc299ec1d885b2f375e29804ffa61775c73fde0ea3937eff1135ce2c125dc15"
+  },
+  "lock": "34dc4ac282da8a9a96c51551da7d645882590d17d712ce4a633a1727cd8865f8",
+  "driver": "d5a18f3056f57391f60d1b52bb2cde29c08be323c37d3eb7ed15703d33752a29",
+  "passed": true
+}

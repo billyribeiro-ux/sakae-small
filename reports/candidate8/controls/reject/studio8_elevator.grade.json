@@ -1,0 +1,96 @@
+{
+  "binding": "98bee8b91a4bb0975ea9bc6303ff5066dd3b06966f1b9cef72d5c8899bef67f1",
+  "doc": {
+    "runs": [
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "live GSAP tween",
+          "activation",
+          "reverse tween",
+          "interruption state"
+        ],
+        "errors": [
+          "Failed to resolve module specifier \"gsap\". Relative references must start with either \"/\", \"./\", or \"../\"."
+        ],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "studio8_elevator-chromium-360-motion-initial.png",
+            "sha256": "f97780533cd75b61025d37556634199b60130f4a54b683b667281dd4edf4587f"
+          },
+          "mid": {
+            "file": "studio8_elevator-chromium-360-motion-mid.png",
+            "sha256": "f97780533cd75b61025d37556634199b60130f4a54b683b667281dd4edf4587f"
+          },
+          "end": {
+            "file": "studio8_elevator-chromium-360-motion-end.png",
+            "sha256": "f97780533cd75b61025d37556634199b60130f4a54b683b667281dd4edf4587f"
+          },
+          "returning": {
+            "file": "studio8_elevator-chromium-360-motion-returning.png",
+            "sha256": "f97780533cd75b61025d37556634199b60130f4a54b683b667281dd4edf4587f"
+          },
+          "recovered": {
+            "file": "studio8_elevator-chromium-360-motion-recovered.png",
+            "sha256": "f97780533cd75b61025d37556634199b60130f4a54b683b667281dd4edf4587f"
+          },
+          "back": {
+            "file": "studio8_elevator-chromium-360-motion-back.png",
+            "sha256": "f97780533cd75b61025d37556634199b60130f4a54b683b667281dd4edf4587f"
+          }
+        },
+        "clip": {
+          "x": 14.40625,
+          "y": 68.15625,
+          "width": 331.1875,
+          "height": 186.28125
+        },
+        "audits": {
+          "initial": [],
+          "end": []
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "reduced endpoint",
+          "activation"
+        ],
+        "errors": [
+          "Failed to resolve module specifier \"gsap\". Relative references must start with either \"/\", \"./\", or \"../\"."
+        ],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "studio8_elevator-chromium-360-still-initial.png",
+            "sha256": "f97780533cd75b61025d37556634199b60130f4a54b683b667281dd4edf4587f"
+          },
+          "early": {
+            "file": "studio8_elevator-chromium-360-still-early.png",
+            "sha256": "f97780533cd75b61025d37556634199b60130f4a54b683b667281dd4edf4587f"
+          },
+          "end": {
+            "file": "studio8_elevator-chromium-360-still-end.png",
+            "sha256": "f97780533cd75b61025d37556634199b60130f4a54b683b667281dd4edf4587f"
+          },
+          "back": {
+            "file": "studio8_elevator-chromium-360-still-back.png",
+            "sha256": "f97780533cd75b61025d37556634199b60130f4a54b683b667281dd4edf4587f"
+          }
+        },
+        "clip": {
+          "x": 14.40625,
+          "y": 68.15625,
+          "width": 331.1875,
+          "height": 186.28125
+        }
+      }
+    ],
+    "warnings": []
+  }
+}

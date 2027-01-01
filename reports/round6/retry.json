@@ -1,0 +1,296 @@
+{
+  "model": "Qwen/Qwen3.5-9B",
+  "config": {
+    "attempts": 1,
+    "cap": 24576,
+    "count": 23,
+    "examples": false,
+    "feedback": false,
+    "lock": null,
+    "panel": "retry",
+    "params": {
+      "min_p": 0.0,
+      "temp": 0.6,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "presence_penalty": 0.0,
+    "profile": "cuda_bf16",
+    "public": "980309a68c40a4fde1941c58e2f16df0e660bc3d12c7fba6e076e5f8396df9da",
+    "repeat": {
+      "repetition_context_size": 256,
+      "repetition_penalty": 1.04
+    },
+    "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+    "sampler": "74719ac83958de99a9e46e62b9aec7b84e2d64075ab50166bd679f268a7dd1c0",
+    "seed": 20270104,
+    "source": "270bdd9016bdb8fbca58b011e43d63991a35e097aefb5a28dacb62cec305dd3f",
+    "system": false,
+    "template": "3a92d38d6c881105d88058c4d7371d062cc47e651c56377d31db090c009423fc",
+    "thinking": true
+  },
+  "device": "NVIDIA H100 NVL",
+  "receipt": "ddaa42176efc4a6553918b2a4da88e710d298cc8923142f470602603a4829ca0",
+  "first_pass": false,
+  "decisions": {
+    "reserve": {
+      "track": "rust_build",
+      "prompt": "6bff53a0c09917cf76d8075b8448853e3892edf7852fd640f6de89277a1ee3ba",
+      "answer": "7351d43656000a09437891c434975cf613336966cd22d617c9f144437fc2c205",
+      "grade": "9e0ff56799dce45d44e3970b778bf6be85a0fcc2a16eb2cdf975bfce56029fa8",
+      "passed": false,
+      "reason": "compile",
+      "finish": "stop",
+      "tokens": 7135
+    },
+    "headroom": {
+      "track": "rust_repair",
+      "prompt": "f92319597ef61c4311fdd9f585f54c3e58ae89c428863475275263944771b8c6",
+      "answer": "3c59c82ff6720764e69195d00d412e64d5d97e678e6ddfe73acd2009c47f6c66",
+      "grade": "173b773cf9e2dcca0febefa3a1074c784fd5e7f1cff98fb4dbfe10816b9b5dd8",
+      "passed": false,
+      "reason": "test",
+      "finish": "stop",
+      "tokens": 896
+    },
+    "requeue": {
+      "track": "rust_repair",
+      "prompt": "774e19279aa813798a51e26f1ad77fb42ca047d184b4ab8a49dd3caee8b01305",
+      "answer": "b018c1a1c85a61740b8d8e40ef4dcb7880ff880d78f87d45b382d367b98844ea",
+      "grade": "6140c9d59ddfdc42f3633fcb44fa812e996677e9f03159d63c7b9173898304e6",
+      "passed": false,
+      "reason": "compile",
+      "finish": "stop",
+      "tokens": 6086
+    },
+    "trimpeak": {
+      "track": "wasm32",
+      "prompt": "09134e67b294e830ba97033220ada7b13752ef6abf9d197262122318a1205a17",
+      "answer": "6d1afb8728c21d5a435d602898b5e5d6cbe54c9c1261d1e86a548ca267ad06a0",
+      "grade": "29b92478dca13eb67342cfeb0f685b5aa398aa86c6dcb1116e03c1c046873b83",
+      "passed": false,
+      "reason": "compile",
+      "finish": "stop",
+      "tokens": 10548
+    },
+    "cropname": {
+      "track": "shipping",
+      "prompt": "4d1848792b997f789419bbaf12846d083b6226fe79e94e21aa635ac351436091",
+      "answer": "b59af9666204f4d8e5544e4ab9d99ad3f69aa12d5b9df3725eba2af56a1c6566",
+      "grade": "b9b732bfe8e92d454c8c3b513315343248eec1468de8a2cc1e8e81de67bbaf67",
+      "passed": true,
+      "reason": "behavior_verified",
+      "finish": "stop",
+      "tokens": 7994
+    },
+    "beacon": {
+      "track": "3d",
+      "prompt": "7e8e29815ed56009a8f1a84508c3f2a9e8033413cad9344b3da5be0f21950d4d",
+      "answer": "a54f4a6b002dff0cb8436fae0d04f3014605644096da191d6f8e91bc57c19733",
+      "grade": "b0099b27fa9467d8bb1d05d54b8fd8dbd6cf8e13aaa2b70e3af8445bb344c726",
+      "passed": false,
+      "reason": "locator.boundingBox: Timeout 2100ms exceeded.",
+      "finish": "stop",
+      "tokens": 4348
+    },
+    "rail": {
+      "track": "3d",
+      "prompt": "d4f643007228ca5fa0fbd0d170d9ac385e20e7cd3dd8c2e5c24b2ddb4f78366f",
+      "answer": "317267ef05e2f6f6151930c189f9ca012f6fde51e42ab89ed5bd8c8c14b6ce5f",
+      "grade": "b0099b27fa9467d8bb1d05d54b8fd8dbd6cf8e13aaa2b70e3af8445bb344c726",
+      "passed": false,
+      "reason": "locator.boundingBox: Timeout 2100ms exceeded.",
+      "finish": "stop",
+      "tokens": 4829
+    },
+    "vault": {
+      "track": "3d",
+      "prompt": "13775faf172d68a874ad6e26a0ff98dbcf9f4bf2f397b7972486f49c16440ef7",
+      "answer": "ba9424efbb319314b9df4afd495df70490697cd53ea256d7ad33df5bfba2e976",
+      "grade": "b0099b27fa9467d8bb1d05d54b8fd8dbd6cf8e13aaa2b70e3af8445bb344c726",
+      "passed": false,
+      "reason": "locator.boundingBox: Timeout 2100ms exceeded.",
+      "finish": "stop",
+      "tokens": 4047
+    },
+    "gauge": {
+      "track": "motion",
+      "prompt": "1bc81d773709f4efe74d6feac718d7098f88de09a0dcb8786bf7bb6b6d844b0a",
+      "answer": "f8aba01822e6f6c11ce0c50be9f2123b4c5f159d49b76359009ec6d88a360a90",
+      "grade": "07eb069e740ef12490ea9a0643dfadc7590f5835fcdb44c8b4c5f0b0b36af584",
+      "passed": false,
+      "reason": "activation; locator.click: Timeout 2100ms exceeded.; reduced endpoint; blocked operation",
+      "finish": "stop",
+      "tokens": 5084
+    },
+    "turbine": {
+      "track": "motion",
+      "prompt": "a1cd9569e5f2f819c70a922c27b90a50cfc3f166c7c7e2e92434217cd16c3953",
+      "answer": "1be9c182bdd9390a6ed7fd774602fb8c94e08000bec09b4ef71ba133f45b83ff",
+      "grade": "6d1001969dae8db010443624edcab42538ceb7206df579be624058a4bc4125f0",
+      "passed": false,
+      "reason": "horizontal overflow; accessibility; return state; blocked operation",
+      "finish": "stop",
+      "tokens": 4228
+    },
+    "terrain": {
+      "track": "motion",
+      "prompt": "39572cf09c7da5237a4bb0722d5d03a6e6ac6d4603f86f9d54b22b7e117bc3c1",
+      "answer": "605c68aff745497d57c4803d67833e2d59ed4057d3f344b6e584a83577b96520",
+      "grade": "0183782838cf5851077783c8ff56acdc994173ae38bd9958137c3c551cedab06",
+      "passed": false,
+      "reason": "ScrollTrigger is not defined; labels; blocked operation; scroll range; Can't find variable: ScrollTrigger",
+      "finish": "stop",
+      "tokens": 5127
+    },
+    "stacks": {
+      "track": "layout",
+      "prompt": "232f270ba17b0ed35980dcf53b46d2a997f021dd1e74397f867851178fd626cb",
+      "answer": "6cc58c78afd25077c2d29c1d6cbb63e84a03dae3cd73e12f16e73f28887e2ef1",
+      "grade": "04ddb6bc4e2b037bfdb173276c07236cec1c0cc4efa927f74c232dd31f059e14",
+      "passed": false,
+      "reason": "named modal; locator.evaluate: Timeout 2100ms exceeded.",
+      "finish": "stop",
+      "tokens": 3900
+    },
+    "textile": {
+      "track": "layout",
+      "prompt": "a6e86eb5b1d4d4416a7e97144802fed389d4913dc85ea44638fc1e5c01202dee",
+      "answer": "6878860f78f87b7ea5d597f26c7befd4dbfe693fd073870c8992339aab100c92",
+      "grade": "8074f23ce605bffff70c7e05edcb12394a34a4c7466e35ac423f8d19d4d424af",
+      "passed": false,
+      "reason": "accessibility; named modal; locator.evaluate: Timeout 2100ms exceeded.",
+      "finish": "stop",
+      "tokens": 5185
+    },
+    "isles": {
+      "track": "layout",
+      "prompt": "7491427099fb54ffb54f04102a7ce61ed72fb8e13585a5ef5ef8527aa30a685c",
+      "answer": "7aa03780b19b06ec8ebb03101a8b3ea9367643736406bcc38dfcced47f550599",
+      "grade": "6024c98ab004d6d798d58814a1722cba0c76c6500338183255bbaca2defc2902",
+      "passed": false,
+      "reason": "accessibility; named modal; locator.evaluate: Timeout 2100ms exceeded.",
+      "finish": "stop",
+      "tokens": 4708
+    },
+    "magnify": {
+      "track": "svelte",
+      "prompt": "d1ff20e56337a5de1aaa1a4ca2fca13aa3f718ed446bf5621cb7d56f7d81f91c",
+      "answer": "3a2a4834d6f98abbd204ab4d49563aa00b9b045169e6775477f8b37178d11cd1",
+      "grade": "7b79a18dfd598864b31e84f73e3655cfcbdf59aedf87b6b54a393f66561837a9",
+      "passed": false,
+      "reason": "one requested code fence required",
+      "finish": "stop",
+      "tokens": 3870
+    },
+    "silence": {
+      "track": "svelte",
+      "prompt": "91743c95014d89ad89615ddc79e4d50f2dbf8759a8619ca26cf7350ecd6ad329",
+      "answer": "46c83ca1553a7f78eb6251f71a3f750ce21bf718be0a81de82a6d0cf3d244d3f",
+      "grade": "bfeac614a558409f078e1fb475048a7660e082c6d6dfadd5dddcaa84eb1df348",
+      "passed": false,
+      "reason": "compile: Attribute shorthand cannot be empty\nhttps://svelte.dev/e/attribute_empty_shorthand",
+      "finish": "stop",
+      "tokens": 4176
+    },
+    "sorter": {
+      "track": "svelte",
+      "prompt": "03329642798550f69c745af6437c2ca4d7bd62ccd14a934f5d3ef725a0870b35",
+      "answer": "84243b6c90003f5890a1c25849819c11a30f2f51ab9bece944ffcf57710e778f",
+      "grade": "7b79a18dfd598864b31e84f73e3655cfcbdf59aedf87b6b54a393f66561837a9",
+      "passed": false,
+      "reason": "one requested code fence required",
+      "finish": "stop",
+      "tokens": 2834
+    },
+    "steps3": {
+      "track": "3d",
+      "prompt": "b1b2550846a5e630a7f0b5a3a13cc3939efede9e8dd40a72f25e5b65e42251f3",
+      "answer": "c1b72f88e7ad7291e990868f1abc19144ce2b3a661d18619bcd575ff3f201526",
+      "grade": "58f08afc3cd495034e400d43f472e43f4d12c17badda3b7f103cc851c53a18ae",
+      "passed": false,
+      "reason": "compile: Build failed with 1 error:\nmemory:Candidate.svelte.js:5:18: ERROR: No matching export in \"toolchains/v4/web/node_modules/.pnpm/svelte@5.64.0/node_modules/svelte/src/index-client.js\" for import \"createEffect\"",
+      "finish": "stop",
+      "tokens": 3545
+    },
+    "zipper": {
+      "track": "motion",
+      "prompt": "a2bf6cda157e5623f6bd64be2cbc1ea15c3ad877486194ee3b32ac0f80a8595a",
+      "answer": "5a16030288eb17ebca5f9690c0cde4a2a3ee49f3f86e4554d250a422c62f77c8",
+      "grade": "b6241c724eb4f01ca6aec56eac421f911214a07e0f07c725cb7411a6b0df661f",
+      "passed": false,
+      "reason": "legacy_mode_deprecated; control missing",
+      "finish": "stop",
+      "tokens": 4971
+    },
+    "watchroom": {
+      "track": "layout",
+      "prompt": "825d2c41f721e05306eeccc9a97565702bd6d3cf64fc4ba7533b08adad7b6d4b",
+      "answer": "1cf0e207173b016930c09b65aba8f83b586f81ce0387be84deebc321dc162b5c",
+      "grade": "84487f1029088df3fe4f4cbba9791db70781ea3c3bdb65525c70d042fb0579da",
+      "passed": false,
+      "reason": "compile: Expected token }\nhttps://svelte.dev/e/expected_token",
+      "finish": "stop",
+      "tokens": 3480
+    },
+    "snapline": {
+      "track": "svelte",
+      "prompt": "6809f8f6b714a58d4bb1f914a3ad453835894f4eeb9e4e9b65f3eed9f2b5f2c0",
+      "answer": "8172527d465827015aae8768899a65928eeda1a18b997e0af1dc05da70f439ca",
+      "grade": "1e8d2e1776b1cd69eac2d44b95a4b16d5066e7abb0709c56b82f7498ed454d9c",
+      "passed": false,
+      "reason": "compile: 'return' outside of function\nhttps://svelte.dev/e/js_parse_error",
+      "finish": "stop",
+      "tokens": 4338
+    }
+  },
+  "total": {
+    "passed": 1,
+    "total": 21,
+    "tracks": {
+      "rust_build": [
+        0,
+        1
+      ],
+      "rust_repair": [
+        0,
+        2
+      ],
+      "wasm32": [
+        0,
+        1
+      ],
+      "shipping": [
+        1,
+        1
+      ],
+      "3d": [
+        0,
+        4
+      ],
+      "motion": [
+        0,
+        4
+      ],
+      "layout": [
+        0,
+        4
+      ],
+      "svelte": [
+        0,
+        4
+      ]
+    }
+  },
+  "requested": 23,
+  "missing": [
+    "deadlines",
+    "detach"
+  ],
+  "observations": {
+    "runs": 73,
+    "frames": 153
+  },
+  "reason": "hardware time limit",
+  "training": false
+}

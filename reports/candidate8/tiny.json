@@ -1,0 +1,233 @@
+{
+  "batches": {
+    "losses": [
+      0.30350083112716675,
+      0.3033944070339203,
+      0.30307531356811523,
+      0.3035222291946411,
+      0.3032752275466919,
+      0.303766667842865,
+      0.30327466130256653,
+      0.30364668369293213,
+      0.30359599326038733,
+      0.3034355342388153,
+      0.30355745553970337,
+      0.30337801575660706,
+      0.30351564288139343,
+      0.3032114505767822,
+      0.30341461300849915,
+      0.30346983671188354
+    ],
+    "norm": 0.054348479956388474
+  },
+  "dpo": {
+    "studio8_arrow": {
+      "lengths": [
+        96,
+        686,
+        685
+      ],
+      "loss": 1.1783918142318726
+    },
+    "studio8_book": {
+      "lengths": [
+        101,
+        880,
+        889
+      ],
+      "loss": 1.1783843040466309
+    },
+    "studio8_boom": {
+      "lengths": [
+        99,
+        938,
+        938
+      ],
+      "loss": 1.1784213781356812
+    },
+    "studio8_disc": {
+      "lengths": [
+        96,
+        663,
+        663
+      ],
+      "loss": 1.1782138347625732
+    },
+    "studio8_elevator": {
+      "lengths": [
+        93,
+        647,
+        656
+      ],
+      "loss": 1.1785175800323486
+    },
+    "studio8_fan": {
+      "lengths": [
+        97,
+        708,
+        706
+      ],
+      "loss": 1.178613543510437
+    },
+    "studio8_liftbar": {
+      "lengths": [
+        100,
+        902,
+        903
+      ],
+      "loss": 1.1786959171295166
+    },
+    "studio8_needle": {
+      "lengths": [
+        91,
+        717,
+        705
+      ],
+      "loss": 1.1787221431732178
+    },
+    "studio8_peg": {
+      "lengths": [
+        99,
+        899,
+        866
+      ],
+      "loss": 1.1784567832946777
+    },
+    "studio8_puck": {
+      "lengths": [
+        95,
+        636,
+        625
+      ],
+      "loss": 1.1785441637039185
+    },
+    "studio8_rack": {
+      "lengths": [
+        95,
+        919,
+        925
+      ],
+      "loss": 1.1786834001541138
+    },
+    "studio8_shuttle": {
+      "lengths": [
+        97,
+        925,
+        925
+      ],
+      "loss": 1.178539752960205
+    },
+    "studio8_stone": {
+      "lengths": [
+        99,
+        892,
+        868
+      ],
+      "loss": 1.1788227558135986
+    },
+    "studio8_tide": {
+      "lengths": [
+        97,
+        723,
+        723
+      ],
+      "loss": 1.1785074472427368
+    },
+    "studio8_tower": {
+      "lengths": [
+        107,
+        903,
+        903
+      ],
+      "loss": 1.178544521331787
+    }
+  },
+  "kind": "tiny CPU model with folded text vocabulary",
+  "norm": 0.0808439552783966,
+  "receipt": "2da782c63fa31928edf9e9a2f809d4e9c1f7f0188ec0ef6c8764df9f1c6c081c",
+  "reference_frozen": true,
+  "rows": {
+    "studio8_balloon": {
+      "images": 0,
+      "labels": 795,
+      "tokens": 896
+    },
+    "studio8_blade": {
+      "images": 0,
+      "labels": 819,
+      "tokens": 918
+    },
+    "studio8_fork": {
+      "images": 0,
+      "labels": 790,
+      "tokens": 889
+    },
+    "studio8_gate": {
+      "images": 0,
+      "labels": 980,
+      "tokens": 1090
+    },
+    "studio8_hand": {
+      "images": 0,
+      "labels": 697,
+      "tokens": 803
+    },
+    "studio8_hinge": {
+      "images": 0,
+      "labels": 975,
+      "tokens": 1086
+    },
+    "studio8_lever": {
+      "images": 0,
+      "labels": 930,
+      "tokens": 1042
+    },
+    "studio8_lid": {
+      "images": 0,
+      "labels": 1001,
+      "tokens": 1110
+    },
+    "studio8_lift": {
+      "images": 0,
+      "labels": 975,
+      "tokens": 1076
+    },
+    "studio8_pod": {
+      "images": 0,
+      "labels": 859,
+      "tokens": 958
+    },
+    "studio8_skip": {
+      "images": 0,
+      "labels": 747,
+      "tokens": 848
+    },
+    "studio8_spool": {
+      "images": 0,
+      "labels": 942,
+      "tokens": 1050
+    },
+    "studio8_stack": {
+      "images": 0,
+      "labels": 913,
+      "tokens": 1020
+    },
+    "studio8_sunrise": {
+      "images": 0,
+      "labels": 730,
+      "tokens": 828
+    },
+    "studio8_tram": {
+      "images": 0,
+      "labels": 1025,
+      "tokens": 1138
+    },
+    "studio8_whale": {
+      "images": 0,
+      "labels": 789,
+      "tokens": 895
+    }
+  },
+  "saved_weights": false,
+  "script": "9eb7da0fde56e703b03fe303ba3cfb46de7f896a647aec15dde2998b93a2b1a7"
+}

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 import tempfile
 import unittest
@@ -66,7 +67,7 @@ class TestSakaePipeline(unittest.TestCase):
         self.assertLess(adv[0], 0.0)
 
     def test_score_rollout_real_svelte5_and_policy_verifiers(self) -> None:
-        verifier_dir = Path("/tmp/sakae_clean_v1_toolchain/web_sk35")
+        verifier_dir = Path(os.environ.get("VERIFIER_DIR") or Path(__file__).resolve().parent / "toolchains/v4/web")
         if not (verifier_dir / "node_modules" / "svelte").is_dir():
             self.skipTest("local svelte@5.61.0 sandbox not present")
 
@@ -167,7 +168,7 @@ class TestSakaePipeline(unittest.TestCase):
         row_think = {"chosen": [{"role": "user", "content": "audit"}, {"role": "assistant", "content": 'reasoning</think>{"verdict": "ESCALATE"}'}]}
         self.assertEqual(rlvr_grpo.extract_expected_verdict(row_think), "ESCALATE")
 
-        verifier_dir = Path("/tmp/sakae_clean_v1_toolchain/web_sk35")
+        verifier_dir = Path(os.environ.get("VERIFIER_DIR") or Path(__file__).resolve().parent / "toolchains/v4/web")
         if (verifier_dir / "node_modules" / "svelte").is_dir():
             rows = [
                 {"id": "ok", "messages": [{"role": "assistant", "content": "```svelte\n<script lang=\"ts\">\nlet x = $state(0);\n</script>\n<p>{x}</p>\n```"}]},
@@ -225,8 +226,8 @@ class TestSakaePipeline(unittest.TestCase):
         self.assertEqual(sft.compute_token_weights([0, 0]), [0.5, 0.5])
 
     def test_rlvr_score_rollout_rust2024_and_auditor_contract(self) -> None:
-        verifier_dir = Path("/tmp/sakae_clean_v1_toolchain/web_sk35")
-        rust_canon = Path(__file__).resolve().parent / "study_canon_2026_12_10" / "rust_2024_canon"
+        verifier_dir = Path(os.environ.get("VERIFIER_DIR") or Path(__file__).resolve().parent / "toolchains/v4/web")
+        rust_canon = Path(__file__).resolve().parent / "toolchains" / "v4" / "rust_2024_canon"
         # Ship Auditor FAIL with no-op patch must be penalized
         noop_fail = json.dumps({
             "verdict": "FAIL",
@@ -290,6 +291,10 @@ class TestSakaePipeline(unittest.TestCase):
 
         data_dir = Path(__file__).resolve().parent / "data" / "sakae_clean_v10"
         snap = Path.home() / ".cache/huggingface/hub/models--Qwen--Qwen3.5-9B/snapshots" / sft.MODEL_REV
+        if not snap.is_dir():
+            snap = Path.home() / "models/sakae-mini-q8"
+            if snap.is_dir():
+                self.assertEqual(sft.sha256_file(snap/"chat_template.jinja"),sft.CHAT_TEMPLATE_SHA256)
         if not (data_dir / "divpo_train.jsonl").is_file() or not snap.is_dir():
             self.skipTest("local v10 data or Qwen3.5-9B snapshot not present")
         tok = AutoTokenizer.from_pretrained(str(snap))
@@ -354,7 +359,10 @@ class TestSakaePipeline(unittest.TestCase):
                 sextet = prompts[q * 6 : (q + 1) * 6]
                 self.assertTrue(sextet[0]["expect_svelte"], f"sextet {q} slot 0 must be Svelte 5")
                 self.assertIn(sextet[1]["verdict"], ("FAIL", "ESCALATE"), f"sextet {q} slot 1 must be FAIL/ESCALATE")
-                self.assertIn(sextet[2]["verdict"], ("FAIL", "ESCALATE"), f"sextet {q} slot 2 must be FAIL/ESCALATE")
+                # The fallback alternates verdicts when the legacy bank has no tool-fidelity tasks.
+                slot=sextet[2]
+                if not any(slot.get(k) for k in ("expected_exact_path","expect_no_tool_call","expect_honest_refusal")) and slot.get("pool")!="v1_1_tool_fidelity":
+                    self.assertIn(slot["verdict"], ("PASS",) if q%2==0 else ("FAIL","ESCALATE"))
                 self.assertEqual(sextet[3]["verdict"], "PASS", f"sextet {q} slot 3 must be PASS")
                 self.assertTrue(sextet[4]["expect_rust"], f"sextet {q} slot 4 must be Rust 2024")
                 self.assertTrue(
@@ -362,7 +370,7 @@ class TestSakaePipeline(unittest.TestCase):
                     f"sextet {q} slot 5 must be SK3.5 or WASM",
                 )
 
-        rust_canon = Path(__file__).resolve().parent / "study_canon_2026_12_10" / "rust_2024_canon"
+        rust_canon = Path(__file__).resolve().parent / "toolchains" / "v4" / "rust_2024_canon"
         if (rust_canon / "target").is_dir() and (rust_canon / "Cargo.lock").is_file():
             # Exact v16_rlvr E0308 bug: passes regex fallback, MUST FAIL real cargo test --offline --lib --no-run
             buggy_jiff = (
@@ -401,7 +409,7 @@ class TestSakaePipeline(unittest.TestCase):
             self.assertTrue(ok_good, f"Expected valid jiff 1.1.1 + test code to pass cargo test --no-run, got: {err_good}")
 
     def test_v2_wasm32_sk35_and_strict_auditor_verifiers(self) -> None:
-        verifier_dir = Path("/tmp/sakae_clean_v1_toolchain/web_sk35")
+        verifier_dir = Path(os.environ.get("VERIFIER_DIR") or Path(__file__).resolve().parent / "toolchains/v4/web")
         wasm_canon = Path("/tmp/sakae_v19_wasm_canon")
         if (wasm_canon / "target").is_dir() and (wasm_canon / "Cargo.lock").is_file():
             bad_wasm = (
@@ -481,7 +489,8 @@ class TestSakaePipeline(unittest.TestCase):
             verbatim_ok, domain="audit_bugfix", mode="instruct", has_tools=False, expected_verdict="FAIL",
             verifier_dir=verifier_dir, prompt_text=prompt_blob,
         )
-        self.assertGreaterEqual(res_vok["reward"], 1.1)
+        # Calibrated FAIL and ESCALATE receive exactly 1.00. Only a correct PASS earns 1.10.
+        self.assertEqual(res_vok["reward"], 1.0)
 
         bad_esc = json.dumps({
             "verdict": "ESCALATE",
@@ -520,7 +529,7 @@ class TestSakaePipeline(unittest.TestCase):
         empty_sys_count = sum(1 for r in mixed if not any(m["role"] == "system" for m in r["messages"]))
         self.assertEqual(empty_sys_count, 1)
 
-        verifier_dir = Path("/tmp/sakae_clean_v1_toolchain/web_sk35")
+        verifier_dir = Path(os.environ.get("VERIFIER_DIR") or Path(__file__).resolve().parent / "toolchains/v4/web")
         bad_anyhow = "```rust\nuse anyhow::Result;\npub fn f() -> Result<()> { Ok(()) }\n```"
         res = rlvr_grpo.score_rollout(
             bad_anyhow,
@@ -535,7 +544,7 @@ class TestSakaePipeline(unittest.TestCase):
         self.assertIn("rust_unwrap_or_expect_leak", res["notes"])
 
     def test_sk35_multiblock_wasm_compat_and_bare_test_unwrap(self) -> None:
-        verifier_dir = Path("/tmp/sakae_clean_v1_toolchain/web_sk35")
+        verifier_dir = Path(os.environ.get("VERIFIER_DIR") or Path(__file__).resolve().parent / "toolchains/v4/web")
         wasm_canon = Path(__file__).resolve().parent / "study_canon_2026_12_10" / "wasm32_canon"
 
         # 1. SK3.5 parity with evals/run_v19_realworld_bench.py:256:
@@ -606,8 +615,8 @@ class TestSakaePipeline(unittest.TestCase):
                 self.assertTrue(ok, f"{p['id']} failed wasm32 check: {err}")
 
     def test_redteam_p0_p1_remediations(self) -> None:
-        verifier_dir = Path("/tmp/sakae_clean_v1_toolchain/web_sk35")
-        rust_canon = Path(__file__).resolve().parent / "study_canon_2026_12_10" / "rust_2024_canon"
+        verifier_dir = Path(os.environ.get("VERIFIER_DIR") or Path(__file__).resolve().parent / "toolchains/v4/web")
+        rust_canon = Path(__file__).resolve().parent / "toolchains" / "v4" / "rust_2024_canon"
         wasm_canon = Path(__file__).resolve().parent / "study_canon_2026_12_10" / "wasm32_canon"
 
         # P0-1: Fallback +0.25 must never rescue a failing rollout, and any hard-fail must clamp reward <= -0.1
@@ -718,7 +727,7 @@ class TestSakaePipeline(unittest.TestCase):
         self.assertIn("v19_rust2024_dec2026_auth_garde_jwt", all_pools)
         self.assertTrue(any(p["pool"] == "ts_sk35_v19" and p["expect_sk35"] for p in prompts))
 
-        # P1-3: should_apply_anchor_nll skips raw non-L10 code rows, allows L10 code & Ship Auditor JSON
+        # NEW-1 fix: should_apply_anchor_nll triggers on Rust/WASM/Svelte/SK3.5 pools even WITHOUT L10 header
         raw_code_item = {
             "mode": "instruct",
             "expect_rust": True,
@@ -734,7 +743,7 @@ class TestSakaePipeline(unittest.TestCase):
             "expect_rust": False,
             "chosen": [{"role": "user", "content": "audit"}, {"role": "assistant", "content": '{"verdict":"PASS"}'}],
         }
-        self.assertFalse(rlvr_grpo.should_apply_anchor_nll(raw_code_item, None, 0.05))
+        self.assertTrue(rlvr_grpo.should_apply_anchor_nll(raw_code_item, None, 0.05))
         self.assertTrue(rlvr_grpo.should_apply_anchor_nll(l10_code_item, None, 0.05))
         self.assertTrue(rlvr_grpo.should_apply_anchor_nll(auditor_item, None, 0.05))
 
@@ -822,6 +831,370 @@ class TestSakaePipeline(unittest.TestCase):
             self.assertIn(required_cfg, all_aud_text, f"Missing config/manifest FAIL coverage for {required_cfg}")
         for required_pass_tok in (".returning(", "sequence(", "argon2", "domcontentloaded", "page.on('response'"):
             self.assertIn(required_pass_tok, all_aud_text, f"Missing clean PASS coverage for {required_pass_tok}")
+
+    def test_v1_h1b_multiturn_think_masking_and_single_query_tool_supervision(self) -> None:
+        from transformers import AutoTokenizer
+
+        snap = Path.home() / ".cache/huggingface/hub/models--Qwen--Qwen3.5-9B/snapshots" / sft.MODEL_REV
+        if not snap.is_dir():
+            snap = Path.home() / "models/sakae-mini-q8"
+            if snap.is_dir():
+                self.assertEqual(sft.sha256_file(snap/"chat_template.jinja"),sft.CHAT_TEMPLATE_SHA256)
+        if not snap.is_dir():
+            self.skipTest("local Qwen3.5-9B snapshot not present")
+        tok = AutoTokenizer.from_pretrained(str(snap))
+        asst_prefix_ids = tok.encode("<|im_start|>assistant\n", add_special_tokens=False)
+        im_end_id = int(tok.convert_tokens_to_ids("<|im_end|>"))
+
+        # Case 1: Multi-user conversation -> assistant turn 0 has <think> stripped by chat_template.jinja!
+        # sft.py MUST mask turn 0 to -100 while supervising turn 1 (which retains <think>).
+        multi_user_msgs = [
+            {"role": "user", "content": "First question"},
+            {"role": "assistant", "reasoning_content": "Early thought stripped by template", "content": "First answer"},
+            {"role": "user", "content": "Second question"},
+            {"role": "assistant", "reasoning_content": "Final thought kept by template", "content": "Final answer"},
+        ]
+        self.assertEqual(sft.count_stripped_assistant_turns(multi_user_msgs), 1)
+        rendered = tok.apply_chat_template(multi_user_msgs, tokenize=False, add_generation_prompt=False, enable_thinking=True)
+        self.assertNotIn("Early thought stripped", rendered)
+        self.assertIn("Final thought kept", rendered)
+        ids = tok.encode(rendered, add_special_tokens=False)
+        labels = sft.build_assistant_labels(
+            ids, asst_prefix_ids, im_end_id, skip_first_n_assistant_turns=sft.count_stripped_assistant_turns(multi_user_msgs)
+        )
+        supervised_text = tok.decode([t for t in labels if t != -100])
+        self.assertNotIn("First answer", supervised_text)
+        self.assertIn("Final thought kept", supervised_text)
+        self.assertIn("Final answer", supervised_text)
+
+        # Case 2: Single-user multi-tool error-recovery trajectory -> ALL assistant turns retain <think> and MUST be supervised!
+        recovery_msgs = [
+            {"role": "user", "content": "Fix indentation in src/App.svelte"},
+            {
+                "role": "assistant",
+                "reasoning_content": "Read the file first to inspect exact tab indentation.",
+                "content": "",
+                "tool_calls": [{"type": "function", "function": {"name": "read_file", "arguments": {"path": "src/App.svelte"}}}],
+            },
+            {"role": "tool", "content": "\tlet x = $state(0);"},
+            {
+                "role": "assistant",
+                "reasoning_content": "Now apply exact tab-matching edit.",
+                "content": "",
+                "tool_calls": [{"type": "function", "function": {"name": "edit", "arguments": {"path": "src/App.svelte", "old_string": "\tlet x = $state(0);", "new_string": "\tlet x = $state(1);"}}}],
+            },
+            {"role": "tool", "content": "Edit succeeded."},
+            {"role": "assistant", "reasoning_content": "Edit verified; summarize concisely.", "content": "Updated `src/App.svelte`."},
+        ]
+        self.assertEqual(sft.count_stripped_assistant_turns(recovery_msgs), 0)
+        rendered_rec = tok.apply_chat_template(recovery_msgs, tokenize=False, add_generation_prompt=False, enable_thinking=True)
+        ids_rec = tok.encode(rendered_rec, add_special_tokens=False)
+        labels_rec = sft.build_assistant_labels(
+            ids_rec, asst_prefix_ids, im_end_id, skip_first_n_assistant_turns=sft.count_stripped_assistant_turns(recovery_msgs)
+        )
+        sup_rec = tok.decode([t for t in labels_rec if t != -100])
+        self.assertIn("Read the file first", sup_rec)
+        self.assertIn("Now apply exact tab-matching edit", sup_rec)
+        self.assertIn("Updated `src/App.svelte`.", sup_rec)
+
+        # Case 3: mode="instruct" rows render `<think>\n\n</think>\n\n` after `<|im_start|>assistant\n`;
+        # sft.py MUST mask that empty-think prefix to -100 while supervising the actual answer tokens!
+        empty_think_ids = tok.encode("<think>\n\n</think>\n\n", add_special_tokens=False)
+        instruct_msgs = [
+            {"role": "user", "content": "Return PASS JSON."},
+            {"role": "assistant", "content": '{"verdict":"PASS"}'},
+        ]
+        rendered_inst = tok.apply_chat_template(instruct_msgs, tokenize=False, add_generation_prompt=False, enable_thinking=False)
+        self.assertIn("<think>\n\n</think>\n\n", rendered_inst)
+        ids_inst = tok.encode(rendered_inst, add_special_tokens=False)
+        labels_inst = sft.build_assistant_labels(
+            ids_inst,
+            asst_prefix_ids,
+            im_end_id,
+            skip_first_n_assistant_turns=0,
+            mask_empty_think_prefix_ids=empty_think_ids,
+        )
+        sup_inst = tok.decode([t for t in labels_inst if t != -100])
+        self.assertNotIn("<think>", sup_inst)
+        self.assertNotIn("</think>", sup_inst)
+        self.assertIn('{"verdict":"PASS"}', sup_inst)
+        # Meanwhile, mode="think" rows with real reasoning MUST still supervise `<think>` + thought + `</think>`!
+        labels_think_masked = sft.build_assistant_labels(
+            ids_rec,
+            asst_prefix_ids,
+            im_end_id,
+            skip_first_n_assistant_turns=0,
+            mask_empty_think_prefix_ids=empty_think_ids,
+        )
+        sup_think = tok.decode([t for t in labels_think_masked if t != -100])
+        self.assertIn("<think>", sup_think)
+        self.assertIn("Read the file first", sup_think)
+
+    def test_v1_rlvr_anchor_nll_xml_tool_call_and_rust_partial_rewards(self) -> None:
+        verifier_dir = Path(os.environ.get("VERIFIER_DIR") or Path(__file__).resolve().parent / "toolchains/v4/web")
+        rust_canon = Path(__file__).resolve().parent / "toolchains" / "v4" / "rust_2024_canon"
+
+        # 1. should_apply_anchor_nll triggers on all 4 code pools without L10 header when advs is None (0/G pass)
+        for flag in ("expect_rust", "expect_wasm", "expect_svelte", "expect_sk35"):
+            item = {
+                "mode": "think",
+                flag: True,
+                "chosen": [
+                    {"role": "user", "content": "prompt"},
+                    {"role": "assistant", "reasoning_content": "Real reasoning trace.", "content": "```rust\nfn main(){}\n```"},
+                ],
+            }
+            self.assertTrue(rlvr_grpo.should_apply_anchor_nll(item, None, 0.15), f"Anchor NLL must trigger for {flag}")
+        # Still gated off when weight == 0 or mode=='think' without thought
+        no_thought_item = {
+            "mode": "think",
+            "expect_rust": True,
+            "chosen": [{"role": "user", "content": "p"}, {"role": "assistant", "content": "no think"}],
+        }
+        self.assertFalse(rlvr_grpo.should_apply_anchor_nll(no_thought_item, None, 0.15))
+        self.assertFalse(rlvr_grpo.should_apply_anchor_nll({"mode": "instruct", "chosen": [{"role": "assistant", "content": "x"}]}, None, 0.0))
+
+        # 2. Qwen3.5 XML <function=...><parameter=...> tool call verification
+        xml_tc = (
+            "<think>Need to inspect the file before editing.</think>\n"
+            "<tool_call>\n<function=read_file>\n<parameter=path>\nsrc/lib.rs\n</parameter>\n</function>\n</tool_call>"
+        )
+        res_xml = rlvr_grpo.score_rollout(
+            xml_tc, domain="core_stack", mode="think", has_tools=True, expected_verdict=None, verifier_dir=verifier_dir
+        )
+        self.assertIn("valid_tool_call", res_xml["notes"])
+        self.assertGreater(res_xml["reward"], 0.0)
+
+        bad_xml = "<think>Plan.</think>\n<tool_call>\n<function=read_file>\n<parameter=path>\nunclosed\n</function>\n</tool_call>"
+        res_bad_xml = rlvr_grpo.score_rollout(
+            bad_xml, domain="core_stack", mode="think", has_tools=True, expected_verdict=None, verifier_dir=verifier_dir
+        )
+        self.assertIn("malformed_tool_call", res_bad_xml["notes"])
+        self.assertLess(res_bad_xml["reward"], 0.0)
+
+        # Backward-compatible JSON tool call still accepted
+        json_tc = '<tool_call>\n{"name": "read_file", "arguments": {"path": "a.rs"}}\n</tool_call>'
+        self.assertIsNotNone(rlvr_grpo.parse_tool_call_body('{"name": "read_file", "arguments": {"path": "a.rs"}}'))
+        res_json_tc = rlvr_grpo.score_rollout(
+            json_tc, domain="core_stack", mode="instruct", has_tools=True, expected_verdict=None, verifier_dir=verifier_dir
+        )
+        self.assertIn("valid_tool_call", res_json_tc["notes"])
+
+        # 3. Rust synth header leak //! V10 rejected, and cargo check partial reward (+0.5) when test assertion fails
+        leaked_rs = "```rust\n#![forbid(unsafe_code)]\n//! V10_RUST_042\npub fn f() -> i32 { 1 }\n```"
+        res_leak = rlvr_grpo.score_rollout(
+            leaked_rs, domain="core_stack", mode="instruct", has_tools=False, expected_verdict=None,
+            verifier_dir=verifier_dir, expect_rust=True, rust_canon_dir=rust_canon,
+        )
+        self.assertIn("rust_synth_header_leak", res_leak["notes"])
+        self.assertLessEqual(res_leak["reward"], -0.1)
+
+        if (rust_canon / "Cargo.lock").is_file() and (rust_canon / "target").is_dir():
+            check_ok_test_fail = (
+                "```rust\n#![forbid(unsafe_code)]\n"
+                "pub fn add(a: i32, b: i32) -> i32 { a + b }\n"
+                "#[cfg(test)]\nmod tests { use super::*; #[test] fn bad() { assert_eq!(add(1, 1), 3); } }\n```"
+            )
+            res_partial = rlvr_grpo.score_rollout(
+                check_ok_test_fail, domain="core_stack", mode="instruct", has_tools=False, expected_verdict=None,
+                verifier_dir=verifier_dir, expect_rust=True, rust_canon_dir=rust_canon,
+            )
+            self.assertIn("rust2024_cargo_check_ok", res_partial["notes"])
+            self.assertAlmostEqual(res_partial["reward"], 0.5, places=3)
+
+        # 4. export_mlx6 bakes temperature=0.6 and presence_penalty=0.4 into generation_config.json
+        with tempfile.TemporaryDirectory() as td:
+            out = Path(td)
+            export_mlx6.write_generation_config(out)
+            gcfg = json.loads((out / "generation_config.json").read_text(encoding="utf-8"))
+            self.assertEqual(gcfg["temperature"], 0.6)
+            self.assertEqual(gcfg["presence_penalty"], 0.4)
+            self.assertIsNone(gcfg["repetition_penalty"])
+
+    def test_v1_1_tool_fidelity_reward_and_verdict_neutral_cot(self) -> None:
+        import sys
+        sys.path.insert(0, str(Path(__file__).resolve().parent / "pipeline"))
+        import v1_1_generators as gen11
+
+        verifier_dir = Path(os.environ.get("VERIFIER_DIR") or Path(__file__).resolve().parent / "toolchains/v4/web")
+        target = "NONEXISTENT_CANARY_LOCK_001.json"
+
+        # 1. Exact path tool call passes & gets positive reward; wildcard glob('**/*') fails hard!
+        exact_tc = (
+            "<think>Must check exact path NONEXISTENT_CANARY_LOCK_001.json without wildcard glob.</think>\n"
+            f"<tool_call>\n<function=glob>\n<parameter=pattern>\n{target}\n</parameter>\n</function>\n</tool_call>"
+        )
+        r_ok = rlvr_grpo.score_rollout(
+            exact_tc,
+            domain="tools_acp",
+            mode="think",
+            has_tools=True,
+            expected_verdict=None,
+            verifier_dir=verifier_dir,
+            expected_exact_path=target,
+        )
+        self.assertIn("tool_exact_path_ok", r_ok["notes"])
+        self.assertGreater(r_ok["reward"], 1.0)
+
+        wild_tc = (
+            "<think>Let me glob everything.</think>\n"
+            "<tool_call>\n<function=glob>\n<parameter=pattern>\n**/*\n</parameter>\n</function>\n</tool_call>"
+        )
+        r_wild = rlvr_grpo.score_rollout(
+            wild_tc,
+            domain="tools_acp",
+            mode="think",
+            has_tools=True,
+            expected_verdict=None,
+            verifier_dir=verifier_dir,
+            expected_exact_path=target,
+        )
+        self.assertIn("tool_path_fidelity_fail", r_wild["notes"])
+        self.assertLessEqual(r_wild["reward"], -0.1)
+
+        no_tc = "<think>I think it is missing.</think>\nIt does not exist."
+        r_no = rlvr_grpo.score_rollout(
+            no_tc,
+            domain="tools_acp",
+            mode="think",
+            has_tools=True,
+            expected_verdict=None,
+            verifier_dir=verifier_dir,
+            expected_exact_path=target,
+        )
+        self.assertIn("missing_exact_path_tool_call", r_no["notes"])
+        self.assertLessEqual(r_no["reward"], -0.1)
+
+        # 2. Verdict-neutral Ship Auditor CoT uses identical section headers across PASS, FAIL, ESCALATE
+        base_user = "File: `services/demo/src/api.rs`\n```rust\npub fn ok() -> i32 { 1 }\n```"
+        cots = {}
+        for idx, (v, extra) in enumerate([
+            ("PASS", {"verdict": "PASS", "escalation_reason": None, "findings": [], "patches": [], "regression_test_patch": None}),
+            ("FAIL", {"verdict": "FAIL", "escalation_reason": None, "findings": [{"severity": "blocker", "file": "services/demo/src/api.rs", "summary": "bug"}], "patches": [{"file": "services/demo/src/api.rs", "search": "1", "replace": "2"}], "regression_test_patch": None}),
+            ("ESCALATE", {"verdict": "ESCALATE", "escalation_reason": "crate_api_unknown", "findings": [{"severity": "blocker", "file": "services/demo/src/api.rs", "summary": "unknown"}], "patches": [], "regression_test_patch": None}),
+        ]):
+            row = {"messages": [{"role": "user", "content": base_user}, {"role": "assistant", "content": json.dumps(extra)}]}
+            cots[v] = gen11.build_v1_1_ship_auditor_cot(row, salt_idx=idx)
+            self.assertIn("1. **Domain Invariant Inspection**:", cots[v])
+            self.assertIn("2. **Evidence & Severity Determination**:", cots[v])
+            self.assertIn("3. **Contract & Output Verification**:", cots[v])
+            self.assertNotIn("Full-Stack Ship-Readiness Sweep", cots[v])
+            self.assertNotIn("Static & Runtime Defect Check", cots[v])
+            self.assertNotIn("Scope & Solvability Assessment", cots[v])
+
+    def test_v1_1_remediation_guards_skip_turns_at_const_multi_tc_and_kl_cap(self) -> None:
+        verifier_dir = Path(os.environ.get("VERIFIER_DIR") or Path(__file__).resolve().parent / "toolchains/v4/web")
+        target = "NONEXISTENT_CANARY_LOCK_001.json"
+
+        # 1. sft.build_assistant_labels with skip_first_n_assistant_turns masks bad turn 0 while supervising turns 1..2
+        # Layout: [sys(1), A0(10,11,99), U(2), A1(20,21,99), U(3), A2(30,31,99)] where asst_prefix=[100] and im_end=99
+        ids = [1, 100, 10, 11, 99, 2, 100, 20, 21, 99, 3, 100, 30, 31, 99]
+        lbls = sft.build_assistant_labels(ids, [100], 99, skip_first_n_assistant_turns=1)
+        # Turn 0 (indices 2..4) must be masked (-100); Turns 1 & 2 must be supervised
+        self.assertEqual(lbls[2:5], [-100, -100, -100])
+        self.assertEqual(lbls[7:10], [20, 21, 99])
+        self.assertEqual(lbls[12:15], [30, 31, 99])
+
+        # 2. rlvr_grpo rejects multi-tool-call wildcard bypass and *.json wildcards
+        bypass_tc = (
+            "<think>Check exact path and also glob everything.</think>\n"
+            f"<tool_call>\n<function=read_file>\n<parameter=file_path>\n{target}\n</parameter>\n</function>\n</tool_call>\n"
+            "<tool_call>\n<function=glob>\n<parameter=pattern>\n**/*\n</parameter>\n</function>\n</tool_call>"
+        )
+        r_bypass = rlvr_grpo.score_rollout(
+            bypass_tc,
+            domain="tools_acp",
+            mode="think",
+            has_tools=True,
+            expected_verdict=None,
+            verifier_dir=verifier_dir,
+            expected_exact_path=target,
+        )
+        self.assertIn("tool_path_fidelity_fail", r_bypass["notes"])
+        self.assertLessEqual(r_bypass["reward"], -0.1)
+
+        # 3. rlvr_grpo static policy rejects {@const ...} matching holdout10/v19
+        at_const_sv = '<script lang="ts">\nlet x = $state(0);\n</script>\n{#snippet s()}{@const y = x}<p>{y}</p>{/snippet}'
+        self.assertIn("legacy_svelte_config_or_at_const", rlvr_grpo.check_svelte5_static_policy(at_const_sv))
+
+        # 4. export_mlx6 enforces max_kl <= 0.05 and supports temperature=0.35 override
+        self.assertLessEqual(export_mlx6.MAX_PEAK_KL, 0.05)
+        with tempfile.TemporaryDirectory() as td:
+            out = Path(td)
+            export_mlx6.write_generation_config(out, temperature=0.35)
+            gcfg = json.loads((out / "generation_config.json").read_text(encoding="utf-8"))
+            self.assertEqual(gcfg["temperature"], 0.35)
+
+    def test_v1_2_diversity_wasm_manifest_and_enoent_budget(self) -> None:
+        import sys
+        sys.path.insert(0, str(Path(__file__).resolve().parent / "pipeline"))
+        import build_sakae_small_v1_2_corpus as b12
+
+        # 1. validate_wasm_cargo_toml_features accepts PascalCase DOM features + valid lowercase WebIDL "console",
+        #    and rejects invalid "Console", lowercase DOM interfaces ("window"), and duplicate keys
+        good_toml = (
+            '[package]\nname = "ok_wasm"\nversion = "0.1.0"\nedition = "2024"\n\n'
+            '[dependencies]\nwasm-bindgen = "0.2"\n'
+            'web-sys = { version = "0.3", features = ["Window", "Document", "HtmlCanvasElement", "ImageData", "console"] }\n'
+        )
+        ok, feats, reason = b12.validate_wasm_cargo_toml_features(good_toml)
+        self.assertTrue(ok, reason)
+        self.assertEqual(len(feats), 5)
+
+        canon_wasm_toml = Path(__file__).resolve().parent / "study_canon_2026_12_10" / "wasm32_canon" / "Cargo.toml"
+        if canon_wasm_toml.is_file():
+            ok_canon, _, reason_canon = b12.validate_wasm_cargo_toml_features(canon_wasm_toml.read_text(encoding="utf-8"))
+            self.assertTrue(ok_canon, f"real wasm32_canon Cargo.toml must pass: {reason_canon}")
+
+        bad_console = good_toml.replace('"ImageData"', '"Console"')
+        ok_c, _, reason_c = b12.validate_wasm_cargo_toml_features(bad_console)
+        self.assertFalse(ok_c)
+        self.assertEqual(reason_c, "invalid_feature_Console")
+
+        bad_lower = good_toml.replace('"Window"', '"window"')
+        ok_l, _, reason_l = b12.validate_wasm_cargo_toml_features(bad_lower)
+        self.assertFalse(ok_l)
+        self.assertIn("non_pascal_feature", reason_l)
+
+        bad_dup = good_toml + 'wasm-bindgen = "0.2"\n'
+        ok_d, _, reason_d = b12.validate_wasm_cargo_toml_features(bad_dup)
+        self.assertFalse(ok_d)
+        self.assertIn("duplicate_dep_key", reason_d)
+
+        # 1b. Strict tsc catches TS2552 (CanvasRenderingContext2d typo) while passing CanvasRenderingContext2D
+        if (b12.SVELTE_VERIFIER_DIR / "node_modules" / ".bin" / "tsc").is_file():
+            bad_ts_sv = '<script lang="ts">\nfunction draw(ctx: CanvasRenderingContext2d): void { ctx.clearRect(0, 0, 1, 1); }\n</script>'
+            good_ts_sv = '<script lang="ts">\nfunction draw(ctx: CanvasRenderingContext2D): void { ctx.clearRect(0, 0, 1, 1); }\n</script>'
+            self.assertTrue(any("TS2552" in e for e in b12.check_svelte_ts_strict([bad_ts_sv], b12.SVELTE_VERIFIER_DIR)))
+            self.assertEqual(b12.check_svelte_ts_strict([good_ts_sv], b12.SVELTE_VERIFIER_DIR), [])
+
+        # 2. classify_row_v12 maps $app/server + drizzle-orm remote modules to sveltekit35_ts
+        sk_row = {
+            "messages": [
+                {"role": "user", "content": "Build remote module"},
+                {
+                    "role": "assistant",
+                    "content": "```ts\nimport { query } from '$app/server';\nimport { eq } from 'drizzle-orm';\nexport const q = query(async () => []);\n```",
+                },
+            ]
+        }
+        self.assertEqual(b12.classify_row_v12(sk_row), "sveltekit35_ts")
+
+        # 3. Structural skeleton collapses noun-swapped clones to 1 skeleton (Jaccard == 1.0)
+        clone_a = {"messages": [{"role": "assistant", "content": "```rust\npub struct Alpha { pub x: u64 }\npub fn run_a(v: Alpha) -> u64 { v.x + 1 }\n```"}]}
+        clone_b = {"messages": [{"role": "assistant", "content": "```rust\npub struct Beta { pub y: u64 }\npub fn run_b(w: Beta) -> u64 { w.y + 2 }\n```"}]}
+        div_clones = b12.compute_pack_structural_diversity([clone_a, clone_b], ("rust",))
+        self.assertEqual(div_clones["unique_skeletons"], 1)
+        self.assertEqual(div_clones["mean_pairwise_jaccard"], 1.0)
+
+        # 4. v1.2 exact_filename_fidelity post-ENOENT <think> stays strictly in [180, 280] chars
+        mt = b12.generate_v1_2_multiturn_pack(count=320)
+        fid = [r for r in mt if r.get("pool") == "v1_1_multiturn_exact_filename_fidelity"]
+        self.assertGreater(len(fid), 0)
+        for r in fid:
+            rc = r["messages"][-1]["reasoning_content"]
+            self.assertGreaterEqual(len(rc), 180)
+            self.assertLessEqual(len(rc), 280)
 
 
 if __name__ == "__main__":

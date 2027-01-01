@@ -1,0 +1,164 @@
+{
+  "id": "terrain",
+  "answer": "4dac99a3f791a7d1790a45dc492b82b4c193d73e9e0274ce9db18615b9ab4d5f",
+  "grade": {
+    "passed": false,
+    "reason": "page.screenshot: Clipped area is either empty or outside the resulting image",
+    "warnings": [],
+    "runs": [
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "page.screenshot: Clipped area is either empty or outside the resulting image"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {},
+        "clip": {
+          "x": 32,
+          "y": 2583.4375,
+          "width": 296,
+          "height": 816
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "page.screenshot: Clipped area is either empty or outside the resulting image"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {},
+        "clip": {
+          "x": 32,
+          "y": 2642.875,
+          "width": 1216,
+          "height": 816
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "page.screenshot: Clipped area is either empty or outside the resulting image"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {},
+        "clip": {
+          "x": 32,
+          "y": 2583.4375,
+          "width": 296,
+          "height": 816
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "page.screenshot: Clipped area is either empty or outside the resulting image"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {},
+        "clip": {
+          "x": 32,
+          "y": 2583.433349609375,
+          "width": 296,
+          "height": 816
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "page.screenshot: Clipped area is either empty or outside the resulting image"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {},
+        "clip": {
+          "x": 32,
+          "y": 2642.88330078125,
+          "width": 1216,
+          "height": 816
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "page.screenshot: Clipped area is either empty or outside the resulting image"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {},
+        "clip": {
+          "x": 32,
+          "y": 2583.433349609375,
+          "width": 296,
+          "height": 816
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "page.screenshot: Clipped area is either empty or outside the resulting image"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {},
+        "clip": {
+          "x": 32,
+          "y": 2583.4375,
+          "width": 296,
+          "height": 816
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "page.screenshot: Clipped area is either empty or outside the resulting image"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {},
+        "clip": {
+          "x": 32,
+          "y": 2642.875,
+          "width": 1216,
+          "height": 816
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "page.screenshot: Clipped area is either empty or outside the resulting image"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {},
+        "clip": {
+          "x": 32,
+          "y": 2583.4375,
+          "width": 296,
+          "height": 816
+        }
+      }
+    ]
+  }
+}

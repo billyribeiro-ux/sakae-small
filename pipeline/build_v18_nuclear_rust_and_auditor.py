@@ -3,7 +3,7 @@
 
 Hard-evidence gates:
   1. Harvests all unique, non-overlapping Clean-PR PASS rows from
-     /Users/billyribeiro/sakae/trainer/releases/sakae_v3_clean/sft_train.jsonl
+     /Users/billyribeiro/sakae-max/trainer/releases/sakae_v3_clean/sft_train.jsonl
      (verified 0 overlap with evals/benchmarks/ship_auditor_bench_v2_2026.jsonl and
      existing sakae-small PASS prompts, exact 5-key JSON contract).
      Emits in `mode="instruct"` (matching SAB70 eval's enable_thinking=False) with
@@ -25,7 +25,7 @@ from typing import Any
 REPO_ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = REPO_ROOT / "data/sakae_clean_v10"
 RUST_CANON_DIR = REPO_ROOT / "study_canon_2026_12_10/rust_2024_canon"
-V3_CLEAN_SFT = Path("/Users/billyribeiro/sakae/trainer/releases/sakae_v3_clean/sft_train.jsonl")
+V3_CLEAN_SFT = Path("/Users/billyribeiro/sakae-max/trainer/releases/sakae_v3_clean/sft_train.jsonl")
 SAB70_BENCH = REPO_ROOT / "evals/benchmarks/ship_auditor_bench_v2_2026.jsonl"
 OUT_PATH = DATA_DIR / "v18_nuclear_rust_and_auditor.jsonl"
 

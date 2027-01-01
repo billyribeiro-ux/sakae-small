@@ -1,0 +1,8 @@
+{
+  "id": "polarity",
+  "answer": "22ecd0139643c249e026a10d5f81fa85e0cd79108338823dba37d476b1bd0039",
+  "grade": {
+    "passed": true,
+    "reason": "native_test_and_wasm_export"
+  }
+}

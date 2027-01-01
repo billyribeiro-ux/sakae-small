@@ -1,0 +1,11 @@
+{
+  "id": "readchunk",
+  "request": "2b347db6d84e00e8e662eb5c2205c1488ebb6c6f4ae0396ccd3443eb92166c9a",
+  "prompt": "6d55e9515a128c965f913ffc0aa99931882e5f53a8de744cdac19b6ad0965d69",
+  "input_tokens": 864,
+  "response": "0beb3cb91c5a458e7d14645676e688779bf2770f6e31e193bf2bd9aee4a635fb",
+  "tokens": 201,
+  "sequence": "62f1bd20f3c894a1b99e4799fb682075165fc3c12fdc0672ae4b781ecbe7b06b",
+  "finish": "stop",
+  "text": "```rust\n#![no_std]\n\npub fn frame<'a>(input: &mut &'a [u8]) -> Option<&'a [u8]> {\n    // Ensure we have at least 2 bytes for the header.\n    let (header, data) = input.split_at_checked(2)?;\n    \n    // Parse the length.\n    let size = u16::from_be_bytes([header[0], header[1]]) as usize;\n    \n    // CRITICAL FIX: Do not advance the main input pointer yet.\n    // If the payload is truncated (data.len() < size), we must return None\n    // and leave *input pointing to the original start of the frame.\n    let (out, tail) = data.split_at_checked(size)?;\n    \n    // Only advance the main input pointer after successfully parsing the header and payload.\n    *input = tail;\n    \n    Some(out)\n}\n```"
+}

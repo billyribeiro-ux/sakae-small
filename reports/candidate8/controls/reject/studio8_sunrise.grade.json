@@ -1,0 +1,84 @@
+{
+  "binding": "f9ec1cfb0e8b18ca09f3b9a69d7da08859635a1ea65ddc24f0c86dd738a1c8ea",
+  "doc": {
+    "runs": [
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": false,
+        "issues": [],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "studio8_sunrise-chromium-360-motion-initial.png",
+            "sha256": "f8c10348fb6c093358b1cc0dc53eff27853fb5a09180081f37f6c38a6cbf9f73"
+          },
+          "mid": {
+            "file": "studio8_sunrise-chromium-360-motion-mid.png",
+            "sha256": "f937f84e415f8e4241b1acff0b15262d77ba0e9899c84c3ca993cf1f443d44d9"
+          },
+          "end": {
+            "file": "studio8_sunrise-chromium-360-motion-end.png",
+            "sha256": "f937f84e415f8e4241b1acff0b15262d77ba0e9899c84c3ca993cf1f443d44d9"
+          },
+          "returning": {
+            "file": "studio8_sunrise-chromium-360-motion-returning.png",
+            "sha256": "f937f84e415f8e4241b1acff0b15262d77ba0e9899c84c3ca993cf1f443d44d9"
+          },
+          "recovered": {
+            "file": "studio8_sunrise-chromium-360-motion-recovered.png",
+            "sha256": "f8c10348fb6c093358b1cc0dc53eff27853fb5a09180081f37f6c38a6cbf9f73"
+          },
+          "back": {
+            "file": "studio8_sunrise-chromium-360-motion-back.png",
+            "sha256": "f937f84e415f8e4241b1acff0b15262d77ba0e9899c84c3ca993cf1f443d44d9"
+          }
+        },
+        "clip": {
+          "x": 14.40625,
+          "y": 68.15625,
+          "width": 331.1875,
+          "height": 186.28125
+        },
+        "audits": {
+          "initial": [],
+          "end": []
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": true,
+        "issues": [],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "studio8_sunrise-chromium-360-still-initial.png",
+            "sha256": "f8c10348fb6c093358b1cc0dc53eff27853fb5a09180081f37f6c38a6cbf9f73"
+          },
+          "early": {
+            "file": "studio8_sunrise-chromium-360-still-early.png",
+            "sha256": "f8c10348fb6c093358b1cc0dc53eff27853fb5a09180081f37f6c38a6cbf9f73"
+          },
+          "end": {
+            "file": "studio8_sunrise-chromium-360-still-end.png",
+            "sha256": "f8c10348fb6c093358b1cc0dc53eff27853fb5a09180081f37f6c38a6cbf9f73"
+          },
+          "back": {
+            "file": "studio8_sunrise-chromium-360-still-back.png",
+            "sha256": "f937f84e415f8e4241b1acff0b15262d77ba0e9899c84c3ca993cf1f443d44d9"
+          }
+        },
+        "clip": {
+          "x": 14.40625,
+          "y": 68.15625,
+          "width": 331.1875,
+          "height": 186.28125
+        }
+      }
+    ],
+    "warnings": []
+  }
+}

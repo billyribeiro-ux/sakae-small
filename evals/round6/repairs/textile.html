@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Woven Range</title>
+<style>
+*{box-sizing:border-box}
+body{background:var(--base);color:var(--ink);font:16px/1.55 system-ui;margin:0}
+main{max-width:1220px;margin:auto;padding:clamp(16px,4vw,56px)}
+header,footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header,output{font:700 .8rem/1.35 ui-monospace,monospace;letter-spacing:.06em}
+header{text-transform:uppercase;border-bottom:1px solid;padding-bottom:1em}
+h1{font:var(--weight,600) clamp(2.6rem,7.2vw,6.7rem)/1 var(--font,system-ui);letter-spacing:-.058em;margin:.26em 0}
+section{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr);gap:4vw;align-items:center;padding:22px 0}
+p{max-width:35ch;margin:1.1rem 0 1.7rem}
+button{background:var(--ink);color:var(--base);font:700 1rem system-ui;cursor:pointer;border:0;border-radius:var(--radius,0);padding:14px 22px}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:5px}
+svg,canvas{display:block;width:100%}
+canvas{height:clamp(290px,49vw,570px)}
+figure{margin:0}
+dialog{border:1px solid var(--ink);background:var(--base);color:var(--ink);padding:clamp(21px,4vw,42px);width:min(90vw,29rem)}
+dialog::backdrop{background:#111b22ba}
+h2{font:500 2.3rem/1.1 var(--font,system-ui);margin:10px 0}
+@media(prefers-reduced-motion:no-preference){dialog[open]{animation:arrive .18s ease-out}@keyframes arrive{from{opacity:0;transform:translateY(10px)}}}
+@media(max-width:740px){
+ section{grid-template-columns:minmax(0,1fr);gap:14px;padding-top:18px}
+ figure{grid-row:1}
+ canvas{height:min(85vw,43svh)}
+ svg{max-height:42svh}
+ p{margin:.55em 0 1em}
+ footer{gap:9px}
+}
+:root{--base:#f9f4e6;--ink:#212950;--radius:32px;}
+section{grid-template-columns:1fr 1fr}figure{grid-column:1;grid-row:1}@media(max-width:740px){section{grid-template-columns:1fr}}
+</style></head>
+<body>
+<main>
+<header><strong>Selvedge</strong><span>Fabric studies</span></header>
+<section>
+<article><h1>Woven Range</h1><p>An open weave, yarn dyed in small batches. Inspect the material and weight for this sample.</p>
+<footer><button type="button" aria-haspopup="dialog">Material</button><output></output></footer></article>
+<figure><svg viewBox="0 0 420 410" role="img" aria-label="Woven indigo and cream windowpane fabric">
+       <defs>
+       <pattern id="check" width="96" height="96" patternUnits="userSpaceOnUse">
+       <rect width="96" height="96" fill="#223561"/>
+       <path stroke="#e7deba" stroke-width="19" opacity=".8" d="M21 0V96M0 21H96"/>
+       <path stroke="#c46c4f" stroke-width="4" d="M44 0V96M0 44H96"/>
+       </pattern>
+       <pattern id="warp" width="6" height="6" patternUnits="userSpaceOnUse">
+       <path stroke="#f5f1c1" d="M1 0V6M0 1H6" opacity=".31"/><path stroke="#15172d" d="M4 0V6M0 4H6" opacity=".5"/>
+       </pattern></defs>
+       <rect width="420" height="410" fill="#d8d0bc"/>
+       <g transform="rotate(8 210 205)">
+       <rect x="60" y="46" width="304" height="332" fill="#857559"/>
+       <rect x="51" y="35" width="304" height="332" fill="url(#check)"/>
+       <rect x="51" y="35" width="304" height="332" fill="url(#warp)"/>
+       <path d="M51 339H355" stroke="#fff8d6" stroke-width="4" stroke-dasharray="6 3"/>
+       </g></svg></figure>
+</section>
+</main>
+<dialog aria-labelledby="record"><h2 id="record">Sample 08</h2><p>Indigo · 310 gsm<br>Wash cold and line dry. The fabric softens with use.</p><form method="dialog"><button>Return</button></form></dialog>
+<script type="module">
+const control=document.querySelector('main button');
+const status=document.querySelector('output');
+const modal=document.querySelector('dialog');
+control.onclick=()=>modal.showModal();
+modal.addEventListener('close',()=>control.focus({preventScroll:true}));
+</script>
+</body></html>

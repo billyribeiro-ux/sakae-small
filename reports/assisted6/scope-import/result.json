@@ -1,0 +1,149 @@
+{
+  "original": "222e5ec496493abfb07946e90cc44e9cba831ae4afb0ad73f5a999d12a5ec6c5",
+  "before": "import gsap from 'gsap';",
+  "after": "const gsap = window.gsap;",
+  "modified": "51b653db3bb31e83a6b4f44948d4e6dd364f63080c5515828b7a4f7ecc16ceac",
+  "grade": {
+    "passed": false,
+    "reason": "activation; interruption state; return state; reduced endpoint",
+    "warnings": [],
+    "runs": [
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "activation",
+          "interruption state",
+          "return state"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "scope-chromium-360-motion-initial.png",
+            "sha256": "2789fa8c27996a172e8767b435b5d8bd490fa85dd3c5c43cce9dea58dc0368e2"
+          },
+          "mid": {
+            "file": "scope-chromium-360-motion-mid.png",
+            "sha256": "c542fdbdfcb308d127d73adc51e9e60aee59110e8c29488eda61d75b6d438f89"
+          },
+          "end": {
+            "file": "scope-chromium-360-motion-end.png",
+            "sha256": "0e4ccb8b3e87f2679152baf9279fee34f503e09eb1091ee535cf8bc4b522d88a"
+          },
+          "recovered": {
+            "file": "scope-chromium-360-motion-recovered.png",
+            "sha256": "0e4ccb8b3e87f2679152baf9279fee34f503e09eb1091ee535cf8bc4b522d88a"
+          },
+          "back": {
+            "file": "scope-chromium-360-motion-back.png",
+            "sha256": "d4db02f339f63f31057e7e5eec84fcfed4bc7a66086db0aca6293bac86fc9d48"
+          }
+        },
+        "clip": {
+          "x": 0,
+          "y": 0,
+          "width": 360,
+          "height": 820
+        },
+        "violations": [],
+        "gl": {
+          "draws": 616,
+          "instances": 0,
+          "matrices": 77,
+          "perspective": 1
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "activation",
+          "interruption state",
+          "return state"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "scope-chromium-1280-motion-initial.png",
+            "sha256": "cc584446829ea9913119e58cc1438932fadea6838ccb75bf970d8dee4231cb00"
+          },
+          "mid": {
+            "file": "scope-chromium-1280-motion-mid.png",
+            "sha256": "5dbbf258cde62839d9f32da8456923e33e53d86ba313825e2a5f334187c092c4"
+          },
+          "end": {
+            "file": "scope-chromium-1280-motion-end.png",
+            "sha256": "333a3d9dc0a5ea9a0e2cb2f4d77d98dd3d61d3372782d42413752cd5074cfcb4"
+          },
+          "recovered": {
+            "file": "scope-chromium-1280-motion-recovered.png",
+            "sha256": "333a3d9dc0a5ea9a0e2cb2f4d77d98dd3d61d3372782d42413752cd5074cfcb4"
+          },
+          "back": {
+            "file": "scope-chromium-1280-motion-back.png",
+            "sha256": "896d06102db0d093c223444105cf9d4bc168c446ce50265b6e40d0c8f1af7eb0"
+          }
+        },
+        "clip": {
+          "x": 0,
+          "y": 0,
+          "width": 1280,
+          "height": 820
+        },
+        "violations": [],
+        "gl": {
+          "draws": 651,
+          "instances": 0,
+          "matrices": 77,
+          "perspective": 1
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "reduced endpoint",
+          "activation"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "scope-chromium-360-still-initial.png",
+            "sha256": "2789fa8c27996a172e8767b435b5d8bd490fa85dd3c5c43cce9dea58dc0368e2"
+          },
+          "early": {
+            "file": "scope-chromium-360-still-early.png",
+            "sha256": "a9df67d1e1e8ee3c7bc6b57b0d8d94d027c380ce9667e91ac5dc85a0f7e8926a"
+          },
+          "end": {
+            "file": "scope-chromium-360-still-end.png",
+            "sha256": "a9df67d1e1e8ee3c7bc6b57b0d8d94d027c380ce9667e91ac5dc85a0f7e8926a"
+          },
+          "back": {
+            "file": "scope-chromium-360-still-back.png",
+            "sha256": "a9df67d1e1e8ee3c7bc6b57b0d8d94d027c380ce9667e91ac5dc85a0f7e8926a"
+          }
+        },
+        "clip": {
+          "x": 0,
+          "y": 0,
+          "width": 360,
+          "height": 820
+        },
+        "gl": {
+          "draws": 427,
+          "instances": 0,
+          "matrices": 7,
+          "perspective": 1
+        }
+      }
+    ]
+  },
+  "affects_score": false
+}

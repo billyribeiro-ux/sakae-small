@@ -1,0 +1,186 @@
+{
+  "build-existing": {
+    "first": 8,
+    "after": 8,
+    "draws": [
+      {
+        "key": "build-existing-0",
+        "grade": "3e5eadd315bfbec68a9b3f3066c8069dbb4ea77e2b43ab3617c42aad4f2ffe6d",
+        "passed": true
+      },
+      {
+        "key": "build-existing-1",
+        "grade": "a3046f2e2c8db969acc902498e7e25592cefe63fa552e9e66731b1ca9737534d",
+        "passed": true
+      },
+      {
+        "key": "build-existing-2",
+        "grade": "f38abf4348c14b0fdad0a52b59e82f141c39e3c33a6a557a6f0d8ba857107753",
+        "passed": true
+      },
+      {
+        "key": "build-existing-3",
+        "grade": "eda3541650cab77ca837dd9b2a4e3f5ee181ec09f0c6e198438020a716cbf5f5",
+        "passed": true
+      },
+      {
+        "key": "build-existing-4",
+        "grade": "667a682947dc62178e76e0be6e0a5d2ce4a5314e72c64ce0bb9cb70014059761",
+        "passed": true
+      },
+      {
+        "key": "build-existing-5",
+        "grade": "9bc210ec2b579ea1dd810c554ff2272ac47a12fad72840e786d1e042184c7fa6",
+        "passed": true
+      },
+      {
+        "key": "build-existing-6",
+        "grade": "2ad32a8f0104512783ed89011114ea59cc52e328b782521999c8a3c756988168",
+        "passed": true
+      },
+      {
+        "key": "build-existing-7",
+        "grade": "a9fe5249c23b7b13890e14bd924fe64fbb97c62b16bf806b57025b90d043b4bb",
+        "passed": true
+      }
+    ]
+  },
+  "bug_fix-existing": {
+    "first": 8,
+    "after": 8,
+    "draws": [
+      {
+        "key": "bug_fix-existing-0",
+        "grade": "c0f94b7db17df649ffb03f6ff558fe620e3f1d9d134be06d29fda23ad26fc17a",
+        "passed": true
+      },
+      {
+        "key": "bug_fix-existing-1",
+        "grade": "a065aa5da640168260cf88acb8c4f19f114baefcf061ebada43cf825857c3b3e",
+        "passed": true
+      },
+      {
+        "key": "bug_fix-existing-2",
+        "grade": "3dedaf5781ea193099b608b892d0801907a77336beb3e7c43a5f8f447a87aa17",
+        "passed": true
+      },
+      {
+        "key": "bug_fix-existing-3",
+        "grade": "14eb82b95189b701651a6666da77a6a7589fa72d4c7d55bcdd5ae9396e345a9e",
+        "passed": true
+      },
+      {
+        "key": "bug_fix-existing-4",
+        "grade": "9b9d1820d1ac82bf5088233b045f567a7bcad524907f08fddd05561f425a46d0",
+        "passed": true
+      },
+      {
+        "key": "bug_fix-existing-5",
+        "grade": "14eb82b95189b701651a6666da77a6a7589fa72d4c7d55bcdd5ae9396e345a9e",
+        "passed": true
+      },
+      {
+        "key": "bug_fix-existing-6",
+        "grade": "24e96948313bd4f95fe058f3037eaa83d95b0f339a3a26d1a7deedaa99729235",
+        "passed": true
+      },
+      {
+        "key": "bug_fix-existing-7",
+        "grade": "32e370a1d5e940b7a22da8996e559d81a0769f86d26e72eae52dad3450819b00",
+        "passed": true
+      }
+    ]
+  },
+  "stress-build": {
+    "first": 0,
+    "after": 8,
+    "draws": [
+      {
+        "key": "stress-build-0",
+        "grade": "2aa17f262d6b32e8dda224806f36b00ccdb59bb32c9e0539a365ba3a8edb1f0f",
+        "passed": true
+      },
+      {
+        "key": "stress-build-1",
+        "grade": "30d29e979ca9cdb1e89e79a67012fb5bd17a41828b8538fac4b810f100df44f6",
+        "passed": true
+      },
+      {
+        "key": "stress-build-2",
+        "grade": "263be6cfaeaa0cf7aa0f11fab68b79db756561b28fa0269e2dc341145ab21b6d",
+        "passed": true
+      },
+      {
+        "key": "stress-build-3",
+        "grade": "98ef67c14e60dab2c025a70fa417f155f55a7cdeb428ff77a5207ebf63a5712f",
+        "passed": true
+      },
+      {
+        "key": "stress-build-4",
+        "grade": "48216bdc6fffb88ccdd5ba7d2aa0a24841f19b0a9cc239fd3997defcd6c6a054",
+        "passed": true
+      },
+      {
+        "key": "stress-build-5",
+        "grade": "2aa17f262d6b32e8dda224806f36b00ccdb59bb32c9e0539a365ba3a8edb1f0f",
+        "passed": true
+      },
+      {
+        "key": "stress-build-6",
+        "grade": "263be6cfaeaa0cf7aa0f11fab68b79db756561b28fa0269e2dc341145ab21b6d",
+        "passed": true
+      },
+      {
+        "key": "stress-build-7",
+        "grade": "5584821e62f016a1692f109f10ac811efc4680a11a1162b2f0be81360a7621c9",
+        "passed": true
+      }
+    ]
+  },
+  "stress-bug_fix": {
+    "first": 0,
+    "after": 8,
+    "draws": [
+      {
+        "key": "stress-bug_fix-0",
+        "grade": "40799515ca5ef2fc2d3398751907025af48b8308cd8820b6e3d785eb6735f27f",
+        "passed": true
+      },
+      {
+        "key": "stress-bug_fix-1",
+        "grade": "40799515ca5ef2fc2d3398751907025af48b8308cd8820b6e3d785eb6735f27f",
+        "passed": true
+      },
+      {
+        "key": "stress-bug_fix-2",
+        "grade": "40799515ca5ef2fc2d3398751907025af48b8308cd8820b6e3d785eb6735f27f",
+        "passed": true
+      },
+      {
+        "key": "stress-bug_fix-3",
+        "grade": "6ea6976bc12e5dd3ff3432fcc21fcbf6b853e4fcd8336d26cd4241f44fb14a7e",
+        "passed": true
+      },
+      {
+        "key": "stress-bug_fix-4",
+        "grade": "40799515ca5ef2fc2d3398751907025af48b8308cd8820b6e3d785eb6735f27f",
+        "passed": true
+      },
+      {
+        "key": "stress-bug_fix-5",
+        "grade": "153330aadb0ae1b70417dbfff62e74259886abb1d355557537e1ffbe43aec3c9",
+        "passed": true
+      },
+      {
+        "key": "stress-bug_fix-6",
+        "grade": "928846023b6e0cf2be0760f1f258eac7429e70db64f1ec84c6c88189148f779d",
+        "passed": true
+      },
+      {
+        "key": "stress-bug_fix-7",
+        "grade": "40799515ca5ef2fc2d3398751907025af48b8308cd8820b6e3d785eb6735f27f",
+        "passed": true
+      }
+    ]
+  }
+}

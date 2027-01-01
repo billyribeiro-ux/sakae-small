@@ -1,0 +1,9 @@
+{
+  "reward": -0.45,
+  "passed": false,
+  "reason": "cargo_test_failed",
+  "diagnostics": [
+    "error[E0308] L77:13: mismatched types — expected fn pointer, found closure"
+  ],
+  "id": "0c403b4b167b656190af92656fa9664d27cd04e0715c5b95d5d6d34ee3af787b"
+}

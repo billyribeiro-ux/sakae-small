@@ -1,0 +1,13 @@
+Trainable tensors 14
+Encoded 4
+Encoded 8
+Encoded 12
+Encoded 16
+Encoded 20
+Encoded 24
+Encoded 28
+Encoded 32
+Encoded 36
+Update 1 gradient norm 0.138504296541214
+Update 2 gradient norm 0.1229991614818573
+{'rows': 32, 'before': 1.0644997433845194, 'after': 1.063961930201957, 'lower': 22} {'rows': 4, 'before': 1.032160194116096, 'after': 1.0320500414665432, 'lower': 2}

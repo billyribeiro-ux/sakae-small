@@ -1,0 +1,11 @@
+{
+  "id": "queueframes",
+  "request": "67a06e787913ea8b3459637741ca9437ad54553a8d6a889d37dcfd728ffe061c",
+  "prompt": "acea945c1ffa725cf6b83765b51b98a26037c5126e2331dcd94e000c2d36ed6d",
+  "input_tokens": 390,
+  "response": "fb6cad31dcbbd9525d13587f9187c68eeffc4504e2ba79f49cffa8a598625c4f",
+  "tokens": 196,
+  "sequence": "c25732e619438190e0d73edd6170a09de2cbf3a82202246327589781c266307e",
+  "finish": "stop",
+  "text": "```rust\nuse std::collections::VecDeque;\n\npub fn push_frame(q: &mut VecDeque<String>, next: String, cap: usize) -> Vec<String> {\n    // Append the new frame\n    q.push_back(next);\n\n    // If capacity is zero, remove everything\n    if cap == 0 {\n        return q.drain(..).collect();\n    }\n\n    // Evict oldest frames until we have at most `cap` items\n    // Since we need to return the evicted ones in chronological order (oldest first),\n    // and the queue is ordered oldest -> newest, we can just pop from the front.\n    let mut evicted = Vec::new();\n    while q.len() > cap {\n        if let Some(oldest) = q.pop_front() {\n            evicted.push(oldest);\n        }\n    }\n\n    evicted\n}\n```"
+}

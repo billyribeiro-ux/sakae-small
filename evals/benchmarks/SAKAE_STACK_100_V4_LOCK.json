@@ -1,0 +1,15 @@
+{
+  "schema": "sakae-stack-100-v4-lock-v1",
+  "bench_path": "evals/benchmarks/sakae_stack_100_v4.jsonl",
+  "total_tasks": 100,
+  "tracks": {
+    "motion_gsap_lenis": 25,
+    "drizzle_sk37": 25,
+    "webgpu_shaders_wasm": 25,
+    "ide_agentic_20k": 25
+  },
+  "sha256": "50aefb42673757f0a79b97fa7bd17db2a6a01d3c6545f1e4d4eb53d56693364c",
+  "gold_self_test_passed": 100,
+  "negative_self_test_failed": 100,
+  "zero_bench200_sab70_leaks": true
+}

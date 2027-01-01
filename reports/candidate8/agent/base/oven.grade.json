@@ -1,0 +1,164 @@
+{
+  "binding": "7ab500ad7c33f03262ced6e1c61ee75eb44222fb9cfa0b623d17ee312415db23",
+  "doc": {
+    "runs": [
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": false,
+        "issues": [],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "oven-chromium-360-motion-initial.png",
+            "sha256": "f7f63af4e87910f265e1e726355e038fd9ae2e8acf96280aa939841d5d42aa4f"
+          },
+          "mid": {
+            "file": "oven-chromium-360-motion-mid.png",
+            "sha256": "9e893e6e60f9a2dc208fd8120c61808188b2c00e7e7cb2a6f7dd68f464e32923"
+          },
+          "end": {
+            "file": "oven-chromium-360-motion-end.png",
+            "sha256": "03018e2027d7a2549928f55a0c00de0b798fa0700f4fad69eb263062c5fde5ef"
+          },
+          "returning": {
+            "file": "oven-chromium-360-motion-returning.png",
+            "sha256": "69beb51968c69cf316d00e4660148b27419964176cf18d49c14f40daf737756f"
+          },
+          "recovered": {
+            "file": "oven-chromium-360-motion-recovered.png",
+            "sha256": "03018e2027d7a2549928f55a0c00de0b798fa0700f4fad69eb263062c5fde5ef"
+          },
+          "back": {
+            "file": "oven-chromium-360-motion-back.png",
+            "sha256": "f7f63af4e87910f265e1e726355e038fd9ae2e8acf96280aa939841d5d42aa4f"
+          }
+        },
+        "clip": {
+          "x": 16.203125,
+          "y": 71.1875,
+          "width": 327.59375,
+          "height": 184.265625
+        },
+        "audits": {
+          "initial": [],
+          "end": []
+        },
+        "start": {
+          "draws": 16,
+          "instances": 0,
+          "matrices": 4,
+          "perspective": 2
+        },
+        "end": {
+          "draws": 360,
+          "instances": 0,
+          "matrices": 170,
+          "perspective": 2
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 1280,
+        "reduced": false,
+        "issues": [],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "oven-chromium-1280-motion-initial.png",
+            "sha256": "70053840de69f5844661ac890cc494713e95f54ec8b834d5e7b45da1ef17793b"
+          },
+          "mid": {
+            "file": "oven-chromium-1280-motion-mid.png",
+            "sha256": "ed8c9112643f802cf6679c98f4d2f70c3f2a13713473e46c43452c61cf20df40"
+          },
+          "end": {
+            "file": "oven-chromium-1280-motion-end.png",
+            "sha256": "d9e61d4ecd773051e6f3660ba4853887fb57b76f9fb3484ddcd608c71f5c21a7"
+          },
+          "returning": {
+            "file": "oven-chromium-1280-motion-returning.png",
+            "sha256": "9f819243f05eb83030388ff7b1d5db81384799eb0d4b1d43a6bcc0a6f874f952"
+          },
+          "recovered": {
+            "file": "oven-chromium-1280-motion-recovered.png",
+            "sha256": "d9e61d4ecd773051e6f3660ba4853887fb57b76f9fb3484ddcd608c71f5c21a7"
+          },
+          "back": {
+            "file": "oven-chromium-1280-motion-back.png",
+            "sha256": "70053840de69f5844661ac890cc494713e95f54ec8b834d5e7b45da1ef17793b"
+          }
+        },
+        "clip": {
+          "x": 265,
+          "y": 146.15625,
+          "width": 750,
+          "height": 421.875
+        },
+        "audits": {
+          "initial": [],
+          "end": []
+        },
+        "start": {
+          "draws": 16,
+          "instances": 0,
+          "matrices": 4,
+          "perspective": 2
+        },
+        "end": {
+          "draws": 360,
+          "instances": 0,
+          "matrices": 171,
+          "perspective": 2
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": true,
+        "issues": [],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "oven-chromium-360-still-initial.png",
+            "sha256": "f7f63af4e87910f265e1e726355e038fd9ae2e8acf96280aa939841d5d42aa4f"
+          },
+          "early": {
+            "file": "oven-chromium-360-still-early.png",
+            "sha256": "03018e2027d7a2549928f55a0c00de0b798fa0700f4fad69eb263062c5fde5ef"
+          },
+          "end": {
+            "file": "oven-chromium-360-still-end.png",
+            "sha256": "03018e2027d7a2549928f55a0c00de0b798fa0700f4fad69eb263062c5fde5ef"
+          },
+          "back": {
+            "file": "oven-chromium-360-still-back.png",
+            "sha256": "f7f63af4e87910f265e1e726355e038fd9ae2e8acf96280aa939841d5d42aa4f"
+          }
+        },
+        "clip": {
+          "x": 16.203125,
+          "y": 71.1875,
+          "width": 327.59375,
+          "height": 184.265625
+        },
+        "start": {
+          "draws": 16,
+          "instances": 0,
+          "matrices": 4,
+          "perspective": 2
+        },
+        "end": {
+          "draws": 24,
+          "instances": 0,
+          "matrices": 8,
+          "perspective": 2
+        }
+      }
+    ],
+    "warnings": []
+  }
+}

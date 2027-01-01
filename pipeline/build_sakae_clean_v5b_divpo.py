@@ -4,7 +4,7 @@
 ZERO benchmark contamination: NEVER reads, imports, or inspects any benchmark file.
 Reads the canonical auditor system prompt directly from existing `data/sakae_clean_v5/divpo_train.jsonl`.
 
-Outputs under `/Users/billyribeiro/sakae-small/data/sakae_clean_v5b_divpo/`:
+Outputs under `/Users/billyribeiro/sakae-mini/data/sakae_clean_v5b_divpo/`:
   - `divpo_train.jsonl` (~670 high-signal pairs)
   - `divpo_valid.jsonl` (~251 disjoint valid pairs, >= 25 per pool, 25 VLM pairs)
   - `RELEASE_MANIFEST.json`

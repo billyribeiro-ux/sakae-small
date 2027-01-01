@@ -1,0 +1,159 @@
+{
+  "id": "spacing",
+  "answer": "d6125806eb1d9d28c4112badb766ec6e575f7a769de03fdebb2a6f3a25c8dfef",
+  "grade": {
+    "passed": false,
+    "reason": "event_directive_deprecated; control missing",
+    "warnings": [
+      "event_directive_deprecated",
+      "event_directive_deprecated",
+      "event_directive_deprecated"
+    ],
+    "runs": [
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "control missing"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "spacing-chromium-360-motion-initial.png",
+            "sha256": "ca50f96d490e03aa4e7714178b62cc4b5163342a64e26d5bb81b3e4b7f482a6e"
+          }
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "control missing"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "spacing-chromium-1280-motion-initial.png",
+            "sha256": "de57a05f1f7d61b53f42ebb1115dd8e76fbd6af3d738d3edb44275d5f2f56d1f"
+          }
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "control missing"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "spacing-chromium-360-still-initial.png",
+            "sha256": "ca50f96d490e03aa4e7714178b62cc4b5163342a64e26d5bb81b3e4b7f482a6e"
+          }
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "control missing"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "spacing-firefox-360-motion-initial.png",
+            "sha256": "efd0ddf9f57b092918243082d9002c22895c780e37c4db8dbc6e97579e7c3cd1"
+          }
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "control missing"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "spacing-firefox-1280-motion-initial.png",
+            "sha256": "24771b7bf315e7faa90a22f51db138ff07dc51eb7f15163f5723e6cfce91a29b"
+          }
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "control missing"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "spacing-firefox-360-still-initial.png",
+            "sha256": "efd0ddf9f57b092918243082d9002c22895c780e37c4db8dbc6e97579e7c3cd1"
+          }
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "control missing"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "spacing-webkit-360-motion-initial.png",
+            "sha256": "538251f923b30b1ecca33b7879b7c4198378f0b9f4180fd6e83b6a73cbed9b78"
+          }
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "control missing"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "spacing-webkit-1280-motion-initial.png",
+            "sha256": "aebd748addd11c15408bc6a740f8b87ac56ed6fb8d8fd85843bdbfe0a36417f5"
+          }
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "control missing"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "spacing-webkit-360-still-initial.png",
+            "sha256": "538251f923b30b1ecca33b7879b7c4198378f0b9f4180fd6e83b6a73cbed9b78"
+          }
+        }
+      }
+    ]
+  }
+}

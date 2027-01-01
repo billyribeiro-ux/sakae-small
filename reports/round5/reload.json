@@ -1,0 +1,142 @@
+{
+  "receipt": "a0f2205928fdefa584d842046d32641a49ee37832fb8f04ec4e1f6649f60c34f",
+  "driver": "9fc7fa953fa1cea2147fc0c6d673d26d6f58db563822aa483514d271c3aa2335",
+  "kind": "disposable CPU network",
+  "pairs": {
+    "v4_review_dpr": {
+      "lengths": [
+        160,
+        27,
+        152
+      ],
+      "loss": 1.1790119409561157
+    },
+    "v4_review_hinge": {
+      "lengths": [
+        207,
+        174,
+        27
+      ],
+      "loss": 1.1808862686157227
+    },
+    "v4_review_horizon": {
+      "lengths": [
+        166,
+        27,
+        158
+      ],
+      "loss": 1.1792138814926147
+    },
+    "v4_review_winding": {
+      "lengths": [
+        195,
+        213,
+        27
+      ],
+      "loss": 1.179198145866394
+    },
+    "v4_review_raf": {
+      "lengths": [
+        202,
+        27,
+        165
+      ],
+      "loss": 1.178704023361206
+    },
+    "v4_review_scrub": {
+      "lengths": [
+        175,
+        162,
+        27
+      ],
+      "loss": 1.1792280673980713
+    },
+    "v4_review_stagger": {
+      "lengths": [
+        184,
+        27,
+        171
+      ],
+      "loss": 1.1793242692947388
+    },
+    "v4_review_timeline": {
+      "lengths": [
+        165,
+        140,
+        27
+      ],
+      "loss": 1.1786837577819824
+    },
+    "v4_review_focus": {
+      "lengths": [
+        180,
+        27,
+        132
+      ],
+      "loss": 1.1788972616195679
+    },
+    "v4_review_columns": {
+      "lengths": [
+        176,
+        159,
+        27
+      ],
+      "loss": 1.1783521175384521
+    },
+    "v4_review_names": {
+      "lengths": [
+        154,
+        27,
+        160
+      ],
+      "loss": 1.178944706916809
+    },
+    "v4_review_session": {
+      "lengths": [
+        163,
+        139,
+        27
+      ],
+      "loss": 1.1775821447372437
+    },
+    "v4_review_queue": {
+      "lengths": [
+        181,
+        27,
+        162
+      ],
+      "loss": 1.1789422035217285
+    },
+    "v4_review_remount": {
+      "lengths": [
+        174,
+        193,
+        27
+      ],
+      "loss": 1.1797280311584473
+    },
+    "v4_review_retrydelay": {
+      "lengths": [
+        168,
+        27,
+        152
+      ],
+      "loss": 1.1788876056671143
+    },
+    "v4_review_percent": {
+      "lengths": [
+        185,
+        168,
+        27
+      ],
+      "loss": 1.1781607866287231
+    }
+  },
+  "norm": 0.18067091703414917,
+  "reload": true,
+  "reference": true,
+  "probe": {
+    "loss": 1.178462028503418,
+    "norm": 0.18742352724075317
+  }
+}

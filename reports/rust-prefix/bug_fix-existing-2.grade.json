@@ -1,0 +1,9 @@
+{
+  "reward": -0.35,
+  "passed": false,
+  "reason": "upload_contract_failed",
+  "diagnostics": [
+    "A slot was released before the asynchronous write completed."
+  ],
+  "id": "487a2f6f0578b193df213e380e825e73ac9642be56426ca12a3a22d2e147afd8"
+}

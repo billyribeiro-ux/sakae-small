@@ -1,0 +1,417 @@
+{
+  "inputs": "18eed26984421bbe371ea04cbbe653991e24f5a1ac562859c9e9ba3aa1160943",
+  "scans": [
+    {
+      "counts": {
+        "other_new": 70,
+        "sft_train": 5264,
+        "sft_train_targets": 5264,
+        "sft_valid": 547,
+        "sft_valid_targets": 547,
+        "dpo_v4_train": 1905,
+        "dpo_v4_train_targets": 1905,
+        "rejections": 1905,
+        "rlvr_v4_prompts": 192,
+        "frozen": 300,
+        "open": 12,
+        "long": 3
+      },
+      "highest": 0.7887323943661971,
+      "nearest": {
+        "studio8_balloon_question": [
+          0.4339622641509434,
+          "other_new#41"
+        ],
+        "studio8_balloon_visible": [
+          0.6406429391504018,
+          "other_new#8"
+        ],
+        "studio8_pod_question": [
+          0.3925233644859813,
+          "other_new#15"
+        ],
+        "studio8_pod_visible": [
+          0.6741176470588235,
+          "other_new#44"
+        ],
+        "studio8_hand_question": [
+          0.3893805309734513,
+          "other_new#39"
+        ],
+        "studio8_hand_visible": [
+          0.6833976833976834,
+          "other_new#46"
+        ],
+        "studio8_whale_question": [
+          0.4107142857142857,
+          "other_new#41"
+        ],
+        "studio8_whale_visible": [
+          0.6406429391504018,
+          "other_new#2"
+        ],
+        "studio8_blade_question": [
+          0.39622641509433965,
+          "other_new#15"
+        ],
+        "studio8_blade_visible": [
+          0.7274969173859432,
+          "other_new#44"
+        ],
+        "studio8_skip_question": [
+          0.41509433962264153,
+          "other_new#39"
+        ],
+        "studio8_skip_visible": [
+          0.6473372781065089,
+          "other_new#40"
+        ],
+        "studio8_sunrise_question": [
+          0.44660194174757284,
+          "other_new#41"
+        ],
+        "studio8_sunrise_visible": [
+          0.61557478368356,
+          "other_new#42"
+        ],
+        "studio8_fork_question": [
+          0.4,
+          "other_new#37"
+        ],
+        "studio8_fork_visible": [
+          0.7125307125307125,
+          "other_new#44"
+        ],
+        "studio8_tram_question": [
+          0.43333333333333335,
+          "other_new#61"
+        ],
+        "studio8_tram_visible": [
+          0.7381590705987489,
+          "other_new#62"
+        ],
+        "studio8_hinge_question": [
+          0.4,
+          "other_new#57"
+        ],
+        "studio8_hinge_visible": [
+          0.758109360518999,
+          "other_new#26"
+        ],
+        "studio8_stack_question": [
+          0.43859649122807015,
+          "other_new#53"
+        ],
+        "studio8_stack_visible": [
+          0.7394636015325671,
+          "other_new#48"
+        ],
+        "studio8_lid_question": [
+          0.45217391304347826,
+          "other_new#61"
+        ],
+        "studio8_lid_visible": [
+          0.7814258911819888,
+          "other_new#62"
+        ],
+        "studio8_lever_question": [
+          0.4067796610169492,
+          "other_new#57"
+        ],
+        "studio8_lever_visible": [
+          0.758109360518999,
+          "other_new#20"
+        ],
+        "studio8_lift_question": [
+          0.4424778761061947,
+          "other_new#53"
+        ],
+        "studio8_lift_visible": [
+          0.7656702025072324,
+          "other_new#48"
+        ],
+        "studio8_spool_question": [
+          0.4608695652173913,
+          "other_new#49"
+        ],
+        "studio8_spool_visible": [
+          0.7269372693726938,
+          "other_new#62"
+        ],
+        "studio8_gate_question": [
+          0.41739130434782606,
+          "other_new#57"
+        ],
+        "studio8_gate_visible": [
+          0.7433155080213903,
+          "other_new#26"
+        ],
+        "studio8_tide_question": [
+          0.411214953271028,
+          "other_new#39"
+        ],
+        "studio8_tide_visible": [
+          0.6555142503097894,
+          "other_new#40"
+        ],
+        "studio8_disc_question": [
+          0.4380952380952381,
+          "other_new#41"
+        ],
+        "studio8_disc_visible": [
+          0.6294536817102138,
+          "other_new#2"
+        ],
+        "studio8_arrow_question": [
+          0.4,
+          "other_new#15"
+        ],
+        "studio8_arrow_visible": [
+          0.6971569839307787,
+          "other_new#44"
+        ],
+        "studio8_needle_question": [
+          0.41509433962264153,
+          "other_new#11"
+        ],
+        "studio8_needle_visible": [
+          0.6555142503097894,
+          "other_new#34"
+        ],
+        "studio8_elevator_question": [
+          0.44660194174757284,
+          "other_new#13"
+        ],
+        "studio8_elevator_visible": [
+          0.6323877068557919,
+          "other_new#2"
+        ],
+        "studio8_fan_question": [
+          0.39622641509433965,
+          "other_new#15"
+        ],
+        "studio8_fan_visible": [
+          0.7274969173859432,
+          "other_new#10"
+        ],
+        "studio8_puck_question": [
+          0.41509433962264153,
+          "other_new#39"
+        ],
+        "studio8_puck_visible": [
+          0.6833976833976834,
+          "other_new#6"
+        ],
+        "studio8_tower_question": [
+          0.42016806722689076,
+          "other_new#53"
+        ],
+        "studio8_tower_visible": [
+          0.7771084337349398,
+          "other_new#54"
+        ],
+        "studio8_boom_question": [
+          0.47706422018348627,
+          "other_new#61"
+        ],
+        "studio8_boom_visible": [
+          0.7887323943661971,
+          "other_new#56"
+        ],
+        "studio8_liftbar_question": [
+          0.43636363636363634,
+          "other_new#57"
+        ],
+        "studio8_liftbar_visible": [
+          0.758109360518999,
+          "other_new#26"
+        ],
+        "studio8_stone_question": [
+          0.4424778761061947,
+          "other_new#27"
+        ],
+        "studio8_stone_visible": [
+          0.7771084337349398,
+          "other_new#48"
+        ],
+        "studio8_book_question": [
+          0.46846846846846846,
+          "other_new#61"
+        ],
+        "studio8_book_visible": [
+          0.7887323943661971,
+          "other_new#50"
+        ],
+        "studio8_rack_question": [
+          0.43636363636363634,
+          "other_new#51"
+        ],
+        "studio8_rack_visible": [
+          0.7323049001814882,
+          "other_new#20"
+        ],
+        "studio8_peg_question": [
+          0.4424778761061947,
+          "other_new#53"
+        ],
+        "studio8_peg_visible": [
+          0.7378455672068637,
+          "other_new#54"
+        ],
+        "studio8_shuttle_question": [
+          0.47706422018348627,
+          "other_new#49"
+        ],
+        "studio8_shuttle_visible": [
+          0.7814258911819888,
+          "other_new#24"
+        ],
+        "seedling": [
+          0.35251798561151076,
+          "other_new#65"
+        ],
+        "stapler": [
+          0.4012345679012346,
+          "other_new#66"
+        ],
+        "sled": [
+          0.362962962962963,
+          "other_new#67"
+        ],
+        "safe": [
+          0.40372670807453415,
+          "other_new#68"
+        ],
+        "beacon": [
+          0.362962962962963,
+          "other_new#65"
+        ],
+        "chess": [
+          0.40372670807453415,
+          "other_new#66"
+        ],
+        "parcel": [
+          0.35251798561151076,
+          "other_new#65"
+        ],
+        "mic": [
+          0.40372670807453415,
+          "other_new#66"
+        ]
+      }
+    },
+    {
+      "counts": {
+        "other_new": 23,
+        "sft_train": 5264,
+        "sft_train_targets": 5264,
+        "sft_valid": 547,
+        "sft_valid_targets": 547,
+        "dpo_v4_train": 1905,
+        "dpo_v4_train_targets": 1905,
+        "rejections": 1905,
+        "rlvr_v4_prompts": 192,
+        "frozen": 300,
+        "open": 12,
+        "long": 3
+      },
+      "highest": 0.7887755102040817,
+      "nearest": {
+        "studio8_tide_rejected": [
+          0.6311881188118812,
+          "other_new#4"
+        ],
+        "studio8_disc_rejected": [
+          0.6121951219512195,
+          "other_new#5"
+        ],
+        "studio8_arrow_rejected": [
+          0.6727716727716728,
+          "other_new#6"
+        ],
+        "studio8_needle_rejected": [
+          0.6477419354838709,
+          "other_new#7"
+        ],
+        "studio8_elevator_rejected": [
+          0.6121951219512195,
+          "other_new#2"
+        ],
+        "studio8_fan_rejected": [
+          0.6727716727716728,
+          "other_new#3"
+        ],
+        "studio8_puck_rejected": [
+          0.6477419354838709,
+          "other_new#4"
+        ],
+        "studio8_tower_rejected": [
+          0.7827868852459017,
+          "other_new#11"
+        ],
+        "studio8_boom_rejected": [
+          0.7706057596822244,
+          "other_new#12"
+        ],
+        "studio8_liftbar_rejected": [
+          0.695575221238938,
+          "other_new#13"
+        ],
+        "studio8_stone_rejected": [
+          0.7887755102040817,
+          "other_new#14"
+        ],
+        "studio8_book_rejected": [
+          0.7706057596822244,
+          "other_new#9"
+        ],
+        "studio8_rack_rejected": [
+          0.695575221238938,
+          "other_new#10"
+        ],
+        "studio8_peg_rejected": [
+          0.7887755102040817,
+          "other_new#11"
+        ],
+        "studio8_shuttle_rejected": [
+          0.7291666666666666,
+          "other_new#9"
+        ],
+        "seedling": [
+          0.35251798561151076,
+          "other_new#18"
+        ],
+        "stapler": [
+          0.4012345679012346,
+          "other_new#19"
+        ],
+        "sled": [
+          0.362962962962963,
+          "other_new#20"
+        ],
+        "safe": [
+          0.40372670807453415,
+          "other_new#21"
+        ],
+        "beacon": [
+          0.362962962962963,
+          "other_new#18"
+        ],
+        "chess": [
+          0.40372670807453415,
+          "other_new#19"
+        ],
+        "parcel": [
+          0.35251798561151076,
+          "other_new#18"
+        ],
+        "mic": [
+          0.40372670807453415,
+          "other_new#19"
+        ]
+      }
+    }
+  ],
+  "history": 0.19118522930315665,
+  "count": 313
+}

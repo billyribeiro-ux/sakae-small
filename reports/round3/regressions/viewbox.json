@@ -1,0 +1,4 @@
+{
+  "verdict": "FAIL",
+  "replacement": "export const fit = (w:number,h:number,x:number,y:number) => Math.min(1,x/w,y/h)"
+}

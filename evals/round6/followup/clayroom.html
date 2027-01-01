@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kiln Notes</title>
+<style>
+*{box-sizing:border-box}
+body{background:var(--base);color:var(--ink);font:16px/1.55 system-ui;margin:0}
+main{max-width:1220px;margin:auto;padding:clamp(16px,4vw,56px)}
+header,footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header,output{font:700 .8rem/1.35 ui-monospace,monospace;letter-spacing:.06em}
+header{text-transform:uppercase;border-bottom:1px solid;padding-bottom:1em}
+h1{font:var(--weight,600) clamp(2.6rem,7.2vw,6.7rem)/1 var(--font,system-ui);letter-spacing:-.058em;margin:.26em 0}
+section{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr);gap:4vw;align-items:center;padding:22px 0}
+p{max-width:35ch;margin:1.1rem 0 1.7rem}
+button{background:var(--ink);color:var(--base);font:700 1rem system-ui;cursor:pointer;border:0;border-radius:var(--radius,0);padding:14px 22px}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:5px}
+svg,canvas{display:block;width:100%}
+canvas{height:clamp(290px,49vw,570px)}
+figure{margin:0}
+dialog{border:1px solid var(--ink);background:var(--base);color:var(--ink);padding:clamp(21px,4vw,42px);width:min(90vw,29rem)}
+dialog::backdrop{background:#111b22ba}
+h2{font:500 2.3rem/1.1 var(--font,system-ui);margin:10px 0}
+@media(prefers-reduced-motion:no-preference){dialog[open]{animation:arrive .18s ease-out}@keyframes arrive{from{opacity:0;transform:translateY(10px)}}}
+@media(max-width:740px){
+ section{grid-template-columns:minmax(0,1fr);gap:14px;padding-top:18px}
+ figure{grid-row:1}
+ canvas{height:min(85vw,43svh)}
+ svg{max-height:42svh}
+ p{margin:.55em 0 1em}
+ footer{gap:9px}
+}
+:root{--base:#f5e6d7;--ink:#813920;--font:Georgia;--weight:400}
+section{grid-template-columns:1fr 1fr}figure{grid-column:1;grid-row:1}@media(max-width:740px){section{grid-template-columns:1fr}}
+</style></head>
+<body>
+<main>
+<header><strong>Field ceramics</strong><span>Stoneware studio</span></header>
+<section>
+<article><h1>Kiln Notes</h1><p>Follow the final glaze firing in our brick kiln.</p>
+<footer><button type="button" aria-haspopup="dialog">Check firing</button><output></output></footer></article>
+<figure><svg role="img" aria-label="Three hand-thrown bowls" viewBox="0 0 430 390"><rect width="430" height="390" fill="#a54528"/><circle cx="219" cy="198" r="162" fill="#ffad51"/>
+<g fill="#e8dec3" stroke="#79382b" stroke-width="4"><path d="M108 235h214q-15 88 -107 88T108 235"/><ellipse cx="215.0" cy="235" rx="107.0" ry="19" fill="#9f4730"/><path d="M98 183h220q-15 88 -110 88T98 183"/><ellipse cx="208.0" cy="183" rx="110.0" ry="19" fill="#9f4730"/><path d="M118 126h216q-15 88 -108 88T118 126"/><ellipse cx="226.0" cy="126" rx="108.0" ry="19" fill="#9f4730"/></g></svg></figure>
+</section>
+</main>
+<dialog aria-labelledby="record"><h2 id="record">Batch C7</h2><p>Stoneware · 1260 °C</p><form method="dialog"><button>Return</button></form></dialog>
+<script type="module">
+const control=document.querySelector('main button');
+const status=document.querySelector('output');
+const modal=document.querySelector('dialog');
+control.onclick=()=>modal.showModal();
+modal.addEventListener('close',()=>control.focus({preventScroll:true}));
+</script>
+</body></html>

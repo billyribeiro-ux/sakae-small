@@ -1,0 +1,175 @@
+{
+  "id": "plum",
+  "answer": "bd35a42947270cb81e5839edad85e73bd5614155285404f3d3a2a2218b95325c",
+  "grade": {
+    "passed": false,
+    "reason": "accessibility; named modal; locator.evaluate: Timeout 2100ms exceeded.; endpoint visible initially",
+    "warnings": [],
+    "runs": [
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "accessibility",
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "plum-chromium-360-motion-initial.png",
+            "sha256": "a4c5108fe3b4588325f20bf22e5553c94a6e9489a87cb23456f590a4f7bb434c"
+          }
+        },
+        "violations": [
+          "color-contrast"
+        ]
+      },
+      {
+        "name": "chromium",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "accessibility",
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "plum-chromium-1280-motion-initial.png",
+            "sha256": "cea26e9fe0cb684b58b59c7509686818c61292f3fc25f433f1e248131c1f66d4"
+          }
+        },
+        "violations": [
+          "color-contrast"
+        ]
+      },
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "endpoint visible initially",
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "plum-chromium-360-still-initial.png",
+            "sha256": "3e0e8510154754d172e1a155692945de828bf9d1d841d87e54830d3e0b069167"
+          }
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "plum-firefox-360-motion-initial.png",
+            "sha256": "3898ce633b747b4843aa9d61078f31c529b161082fc3ca5a6486090b9e7b2003"
+          }
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "plum-firefox-1280-motion-initial.png",
+            "sha256": "617a512821b0890246cbbf6d3d9cb804f1b6fffcaccd82ba2799568aa35e5889"
+          }
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "endpoint visible initially",
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "plum-firefox-360-still-initial.png",
+            "sha256": "910eb0dd0a81ff882cb7688e3a933e04c46f5b167224f69b24ed23f652e153e8"
+          }
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "plum-webkit-360-motion-initial.png",
+            "sha256": "94a2e05fe816d6ed778a97737098414fd9b739ce853d1080d7edc3d3ecc40c24"
+          }
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "plum-webkit-1280-motion-initial.png",
+            "sha256": "8f5d67a68526001b220a06e09deacc6593ab9284066abe65432440db8ac32564"
+          }
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "endpoint visible initially",
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "plum-webkit-360-still-initial.png",
+            "sha256": "1aabbd52531d4e98ed02395b4a8c6748a8cb7b5b7f7d34634f12db047c007dac"
+          }
+        }
+      }
+    ]
+  }
+}

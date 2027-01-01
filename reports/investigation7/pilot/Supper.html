@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Supper series</title>
+<style>
+body{margin:0;background:#f7f3e8;color:#332211}
+main{max-width:64rem;margin:auto;padding:4rem 1rem}
+h1{font:italic 4rem Georgia;margin:0 0 1rem 0}
+h1::first-letter{font-size:9rem;color:#721c26}
+h1{border:4px double #721c26;padding:1rem 2rem}
+button{background:#721c26;color:#fff;border:0;padding:.8em 1.5em;font:1rem system-ui}
+dialog{color:inherit;padding:2rem;border:0;max-width:min(22rem,70vw)}
+dialog::backdrop{background:#221109aa}
+</style></head><body>
+<main>
+<h1>Supper series</h1>
+<button id="show">Show menu</button>
+</main>
+<dialog aria-labelledby="menu"><h2 id="menu">Winter tasting</h2><p>Courses including Pear and Fennel</p>
+<form method="dialog"><button autofocus>Close</button></form></dialog>
+<script>
+const btn = document.querySelector('#show')
+const sheet = document.querySelector('dialog')
+const opener = btn
+opener.onclick = () => sheet.showModal()
+sheet.onclose = () => opener.focus()
+</script></body></html>

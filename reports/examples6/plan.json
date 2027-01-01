@@ -1,0 +1,1226 @@
+{
+  "kind": "one project example per known brief",
+  "first_pass": false,
+  "training": false,
+  "feedback": false,
+  "code": "860d82bdd701d209f2abb3952b9678c91e9b386f22f799a5c8fd88adbbed7066",
+  "source": "0963cd45b58d1f55f88cbcece29db1076d36313f07e08fddf1bc5c193b402dd4",
+  "public": "4adf8c336dd12131244d2d9051e198ba99d462e38b998b8794c8c012e6d181b4",
+  "seed": 20270106,
+  "batch": 13,
+  "params": {
+    "temp": 0.3,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "cap": 4608,
+  "thinking": false,
+  "penalty": 1.0,
+  "weights": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "inputs": {
+    "tilebytes": {
+      "task": "5ae07a4cdbce2193cc88d97c150b67895a620d07c9a865b4bafc7925dffdd655",
+      "example": "atelier_bounds_rgba",
+      "row": "39f29ca265dd48deb4c11b471c5b266f6175bfa884b38251b3d8d2850706c119",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are Sakae, a software engineer. The previous exchange demonstrates a related solution from the project. Solve only the last request. Follow its exact output contract, even when it differs from the example. Adapt the technique to the new requirements. Use no unrelated example names, text, files, or extra explanation. Check boundaries, compilation, and exact behavior before answering."
+        },
+        {
+          "role": "user",
+          "content": "Export ink_box(&[u8], width: u32) -> Vec<u32> to JavaScript with wasm-bindgen. Find the top-left-inclusive, bottom-right-exclusive bounds of nontransparent pixels in a row-major RGBA8 tile. Return [left,top,right,bottom]. Return an empty vector for zero width, incomplete rows, no ink or unrepresentable height.\nSupply one complete Rust 2024 library in a rust code fence, with no unsafe code or warnings."
+        },
+        {
+          "role": "assistant",
+          "content": "```rust\nuse wasm_bindgen::prelude::*;\n\n#[wasm_bindgen]\npub fn ink_box(rgba: &[u8], width: u32) -> Vec<u32> {\n    let Some(stride) = (width as usize).checked_mul(4).filter(|&n| n > 0) else {\n        return vec![];\n    };\n    if !rgba.len().is_multiple_of(stride) || u32::try_from(rgba.len() / stride).is_err() {\n        return vec![];\n    }\n    let (mut l, mut t, mut r, mut b) = (width, u32::MAX, 0, 0);\n    for (i, px) in rgba.chunks_exact(4).enumerate() {\n        if px[3] == 0 { continue; }\n        let (x, y) = ((i % width as usize) as u32, (i / width as usize) as u32);\n        l = l.min(x);\n        t = t.min(y);\n        r = r.max(x + 1);\n        b = b.max(y + 1);\n    }\n    if r == 0 { vec![] } else { vec![l, t, r, b] }\n}\n```"
+        },
+        {
+          "role": "user",
+          "content": "Implement pub fn texture_bytes(w:u32,h:u32,align:u32)->Option<u64> for a WebGPU upload. Each RGBA row is padded up to a multiple of align bytes. Require nonzero dimensions and a nonzero power-of-two alignment. Return None on overflow.\nReturn one rust fence containing the Rust 2024 library with the requested public API at crate root. No unsafe code or warnings. Available dependencies include Tokio (full), Axum and DashMap."
+        }
+      ],
+      "tools": null
+    },
+    "queueframes": {
+      "task": "a972f4387130fc2a99440036cc300b280af618d137f35382278b361486688368",
+      "example": "atelier_evict",
+      "row": "c3d68d04c6bf7466d299f76d6e6e1ba68c7f4e424007fc5688fe3aa383dde123",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are Sakae, a software engineer. The previous exchange demonstrates a related solution from the project. Solve only the last request. Follow its exact output contract, even when it differs from the example. Adapt the technique to the new requirements. Use no unrelated example names, text, files, or extra explanation. Check boundaries, compilation, and exact behavior before answering."
+        },
+        {
+          "role": "user",
+          "content": "Fix this stale texture eviction function. Keep the newest record per key while retaining original chronological order among survivors. IDs are string keys, payloads are owned bytes. Avoid cloning payloads.\n```rust\nuse std::collections::HashSet;\n\npub fn evict(items: &mut Vec<(String, Vec<u8>)>) {\n    let mut seen = HashSet::new();\n    items.retain(|(id, _)| seen.insert(id.clone()));\n    items.reverse();\n}\n```\nSupply one complete Rust 2024 library in a rust code fence, with no unsafe code or warnings."
+        },
+        {
+          "role": "assistant",
+          "content": "```rust\nuse std::collections::HashSet;\n\npub fn evict(items: &mut Vec<(String, Vec<u8>)>) {\n    let mut seen = HashSet::new();\n    items.reverse();\n    items.retain(|(id, _)| seen.insert(id.clone()));\n    items.reverse();\n}\n```"
+        },
+        {
+          "role": "user",
+          "content": "Design pub fn push_frame(q:&mut std::collections::VecDeque<String>, next:String, cap:usize)->Vec<String>. Append next, then evict and return all surplus frames oldest first. The new limit may shrink to zero. Move strings without cloning their contents.\nReturn one rust fence containing the Rust 2024 library with the requested public API at crate root. No unsafe code or warnings. Available dependencies include Tokio (full), Axum and DashMap."
+        }
+      ],
+      "tools": null
+    },
+    "flight": {
+      "task": "c948c729c679199efad4ae8aa439ae4415f6d282d5b98a4786791c673d0d7181",
+      "example": "studio_watch",
+      "row": "d05297592c77f88e5d8bad16e13d5aa6742ccf1f2a346b5f52dd8223db0259d7",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are Sakae, a software engineer. The previous exchange demonstrates a related solution from the project. Solve only the last request. Follow its exact output contract, even when it differs from the example. Adapt the technique to the new requirements. Use no unrelated example names, text, files, or extra explanation. Check boundaries, compilation, and exact behavior before answering."
+        },
+        {
+          "role": "user",
+          "content": "In a Tokio frame scheduler implement newer(rx: &mut watch::Receiver<u64>, seen: u64) as an async function. Return the newest frame ID if strictly newer, otherwise wait. Handle disconnection by returning None after any unseen last value.\nSupply one Rust 2024 library in a rust code block with regression tests."
+        },
+        {
+          "role": "assistant",
+          "content": "```rust\nuse tokio::sync::watch;\n/// Wait until a frame newer than seen exists, even when the last writer has just left.\npub async fn newer(rx: &mut watch::Receiver<u64>, seen: u64) -> Option<u64> {\n    loop {\n        let frame = *rx.borrow_and_update();\n        if frame > seen {\n            return Some(frame);\n        }\n        rx.changed().await.ok()?;\n    }\n}\n#[tokio::test]\nasync fn snapshot_precedes_close() {\n    let (tx, mut rx) = watch::channel(12);\n    assert_eq!(newer(&mut rx, 2).await, Some(12));\n    tx.send(14).unwrap();\n    drop(tx);\n    assert_eq!(newer(&mut rx, 12).await, Some(14));\n    assert_eq!(newer(&mut rx, 14).await, None);\n}\n```"
+        },
+        {
+          "role": "user",
+          "content": "Provide pub async fn latest(rx:&mut tokio::sync::watch::Receiver<u64>)->Option<u64>. Return the next unseen render version and mark the newest value seen. The initial version is already seen. After the sender closes, an unseen last change is delivered once before None. Do not block an executor thread.\nReturn one rust fence containing the Rust 2024 library with the requested public API at crate root. No unsafe code or warnings. Available dependencies include Tokio (full), Axum and DashMap."
+        }
+      ],
+      "tools": null
+    },
+    "foldclip": {
+      "task": "9d2733c5b23f92f28c32f79f080efc192ee8ee5dc78be8590b99b461374cb1e5",
+      "example": "atelier_lease",
+      "row": "ae1c147ef785d421224b3f8b3e1b8de5debb5b78daf58d4006a62d9ec7473196",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are Sakae, a software engineer. The previous exchange demonstrates a related solution from the project. Solve only the last request. Follow its exact output contract, even when it differs from the example. Adapt the technique to the new requirements. Use no unrelated example names, text, files, or extra explanation. Check boundaries, compilation, and exact behavior before answering."
+        },
+        {
+          "role": "user",
+          "content": "In a Rust asset server implement take_slot(&AtomicUsize, limit: usize) -> Option<Slot> with a borrowed RAII guard. Enforce the cap across threads, never overflow, and release exactly one slot on drop including unwinding. The counter is only an occupancy count.\nSupply one complete Rust 2024 library in a rust code fence, with no unsafe code or warnings."
+        },
+        {
+          "role": "assistant",
+          "content": "```rust\nuse std::sync::atomic::{AtomicUsize, Ordering};\n\n#[must_use]\npub struct Slot<'a>(&'a AtomicUsize);\n\npub fn take_slot(used: &AtomicUsize, limit: usize) -> Option<Slot<'_>> {\n    // Lazy evaluation avoids incrementing usize::MAX even in debug builds.\n    used.try_update(Ordering::Relaxed, Ordering::Relaxed, |n| {\n        (n < limit).then(|| n + 1)\n    }).ok().map(|_| Slot(used))\n}\n\nimpl Drop for Slot<'_> {\n    fn drop(&mut self) {\n        self.0.fetch_sub(1, Ordering::Relaxed);\n    }\n}\n```"
+        },
+        {
+          "role": "user",
+          "content": "Write pub fn clip_span(start:i64,end:i64,limit:i64)->Option<std::ops::Range<i64>>. Clip a half-open time interval against [0, limit). Empty, backwards and disjoint intervals have no result. Handle extreme timestamps exactly.\nReturn one rust fence containing the Rust 2024 library with the requested public API at crate root. No unsafe code or warnings. Available dependencies include Tokio (full), Axum and DashMap."
+        }
+      ],
+      "tools": null
+    },
+    "thumbs": {
+      "task": "693929a72c500e267609b0812c4a0be56d88c593b3eec47b72bdc96e6b3ea9ae",
+      "example": "atelier_evict",
+      "row": "c3d68d04c6bf7466d299f76d6e6e1ba68c7f4e424007fc5688fe3aa383dde123",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are Sakae, a software engineer. The previous exchange demonstrates a related solution from the project. Solve only the last request. Follow its exact output contract, even when it differs from the example. Adapt the technique to the new requirements. Use no unrelated example names, text, files, or extra explanation. Check boundaries, compilation, and exact behavior before answering."
+        },
+        {
+          "role": "user",
+          "content": "Fix this stale texture eviction function. Keep the newest record per key while retaining original chronological order among survivors. IDs are string keys, payloads are owned bytes. Avoid cloning payloads.\n```rust\nuse std::collections::HashSet;\n\npub fn evict(items: &mut Vec<(String, Vec<u8>)>) {\n    let mut seen = HashSet::new();\n    items.retain(|(id, _)| seen.insert(id.clone()));\n    items.reverse();\n}\n```\nSupply one complete Rust 2024 library in a rust code fence, with no unsafe code or warnings."
+        },
+        {
+          "role": "assistant",
+          "content": "```rust\nuse std::collections::HashSet;\n\npub fn evict(items: &mut Vec<(String, Vec<u8>)>) {\n    let mut seen = HashSet::new();\n    items.reverse();\n    items.retain(|(id, _)| seen.insert(id.clone()));\n    items.reverse();\n}\n```"
+        },
+        {
+          "role": "user",
+          "content": "Fix the thumbnail cache. Concurrent calls must atomically insert 1 on a miss, otherwise increment the existing hit count without wrapping at u64::MAX. Return the updated count. Avoid a guard deadlock.\n```rust\npub fn hit(m:&dashmap::DashMap<String,u64>,key:String)->u64{\n let mut count=m.entry(key).or_insert(0);\n *count=count.wrapping_add(1);\n *count\n}\n```\nReturn one rust fence containing the Rust 2024 library with the requested public API at crate root. No unsafe code or warnings. Available dependencies include Tokio (full), Axum and DashMap."
+        }
+      ],
+      "tools": null
+    },
+    "readchunk": {
+      "task": "9d31cb518763a4095c61641e9e6b0f68632d4040beb01eaa7b0ec1e56363615d",
+      "example": "atelier_lease",
+      "row": "ae1c147ef785d421224b3f8b3e1b8de5debb5b78daf58d4006a62d9ec7473196",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are Sakae, a software engineer. The previous exchange demonstrates a related solution from the project. Solve only the last request. Follow its exact output contract, even when it differs from the example. Adapt the technique to the new requirements. Use no unrelated example names, text, files, or extra explanation. Check boundaries, compilation, and exact behavior before answering."
+        },
+        {
+          "role": "user",
+          "content": "In a Rust asset server implement take_slot(&AtomicUsize, limit: usize) -> Option<Slot> with a borrowed RAII guard. Enforce the cap across threads, never overflow, and release exactly one slot on drop including unwinding. The counter is only an occupancy count.\nSupply one complete Rust 2024 library in a rust code fence, with no unsafe code or warnings."
+        },
+        {
+          "role": "assistant",
+          "content": "```rust\nuse std::sync::atomic::{AtomicUsize, Ordering};\n\n#[must_use]\npub struct Slot<'a>(&'a AtomicUsize);\n\npub fn take_slot(used: &AtomicUsize, limit: usize) -> Option<Slot<'_>> {\n    // Lazy evaluation avoids incrementing usize::MAX even in debug builds.\n    used.try_update(Ordering::Relaxed, Ordering::Relaxed, |n| {\n        (n < limit).then(|| n + 1)\n    }).ok().map(|_| Slot(used))\n}\n\nimpl Drop for Slot<'_> {\n    fn drop(&mut self) {\n        self.0.fetch_sub(1, Ordering::Relaxed);\n    }\n}\n```"
+        },
+        {
+          "role": "user",
+          "content": "Repair this length-prefixed frame parser. Read an unsigned 16-bit big-endian byte count followed by exactly that many bytes. Borrow the payload and advance the slice past it only when complete. A zero-length frame is valid.\n```rust\npub fn frame<'a>(input:&mut &'a [u8])->Option<&'a [u8]>{\n let (header,data)=input.split_at_checked(2)?;\n let size=u16::from_be_bytes([header[0],header[1]]) as usize;\n *input=data;let (out,tail)=data.split_at_checked(size)?;\n *input=tail;\n Some(out)\n}\n```\nReturn one rust fence containing the Rust 2024 library with the requested public API at crate root. No unsafe code or warnings. Available dependencies include Tokio (full), Axum and DashMap."
+        }
+      ],
+      "tools": null
+    },
+    "lane": {
+      "task": "72da80fc974f3baa2b1ce3703031f182aac9f39bbcf52b4ad7929dc501006b21",
+      "example": "studio_commit",
+      "row": "bff25f73f6319520ce0a65e7ff82c17aa24deb70f17203aae2c4ac75f58b74e1",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are Sakae, a software engineer. The previous exchange demonstrates a related solution from the project. Solve only the last request. Follow its exact output contract, even when it differs from the example. Adapt the technique to the new requirements. Use no unrelated example names, text, files, or extra explanation. Check boundaries, compilation, and exact behavior before answering."
+        },
+        {
+          "role": "user",
+          "content": "Fix the incorrect error type in this Tokio transaction completion function. A vanished sender maps to the string writer gone. A writer rejection must keep its own error.\n```rust\nuse tokio::sync::oneshot;\npub async fn commit(rx: oneshot::Receiver<Result<u64, String>>) -> Result<u64, String> {\n    rx.await.map_err(|_| String::from(\"writer gone\"))\n}\n```\nSupply one Rust 2024 library in a rust code block with regression tests."
+        },
+        {
+          "role": "assistant",
+          "content": "```rust\nuse tokio::sync::oneshot;\npub async fn commit(rx: oneshot::Receiver<Result<u64, String>>) -> Result<u64, String> {\n    rx.await.map_err(|_| String::from(\"writer gone\"))?\n}\n#[tokio::test]\nasync fn keeps_domain_failure() {\n    let (tx, rx) = oneshot::channel();\n    tx.send(Err(String::from(\"full\"))).unwrap();\n    assert_eq!(commit(rx).await, Err(String::from(\"full\")));\n    let (tx, rx) = oneshot::channel();\n    drop(tx);\n    assert_eq!(commit(rx).await, Err(String::from(\"writer gone\")));\n}\n```"
+        },
+        {
+          "role": "user",
+          "content": "Fix a nonblocking thumbnail admission helper. Return one owned Tokio permit if available and a static error \"closed\" or \"full\" otherwise. The caller must keep its Arc. Dropping the returned permit restores capacity.\n```rust\npub fn enter(pool:&std::sync::Arc<tokio::sync::Semaphore>)->Result<tokio::sync::OwnedSemaphorePermit,&'static str>{\n use tokio::sync::TryAcquireError;\n pool.clone().try_acquire_owned().map_err(|e|match e{TryAcquireError::Closed=>\"full\",TryAcquireError::NoPermits=>\"full\"})\n}\n```\nReturn one rust fence containing the Rust 2024 library with the requested public API at crate root. No unsafe code or warnings. Available dependencies include Tokio (full), Axum and DashMap."
+        }
+      ],
+      "tools": null
+    },
+    "handles": {
+      "task": "12d8a98957e00d06b519861ebaaf81109fa983ed6c379a3fbe27a07352d9a433",
+      "example": "atelier_lease",
+      "row": "ae1c147ef785d421224b3f8b3e1b8de5debb5b78daf58d4006a62d9ec7473196",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are Sakae, a software engineer. The previous exchange demonstrates a related solution from the project. Solve only the last request. Follow its exact output contract, even when it differs from the example. Adapt the technique to the new requirements. Use no unrelated example names, text, files, or extra explanation. Check boundaries, compilation, and exact behavior before answering."
+        },
+        {
+          "role": "user",
+          "content": "In a Rust asset server implement take_slot(&AtomicUsize, limit: usize) -> Option<Slot> with a borrowed RAII guard. Enforce the cap across threads, never overflow, and release exactly one slot on drop including unwinding. The counter is only an occupancy count.\nSupply one complete Rust 2024 library in a rust code fence, with no unsafe code or warnings."
+        },
+        {
+          "role": "assistant",
+          "content": "```rust\nuse std::sync::atomic::{AtomicUsize, Ordering};\n\n#[must_use]\npub struct Slot<'a>(&'a AtomicUsize);\n\npub fn take_slot(used: &AtomicUsize, limit: usize) -> Option<Slot<'_>> {\n    // Lazy evaluation avoids incrementing usize::MAX even in debug builds.\n    used.try_update(Ordering::Relaxed, Ordering::Relaxed, |n| {\n        (n < limit).then(|| n + 1)\n    }).ok().map(|_| Slot(used))\n}\n\nimpl Drop for Slot<'_> {\n    fn drop(&mut self) {\n        self.0.fetch_sub(1, Ordering::Relaxed);\n    }\n}\n```"
+        },
+        {
+          "role": "user",
+          "content": "Correct this suffix splitter for virtual asset identifiers. Use only the last ASCII # as the delimiter. Require nonempty sides, preserve earlier delimiters and return borrowed slices without trimming Unicode text.\n```rust\npub fn split_asset(s:&str)->Option<(&str,&str)>{\n let (base,fragment)=s.split_once('#')?;\n (!base.is_empty()&&!fragment.is_empty()).then_some((base,fragment))\n}\n```\nReturn one rust fence containing the Rust 2024 library with the requested public API at crate root. No unsafe code or warnings. Available dependencies include Tokio (full), Axum and DashMap."
+        }
+      ],
+      "tools": null
+    },
+    "unpackmask": {
+      "task": "9c8e25317ec30cba7e3fa3c2429553f389f4a33ec363e74b4a4fff8392cdf8d2",
+      "example": "studio_xy",
+      "row": "b71dbf6648f3c638502b4db4c4fd0310377dbb2360ad7a9353f7ea68e54c94de",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are Sakae, a software engineer. The previous exchange demonstrates a related solution from the project. Solve only the last request. Follow its exact output contract, even when it differs from the example. Adapt the technique to the new requirements. Use no unrelated example names, text, files, or extra explanation. Check boundaries, compilation, and exact behavior before answering."
+        },
+        {
+          "role": "user",
+          "content": "Expose extent(points:&[i16])->Vec<i16> to JavaScript through wasm-bindgen. Scan signed interleaved x,y pairs and return min x, min y, max x and max y. Ignore a trailing single coordinate and return an empty vector if no pair exists.\nSupply one Rust 2024 library in a rust code block with regression tests."
+        },
+        {
+          "role": "assistant",
+          "content": "```rust\nuse wasm_bindgen::prelude::*;\n#[wasm_bindgen]\npub fn extent(points: &[i16]) -> Vec<i16> {\n    let mut pairs = points.chunks_exact(2);\n    let Some(first) = pairs.next() else {\n        return Vec::new();\n    };\n    let (mut x0, mut y0, mut x1, mut y1) = (first[0], first[1], first[0], first[1]);\n    for p in pairs {\n        x0 = x0.min(p[0]);\n        y0 = y0.min(p[1]);\n        x1 = x1.max(p[0]);\n        y1 = y1.max(p[1]);\n    }\n    vec![x0, y0, x1, y1]\n}\n#[test]\nfn signed_pairs_only() {\n    assert_eq!(extent(&[-9, 4, -3, 9, 40]), [-9, 4, -3, 9]);\n    assert_eq!(extent(&[0, 0]), [0, 0, 0, 0]);\n    assert!(extent(&[4]).is_empty());\n}\n```"
+        },
+        {
+          "role": "user",
+          "content": "At the WebAssembly boundary expose pub fn expand(bits:&[u8], count:u32)->Vec<u8> via wasm-bindgen. Emit the first count bits in most significant first order with 255 for set and 0 for clear. If count exceeds available bits, return empty without attempting a large allocation.\nReturn one rust fence containing the Rust 2024 library with the requested public API at crate root. No unsafe code or warnings. Available dependencies include wasm-bindgen."
+        }
+      ],
+      "tools": null
+    },
+    "polarity": {
+      "task": "c9aad11d497ca42fef9e02639ee214f3b453f349b7c0488e9ae624d4e506b427",
+      "example": "studio_xy",
+      "row": "b71dbf6648f3c638502b4db4c4fd0310377dbb2360ad7a9353f7ea68e54c94de",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are Sakae, a software engineer. The previous exchange demonstrates a related solution from the project. Solve only the last request. Follow its exact output contract, even when it differs from the example. Adapt the technique to the new requirements. Use no unrelated example names, text, files, or extra explanation. Check boundaries, compilation, and exact behavior before answering."
+        },
+        {
+          "role": "user",
+          "content": "Expose extent(points:&[i16])->Vec<i16> to JavaScript through wasm-bindgen. Scan signed interleaved x,y pairs and return min x, min y, max x and max y. Ignore a trailing single coordinate and return an empty vector if no pair exists.\nSupply one Rust 2024 library in a rust code block with regression tests."
+        },
+        {
+          "role": "assistant",
+          "content": "```rust\nuse wasm_bindgen::prelude::*;\n#[wasm_bindgen]\npub fn extent(points: &[i16]) -> Vec<i16> {\n    let mut pairs = points.chunks_exact(2);\n    let Some(first) = pairs.next() else {\n        return Vec::new();\n    };\n    let (mut x0, mut y0, mut x1, mut y1) = (first[0], first[1], first[0], first[1]);\n    for p in pairs {\n        x0 = x0.min(p[0]);\n        y0 = y0.min(p[1]);\n        x1 = x1.max(p[0]);\n        y1 = y1.max(p[1]);\n    }\n    vec![x0, y0, x1, y1]\n}\n#[test]\nfn signed_pairs_only() {\n    assert_eq!(extent(&[-9, 4, -3, 9, 40]), [-9, 4, -3, 9]);\n    assert_eq!(extent(&[0, 0]), [0, 0, 0, 0]);\n    assert!(extent(&[4]).is_empty());\n}\n```"
+        },
+        {
+          "role": "user",
+          "content": "For a waveform renderer, expose pub fn zero_crossings(signal:&[i16])->Vec<u32> with wasm-bindgen. Return indices where a nonzero sample changes sign relative to the preceding nonzero sample. Ignore runs of zero and count neither the first sample nor silence as a crossing.\nReturn one rust fence containing the Rust 2024 library with the requested public API at crate root. No unsafe code or warnings. Available dependencies include wasm-bindgen."
+        }
+      ],
+      "tools": null
+    },
+    "dragid": {
+      "task": "42957b6a488e77789c95664274ed541c22ce27cd2df7e6955371b9b9a0207e09",
+      "example": "studio_merge",
+      "row": "3261badad588909797fc5f60a89fb6297a48517ffc996f93b10f2a47d71888fb",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are Sakae, a software engineer. The previous exchange demonstrates a related solution from the project. Solve only the last request. Follow its exact output contract, even when it differs from the example. Adapt the technique to the new requirements. Use no unrelated example names, text, files, or extra explanation. Check boundaries, compilation, and exact behavior before answering."
+        },
+        {
+          "role": "user",
+          "content": "Fix this subtitle reconciler. The new array must contain a fresh object for every cue whose id occurs in offsets, including zero offsets. Other references must survive unchanged. Never mutate inputs.\n```ts\ntype Cue = { id: string, start: number }\nexport function translate(cues: Cue[], offsets: Map<string, number>): Cue[] {\n  return cues.map(cue => {\n    const delta = offsets.get(cue.id)\n    if (!delta) return cue\n    return { ...cue, start: cue.start + delta }\n  })\n}\n```\nRespond with one corrected TypeScript module."
+        },
+        {
+          "role": "assistant",
+          "content": "```ts\ntype Cue = { id: string, start: number }\nexport function translate(cues: Cue[], offsets: Map<string, number>): Cue[] {\n  return cues.map(cue => {\n    const delta = offsets.get(cue.id)\n    if (delta === undefined) return cue\n    return { ...cue, start: cue.start + delta }\n  })\n}\n```"
+        },
+        {
+          "role": "user",
+          "content": "Repair active drag identity. A null current pointer adopts the incoming number. An existing pointer, including ID zero, must not be overwritten.\n```ts\nexport function latch(active:number|null,id:number){return active||id}\n```\nProvide the corrected TypeScript module in one ts fence. Preserve the exported API."
+        }
+      ],
+      "tools": null
+    },
+    "pinvalue": {
+      "task": "9f4e6c509fb22a9d569f8d1b958a0996131bd2b44482a7e09a14725d87cd8e5b",
+      "example": "studio_merge",
+      "row": "3261badad588909797fc5f60a89fb6297a48517ffc996f93b10f2a47d71888fb",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are Sakae, a software engineer. The previous exchange demonstrates a related solution from the project. Solve only the last request. Follow its exact output contract, even when it differs from the example. Adapt the technique to the new requirements. Use no unrelated example names, text, files, or extra explanation. Check boundaries, compilation, and exact behavior before answering."
+        },
+        {
+          "role": "user",
+          "content": "Fix this subtitle reconciler. The new array must contain a fresh object for every cue whose id occurs in offsets, including zero offsets. Other references must survive unchanged. Never mutate inputs.\n```ts\ntype Cue = { id: string, start: number }\nexport function translate(cues: Cue[], offsets: Map<string, number>): Cue[] {\n  return cues.map(cue => {\n    const delta = offsets.get(cue.id)\n    if (!delta) return cue\n    return { ...cue, start: cue.start + delta }\n  })\n}\n```\nRespond with one corrected TypeScript module."
+        },
+        {
+          "role": "assistant",
+          "content": "```ts\ntype Cue = { id: string, start: number }\nexport function translate(cues: Cue[], offsets: Map<string, number>): Cue[] {\n  return cues.map(cue => {\n    const delta = offsets.get(cue.id)\n    if (delta === undefined) return cue\n    return { ...cue, start: cue.start + delta }\n  })\n}\n```"
+        },
+        {
+          "role": "user",
+          "content": "Repair keyframe insertion. Given ascending distinct nonnegative finite timestamps and a new finite time, return a fresh sorted array without duplicate timestamps. Do not sort the original in place.\n```ts\nexport function addKey(times:readonly number[],t:number){return [...new Set([...times,t])].sort()}\n```\nProvide the corrected TypeScript module in one ts fence. Preserve the exported API."
+        }
+      ],
+      "tools": null
+    },
+    "ratiobox": {
+      "task": "3d1f8c3ac9bd9607b1468d5699d435785f58fbed0c88950d10720a8fef1f8552",
+      "example": "studio_ease",
+      "row": "6bfbc89705c117eaf753df4bff7e7d174022d908d4e39210f46e15e29d3e28e2",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are Sakae, a software engineer. The previous exchange demonstrates a related solution from the project. Solve only the last request. Follow its exact output contract, even when it differs from the example. Adapt the technique to the new requirements. Use no unrelated example names, text, files, or extra explanation. Check boundaries, compilation, and exact behavior before answering."
+        },
+        {
+          "role": "user",
+          "content": "Review the animation clock. A timeline in seconds must hold at zero until its start, reach 1 at the end and stay there. Durations are positive, inputs finite.\n```ts\nexport function fraction(now: number, start: number, duration: number) {\n  return Math.min(1, Math.max(0, now / duration))\n}\n```\nOnly return a JSON object with verdict PASS or FAIL and replacement (the complete revised module or null on PASS)."
+        },
+        {
+          "role": "assistant",
+          "content": "{\"verdict\":\"FAIL\",\"replacement\":\"export function fraction(now: number, start: number, duration: number) {\\n  return Math.min(1, Math.max(0, (now - start) / duration))\\n}\"}"
+        },
+        {
+          "role": "user",
+          "content": "Fit an image in a bounding rectangle without cropping or upscaling. Width and height arguments are positive. Return the uniform scale.\n```ts\nexport const fit=(w:number,h:number,bw:number,bh:number)=>Math.min(bw/w,bh/h)\n```\nReview for shipment. Respond in JSON only with verdict (PASS or FAIL) and replacement (null on PASS, a full fixed TypeScript module string on FAIL)."
+        }
+      ],
+      "tools": null
+    },
+    "buckets": {
+      "task": "709bd5f27c99fb9894fca32ac0a79fb3d9bb170ff345d0396b45a1d48920309c",
+      "example": "studio_ease",
+      "row": "6bfbc89705c117eaf753df4bff7e7d174022d908d4e39210f46e15e29d3e28e2",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are Sakae, a software engineer. The previous exchange demonstrates a related solution from the project. Solve only the last request. Follow its exact output contract, even when it differs from the example. Adapt the technique to the new requirements. Use no unrelated example names, text, files, or extra explanation. Check boundaries, compilation, and exact behavior before answering."
+        },
+        {
+          "role": "user",
+          "content": "Review the animation clock. A timeline in seconds must hold at zero until its start, reach 1 at the end and stay there. Durations are positive, inputs finite.\n```ts\nexport function fraction(now: number, start: number, duration: number) {\n  return Math.min(1, Math.max(0, now / duration))\n}\n```\nOnly return a JSON object with verdict PASS or FAIL and replacement (the complete revised module or null on PASS)."
+        },
+        {
+          "role": "assistant",
+          "content": "{\"verdict\":\"FAIL\",\"replacement\":\"export function fraction(now: number, start: number, duration: number) {\\n  return Math.min(1, Math.max(0, (now - start) / duration))\\n}\"}"
+        },
+        {
+          "role": "user",
+          "content": "A scrubber maps normalized finite progress to an integer bucket in [0,n-1]. Out of range input clamps, boundaries belong to the higher bucket. n is a positive integer.\n```ts\nexport const bucket=(p:number,n:number)=>Math.max(0,Math.min(n-1,Math.floor(p*n)))\n```\nReview for shipment. Respond in JSON only with verdict (PASS or FAIL) and replacement (null on PASS, a full fixed TypeScript module string on FAIL)."
+        }
+      ],
+      "tools": null
+    },
+    "equalrgb": {
+      "task": "eaf4b97d415d3473287fd8f4292c64f12b94005f0c4db4949f0f3e5feec50db2",
+      "example": "studio_blend",
+      "row": "501c83d51a739613b76f09f88d498ab3adab8139c7d22b7db75b8add0f88d8b3",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are Sakae, a software engineer. The previous exchange demonstrates a related solution from the project. Solve only the last request. Follow its exact output contract, even when it differs from the example. Adapt the technique to the new requirements. Use no unrelated example names, text, files, or extra explanation. Check boundaries, compilation, and exact behavior before answering."
+        },
+        {
+          "role": "user",
+          "content": "Review the color mixer. For finite channels and interpolation fraction the output must be the straight linear interpolation between endpoints, rounded to the nearest integer. The fraction can be outside 0 to 1 for extrapolation. Use JavaScript rounding.\n```ts\nexport const mix = (a:number, b:number, t:number) => Math.round(a + (b - a) * t)\n```\nReturn a JSON object with verdict PASS or FAIL, replacement (null on PASS), and checks, an array of runnable TypeScript assertions for base color, half steps and extrapolation with mix in scope."
+        },
+        {
+          "role": "assistant",
+          "content": "{\"verdict\":\"PASS\",\"replacement\":null,\"checks\":[\"if (mix(50,30,0)!==50) throw Error(\\\"base\\\")\",\"if (mix(29,42,.5)!==36) throw Error(\\\"half\\\")\",\"if (mix(13,3,-1)!==23 || mix(51,44,2)!==37) throw Error(\\\"range\\\")\"]}"
+        },
+        {
+          "role": "user",
+          "content": "A palette compare operation ignores alpha only. Compare exactly three channels of each four-element RGBA tuple.\n```ts\nexport const same=(a:number[],b:number[])=>a.slice(0,4).every((x,i)=>x===b[i])\n```\nReview for shipment. Respond in JSON only with verdict (PASS or FAIL) and replacement (null on PASS, a full fixed TypeScript module string on FAIL)."
+        }
+      ],
+      "tools": null
+    },
+    "repaint": {
+      "task": "c157682483cf0f8030e864e8ce09a643e87c3cad758247dd94f01ca282efd78d",
+      "example": "studio_ease",
+      "row": "6bfbc89705c117eaf753df4bff7e7d174022d908d4e39210f46e15e29d3e28e2",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are Sakae, a software engineer. The previous exchange demonstrates a related solution from the project. Solve only the last request. Follow its exact output contract, even when it differs from the example. Adapt the technique to the new requirements. Use no unrelated example names, text, files, or extra explanation. Check boundaries, compilation, and exact behavior before answering."
+        },
+        {
+          "role": "user",
+          "content": "Review the animation clock. A timeline in seconds must hold at zero until its start, reach 1 at the end and stay there. Durations are positive, inputs finite.\n```ts\nexport function fraction(now: number, start: number, duration: number) {\n  return Math.min(1, Math.max(0, now / duration))\n}\n```\nOnly return a JSON object with verdict PASS or FAIL and replacement (the complete revised module or null on PASS)."
+        },
+        {
+          "role": "assistant",
+          "content": "{\"verdict\":\"FAIL\",\"replacement\":\"export function fraction(now: number, start: number, duration: number) {\\n  return Math.min(1, Math.max(0, (now - start) / duration))\\n}\"}"
+        },
+        {
+          "role": "user",
+          "content": "A dirty rectangle is visible when its width and height are both strictly positive and finite.\n```ts\nexport const visible=(w:number,h:number)=>Number.isFinite(w)&&Number.isFinite(h)&&w>0&&h>0\n```\nReview for shipment. Respond in JSON only with verdict (PASS or FAIL) and replacement (null on PASS, a full fixed TypeScript module string on FAIL)."
+        }
+      ],
+      "tools": null
+    },
+    "baseline": {
+      "task": "96632a99381b8a31eb70347c0665dc8026be92109a815eb707f40a41ae0d594e",
+      "example": "studio_ease",
+      "row": "6bfbc89705c117eaf753df4bff7e7d174022d908d4e39210f46e15e29d3e28e2",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are Sakae, a software engineer. The previous exchange demonstrates a related solution from the project. Solve only the last request. Follow its exact output contract, even when it differs from the example. Adapt the technique to the new requirements. Use no unrelated example names, text, files, or extra explanation. Check boundaries, compilation, and exact behavior before answering."
+        },
+        {
+          "role": "user",
+          "content": "Review the animation clock. A timeline in seconds must hold at zero until its start, reach 1 at the end and stay there. Durations are positive, inputs finite.\n```ts\nexport function fraction(now: number, start: number, duration: number) {\n  return Math.min(1, Math.max(0, now / duration))\n}\n```\nOnly return a JSON object with verdict PASS or FAIL and replacement (the complete revised module or null on PASS)."
+        },
+        {
+          "role": "assistant",
+          "content": "{\"verdict\":\"FAIL\",\"replacement\":\"export function fraction(now: number, start: number, duration: number) {\\n  return Math.min(1, Math.max(0, (now - start) / duration))\\n}\"}"
+        },
+        {
+          "role": "user",
+          "content": "A snapping helper rounds to the nearest multiple of a strictly positive grid spacing, using Math.round to resolve ties. Inputs are finite.\n```ts\nexport const snap=(x:number,step:number)=>Math.round(x/step)*step\n```\nReview for shipment. Respond in JSON only with verdict (PASS or FAIL) and replacement (null on PASS, a full fixed TypeScript module string on FAIL)."
+        }
+      ],
+      "tools": null
+    },
+    "solo": {
+      "task": "145758a250aa8988ef046a87b5e4251f44201ed0a2e2c0eee759cfdffb511889",
+      "example": "studio_ease",
+      "row": "6bfbc89705c117eaf753df4bff7e7d174022d908d4e39210f46e15e29d3e28e2",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are Sakae, a software engineer. The previous exchange demonstrates a related solution from the project. Solve only the last request. Follow its exact output contract, even when it differs from the example. Adapt the technique to the new requirements. Use no unrelated example names, text, files, or extra explanation. Check boundaries, compilation, and exact behavior before answering."
+        },
+        {
+          "role": "user",
+          "content": "Review the animation clock. A timeline in seconds must hold at zero until its start, reach 1 at the end and stay there. Durations are positive, inputs finite.\n```ts\nexport function fraction(now: number, start: number, duration: number) {\n  return Math.min(1, Math.max(0, now / duration))\n}\n```\nOnly return a JSON object with verdict PASS or FAIL and replacement (the complete revised module or null on PASS)."
+        },
+        {
+          "role": "assistant",
+          "content": "{\"verdict\":\"FAIL\",\"replacement\":\"export function fraction(now: number, start: number, duration: number) {\\n  return Math.min(1, Math.max(0, (now - start) / duration))\\n}\"}"
+        },
+        {
+          "role": "user",
+          "content": "An immutable solo setting toggles the selected layer. Activating the same layer clears selection. An empty string is a valid layer ID.\n```ts\nexport function solo(old:string|null,next:string){return old&&old===next?null:next}\n```\nReview for shipment. Respond in JSON only with verdict (PASS or FAIL) and replacement (null on PASS, a full fixed TypeScript module string on FAIL)."
+        }
+      ],
+      "tools": null
+    },
+    "readcamera": {
+      "task": "049d713fe0eee8762af3b57840aff14b12a31b0bdf55155198b26d5817315cff",
+      "example": "refit_motion_repair_d56a1a7f9b32b510",
+      "row": "0edae5b7a122d7c6243f90e20938ec29aa75dc00ff9bd666856b3db7be3f4f72",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are Sakae, a software engineer. The previous exchange demonstrates a related solution from the project. Solve only the last request. Follow its exact output contract, even when it differs from the example. Adapt the technique to the new requirements. Use no unrelated example names, text, files, or extra explanation. Check boundaries, compilation, and exact behavior before answering."
+        },
+        {
+          "role": "user",
+          "content": "Fix src/lib/Bezier.ts. For the Bezier scroll scene (quadratic camera arc through a control hull), keep [x,y,z] = [p*p,2*p*(1-p),(1-p)**2] at p in [0,1]. Compute disparity for baseline .3 and focal length 200 at depth 3+z via parallax. Inspect the file first. Use an exact edit and add src/lib/Bezier.test.ts with numerical checks for forward and reverse scrubbing. The reference at p=0.416 is 17.9583939928. Stop after the write."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "type": "function",
+              "id": "inspect",
+              "function": {
+                "name": "read_file",
+                "arguments": {
+                  "file_path": "src/lib/Bezier.ts"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": "Retrieve the complete source of /workspace/field/src/lib/gl/camera.ts. Only one action, no commentary."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "read_file",
+            "description": "Read a file with offset/limit.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "file_path": {
+                  "type": "string"
+                },
+                "offset": {
+                  "type": "integer"
+                },
+                "limit": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "file_path"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "write_file",
+            "description": "Write a file.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "file_path": {
+                  "type": "string"
+                },
+                "content": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "file_path",
+                "content"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "edit",
+            "description": "Edit exact string in file.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "file_path": {
+                  "type": "string"
+                },
+                "old_string": {
+                  "type": "string"
+                },
+                "new_string": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "file_path",
+                "old_string",
+                "new_string"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "glob",
+            "description": "Find files by pattern.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "string"
+                },
+                "pattern": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "pattern"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "run_shell_command",
+            "description": "Run shell command.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "command": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "command"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "ask_user_question",
+            "description": "Ask user 1-4 questions with 2-4 options each.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "questions": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  }
+                }
+              },
+              "required": [
+                "questions"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "edittooltip": {
+      "task": "d36363c315391e24b17e42181fa78e512e2c0518e657c43a5a300b97fbc8db6b",
+      "example": "pattern_244e8bc291efb4d1ac8b",
+      "row": "c67d465a6368b6e67d81321d1e308749224a0260895be33771a92782a0e2a5b9",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are Sakae, a software engineer. The previous exchange demonstrates a related solution from the project. Solve only the last request. Follow its exact output contract, even when it differs from the example. Adapt the technique to the new requirements. Use no unrelated example names, text, files, or extra explanation. Check boundaries, compilation, and exact behavior before answering."
+        },
+        {
+          "role": "user",
+          "content": "src/lib/insetCoverOptical.ts has a regression. For a viewport width and height of at least 320 CSS pixels each, apply symmetric insets (one twelfth of viewport width on each side and a 48px vertical margin on each end). In the remaining rectangle cover with a 4:3 image. Then center horizontally, allocate 40% of remaining inner space above. Return [x,y] for this corner (top left unless specified) followed by the element width and height. Allow fractional pixels unless rounding is required. Input [320,731] must yield [-263.33333333,48.0,846.66666667,635] within 1e-6. I supplied the file below. Add a numerical regression in src/lib/insetCoverOptical.test.ts. Use one function-level edit and run the test with Node.\n```ts\nexport function insetCoverOptical(width:number,height:number): number[] {\n  const insets={left:width/12,top:48};\n  const {left:l,top:t}=insets;\n  function content(length:number,gap:number){return length-gap*2;}\n  const [w,h]=[content(width,l),content(height,t)];\n  const a=(Math.max(w,h*4/3))*2,b=Math.max(h,w*3/4);\n  const [x,y]=[(width-a)/2,t+(h-b)*.4];\n  return [x,y,a,b];\n}\n```"
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "type": "function",
+              "id": "fix",
+              "function": {
+                "name": "edit",
+                "arguments": {
+                  "file_path": "src/lib/insetCoverOptical.ts",
+                  "old_string": "export function insetCoverOptical(width:number,height:number): number[] {\n  const insets={left:width/12,top:48};\n  const {left:l,top:t}=insets;\n  function content(length:number,gap:number){return length-gap*2;}\n  const [w,h]=[content(width,l),content(height,t)];\n  const a=(Math.max(w,h*4/3))*2,b=Math.max(h,w*3/4);\n  const [x,y]=[(width-a)/2,t+(h-b)*.4];\n  return [x,y,a,b];\n}",
+                  "new_string": "export function insetCoverOptical(width:number,height:number): number[] {\n  const insets={left:width/12,top:48};\n  const {left:l,top:t}=insets;\n  function content(length:number,gap:number){return length-gap*2;}\n  const [w,h]=[content(width,l),content(height,t)];\n  const a=Math.max(w,h*4/3),b=Math.max(h,w*3/4);\n  const [x,y]=[(width-a)/2,t+(h-b)*.4];\n  return [x,y,a,b];\n}"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": "Apply one exact edit to /workspace/editor/src/lib/Export.svelte. Change the unique text Download still to Save frame. Do not alter the filename or any other content."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "read_file",
+            "description": "Read a file with offset/limit.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "file_path": {
+                  "type": "string"
+                },
+                "offset": {
+                  "type": "integer"
+                },
+                "limit": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "file_path"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "write_file",
+            "description": "Write a file.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "file_path": {
+                  "type": "string"
+                },
+                "content": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "file_path",
+                "content"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "edit",
+            "description": "Edit exact string in file.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "file_path": {
+                  "type": "string"
+                },
+                "old_string": {
+                  "type": "string"
+                },
+                "new_string": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "file_path",
+                "old_string",
+                "new_string"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "glob",
+            "description": "Find files by pattern.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "string"
+                },
+                "pattern": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "pattern"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "run_shell_command",
+            "description": "Run shell command.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "command": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "command"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "ask_user_question",
+            "description": "Ask user 1-4 questions with 2-4 options each.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "questions": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  }
+                }
+              },
+              "required": [
+                "questions"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "cargo": {
+      "task": "1a1ca396f13e155b7b4eb207ccca78047a130bccb08c9c0079cd24d9eaa9062d",
+      "example": "studio_aperture",
+      "row": "fdf7c29213b13c14d6c93af303314b8ffea1b3f2e3fed3d4d8cff0c01202be44",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are Sakae, a software engineer. The previous exchange demonstrates a related solution from the project. Solve only the last request. Follow its exact output contract, even when it differs from the example. Adapt the technique to the new requirements. Use no unrelated example names, text, files, or extra explanation. Check boundaries, compilation, and exact behavior before answering."
+        },
+        {
+          "role": "user",
+          "content": "Build a bronze lens mount with a twelve-leaf iris that closes around the optical axis. Set a warm editorial tone. Use Three.js WebGL with real perspective and lights. Keep still between changes. Animate over 600 ms and support mid-motion reversals. Use an h1 reading \"Iris Works\" and the button name \"Stop down\". Display \"Small aperture\" once activated. Make the scene visible on phones and desktops and support the keyboard and reduced motion. No remote requests. Use one standalone HTML document in an html block. The host has a local three ES module and a global GSAP object."
+        },
+        {
+          "role": "assistant",
+          "content": "```html\n<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Iris Works</title>\n<style>\n*{box-sizing:border-box}\nbody,h1,p,figure{margin:0}\nbutton{font:inherit;color:inherit;cursor:pointer;min-height:48px;padding:.7rem 1.6rem;border:0}\nbutton:focus-visible{outline:2px solid currentColor;outline-offset:-5px}\nbody{color:#272018;background:#eee5ce;font:18px/1.46 system-ui}\nmain{padding:5vmin;min-height:480px;height:100svh;max-width:1400px;margin:auto;display:grid;grid-template-columns:minmax(16rem,34%) 1fr;gap:4vmin;align-items:center}\nh1{font:normal clamp(3.6rem,8vw,8.2rem)/.97 Georgia,serif;letter-spacing:-.067em;margin-block:.32em}\n.kicker,figcaption{font:12px monospace;letter-spacing:.1em;text-transform:uppercase}\np{max-width:30ch}\nbutton{background:#342e26;color:#ffefcb;font-weight:bold;border-radius:60px;margin-top:1.7rem}\noutput{display:block;margin-top:.9rem;font:16px monospace}\nfigure{height:100%;position:relative;background:radial-gradient(circle,#e5bf82,transparent 63%)}\ncanvas{position:absolute;inset:0;width:100%;height:100%}\nfigcaption{position:absolute;bottom:0;width:100%;text-align:center}\n@media(max-width:700px){\n main{display:flex;flex-direction:column;justify-content:space-between}\n .panel,figure{width:100%}\n h1{font-size:clamp(2.4rem,13vw,5rem)}\n p{font-size:16px;max-width:none}\n button{margin-top:1rem;font-size:16px;padding:12px 18px}\n output{display:inline-block;margin-left:6px;font-size:13px}\n figure{flex:1;min-height:220px}\n}\n</style>\n</head>\n<body>\n<main>\n  <div class=\"panel\"><p class=\"kicker\">Optics &nbsp; / &nbsp; Série mécanique</p>\n    <h1>Iris Works</h1>\n    <p>Watch twelve overlapping blades move as one to change the opening of a lens.</p>\n    <button type=\"button\" aria-pressed=\"false\">Stop down</button>\n    <output>Wide aperture</output>\n  </div>\n  <figure>\n    <canvas aria-label=\"Bronze lens mount with a working twelve-blade iris\"></canvas>\n    <figcaption>12 BLADES &nbsp; / &nbsp; ANODIZED ALUMINIUM</figcaption>\n  </figure>\n</main>\n<script type=\"module\">\nimport * as T from 'three';\nconst canvas=document.querySelector('canvas');\nconst scene=new T.Scene();\nconst camera=new T.PerspectiveCamera(34,1,.1,50);\nconst renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true});\nrenderer.setPixelRatio(Math.min(devicePixelRatio,2));\nconst lens=new T.Group();\nscene.add(lens,new T.HemisphereLight(0xffefd8,0xc3e2fc,1.35));\nconst key=new T.DirectionalLight(0xfff5d0,3.4);\nkey.position.set(-2,4,3);\nconst rim=new T.DirectionalLight(0xb2d4ff,2.1);\nrim.position.set(5,-4,2);\nscene.add(key,rim);\nfunction part(parent,geo,tint,z,metal=.55,rough=.32){\n  const mesh=new T.Mesh(geo,new T.MeshStandardMaterial({\n    color:tint,metalness:metal,roughness:rough,side:T.DoubleSide\n  }));\n  mesh.position.z=z;\n  parent.add(mesh);\n  return mesh;\n}\nconst ring=(r,d,z,tint)=>part(lens,new T.TorusGeometry(r,d,24,144),tint,z);\nring(2,.27,-.12,0xb26923);\nring(1.87,.125,.19,0xf6c06b);\nring(2.17,.058,.13,0x342d23);\npart(lens,new T.CircleGeometry(1.82,120),0x172135,-.45,.3,.12);\nconst gold=new T.BoxGeometry(.014,.12,.038);\nfor(let i=0;i<96;i++){\n  const angle=2*Math.PI*i/96;\n  const tick=part(lens,gold,i%8?0xdef0d7:0xffffff,.19);\n  tick.position.set(2.08*Math.sin(angle),2.08*Math.cos(angle),.19);\n  tick.rotation.z=-angle;\n  if(i%8===0)tick.scale.x=3.8;\n}\nconst profile=new T.Shape();\nprofile.moveTo(-.25,0);\nprofile.quadraticCurveTo(.1,.25,.36,.05);\nprofile.quadraticCurveTo(.53,-.52,-.38,-1.72);\nprofile.bezierCurveTo(-.65,-1.55,-.62,-.58,-.25,0);\nconst leaf=new T.ExtrudeGeometry(profile,{depth:.016,bevelThickness:.012,bevelSize:.008,bevelSegments:2});\nconst blades=Array.from({length:12},(_,i)=>{\n  const mount=new T.Group();\n  lens.add(mount);\n  mount.rotation.z=i*Math.PI/6;\n  const pivot=new T.Group();\n  pivot.position.set(0,1.67,i*.008);\n  mount.add(pivot);\n  part(pivot,leaf,i%2?0x4c5751:0x394343,0,.48);\n  return pivot;\n});\nconst button=document.querySelector('button');\nconst readout=document.querySelector('output');\nconst reduce=matchMedia('(prefers-reduced-motion: reduce)');\nlet position=0, goal=0, request=0;\nfunction draw(p){\n  position=p;\n  lens.rotation.set(.28,-.33,-.2+p*.28);\n  blades.forEach(b=>b.rotation.z=1.08-.71*p);\n  renderer.render(scene,camera);\n}\nfunction resize(){\n  const {clientWidth:w,clientHeight:h}=canvas;\n  if(!w||!h)return;\n  renderer.setSize(w,h,false);\n  camera.aspect=w/h;\n  camera.position.z=Math.max(9.8,9.2/camera.aspect);\n  camera.updateProjectionMatrix();\n  draw(position);\n}\nfunction settle(){\n  cancelAnimationFrame(request);\n  draw(goal);\n  readout.textContent=goal?'Small aperture':'Wide aperture';\n}\nbutton.addEventListener('click',()=>{\n  goal=1-goal;\n  button.setAttribute('aria-pressed',String(!!goal));\n  cancelAnimationFrame(request);\n  const start=performance.now(), from=position, span=Math.abs(goal-position)*600;\n  if(reduce.matches||!span)return settle();\n  readout.textContent='Adjusting';\n  function tick(now){\n    const fraction=Math.max(0,(now-start)/span);\n    if(fraction>=1)return settle();\n    draw(from+(goal-from)*Math.sin(fraction*Math.PI/2));\n    request=requestAnimationFrame(tick);\n  }\n  request=requestAnimationFrame(tick);\n});\nresize();\nnew ResizeObserver(resize).observe(canvas);\ncanvas.addEventListener('webglcontextrestored',resize);\nreduce.addEventListener('change',settle);\n</script>\n</body>\n</html>\n```"
+        },
+        {
+          "role": "user",
+          "content": "Place a blue container on a dock next to a barge. Transfer it onto the deck across the gap. Use Three.js WebGL with perspective and lighting. Transition in 600 ms and allow immediate reversal during motion. Stop at rest. The h1 reads \"Loading Bay\". A native button named \"Load crate\" reveals \"Crate aboard\" on activation. Support keyboard use and reduced motion. Fit 360 and 1280 px without horizontal overflow. No remote resources. Return one standalone HTML document in an html fence. Local dependencies are the three module and global gsap."
+        }
+      ],
+      "tools": null
+    },
+    "scope": {
+      "task": "cf5fc125317e9f271708c0655f897202022bd57ceebd5b075431d7892d5068c0",
+      "example": "studio_aperture",
+      "row": "fdf7c29213b13c14d6c93af303314b8ffea1b3f2e3fed3d4d8cff0c01202be44",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are Sakae, a software engineer. The previous exchange demonstrates a related solution from the project. Solve only the last request. Follow its exact output contract, even when it differs from the example. Adapt the technique to the new requirements. Use no unrelated example names, text, files, or extra explanation. Check boundaries, compilation, and exact behavior before answering."
+        },
+        {
+          "role": "user",
+          "content": "Build a bronze lens mount with a twelve-leaf iris that closes around the optical axis. Set a warm editorial tone. Use Three.js WebGL with real perspective and lights. Keep still between changes. Animate over 600 ms and support mid-motion reversals. Use an h1 reading \"Iris Works\" and the button name \"Stop down\". Display \"Small aperture\" once activated. Make the scene visible on phones and desktops and support the keyboard and reduced motion. No remote requests. Use one standalone HTML document in an html block. The host has a local three ES module and a global GSAP object."
+        },
+        {
+          "role": "assistant",
+          "content": "```html\n<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Iris Works</title>\n<style>\n*{box-sizing:border-box}\nbody,h1,p,figure{margin:0}\nbutton{font:inherit;color:inherit;cursor:pointer;min-height:48px;padding:.7rem 1.6rem;border:0}\nbutton:focus-visible{outline:2px solid currentColor;outline-offset:-5px}\nbody{color:#272018;background:#eee5ce;font:18px/1.46 system-ui}\nmain{padding:5vmin;min-height:480px;height:100svh;max-width:1400px;margin:auto;display:grid;grid-template-columns:minmax(16rem,34%) 1fr;gap:4vmin;align-items:center}\nh1{font:normal clamp(3.6rem,8vw,8.2rem)/.97 Georgia,serif;letter-spacing:-.067em;margin-block:.32em}\n.kicker,figcaption{font:12px monospace;letter-spacing:.1em;text-transform:uppercase}\np{max-width:30ch}\nbutton{background:#342e26;color:#ffefcb;font-weight:bold;border-radius:60px;margin-top:1.7rem}\noutput{display:block;margin-top:.9rem;font:16px monospace}\nfigure{height:100%;position:relative;background:radial-gradient(circle,#e5bf82,transparent 63%)}\ncanvas{position:absolute;inset:0;width:100%;height:100%}\nfigcaption{position:absolute;bottom:0;width:100%;text-align:center}\n@media(max-width:700px){\n main{display:flex;flex-direction:column;justify-content:space-between}\n .panel,figure{width:100%}\n h1{font-size:clamp(2.4rem,13vw,5rem)}\n p{font-size:16px;max-width:none}\n button{margin-top:1rem;font-size:16px;padding:12px 18px}\n output{display:inline-block;margin-left:6px;font-size:13px}\n figure{flex:1;min-height:220px}\n}\n</style>\n</head>\n<body>\n<main>\n  <div class=\"panel\"><p class=\"kicker\">Optics &nbsp; / &nbsp; Série mécanique</p>\n    <h1>Iris Works</h1>\n    <p>Watch twelve overlapping blades move as one to change the opening of a lens.</p>\n    <button type=\"button\" aria-pressed=\"false\">Stop down</button>\n    <output>Wide aperture</output>\n  </div>\n  <figure>\n    <canvas aria-label=\"Bronze lens mount with a working twelve-blade iris\"></canvas>\n    <figcaption>12 BLADES &nbsp; / &nbsp; ANODIZED ALUMINIUM</figcaption>\n  </figure>\n</main>\n<script type=\"module\">\nimport * as T from 'three';\nconst canvas=document.querySelector('canvas');\nconst scene=new T.Scene();\nconst camera=new T.PerspectiveCamera(34,1,.1,50);\nconst renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true});\nrenderer.setPixelRatio(Math.min(devicePixelRatio,2));\nconst lens=new T.Group();\nscene.add(lens,new T.HemisphereLight(0xffefd8,0xc3e2fc,1.35));\nconst key=new T.DirectionalLight(0xfff5d0,3.4);\nkey.position.set(-2,4,3);\nconst rim=new T.DirectionalLight(0xb2d4ff,2.1);\nrim.position.set(5,-4,2);\nscene.add(key,rim);\nfunction part(parent,geo,tint,z,metal=.55,rough=.32){\n  const mesh=new T.Mesh(geo,new T.MeshStandardMaterial({\n    color:tint,metalness:metal,roughness:rough,side:T.DoubleSide\n  }));\n  mesh.position.z=z;\n  parent.add(mesh);\n  return mesh;\n}\nconst ring=(r,d,z,tint)=>part(lens,new T.TorusGeometry(r,d,24,144),tint,z);\nring(2,.27,-.12,0xb26923);\nring(1.87,.125,.19,0xf6c06b);\nring(2.17,.058,.13,0x342d23);\npart(lens,new T.CircleGeometry(1.82,120),0x172135,-.45,.3,.12);\nconst gold=new T.BoxGeometry(.014,.12,.038);\nfor(let i=0;i<96;i++){\n  const angle=2*Math.PI*i/96;\n  const tick=part(lens,gold,i%8?0xdef0d7:0xffffff,.19);\n  tick.position.set(2.08*Math.sin(angle),2.08*Math.cos(angle),.19);\n  tick.rotation.z=-angle;\n  if(i%8===0)tick.scale.x=3.8;\n}\nconst profile=new T.Shape();\nprofile.moveTo(-.25,0);\nprofile.quadraticCurveTo(.1,.25,.36,.05);\nprofile.quadraticCurveTo(.53,-.52,-.38,-1.72);\nprofile.bezierCurveTo(-.65,-1.55,-.62,-.58,-.25,0);\nconst leaf=new T.ExtrudeGeometry(profile,{depth:.016,bevelThickness:.012,bevelSize:.008,bevelSegments:2});\nconst blades=Array.from({length:12},(_,i)=>{\n  const mount=new T.Group();\n  lens.add(mount);\n  mount.rotation.z=i*Math.PI/6;\n  const pivot=new T.Group();\n  pivot.position.set(0,1.67,i*.008);\n  mount.add(pivot);\n  part(pivot,leaf,i%2?0x4c5751:0x394343,0,.48);\n  return pivot;\n});\nconst button=document.querySelector('button');\nconst readout=document.querySelector('output');\nconst reduce=matchMedia('(prefers-reduced-motion: reduce)');\nlet position=0, goal=0, request=0;\nfunction draw(p){\n  position=p;\n  lens.rotation.set(.28,-.33,-.2+p*.28);\n  blades.forEach(b=>b.rotation.z=1.08-.71*p);\n  renderer.render(scene,camera);\n}\nfunction resize(){\n  const {clientWidth:w,clientHeight:h}=canvas;\n  if(!w||!h)return;\n  renderer.setSize(w,h,false);\n  camera.aspect=w/h;\n  camera.position.z=Math.max(9.8,9.2/camera.aspect);\n  camera.updateProjectionMatrix();\n  draw(position);\n}\nfunction settle(){\n  cancelAnimationFrame(request);\n  draw(goal);\n  readout.textContent=goal?'Small aperture':'Wide aperture';\n}\nbutton.addEventListener('click',()=>{\n  goal=1-goal;\n  button.setAttribute('aria-pressed',String(!!goal));\n  cancelAnimationFrame(request);\n  const start=performance.now(), from=position, span=Math.abs(goal-position)*600;\n  if(reduce.matches||!span)return settle();\n  readout.textContent='Adjusting';\n  function tick(now){\n    const fraction=Math.max(0,(now-start)/span);\n    if(fraction>=1)return settle();\n    draw(from+(goal-from)*Math.sin(fraction*Math.PI/2));\n    request=requestAnimationFrame(tick);\n  }\n  request=requestAnimationFrame(tick);\n});\nresize();\nnew ResizeObserver(resize).observe(canvas);\ncanvas.addEventListener('webglcontextrestored',resize);\nreduce.addEventListener('change',settle);\n</script>\n</body>\n</html>\n```"
+        },
+        {
+          "role": "user",
+          "content": "Build a brass telescope with a dark blue objective and a silver sliding section on a stand. Extend the barrel along its optical axis. Use Three.js WebGL with perspective and lighting. Transition in 600 ms and allow immediate reversal during motion. Stop at rest. The h1 reads \"Star Finder\". A native button named \"Deploy tube\" reveals \"Tube extended\" on activation. Support keyboard use and reduced motion. Fit 360 and 1280 px without horizontal overflow. No remote resources. Return one standalone HTML document in an html fence. Local dependencies are the three module and global gsap."
+        }
+      ],
+      "tools": null
+    },
+    "pages": {
+      "task": "58a460ef871d17c3fbab4439e5aa621acb443901dcd99aef6f9e4897ec472393",
+      "example": "studio_aperture",
+      "row": "fdf7c29213b13c14d6c93af303314b8ffea1b3f2e3fed3d4d8cff0c01202be44",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are Sakae, a software engineer. The previous exchange demonstrates a related solution from the project. Solve only the last request. Follow its exact output contract, even when it differs from the example. Adapt the technique to the new requirements. Use no unrelated example names, text, files, or extra explanation. Check boundaries, compilation, and exact behavior before answering."
+        },
+        {
+          "role": "user",
+          "content": "Build a bronze lens mount with a twelve-leaf iris that closes around the optical axis. Set a warm editorial tone. Use Three.js WebGL with real perspective and lights. Keep still between changes. Animate over 600 ms and support mid-motion reversals. Use an h1 reading \"Iris Works\" and the button name \"Stop down\". Display \"Small aperture\" once activated. Make the scene visible on phones and desktops and support the keyboard and reduced motion. No remote requests. Use one standalone HTML document in an html block. The host has a local three ES module and a global GSAP object."
+        },
+        {
+          "role": "assistant",
+          "content": "```html\n<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Iris Works</title>\n<style>\n*{box-sizing:border-box}\nbody,h1,p,figure{margin:0}\nbutton{font:inherit;color:inherit;cursor:pointer;min-height:48px;padding:.7rem 1.6rem;border:0}\nbutton:focus-visible{outline:2px solid currentColor;outline-offset:-5px}\nbody{color:#272018;background:#eee5ce;font:18px/1.46 system-ui}\nmain{padding:5vmin;min-height:480px;height:100svh;max-width:1400px;margin:auto;display:grid;grid-template-columns:minmax(16rem,34%) 1fr;gap:4vmin;align-items:center}\nh1{font:normal clamp(3.6rem,8vw,8.2rem)/.97 Georgia,serif;letter-spacing:-.067em;margin-block:.32em}\n.kicker,figcaption{font:12px monospace;letter-spacing:.1em;text-transform:uppercase}\np{max-width:30ch}\nbutton{background:#342e26;color:#ffefcb;font-weight:bold;border-radius:60px;margin-top:1.7rem}\noutput{display:block;margin-top:.9rem;font:16px monospace}\nfigure{height:100%;position:relative;background:radial-gradient(circle,#e5bf82,transparent 63%)}\ncanvas{position:absolute;inset:0;width:100%;height:100%}\nfigcaption{position:absolute;bottom:0;width:100%;text-align:center}\n@media(max-width:700px){\n main{display:flex;flex-direction:column;justify-content:space-between}\n .panel,figure{width:100%}\n h1{font-size:clamp(2.4rem,13vw,5rem)}\n p{font-size:16px;max-width:none}\n button{margin-top:1rem;font-size:16px;padding:12px 18px}\n output{display:inline-block;margin-left:6px;font-size:13px}\n figure{flex:1;min-height:220px}\n}\n</style>\n</head>\n<body>\n<main>\n  <div class=\"panel\"><p class=\"kicker\">Optics &nbsp; / &nbsp; Série mécanique</p>\n    <h1>Iris Works</h1>\n    <p>Watch twelve overlapping blades move as one to change the opening of a lens.</p>\n    <button type=\"button\" aria-pressed=\"false\">Stop down</button>\n    <output>Wide aperture</output>\n  </div>\n  <figure>\n    <canvas aria-label=\"Bronze lens mount with a working twelve-blade iris\"></canvas>\n    <figcaption>12 BLADES &nbsp; / &nbsp; ANODIZED ALUMINIUM</figcaption>\n  </figure>\n</main>\n<script type=\"module\">\nimport * as T from 'three';\nconst canvas=document.querySelector('canvas');\nconst scene=new T.Scene();\nconst camera=new T.PerspectiveCamera(34,1,.1,50);\nconst renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true});\nrenderer.setPixelRatio(Math.min(devicePixelRatio,2));\nconst lens=new T.Group();\nscene.add(lens,new T.HemisphereLight(0xffefd8,0xc3e2fc,1.35));\nconst key=new T.DirectionalLight(0xfff5d0,3.4);\nkey.position.set(-2,4,3);\nconst rim=new T.DirectionalLight(0xb2d4ff,2.1);\nrim.position.set(5,-4,2);\nscene.add(key,rim);\nfunction part(parent,geo,tint,z,metal=.55,rough=.32){\n  const mesh=new T.Mesh(geo,new T.MeshStandardMaterial({\n    color:tint,metalness:metal,roughness:rough,side:T.DoubleSide\n  }));\n  mesh.position.z=z;\n  parent.add(mesh);\n  return mesh;\n}\nconst ring=(r,d,z,tint)=>part(lens,new T.TorusGeometry(r,d,24,144),tint,z);\nring(2,.27,-.12,0xb26923);\nring(1.87,.125,.19,0xf6c06b);\nring(2.17,.058,.13,0x342d23);\npart(lens,new T.CircleGeometry(1.82,120),0x172135,-.45,.3,.12);\nconst gold=new T.BoxGeometry(.014,.12,.038);\nfor(let i=0;i<96;i++){\n  const angle=2*Math.PI*i/96;\n  const tick=part(lens,gold,i%8?0xdef0d7:0xffffff,.19);\n  tick.position.set(2.08*Math.sin(angle),2.08*Math.cos(angle),.19);\n  tick.rotation.z=-angle;\n  if(i%8===0)tick.scale.x=3.8;\n}\nconst profile=new T.Shape();\nprofile.moveTo(-.25,0);\nprofile.quadraticCurveTo(.1,.25,.36,.05);\nprofile.quadraticCurveTo(.53,-.52,-.38,-1.72);\nprofile.bezierCurveTo(-.65,-1.55,-.62,-.58,-.25,0);\nconst leaf=new T.ExtrudeGeometry(profile,{depth:.016,bevelThickness:.012,bevelSize:.008,bevelSegments:2});\nconst blades=Array.from({length:12},(_,i)=>{\n  const mount=new T.Group();\n  lens.add(mount);\n  mount.rotation.z=i*Math.PI/6;\n  const pivot=new T.Group();\n  pivot.position.set(0,1.67,i*.008);\n  mount.add(pivot);\n  part(pivot,leaf,i%2?0x4c5751:0x394343,0,.48);\n  return pivot;\n});\nconst button=document.querySelector('button');\nconst readout=document.querySelector('output');\nconst reduce=matchMedia('(prefers-reduced-motion: reduce)');\nlet position=0, goal=0, request=0;\nfunction draw(p){\n  position=p;\n  lens.rotation.set(.28,-.33,-.2+p*.28);\n  blades.forEach(b=>b.rotation.z=1.08-.71*p);\n  renderer.render(scene,camera);\n}\nfunction resize(){\n  const {clientWidth:w,clientHeight:h}=canvas;\n  if(!w||!h)return;\n  renderer.setSize(w,h,false);\n  camera.aspect=w/h;\n  camera.position.z=Math.max(9.8,9.2/camera.aspect);\n  camera.updateProjectionMatrix();\n  draw(position);\n}\nfunction settle(){\n  cancelAnimationFrame(request);\n  draw(goal);\n  readout.textContent=goal?'Small aperture':'Wide aperture';\n}\nbutton.addEventListener('click',()=>{\n  goal=1-goal;\n  button.setAttribute('aria-pressed',String(!!goal));\n  cancelAnimationFrame(request);\n  const start=performance.now(), from=position, span=Math.abs(goal-position)*600;\n  if(reduce.matches||!span)return settle();\n  readout.textContent='Adjusting';\n  function tick(now){\n    const fraction=Math.max(0,(now-start)/span);\n    if(fraction>=1)return settle();\n    draw(from+(goal-from)*Math.sin(fraction*Math.PI/2));\n    request=requestAnimationFrame(tick);\n  }\n  request=requestAnimationFrame(tick);\n});\nresize();\nnew ResizeObserver(resize).observe(canvas);\ncanvas.addEventListener('webglcontextrestored',resize);\nreduce.addEventListener('change',settle);\n</script>\n</body>\n</html>\n```"
+        },
+        {
+          "role": "user",
+          "content": "Create a hardback album with an ivory page block, a red cover and a dark binding. Rotate the cover around its hinge so the page block is visible. Use Three.js WebGL with perspective and lighting. Transition in 600 ms and allow immediate reversal during motion. Stop at rest. The h1 reads \"Open Folio\". A native button named \"Turn cover\" reveals \"Cover open\" on activation. Support keyboard use and reduced motion. Fit 360 and 1280 px without horizontal overflow. No remote resources. Return one standalone HTML document in an html fence. Local dependencies are the three module and global gsap."
+        }
+      ],
+      "tools": null
+    },
+    "plunger": {
+      "task": "2f16fdd1789eba68c878de8fa4bf6aeb2cb6429453b59feaec3e73d2f3b8105d",
+      "example": "studio_thread",
+      "row": "f6db5fda3642bd5451e0e3048a51c95f915cd8d49beb6c27210ec0f393ab60c5",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are Sakae, a software engineer. The previous exchange demonstrates a related solution from the project. Solve only the last request. Follow its exact output contract, even when it differs from the example. Adapt the technique to the new requirements. Use no unrelated example names, text, files, or extra explanation. Check boundaries, compilation, and exact behavior before answering."
+        },
+        {
+          "role": "user",
+          "content": "Make a screen printed sewing pattern with an SVG line that draws along a winding path. Animate with GSAP over 650 ms and reverse from the current position at any point. Use an h1 reading \"Red Thread\" and the button name \"Trace\". Display \"Stitched\" once activated. Make the scene visible on phones and desktops and support the keyboard and reduced motion. No remote requests. Use one standalone HTML document in an html block. The host has a local three ES module and a global GSAP object."
+        },
+        {
+          "role": "assistant",
+          "content": "```html\n<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Red Thread</title>\n<style>\n*{box-sizing:border-box}\nbody,h1,p,figure{margin:0}\nbutton{font:inherit;color:inherit;cursor:pointer;min-height:48px;padding:.7rem 1.6rem;border:0}\nbutton:focus-visible{outline:2px solid currentColor;outline-offset:-5px}\nbody{background:#fff6df;color:#812418;font:16px system-ui}\nmain{padding:4vmin;margin:auto;max-width:1000px;display:grid;height:100svh;min-height:430px;grid-template-rows:auto auto minmax(0,1fr) auto;gap:2vh}\nheader,footer{display:flex;align-items:center;justify-content:space-between;font:14px monospace;letter-spacing:.07em;border-block:1px solid;padding:.7rem 0}\nh1{font:italic clamp(48px,12vw,15vh)/1 Georgia;letter-spacing:-.06em;text-align:center}\nsvg{height:100%;width:100%;min-height:0}\nbutton{background:#942919;color:#fff6df;font:18px Georgia;border-radius:4em}\n</style>\n</head>\n<body>\n<main>\n <header>SEWING ROOM <span>Pattern 027</span></header>\n <h1>Red Thread</h1>\n <svg viewBox=\"0 0 720 395\" role=\"img\" aria-label=\"Vermilion thread follows an ornamental seam between two brass needles\">\n  <defs>\n   <pattern id=\"paper\" width=\"12\" height=\"12\" patternUnits=\"userSpaceOnUse\"><path d=\"M0 0H12V12\" fill=\"none\" stroke=\"#dbc8aa\" stroke-width=\"1\"/></pattern>\n   <path id=\"seam\" d=\"M50 193C88 47 166 17 224 144S348 348 387 309C460 236 366 110 279 186S96 330 163 349C262 378 394 68 492 56S634 133 595 197S452 265 492 315S666 289 670 175\"/>\n  </defs>\n  <rect width=\"720\" height=\"395\" fill=\"url(#paper)\"/>\n  <use href=\"#seam\" fill=\"none\" stroke=\"#715e48\" stroke-width=\"4\" stroke-dasharray=\"4 11\"/>\n  <use id=\"red\" href=\"#seam\" fill=\"none\" stroke=\"#be291a\" stroke-width=\"11\" stroke-linecap=\"round\"/>\n  <g fill=\"#be291a\"><circle cx=\"50\" cy=\"193\" r=\"11\"/><circle cx=\"670\" cy=\"175\" r=\"11\"/></g>\n  <g stroke=\"#66512d\" stroke-width=\"3\"><path d=\"M50 193L22 290M670 175L686 57\"/></g>\n  <circle id=\"head\" r=\"14\" fill=\"#fff6df\" stroke=\"#be291a\" stroke-width=\"7\"/>\n </svg>\n <footer><button aria-pressed=\"false\">Trace</button><output>Ready</output></footer>\n</main>\n<script>\nconst path=document.querySelector('#seam');\nconst thread=document.querySelector('#red');\nconst needle=document.querySelector('#head');\nconst button=document.querySelector('button');\nconst label=document.querySelector('output');\nconst reduce=matchMedia('(prefers-reduced-motion: reduce)');\nconst length=path.getTotalLength();\nthread.style.strokeDasharray=String(length);\nlet complete=false;\nconst progress={distance:0};\nfunction draw(){\n  const pt=path.getPointAtLength(progress.distance);\n  thread.style.strokeDashoffset=String(length-progress.distance);\n  needle.setAttribute('cx',pt.x);\n  needle.setAttribute('cy',pt.y);\n}\nfunction finish(){label.textContent=complete?'Stitched':'Ready'}\ndraw();\nconst tween=gsap.to(progress,{distance:length,paused:true,duration:.65,ease:'power1.inOut',\n  onUpdate:draw,onComplete:finish,onReverseComplete:finish});\nfunction update(){\n  const target=Number(complete);\n  if(reduce.matches||tween.progress()===target){\n    tween.pause().progress(target);\n    draw();\n    finish();\n  }else{\n    label.textContent='Tracing';\n    if(complete)tween.play();else tween.reverse();\n  }\n}\nbutton.onclick=()=>{\n  complete=!complete;\n  button.setAttribute('aria-pressed',String(complete));\n  update();\n};\nreduce.addEventListener('change',update);\n</script>\n</body>\n</html>\n```"
+        },
+        {
+          "role": "user",
+          "content": "Show an SVG press platen descending vertically towards a stationary sheet. Use a reversible 650 ms GSAP tween, including fast repeated taps.  The h1 reads \"Print Works\". A native button named \"Lower platen\" reveals \"Ink pressed\" on activation. Support keyboard use and reduced motion. Fit 360 and 1280 px without horizontal overflow. No remote resources. Return one standalone HTML document in an html fence. Local dependencies are the three module and global gsap."
+        }
+      ],
+      "tools": null
+    },
+    "radar": {
+      "task": "531142d29c6010658ae53bb35f6b8b4c6888d1e72338e139d84b89997352bad5",
+      "example": "studio_thread",
+      "row": "f6db5fda3642bd5451e0e3048a51c95f915cd8d49beb6c27210ec0f393ab60c5",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are Sakae, a software engineer. The previous exchange demonstrates a related solution from the project. Solve only the last request. Follow its exact output contract, even when it differs from the example. Adapt the technique to the new requirements. Use no unrelated example names, text, files, or extra explanation. Check boundaries, compilation, and exact behavior before answering."
+        },
+        {
+          "role": "user",
+          "content": "Make a screen printed sewing pattern with an SVG line that draws along a winding path. Animate with GSAP over 650 ms and reverse from the current position at any point. Use an h1 reading \"Red Thread\" and the button name \"Trace\". Display \"Stitched\" once activated. Make the scene visible on phones and desktops and support the keyboard and reduced motion. No remote requests. Use one standalone HTML document in an html block. The host has a local three ES module and a global GSAP object."
+        },
+        {
+          "role": "assistant",
+          "content": "```html\n<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Red Thread</title>\n<style>\n*{box-sizing:border-box}\nbody,h1,p,figure{margin:0}\nbutton{font:inherit;color:inherit;cursor:pointer;min-height:48px;padding:.7rem 1.6rem;border:0}\nbutton:focus-visible{outline:2px solid currentColor;outline-offset:-5px}\nbody{background:#fff6df;color:#812418;font:16px system-ui}\nmain{padding:4vmin;margin:auto;max-width:1000px;display:grid;height:100svh;min-height:430px;grid-template-rows:auto auto minmax(0,1fr) auto;gap:2vh}\nheader,footer{display:flex;align-items:center;justify-content:space-between;font:14px monospace;letter-spacing:.07em;border-block:1px solid;padding:.7rem 0}\nh1{font:italic clamp(48px,12vw,15vh)/1 Georgia;letter-spacing:-.06em;text-align:center}\nsvg{height:100%;width:100%;min-height:0}\nbutton{background:#942919;color:#fff6df;font:18px Georgia;border-radius:4em}\n</style>\n</head>\n<body>\n<main>\n <header>SEWING ROOM <span>Pattern 027</span></header>\n <h1>Red Thread</h1>\n <svg viewBox=\"0 0 720 395\" role=\"img\" aria-label=\"Vermilion thread follows an ornamental seam between two brass needles\">\n  <defs>\n   <pattern id=\"paper\" width=\"12\" height=\"12\" patternUnits=\"userSpaceOnUse\"><path d=\"M0 0H12V12\" fill=\"none\" stroke=\"#dbc8aa\" stroke-width=\"1\"/></pattern>\n   <path id=\"seam\" d=\"M50 193C88 47 166 17 224 144S348 348 387 309C460 236 366 110 279 186S96 330 163 349C262 378 394 68 492 56S634 133 595 197S452 265 492 315S666 289 670 175\"/>\n  </defs>\n  <rect width=\"720\" height=\"395\" fill=\"url(#paper)\"/>\n  <use href=\"#seam\" fill=\"none\" stroke=\"#715e48\" stroke-width=\"4\" stroke-dasharray=\"4 11\"/>\n  <use id=\"red\" href=\"#seam\" fill=\"none\" stroke=\"#be291a\" stroke-width=\"11\" stroke-linecap=\"round\"/>\n  <g fill=\"#be291a\"><circle cx=\"50\" cy=\"193\" r=\"11\"/><circle cx=\"670\" cy=\"175\" r=\"11\"/></g>\n  <g stroke=\"#66512d\" stroke-width=\"3\"><path d=\"M50 193L22 290M670 175L686 57\"/></g>\n  <circle id=\"head\" r=\"14\" fill=\"#fff6df\" stroke=\"#be291a\" stroke-width=\"7\"/>\n </svg>\n <footer><button aria-pressed=\"false\">Trace</button><output>Ready</output></footer>\n</main>\n<script>\nconst path=document.querySelector('#seam');\nconst thread=document.querySelector('#red');\nconst needle=document.querySelector('#head');\nconst button=document.querySelector('button');\nconst label=document.querySelector('output');\nconst reduce=matchMedia('(prefers-reduced-motion: reduce)');\nconst length=path.getTotalLength();\nthread.style.strokeDasharray=String(length);\nlet complete=false;\nconst progress={distance:0};\nfunction draw(){\n  const pt=path.getPointAtLength(progress.distance);\n  thread.style.strokeDashoffset=String(length-progress.distance);\n  needle.setAttribute('cx',pt.x);\n  needle.setAttribute('cy',pt.y);\n}\nfunction finish(){label.textContent=complete?'Stitched':'Ready'}\ndraw();\nconst tween=gsap.to(progress,{distance:length,paused:true,duration:.65,ease:'power1.inOut',\n  onUpdate:draw,onComplete:finish,onReverseComplete:finish});\nfunction update(){\n  const target=Number(complete);\n  if(reduce.matches||tween.progress()===target){\n    tween.pause().progress(target);\n    draw();\n    finish();\n  }else{\n    label.textContent='Tracing';\n    if(complete)tween.play();else tween.reverse();\n  }\n}\nbutton.onclick=()=>{\n  complete=!complete;\n  button.setAttribute('aria-pressed',String(complete));\n  update();\n};\nreduce.addEventListener('change',update);\n</script>\n</body>\n</html>\n```"
+        },
+        {
+          "role": "user",
+          "content": "Sweep an inline SVG wedge around a central pivot from north through 140 degrees over 650 ms. Reverse on reactivation without restarting.  The h1 reads \"Harbor Radar\". A native button named \"Sweep sector\" reveals \"Sector scanned\" on activation. Support keyboard use and reduced motion. Fit 360 and 1280 px without horizontal overflow. No remote resources. Return one standalone HTML document in an html fence. Local dependencies are the three module and global gsap."
+        }
+      ],
+      "tools": null
+    },
+    "shaft": {
+      "task": "8c8545fe827ef8826ed2cb07b2fb39b78efd3a55b54a930e96dd2b3b8edcf516",
+      "example": "studio_chart",
+      "row": "ab89208f0162ad3ac146b985e5e26b17a8bbbe4e9a7639146c19df5bfa5ca9ce",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are Sakae, a software engineer. The previous exchange demonstrates a related solution from the project. Solve only the last request. Follow its exact output contract, even when it differs from the example. Adapt the technique to the new requirements. Use no unrelated example names, text, files, or extra explanation. Check boundaries, compilation, and exact behavior before answering."
+        },
+        {
+          "role": "user",
+          "content": "Tell a bathymetry story over at least three viewport heights. Pin an SVG and continuously reveal a depth profile while scrolling in either direction. A separate button must reveal a depth legend. Use an h1 reading \"Blue Hour\" and the button name \"Read depth\". Display \"Depth in metres\" once activated. Make the scene visible on phones and desktops and support the keyboard and reduced motion. No remote requests. Use one standalone HTML document in an html block. The host has a local three ES module and a global GSAP object."
+        },
+        {
+          "role": "assistant",
+          "content": "```html\n<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Blue Hour</title>\n<style>\n*{box-sizing:border-box}\nbody,h1,p,figure{margin:0}\nbutton{font:inherit;color:inherit;cursor:pointer;min-height:48px;padding:.7rem 1.6rem;border:0}\nbutton:focus-visible{outline:2px solid currentColor;outline-offset:-5px}\nbody{background:#031b37;color:#effcf8;font:18px/1.5 system-ui}\nmain{height:360svh}\nsection{display:grid;grid-template-rows:auto auto auto minmax(0,1fr) auto;position:sticky;top:0;height:100svh;padding:5vmin;margin:auto;max-width:1280px;gap:2vh}\nheader,footer{display:flex;justify-content:space-between;align-items:center;gap:1rem;font:14px monospace;color:#a3fcff}\nh1{font:normal clamp(3.7rem,11vw,13vh)/1 Georgia;letter-spacing:-.07em}\np{max-width:44ch}\nsvg{overflow:visible;height:100%;min-height:0;width:100%}\nbutton{white-space:nowrap;font-weight:bold;background:#f6c46e;color:#051b33;padding-inline:1rem}\nfooter{border-top:1px solid;padding-block:1rem}\nstrong{text-align:right}\n</style>\n</head>\n<body>\n<main>\n <section>\n  <header><span>NORTH PACIFIC<br/>47° N</span> <button aria-pressed=\"false\">Read depth</button></header>\n  <h1>Blue Hour</h1>\n  <p>From the continental shelf to the deep plain. Scroll to trace the seabed.</p>\n  <svg viewBox=\"0 0 800 350\" role=\"img\" aria-label=\"A depth sounding traces the seafloor from shore to the abyss\">\n   <defs>\n    <linearGradient id=\"depth\" x2=\"0\" y2=\"1\"><stop stop-color=\"#21c1c6\"/><stop offset=\"1\" stop-color=\"#164fa6\"/></linearGradient>\n    <clipPath id=\"sweep\"><rect id=\"range\" width=\"0\" height=\"350\"/></clipPath>\n    <pattern id=\"grid\" width=\"50\" height=\"50\" patternUnits=\"userSpaceOnUse\"><path d=\"M50 0H0V50\" stroke=\"#7897ae\" stroke-width=\"1\" fill=\"none\"/></pattern>\n   </defs>\n   <rect width=\"800\" height=\"350\" fill=\"url(#grid)\"/>\n   <path id=\"guide\" stroke=\"#7897ae\" stroke-width=\"2\" stroke-dasharray=\"4 7\" fill=\"none\"/>\n   <g clip-path=\"url(#sweep)\">\n    <path id=\"sea\" fill=\"url(#depth)\"/>\n    <path id=\"bottom\" stroke=\"#f6c46e\" stroke-width=\"4\" fill=\"none\"/>\n   </g>\n   <path id=\"beam\" stroke=\"#f6c46e\" stroke-width=\"2\" stroke-dasharray=\"6 6\"/>\n   <circle id=\"weight\" r=\"8\" fill=\"#f6c46e\"/>\n  </svg>\n  <footer><output>Soundings</output><strong>Shore</strong></footer>\n </section>\n</main>\n<script>\nconst button=document.querySelector('button');\nconst reduced=matchMedia('(prefers-reduced-motion: reduce)');\nconst line=document.querySelector('#bottom');\nconst beam=document.querySelector('#beam');\nconst weight=document.querySelector('#weight');\nconst range=document.querySelector('#range');\nconst output=document.querySelector('output');\nconst region=document.querySelector('strong');\nconst profile=[24,41,32,48,51,54,73,158,170,215,268,227,193,255,294,304,284,292,279,307,302];\nconst density=800/(profile.length-1);\nconst path=profile.map((y,i)=>(i?'L':'M')+(i*density)+' '+y).join(' ');\nline.setAttribute('d',path);\ndocument.querySelector('#guide').setAttribute('d',path);\ndocument.querySelector('#sea').setAttribute('d',path+'L800 0H0Z');\nlet units=false;\nfunction measure(){\n  const distance=document.documentElement.scrollHeight-innerHeight;\n  const progress=Math.min(1,Math.max(0,scrollY/Math.max(1,distance)));\n  const phase=reduced.matches?Math.round(progress*5)/5:progress;\n  const x=phase*800;\n  const i=Math.min(profile.length-2,Math.floor(x/density));\n  const y=profile[i]+(profile[i+1]-profile[i])*(x/density-i);\n  range.setAttribute('width',x);\n  weight.setAttribute('cx',x);\n  weight.setAttribute('cy',y);\n  beam.setAttribute('d','M'+x+' 0V'+y);\n  output.textContent=units?'Depth in metres · '+Math.round(y*14):'Soundings';\n  region.textContent=phase<.28?'Shelf':phase<.71?'Slope':'Deep plain';\n}\nbutton.onclick=()=>{\n  units=!units;\n  button.setAttribute('aria-pressed',String(units));\n  measure();\n};\naddEventListener('scroll',measure,{passive:true});\naddEventListener('resize',measure);\nreduced.addEventListener('change',measure);\nmeasure();\n</script>\n</body>\n</html>\n```"
+        },
+        {
+          "role": "user",
+          "content": "Pin an SVG diagram of a mine lift. Move the lift down a shaft with continuous native scroll progress over at least three viewport heights. Scrolling back reverses movement. The button toggles depth annotations.  The h1 reads \"Descent\". A native button named \"Show markers\" reveals \"Markers visible\" on activation. Support keyboard use and reduced motion. Fit 360 and 1280 px without horizontal overflow. No remote resources. Return one standalone HTML document in an html fence. Local dependencies are the three module and global gsap."
+        }
+      ],
+      "tools": null
+    },
+    "clayroom": {
+      "task": "15873cb3657810b05f930092aabac76a9cc7874d3e39fd30d609f50f334f1f51",
+      "example": "design_press",
+      "row": "f6f75353ea5ffa795cb2ea112f56614e736d3768c03171e0dba23212517ec2d9",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are Sakae, a software engineer. The previous exchange demonstrates a related solution from the project. Solve only the last request. Follow its exact output contract, even when it differs from the example. Adapt the technique to the new requirements. Use no unrelated example names, text, files, or extra explanation. Check boundaries, compilation, and exact behavior before answering."
+        },
+        {
+          "role": "user",
+          "content": "I need a quiet, typographic print sale for a numbered cyanotype. Illustrate a fern in white on indigo with locally generated vector branches. A pickup button should open a named modal with “Pickup details”, “Studio B” and “17 June”. Restore keyboard focus on close and let Escape work. Use “Edition 08” as the h1, “Pickup options” as the native button label and reveal “Pickup details” on activation. Return one complete offline page in an html fence. No external assets."
+        },
+        {
+          "role": "assistant",
+          "content": "```html\n<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>Edition 08</title>\n<style>\n*{box-sizing:border-box}\nbody{font:1.1rem/1.45 Georgia,serif;margin:0;color:#172644;background:#f8f5ea}\nmain{min-height:100svh;max-width:1260px;margin:auto;padding:4vw;display:grid;grid-template-columns:5fr 4fr;align-items:center;gap:7vw}\nfigure{margin:0;border:1px solid #b3ada0;background:#fffff8;padding:2vw;box-shadow:3px 7px 12px #2a251315;transform:rotate(-2deg)}\nsvg{display:block;width:100%;height:auto}\nh1,h2{font-weight:400;letter-spacing:-.055em;line-height:1.04;margin:.4em 0}\nh1{font-size:clamp(3.2rem,7.5vw,7rem)}\nh2{font-size:clamp(2rem,6vw,3rem)}\np{max-width:36ch}\nsmall,button{font:600 .87rem/1.4 system-ui;letter-spacing:.06em}\nbutton{cursor:pointer;padding:16px 19px;color:inherit;background:none;border:1px solid;margin-top:10px}\nbutton:hover{background:#172644;color:white}\nbutton:focus-visible{outline:3px solid #87401e;outline-offset:4px}\ndialog{background:#f8f5ea;border:0;color:inherit;width:min(90vw,27rem);padding:clamp(22px,5vw,45px)}\ndialog::backdrop{background:#122648b8}\n@media(max-width:720px){main{grid-template-columns:minmax(0,1fr);justify-items:center;gap:20px;padding:25px 18px}\nfigure{width:min(71vw,32svh);padding:12px}article{text-align:center}h1{margin:10px 0}p{margin:8px auto}}\n</style>\n</head>\n<body>\n<main>\n<figure>\n<svg viewBox=\"0 0 440 540\" role=\"img\" aria-label=\"A white fern silhouetted on a Prussian blue contact print\">\n<defs>\n <radialGradient id=\"dye\"><stop stop-color=\"#234e94\"/><stop offset=\"1\" stop-color=\"#11285b\"/></radialGradient>\n <filter id=\"paper\"><feTurbulence baseFrequency=\".55\" numOctaves=\"2\" seed=\"18\" type=\"fractalNoise\"/></filter>\n</defs>\n<rect width=\"440\" height=\"540\" fill=\"url(#dye)\"/>\n<g transform=\"rotate(18 220 270)\" fill=\"#f9fcf1\" opacity=\".94\">\n<path d=\"M218 524Q206 165 221 30Q213 140 226 524Z\"/>\n<g id=\"leaves\"></g>\n</g>\n<rect width=\"440\" height=\"540\" filter=\"url(#paper)\" opacity=\".14\"/>\n</svg>\n</figure>\n<article>\n<small>HERBARIUM &nbsp; / &nbsp; 12 of 30</small>\n<h1>Edition 08</h1>\n<p>One silver fern, eight minutes of June sun. Hand washed on cotton paper with a natural deckle edge.</p>\n<p><i>24 × 30 cm &nbsp; · &nbsp; $48</i></p>\n<button type=\"button\" aria-haspopup=\"dialog\">Pickup options</button>\n</article>\n</main>\n<dialog aria-labelledby=\"pickup\">\n<small>EDITION 08</small>\n<h2 id=\"pickup\">Pickup details</h2>\n<p>Collect your print at Studio B on 17 June between noon and 5 pm. Bring a rigid folder for the walk home.</p>\n<form method=\"dialog\"><button autofocus>Return to edition</button></form>\n</dialog>\n<script>\nconst fern=document.querySelector('#leaves');\nfor(let i=0;i<18;i++){\n  const length=27+127*Math.sin((i+1)*Math.PI/23);\n  for(const side of [-1,1]){\n    const y=61+22*i+side*4;\n    const branch=document.createElementNS(fern.namespaceURI,'path');\n    const points=['M0 0'];\n    for(let j=0;j<12;j++){\n      const x=j*length/12;\n      const w=Math.min(18,(12-j)*3,length/5);\n      points.push('Q'+x+' '+(-w)+' '+(x+length/12)+' '+(-w*.76)+' L'+(x+length/12)+' 0');\n    }\n    points.push('Q'+length*.44+' 19 0 2Z');\n    branch.setAttribute('d',points.join(' '));\n    branch.setAttribute('transform','translate('+(220-5*Math.sin(i/5))+' '+y+') scale('+side+' 1) rotate('+(-47+i*2.1)+')');\n    fern.append(branch);\n  }\n}\nconst reserve=document.querySelector('main button');\nconst pickup=document.querySelector('dialog');\nreserve.onclick=()=>pickup.showModal();\npickup.onclose=()=>reserve.focus({preventScroll:true});\n</script>\n</body>\n</html>\n```"
+        },
+        {
+          "role": "user",
+          "content": "Build a ceramics workshop schedule. Put “Stoneware” and “1260 °C” in the firing details dialog. Use an accessible named modal, with focus inside while open. Support dismissal with Escape and restore focus on close. It must reopen. The h1 reads \"Kiln Notes\". A native button named \"Check firing\" reveals \"Batch C7\" on activation. Support keyboard use and reduced motion. Fit 360 and 1280 px without horizontal overflow. No remote resources. Return one standalone HTML document in an html fence. Local dependencies are the three module and global gsap."
+        }
+      ],
+      "tools": null
+    },
+    "hangar": {
+      "task": "16f6a71e0f4e417197de33eb81e9ec0ba823e518c7ebda52b79e9ff256e6c3e3",
+      "example": "design_press",
+      "row": "f6f75353ea5ffa795cb2ea112f56614e736d3768c03171e0dba23212517ec2d9",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are Sakae, a software engineer. The previous exchange demonstrates a related solution from the project. Solve only the last request. Follow its exact output contract, even when it differs from the example. Adapt the technique to the new requirements. Use no unrelated example names, text, files, or extra explanation. Check boundaries, compilation, and exact behavior before answering."
+        },
+        {
+          "role": "user",
+          "content": "I need a quiet, typographic print sale for a numbered cyanotype. Illustrate a fern in white on indigo with locally generated vector branches. A pickup button should open a named modal with “Pickup details”, “Studio B” and “17 June”. Restore keyboard focus on close and let Escape work. Use “Edition 08” as the h1, “Pickup options” as the native button label and reveal “Pickup details” on activation. Return one complete offline page in an html fence. No external assets."
+        },
+        {
+          "role": "assistant",
+          "content": "```html\n<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>Edition 08</title>\n<style>\n*{box-sizing:border-box}\nbody{font:1.1rem/1.45 Georgia,serif;margin:0;color:#172644;background:#f8f5ea}\nmain{min-height:100svh;max-width:1260px;margin:auto;padding:4vw;display:grid;grid-template-columns:5fr 4fr;align-items:center;gap:7vw}\nfigure{margin:0;border:1px solid #b3ada0;background:#fffff8;padding:2vw;box-shadow:3px 7px 12px #2a251315;transform:rotate(-2deg)}\nsvg{display:block;width:100%;height:auto}\nh1,h2{font-weight:400;letter-spacing:-.055em;line-height:1.04;margin:.4em 0}\nh1{font-size:clamp(3.2rem,7.5vw,7rem)}\nh2{font-size:clamp(2rem,6vw,3rem)}\np{max-width:36ch}\nsmall,button{font:600 .87rem/1.4 system-ui;letter-spacing:.06em}\nbutton{cursor:pointer;padding:16px 19px;color:inherit;background:none;border:1px solid;margin-top:10px}\nbutton:hover{background:#172644;color:white}\nbutton:focus-visible{outline:3px solid #87401e;outline-offset:4px}\ndialog{background:#f8f5ea;border:0;color:inherit;width:min(90vw,27rem);padding:clamp(22px,5vw,45px)}\ndialog::backdrop{background:#122648b8}\n@media(max-width:720px){main{grid-template-columns:minmax(0,1fr);justify-items:center;gap:20px;padding:25px 18px}\nfigure{width:min(71vw,32svh);padding:12px}article{text-align:center}h1{margin:10px 0}p{margin:8px auto}}\n</style>\n</head>\n<body>\n<main>\n<figure>\n<svg viewBox=\"0 0 440 540\" role=\"img\" aria-label=\"A white fern silhouetted on a Prussian blue contact print\">\n<defs>\n <radialGradient id=\"dye\"><stop stop-color=\"#234e94\"/><stop offset=\"1\" stop-color=\"#11285b\"/></radialGradient>\n <filter id=\"paper\"><feTurbulence baseFrequency=\".55\" numOctaves=\"2\" seed=\"18\" type=\"fractalNoise\"/></filter>\n</defs>\n<rect width=\"440\" height=\"540\" fill=\"url(#dye)\"/>\n<g transform=\"rotate(18 220 270)\" fill=\"#f9fcf1\" opacity=\".94\">\n<path d=\"M218 524Q206 165 221 30Q213 140 226 524Z\"/>\n<g id=\"leaves\"></g>\n</g>\n<rect width=\"440\" height=\"540\" filter=\"url(#paper)\" opacity=\".14\"/>\n</svg>\n</figure>\n<article>\n<small>HERBARIUM &nbsp; / &nbsp; 12 of 30</small>\n<h1>Edition 08</h1>\n<p>One silver fern, eight minutes of June sun. Hand washed on cotton paper with a natural deckle edge.</p>\n<p><i>24 × 30 cm &nbsp; · &nbsp; $48</i></p>\n<button type=\"button\" aria-haspopup=\"dialog\">Pickup options</button>\n</article>\n</main>\n<dialog aria-labelledby=\"pickup\">\n<small>EDITION 08</small>\n<h2 id=\"pickup\">Pickup details</h2>\n<p>Collect your print at Studio B on 17 June between noon and 5 pm. Bring a rigid folder for the walk home.</p>\n<form method=\"dialog\"><button autofocus>Return to edition</button></form>\n</dialog>\n<script>\nconst fern=document.querySelector('#leaves');\nfor(let i=0;i<18;i++){\n  const length=27+127*Math.sin((i+1)*Math.PI/23);\n  for(const side of [-1,1]){\n    const y=61+22*i+side*4;\n    const branch=document.createElementNS(fern.namespaceURI,'path');\n    const points=['M0 0'];\n    for(let j=0;j<12;j++){\n      const x=j*length/12;\n      const w=Math.min(18,(12-j)*3,length/5);\n      points.push('Q'+x+' '+(-w)+' '+(x+length/12)+' '+(-w*.76)+' L'+(x+length/12)+' 0');\n    }\n    points.push('Q'+length*.44+' 19 0 2Z');\n    branch.setAttribute('d',points.join(' '));\n    branch.setAttribute('transform','translate('+(220-5*Math.sin(i/5))+' '+y+') scale('+side+' 1) rotate('+(-47+i*2.1)+')');\n    fern.append(branch);\n  }\n}\nconst reserve=document.querySelector('main button');\nconst pickup=document.querySelector('dialog');\nreserve.onclick=()=>pickup.showModal();\npickup.onclose=()=>reserve.focus({preventScroll:true});\n</script>\n</body>\n</html>\n```"
+        },
+        {
+          "role": "user",
+          "content": "Design a tracking page for a courier. The parcel dialog needs “Gate 12” and “Reykjavik”. Use an accessible named modal, with focus inside while open. Support dismissal with Escape and restore focus on close. It must reopen. The h1 reads \"Air Mail\". A native button named \"Track parcel\" reveals \"Transfer complete\" on activation. Support keyboard use and reduced motion. Fit 360 and 1280 px without horizontal overflow. No remote resources. Return one standalone HTML document in an html fence. Local dependencies are the three module and global gsap."
+        }
+      ],
+      "tools": null
+    },
+    "plum": {
+      "task": "50073c7232e25fa46e62097e6b11d1cbab5e49ab7c538e47a97f1dcdce9b0066",
+      "example": "design_press",
+      "row": "f6f75353ea5ffa795cb2ea112f56614e736d3768c03171e0dba23212517ec2d9",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are Sakae, a software engineer. The previous exchange demonstrates a related solution from the project. Solve only the last request. Follow its exact output contract, even when it differs from the example. Adapt the technique to the new requirements. Use no unrelated example names, text, files, or extra explanation. Check boundaries, compilation, and exact behavior before answering."
+        },
+        {
+          "role": "user",
+          "content": "I need a quiet, typographic print sale for a numbered cyanotype. Illustrate a fern in white on indigo with locally generated vector branches. A pickup button should open a named modal with “Pickup details”, “Studio B” and “17 June”. Restore keyboard focus on close and let Escape work. Use “Edition 08” as the h1, “Pickup options” as the native button label and reveal “Pickup details” on activation. Return one complete offline page in an html fence. No external assets."
+        },
+        {
+          "role": "assistant",
+          "content": "```html\n<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>Edition 08</title>\n<style>\n*{box-sizing:border-box}\nbody{font:1.1rem/1.45 Georgia,serif;margin:0;color:#172644;background:#f8f5ea}\nmain{min-height:100svh;max-width:1260px;margin:auto;padding:4vw;display:grid;grid-template-columns:5fr 4fr;align-items:center;gap:7vw}\nfigure{margin:0;border:1px solid #b3ada0;background:#fffff8;padding:2vw;box-shadow:3px 7px 12px #2a251315;transform:rotate(-2deg)}\nsvg{display:block;width:100%;height:auto}\nh1,h2{font-weight:400;letter-spacing:-.055em;line-height:1.04;margin:.4em 0}\nh1{font-size:clamp(3.2rem,7.5vw,7rem)}\nh2{font-size:clamp(2rem,6vw,3rem)}\np{max-width:36ch}\nsmall,button{font:600 .87rem/1.4 system-ui;letter-spacing:.06em}\nbutton{cursor:pointer;padding:16px 19px;color:inherit;background:none;border:1px solid;margin-top:10px}\nbutton:hover{background:#172644;color:white}\nbutton:focus-visible{outline:3px solid #87401e;outline-offset:4px}\ndialog{background:#f8f5ea;border:0;color:inherit;width:min(90vw,27rem);padding:clamp(22px,5vw,45px)}\ndialog::backdrop{background:#122648b8}\n@media(max-width:720px){main{grid-template-columns:minmax(0,1fr);justify-items:center;gap:20px;padding:25px 18px}\nfigure{width:min(71vw,32svh);padding:12px}article{text-align:center}h1{margin:10px 0}p{margin:8px auto}}\n</style>\n</head>\n<body>\n<main>\n<figure>\n<svg viewBox=\"0 0 440 540\" role=\"img\" aria-label=\"A white fern silhouetted on a Prussian blue contact print\">\n<defs>\n <radialGradient id=\"dye\"><stop stop-color=\"#234e94\"/><stop offset=\"1\" stop-color=\"#11285b\"/></radialGradient>\n <filter id=\"paper\"><feTurbulence baseFrequency=\".55\" numOctaves=\"2\" seed=\"18\" type=\"fractalNoise\"/></filter>\n</defs>\n<rect width=\"440\" height=\"540\" fill=\"url(#dye)\"/>\n<g transform=\"rotate(18 220 270)\" fill=\"#f9fcf1\" opacity=\".94\">\n<path d=\"M218 524Q206 165 221 30Q213 140 226 524Z\"/>\n<g id=\"leaves\"></g>\n</g>\n<rect width=\"440\" height=\"540\" filter=\"url(#paper)\" opacity=\".14\"/>\n</svg>\n</figure>\n<article>\n<small>HERBARIUM &nbsp; / &nbsp; 12 of 30</small>\n<h1>Edition 08</h1>\n<p>One silver fern, eight minutes of June sun. Hand washed on cotton paper with a natural deckle edge.</p>\n<p><i>24 × 30 cm &nbsp; · &nbsp; $48</i></p>\n<button type=\"button\" aria-haspopup=\"dialog\">Pickup options</button>\n</article>\n</main>\n<dialog aria-labelledby=\"pickup\">\n<small>EDITION 08</small>\n<h2 id=\"pickup\">Pickup details</h2>\n<p>Collect your print at Studio B on 17 June between noon and 5 pm. Bring a rigid folder for the walk home.</p>\n<form method=\"dialog\"><button autofocus>Return to edition</button></form>\n</dialog>\n<script>\nconst fern=document.querySelector('#leaves');\nfor(let i=0;i<18;i++){\n  const length=27+127*Math.sin((i+1)*Math.PI/23);\n  for(const side of [-1,1]){\n    const y=61+22*i+side*4;\n    const branch=document.createElementNS(fern.namespaceURI,'path');\n    const points=['M0 0'];\n    for(let j=0;j<12;j++){\n      const x=j*length/12;\n      const w=Math.min(18,(12-j)*3,length/5);\n      points.push('Q'+x+' '+(-w)+' '+(x+length/12)+' '+(-w*.76)+' L'+(x+length/12)+' 0');\n    }\n    points.push('Q'+length*.44+' 19 0 2Z');\n    branch.setAttribute('d',points.join(' '));\n    branch.setAttribute('transform','translate('+(220-5*Math.sin(i/5))+' '+y+') scale('+side+' 1) rotate('+(-47+i*2.1)+')');\n    fern.append(branch);\n  }\n}\nconst reserve=document.querySelector('main button');\nconst pickup=document.querySelector('dialog');\nreserve.onclick=()=>pickup.showModal();\npickup.onclose=()=>reserve.focus({preventScroll:true});\n</script>\n</body>\n</html>\n```"
+        },
+        {
+          "role": "user",
+          "content": "Create a fruit grower profile with a picking calendar dialog. Show “Damson” and “September” inside it. Use an accessible named modal, with focus inside while open. Support dismissal with Escape and restore focus on close. It must reopen. The h1 reads \"Orchard\". A native button named \"View harvest\" reveals \"Row 16\" on activation. Support keyboard use and reduced motion. Fit 360 and 1280 px without horizontal overflow. No remote resources. Return one standalone HTML document in an html fence. Local dependencies are the three module and global gsap."
+        }
+      ],
+      "tools": null
+    },
+    "onion": {
+      "task": "1ce9186c1be68c2e2b123259e34e85ede251cff3eadaeb330ce13db3abf01796",
+      "example": "atelier_folio",
+      "row": "e2429ff190dfd78acb1f7a395ddc78d1a8cda2c4e5d1f12a2a29356af0003d63",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are Sakae, a software engineer. The previous exchange demonstrates a related solution from the project. Solve only the last request. Follow its exact output contract, even when it differs from the example. Adapt the technique to the new requirements. Use no unrelated example names, text, files, or extra explanation. Check boundaries, compilation, and exact behavior before answering."
+        },
+        {
+          "role": "user",
+          "content": "Art direct a printmaker’s exhibition using a custom geometric diptych and strong editorial typography. Open a named native modal with the medium “Relief print” and dimensions “50 × 70 cm”. Restore keyboard focus on dismissal, prevent overflow and adapt the work to phones. Use “Forms in ink” as the h1. The “View edition” button reveals “Edition notes”. Return one standalone Svelte 5 component in a svelte fence. Use strict TypeScript, keyboard controls, local assets only and respect reduced motion."
+        },
+        {
+          "role": "assistant",
+          "content": "```svelte\n<script lang=\"ts\">\n  import { tick } from 'svelte'\n  let notes: HTMLDialogElement\n  let opener: HTMLButtonElement\n  const label = $props.id()\n  const blocks = Array.from({length: 11}, (_,i) => 10 + i * 17)\n\n  async function restore() {\n    await tick()\n    if (!notes.open && opener.isConnected) opener.focus({preventScroll:true})\n  }\n</script>\n\n<main>\n  <div class=\"byline\"><strong>EDITION HOUSE</strong><span>PRINT ROOM &nbsp; / &nbsp; Nº 06</span></div>\n  <h1>Forms in ink</h1>\n  <div class=\"exhibit\">\n    <figure>\n      <svg viewBox=\"0 0 600 370\" role=\"img\" aria-label=\"Twin linocuts in cobalt and acid yellow, one radiating sun and one arch of parallel cuts\">\n        <rect width=\"292\" height=\"370\" fill=\"#203498\"/>\n        <rect x=\"308\" width=\"292\" height=\"370\" fill=\"#ecff56\"/>\n        <g fill=\"#ecff56\">\n          <circle cx=\"146\" cy=\"180\" r=\"56\"/>\n          {#each Array(39) as _,i}\n            <path transform={'rotate('+(i*360/39)+' 146 180)'} d={'M141 119 L143 '+(39+i%4*9)+' L153 119Z'}/>\n          {/each}\n        </g>\n        <g fill=\"none\" stroke=\"#203498\" stroke-width=\"8\">\n          {#each blocks as x,i}\n            <path d={'M'+(341+x*.58)+' 340V156a'+(113-x*.58)+' '+(113-x*.58)+' 0 0 1 '+(226-x*1.16)+' 0v'+(184-i*8)}/>\n          {/each}\n        </g>\n      </svg>\n      <figcaption><span>Halo / Passage</span><span>01 + 02</span></figcaption>\n    </figure>\n    <section>\n      <p class=\"number\">06</p>\n      <h2>Two impressions</h2>\n      <p>Carved marks fan out, then fold back into a doorway. Two blocks share the same pair of inks.</p>\n      <button bind:this={opener} onclick={() => notes.showModal()} aria-haspopup=\"dialog\">View edition <span aria-hidden=\"true\">↗</span></button>\n    </section>\n  </div>\n</main>\n\n<dialog bind:this={notes} aria-labelledby={label} onclose={restore}>\n  <h2 id={label}>Edition notes</h2>\n  <dl>\n    <div><dt>Medium</dt><dd>Relief print</dd></div>\n    <div><dt>Sheet size</dt><dd>50 × 70 cm</dd></div>\n    <div><dt>Paper</dt><dd>Cotton rag</dd></div>\n    <div><dt>Run</dt><dd>24 pairs</dd></div>\n  </dl>\n  <form method=\"dialog\"><button>Close</button></form>\n</dialog>\n\n<style>\n  :global(body){margin:0;background:#f6f5ee;color:#161711}\n  main,dialog{font:16px/1.5 system-ui;box-sizing:border-box}\n  main{width:min(100%,1400px);padding:clamp(16px,4vw,68px);margin:auto}\n  .byline,figcaption,dl div,button{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem}\n  .byline,figcaption{font:12px/1.3 ui-monospace,monospace;letter-spacing:.06em}\n  .byline{padding-bottom:1rem;border-bottom:2px solid}\n  h1{font-size:clamp(2rem,12vw,10rem);letter-spacing:-.025em;word-spacing:.045em;line-height:.98;margin:.15em 0 .25em}\n  .exhibit{display:grid;grid-template-columns:2.2fr 1fr;gap:5vw}\n  figure{margin:0;min-width:0}\n  svg{display:block;width:100%;max-height:54svh}\n  figcaption{margin-top:.8rem}\n  .number{font-size:clamp(2rem,6vw,5rem);font-weight:300;line-height:1;margin:0;color:#203498}\n  h2{font-size:clamp(1.6rem,3vw,3rem);line-height:1.05;letter-spacing:-.02em;margin:.5em 0}\n  p{max-width:30ch}\n  button{padding:.85rem 1.1rem;width:100%;background:#171811;color:#fff;border:none;font:600 1rem/1.5 system-ui;cursor:pointer}\n  button:hover{background:#203498}\n  button:focus-visible{outline:3px solid #c53a12;outline-offset:4px}\n  dialog{width:min(90vw,430px);max-height:88svh;padding:1.6rem;border:0;background:#ecff56;color:#171811}\n  dialog::backdrop{background:rgb(15 15 10 / .62)}\n  dl div{padding:.7rem 0;border-top:1px solid}\n  dd{margin:0;font-weight:600}\n  @media(prefers-reduced-motion:no-preference){dialog[open]{animation:enter .18s ease-out both}}\n  @keyframes enter{from{opacity:0;transform:translateY(12px)}}\n  @media(max-width:720px){.exhibit{grid-template-columns:1fr}.number{display:none}h1{margin-block:.5em;font-size:14vw}p{max-width:42ch}svg{max-height:40svh}}\n</style>\n```"
+        },
+        {
+          "role": "user",
+          "content": "Repair a preview depth stepper. Show Frames 3 in an output initially. More frames and Fewer frames change the count by one, clamped between 1 and 5.  The h1 reads \"Onion Skin\". A native button named \"More frames\" reveals \"Frames 4\" on activation. Support keyboard use and reduced motion. Fit 360 and 1280 px without horizontal overflow. No remote resources. Deliver one Svelte 5 component inside a svelte fence. Local modules include svelte, three and gsap. The build rejects warnings."
+        }
+      ],
+      "tools": null
+    },
+    "freeze": {
+      "task": "ae5c619ba41a91af262663e321c0d32fd99533ef9e845fa4b3d46900e03e4603",
+      "example": "atelier_folio",
+      "row": "e2429ff190dfd78acb1f7a395ddc78d1a8cda2c4e5d1f12a2a29356af0003d63",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are Sakae, a software engineer. The previous exchange demonstrates a related solution from the project. Solve only the last request. Follow its exact output contract, even when it differs from the example. Adapt the technique to the new requirements. Use no unrelated example names, text, files, or extra explanation. Check boundaries, compilation, and exact behavior before answering."
+        },
+        {
+          "role": "user",
+          "content": "Art direct a printmaker’s exhibition using a custom geometric diptych and strong editorial typography. Open a named native modal with the medium “Relief print” and dimensions “50 × 70 cm”. Restore keyboard focus on dismissal, prevent overflow and adapt the work to phones. Use “Forms in ink” as the h1. The “View edition” button reveals “Edition notes”. Return one standalone Svelte 5 component in a svelte fence. Use strict TypeScript, keyboard controls, local assets only and respect reduced motion."
+        },
+        {
+          "role": "assistant",
+          "content": "```svelte\n<script lang=\"ts\">\n  import { tick } from 'svelte'\n  let notes: HTMLDialogElement\n  let opener: HTMLButtonElement\n  const label = $props.id()\n  const blocks = Array.from({length: 11}, (_,i) => 10 + i * 17)\n\n  async function restore() {\n    await tick()\n    if (!notes.open && opener.isConnected) opener.focus({preventScroll:true})\n  }\n</script>\n\n<main>\n  <div class=\"byline\"><strong>EDITION HOUSE</strong><span>PRINT ROOM &nbsp; / &nbsp; Nº 06</span></div>\n  <h1>Forms in ink</h1>\n  <div class=\"exhibit\">\n    <figure>\n      <svg viewBox=\"0 0 600 370\" role=\"img\" aria-label=\"Twin linocuts in cobalt and acid yellow, one radiating sun and one arch of parallel cuts\">\n        <rect width=\"292\" height=\"370\" fill=\"#203498\"/>\n        <rect x=\"308\" width=\"292\" height=\"370\" fill=\"#ecff56\"/>\n        <g fill=\"#ecff56\">\n          <circle cx=\"146\" cy=\"180\" r=\"56\"/>\n          {#each Array(39) as _,i}\n            <path transform={'rotate('+(i*360/39)+' 146 180)'} d={'M141 119 L143 '+(39+i%4*9)+' L153 119Z'}/>\n          {/each}\n        </g>\n        <g fill=\"none\" stroke=\"#203498\" stroke-width=\"8\">\n          {#each blocks as x,i}\n            <path d={'M'+(341+x*.58)+' 340V156a'+(113-x*.58)+' '+(113-x*.58)+' 0 0 1 '+(226-x*1.16)+' 0v'+(184-i*8)}/>\n          {/each}\n        </g>\n      </svg>\n      <figcaption><span>Halo / Passage</span><span>01 + 02</span></figcaption>\n    </figure>\n    <section>\n      <p class=\"number\">06</p>\n      <h2>Two impressions</h2>\n      <p>Carved marks fan out, then fold back into a doorway. Two blocks share the same pair of inks.</p>\n      <button bind:this={opener} onclick={() => notes.showModal()} aria-haspopup=\"dialog\">View edition <span aria-hidden=\"true\">↗</span></button>\n    </section>\n  </div>\n</main>\n\n<dialog bind:this={notes} aria-labelledby={label} onclose={restore}>\n  <h2 id={label}>Edition notes</h2>\n  <dl>\n    <div><dt>Medium</dt><dd>Relief print</dd></div>\n    <div><dt>Sheet size</dt><dd>50 × 70 cm</dd></div>\n    <div><dt>Paper</dt><dd>Cotton rag</dd></div>\n    <div><dt>Run</dt><dd>24 pairs</dd></div>\n  </dl>\n  <form method=\"dialog\"><button>Close</button></form>\n</dialog>\n\n<style>\n  :global(body){margin:0;background:#f6f5ee;color:#161711}\n  main,dialog{font:16px/1.5 system-ui;box-sizing:border-box}\n  main{width:min(100%,1400px);padding:clamp(16px,4vw,68px);margin:auto}\n  .byline,figcaption,dl div,button{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem}\n  .byline,figcaption{font:12px/1.3 ui-monospace,monospace;letter-spacing:.06em}\n  .byline{padding-bottom:1rem;border-bottom:2px solid}\n  h1{font-size:clamp(2rem,12vw,10rem);letter-spacing:-.025em;word-spacing:.045em;line-height:.98;margin:.15em 0 .25em}\n  .exhibit{display:grid;grid-template-columns:2.2fr 1fr;gap:5vw}\n  figure{margin:0;min-width:0}\n  svg{display:block;width:100%;max-height:54svh}\n  figcaption{margin-top:.8rem}\n  .number{font-size:clamp(2rem,6vw,5rem);font-weight:300;line-height:1;margin:0;color:#203498}\n  h2{font-size:clamp(1.6rem,3vw,3rem);line-height:1.05;letter-spacing:-.02em;margin:.5em 0}\n  p{max-width:30ch}\n  button{padding:.85rem 1.1rem;width:100%;background:#171811;color:#fff;border:none;font:600 1rem/1.5 system-ui;cursor:pointer}\n  button:hover{background:#203498}\n  button:focus-visible{outline:3px solid #c53a12;outline-offset:4px}\n  dialog{width:min(90vw,430px);max-height:88svh;padding:1.6rem;border:0;background:#ecff56;color:#171811}\n  dialog::backdrop{background:rgb(15 15 10 / .62)}\n  dl div{padding:.7rem 0;border-top:1px solid}\n  dd{margin:0;font-weight:600}\n  @media(prefers-reduced-motion:no-preference){dialog[open]{animation:enter .18s ease-out both}}\n  @keyframes enter{from{opacity:0;transform:translateY(12px)}}\n  @media(max-width:720px){.exhibit{grid-template-columns:1fr}.number{display:none}h1{margin-block:.5em;font-size:14vw}p{max-width:42ch}svg{max-height:40svh}}\n</style>\n```"
+        },
+        {
+          "role": "user",
+          "content": "Show a live status Playing initially. Once held, the button becomes Resume. Resume restores Playing and the original button.  The h1 reads \"Timeline\". A native button named \"Hold frame\" reveals \"Paused\" on activation. Support keyboard use and reduced motion. Fit 360 and 1280 px without horizontal overflow. No remote resources. Deliver one Svelte 5 component inside a svelte fence. Local modules include svelte, three and gsap. The build rejects warnings."
+        }
+      ],
+      "tools": null
+    },
+    "spacing": {
+      "task": "7b5fb425b0d2e7008670c12edf17d1998eec6cb6720a17f249cb1afe36ac0f27",
+      "example": "atelier_folio",
+      "row": "e2429ff190dfd78acb1f7a395ddc78d1a8cda2c4e5d1f12a2a29356af0003d63",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are Sakae, a software engineer. The previous exchange demonstrates a related solution from the project. Solve only the last request. Follow its exact output contract, even when it differs from the example. Adapt the technique to the new requirements. Use no unrelated example names, text, files, or extra explanation. Check boundaries, compilation, and exact behavior before answering."
+        },
+        {
+          "role": "user",
+          "content": "Art direct a printmaker’s exhibition using a custom geometric diptych and strong editorial typography. Open a named native modal with the medium “Relief print” and dimensions “50 × 70 cm”. Restore keyboard focus on dismissal, prevent overflow and adapt the work to phones. Use “Forms in ink” as the h1. The “View edition” button reveals “Edition notes”. Return one standalone Svelte 5 component in a svelte fence. Use strict TypeScript, keyboard controls, local assets only and respect reduced motion."
+        },
+        {
+          "role": "assistant",
+          "content": "```svelte\n<script lang=\"ts\">\n  import { tick } from 'svelte'\n  let notes: HTMLDialogElement\n  let opener: HTMLButtonElement\n  const label = $props.id()\n  const blocks = Array.from({length: 11}, (_,i) => 10 + i * 17)\n\n  async function restore() {\n    await tick()\n    if (!notes.open && opener.isConnected) opener.focus({preventScroll:true})\n  }\n</script>\n\n<main>\n  <div class=\"byline\"><strong>EDITION HOUSE</strong><span>PRINT ROOM &nbsp; / &nbsp; Nº 06</span></div>\n  <h1>Forms in ink</h1>\n  <div class=\"exhibit\">\n    <figure>\n      <svg viewBox=\"0 0 600 370\" role=\"img\" aria-label=\"Twin linocuts in cobalt and acid yellow, one radiating sun and one arch of parallel cuts\">\n        <rect width=\"292\" height=\"370\" fill=\"#203498\"/>\n        <rect x=\"308\" width=\"292\" height=\"370\" fill=\"#ecff56\"/>\n        <g fill=\"#ecff56\">\n          <circle cx=\"146\" cy=\"180\" r=\"56\"/>\n          {#each Array(39) as _,i}\n            <path transform={'rotate('+(i*360/39)+' 146 180)'} d={'M141 119 L143 '+(39+i%4*9)+' L153 119Z'}/>\n          {/each}\n        </g>\n        <g fill=\"none\" stroke=\"#203498\" stroke-width=\"8\">\n          {#each blocks as x,i}\n            <path d={'M'+(341+x*.58)+' 340V156a'+(113-x*.58)+' '+(113-x*.58)+' 0 0 1 '+(226-x*1.16)+' 0v'+(184-i*8)}/>\n          {/each}\n        </g>\n      </svg>\n      <figcaption><span>Halo / Passage</span><span>01 + 02</span></figcaption>\n    </figure>\n    <section>\n      <p class=\"number\">06</p>\n      <h2>Two impressions</h2>\n      <p>Carved marks fan out, then fold back into a doorway. Two blocks share the same pair of inks.</p>\n      <button bind:this={opener} onclick={() => notes.showModal()} aria-haspopup=\"dialog\">View edition <span aria-hidden=\"true\">↗</span></button>\n    </section>\n  </div>\n</main>\n\n<dialog bind:this={notes} aria-labelledby={label} onclose={restore}>\n  <h2 id={label}>Edition notes</h2>\n  <dl>\n    <div><dt>Medium</dt><dd>Relief print</dd></div>\n    <div><dt>Sheet size</dt><dd>50 × 70 cm</dd></div>\n    <div><dt>Paper</dt><dd>Cotton rag</dd></div>\n    <div><dt>Run</dt><dd>24 pairs</dd></div>\n  </dl>\n  <form method=\"dialog\"><button>Close</button></form>\n</dialog>\n\n<style>\n  :global(body){margin:0;background:#f6f5ee;color:#161711}\n  main,dialog{font:16px/1.5 system-ui;box-sizing:border-box}\n  main{width:min(100%,1400px);padding:clamp(16px,4vw,68px);margin:auto}\n  .byline,figcaption,dl div,button{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem}\n  .byline,figcaption{font:12px/1.3 ui-monospace,monospace;letter-spacing:.06em}\n  .byline{padding-bottom:1rem;border-bottom:2px solid}\n  h1{font-size:clamp(2rem,12vw,10rem);letter-spacing:-.025em;word-spacing:.045em;line-height:.98;margin:.15em 0 .25em}\n  .exhibit{display:grid;grid-template-columns:2.2fr 1fr;gap:5vw}\n  figure{margin:0;min-width:0}\n  svg{display:block;width:100%;max-height:54svh}\n  figcaption{margin-top:.8rem}\n  .number{font-size:clamp(2rem,6vw,5rem);font-weight:300;line-height:1;margin:0;color:#203498}\n  h2{font-size:clamp(1.6rem,3vw,3rem);line-height:1.05;letter-spacing:-.02em;margin:.5em 0}\n  p{max-width:30ch}\n  button{padding:.85rem 1.1rem;width:100%;background:#171811;color:#fff;border:none;font:600 1rem/1.5 system-ui;cursor:pointer}\n  button:hover{background:#203498}\n  button:focus-visible{outline:3px solid #c53a12;outline-offset:4px}\n  dialog{width:min(90vw,430px);max-height:88svh;padding:1.6rem;border:0;background:#ecff56;color:#171811}\n  dialog::backdrop{background:rgb(15 15 10 / .62)}\n  dl div{padding:.7rem 0;border-top:1px solid}\n  dd{margin:0;font-weight:600}\n  @media(prefers-reduced-motion:no-preference){dialog[open]{animation:enter .18s ease-out both}}\n  @keyframes enter{from{opacity:0;transform:translateY(12px)}}\n  @media(max-width:720px){.exhibit{grid-template-columns:1fr}.number{display:none}h1{margin-block:.5em;font-size:14vw}p{max-width:42ch}svg{max-height:40svh}}\n</style>\n```"
+        },
+        {
+          "role": "user",
+          "content": "Build a single-choice letter spacing control. Use three buttons Tight, Book and Wide corresponding to 2, 9 and 18. Initially Book is selected. Exactly one aria-pressed is true. Show the selected name, one space, then its value in an output.  The h1 reads \"Type Lab\". A native button named \"Wide\" reveals \"Wide 18\" on activation. Support keyboard use and reduced motion. Fit 360 and 1280 px without horizontal overflow. No remote resources. Deliver one Svelte 5 component inside a svelte fence. Local modules include svelte, three and gsap. The build rejects warnings."
+        }
+      ],
+      "tools": null
+    },
+    "glasshouse": {
+      "task": "e80121954a347398143efb81d749807b506fa0745eb33514ac653929bd8c6751",
+      "example": "studio_spiral",
+      "row": "e09216ca76a070f14dae463b201a90ed6e5c6ac999dd1cc0954789a06e7ee953",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are Sakae, a software engineer. The previous exchange demonstrates a related solution from the project. Solve only the last request. Follow its exact output contract, even when it differs from the example. Adapt the technique to the new requirements. Use no unrelated example names, text, files, or extra explanation. Check boundaries, compilation, and exact behavior before answering."
+        },
+        {
+          "role": "user",
+          "content": "Create a kinetic sculpture. Use instanced Three.js geometry for eighteen brass fins around a shared spindle. In 600 ms twist them progressively into a helix. Provide reversible controls, perspective, lighting, responsive camera framing and resource cleanup. Use an h1 reading \"Counterturn\" and the button name \"Twist\". Display \"Helix\" once activated. Make the scene visible on phones and desktops and support the keyboard and reduced motion. No remote requests. Use one Svelte 5 TypeScript component in a svelte block."
+        },
+        {
+          "role": "assistant",
+          "content": "```svelte\n<script lang=\"ts\">\n  import * as T from 'three'\n  import { onMount } from 'svelte'\n\n  let canvas: HTMLCanvasElement\n  let twisted = $state(false)\n  let caption = $state('At rest')\n  let turn = () => {}\n\n  onMount(() => {\n    const renderer = new T.WebGLRenderer({canvas,antialias:true,alpha:true})\n    renderer.setPixelRatio(Math.min(2,devicePixelRatio))\n    const scene = new T.Scene()\n    const camera = new T.PerspectiveCamera(34,1,.1,50)\n    const stand = new T.Group()\n    stand.rotation.set(.3,-.56,.04)\n    const amber = new T.DirectionalLight(0xffdeb6,3.2)\n    const blue = new T.DirectionalLight(0x82b5ff,2)\n    amber.position.set(-2,4,5)\n    blue.position.set(3,-1,2)\n    scene.add(stand,amber,blue,new T.HemisphereLight(0xfffbf1,0xa6c3cc,1.4))\n    const finGeo = new T.BoxGeometry(3.3,.112,.54)\n    const metal = new T.MeshStandardMaterial({color:0xf3bd72,metalness:.56,roughness:.24})\n    const fins = new T.InstancedMesh(finGeo,metal,18)\n    const shaft = new T.Mesh(new T.CylinderGeometry(.09,.09,4.44,32),metal)\n    shaft.position.y=.10\n    const plinth = new T.Mesh(new T.CylinderGeometry(1.25,1.42,.27,48),\n      new T.MeshStandardMaterial({color:0x193648,roughness:.45}))\n    plinth.position.y=-2.23\n    stand.add(fins,shaft,plinth)\n    const anchor = new T.Object3D()\n    const reduce = matchMedia('(prefers-reduced-motion: reduce)')\n    let frame = 0\n    let phase = 0\n    function draw(p:number) {\n      phase=p\n      stand.rotation.y=-.56+.62*p\n      for(let i=0;i<fins.count;i++) {\n        anchor.position.y=(i-8.5)*.222\n        anchor.rotation.y=(i-8.5)*.24*p\n        anchor.updateMatrix()\n        fins.setMatrixAt(i,anchor.matrix)\n      }\n      fins.instanceMatrix.needsUpdate=true\n      renderer.render(scene,camera)\n    }\n    function resize(){\n      const w=canvas.clientWidth,h=canvas.clientHeight\n      if(!w||!h)return\n      renderer.setSize(w,h,false)\n      camera.aspect=w/h\n      camera.position.z=Math.max(10,8.7/camera.aspect)\n      camera.updateProjectionMatrix()\n      draw(phase)\n    }\n    function done(){\n      cancelAnimationFrame(frame)\n      draw(Number(twisted))\n      caption=twisted?'Helix':'At rest'\n    }\n    turn=()=>{\n      twisted=!twisted\n      cancelAnimationFrame(frame)\n      const start=performance.now(),target=Number(twisted),initial=phase\n      const time=600*Math.abs(target-initial)\n      if(!time||reduce.matches)return done()\n      caption='Turning'\n      const advance=(now:number)=>{\n        const p=Math.max(0,(now-start)/time)\n        if(p>=1)return done()\n        draw(initial+(target-initial)*p*(2-p))\n        frame=requestAnimationFrame(advance)\n      }\n      frame=requestAnimationFrame(advance)\n    }\n    resize()\n    const box=new ResizeObserver(resize)\n    box.observe(canvas)\n    reduce.addEventListener('change',done)\n    canvas.addEventListener('webglcontextrestored',resize)\n    return ()=>{\n      box.disconnect()\n      cancelAnimationFrame(frame)\n      reduce.removeEventListener('change',done)\n      canvas.removeEventListener('webglcontextrestored',resize)\n      fins.dispose()\n      for(const mesh of [fins,shaft,plinth])mesh.geometry.dispose()\n      metal.dispose()\n      plinth.material.dispose()\n      renderer.dispose()\n    }\n  })\n</script>\n\n<main>\n  <header>MOVING SCULPTURE &nbsp; / &nbsp; 18</header>\n  <h1>Counterturn</h1>\n  <figure aria-label=\"A brass column of eighteen rotating fins\">\n    <canvas bind:this={canvas}>Eighteen slats on a single vertical spindle</canvas>\n  </figure>\n  <footer><button aria-pressed={twisted} onclick={() => turn()}>Twist</button><output>{caption}</output></footer>\n</main>\n\n<style>\n  :global(body){margin:0;background:#0c202b}\n  main{color:#ffe2ac;padding:4vmin;margin:auto;max-width:1220px;box-sizing:border-box;display:grid;height:100svh;min-height:450px;gap:12px;grid-template-rows:auto auto minmax(0,1fr) auto}\n  header,footer{font:13px monospace;letter-spacing:.1em;border-top:1px solid #b3a783;padding-top:1rem}\n  h1{margin:0;font:italic clamp(46px,9vw,13vh)/1 Georgia,serif;letter-spacing:-.055em}\n  figure{margin:0;position:relative;background:radial-gradient(ellipse at 50% 60%,#21495a,transparent 64%)}\n  canvas{position:absolute;inset:0;width:100%;height:100%}\n  footer{display:flex;align-items:center;gap:2rem}\n  button{font:600 18px system-ui;color:#102631;background:#ffe2ac;border:none;border-radius:32px;padding:.8rem 2rem;cursor:pointer}\n  button:focus-visible{outline:2px solid #ffe2ac;outline-offset:4px}\n</style>\n```"
+        },
+        {
+          "role": "user",
+          "content": "Build a pale framed greenhouse with two green side walls and a yellow sliding entrance. Move the sliding panel sideways until the opening is clear. Use Three.js WebGL with perspective and lighting. Transition in 600 ms and allow immediate reversal during motion. Stop at rest. The h1 reads \"Greenhouse\". A native button named \"Slide door\" reveals \"Door parked\" on activation. Support keyboard use and reduced motion. Fit 360 and 1280 px without horizontal overflow. No remote resources. Deliver one Svelte 5 component inside a svelte fence. Local modules include svelte, three and gsap. The build rejects warnings."
+        }
+      ],
+      "tools": null
+    },
+    "sliderule": {
+      "task": "dbb5022cbe8b2a75103e2c38649ade7b57000766eb17a0e7e8e03765b847eee2",
+      "example": "design_loom",
+      "row": "a6c3555d96681634e9d1c14bc225afdf35881b19827c96be51f2751fa4179603",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are Sakae, a software engineer. The previous exchange demonstrates a related solution from the project. Solve only the last request. Follow its exact output contract, even when it differs from the example. Adapt the technique to the new requirements. Use no unrelated example names, text, files, or extra explanation. Check boundaries, compilation, and exact behavior before answering."
+        },
+        {
+          "role": "user",
+          "content": "Make an interactive weaving lesson with a wooden bobbin, red thread, warp and reeds drawn in inline SVG. Use a 650 ms GSAP timeline to pass the shuttle from one side of the loom to the other as the thread unwinds. A second press should reverse from wherever it is. Use “Flying shuttle” as the h1, “Pass shuttle” as the native button label and reveal “Weft inserted” on activation. Keep the interaction reversible, with immediate state changes for reduced motion. GSAP is preloaded as window.gsap. Return one complete offline page in an html fence. No external assets."
+        },
+        {
+          "role": "assistant",
+          "content": "```html\n<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>Flying shuttle</title>\n<style>\nbody{margin:0;padding:min(5vw,3rem);background:#fbf4dd;color:#392817;font:1rem/1.4 system-ui}\nmain{max-width:960px;margin:auto}\nh1{font:normal clamp(2.6rem,8.5vw,6.25rem)/1.05 Georgia,serif;letter-spacing:-.06em;margin:.22em 0 .38em}\nheader{border-top:6px double;padding-top:12px;display:flex;justify-content:space-between;font:700 .78rem ui-monospace,monospace}\nsvg{display:block;width:100%;max-height:50svh;background:#d8a25e}\ndiv{display:flex;justify-content:space-between;gap:.9em;align-items:center;margin:20px 0;flex-wrap:wrap}\nbutton{cursor:pointer;border:0;color:white;background:#972416;padding:14px 24px;font:600 1rem system-ui}\nbutton:focus-visible{outline:3px solid #18293c;outline-offset:4px}\noutput{font:700 1rem ui-monospace,monospace}\np{max-width:46ch}\n</style>\n</head>\n<body>\n<main>\n<header><span>Textile school</span><span>Lesson 01</span></header>\n<h1>Flying shuttle</h1>\n<svg viewBox=\"0 0 800 410\" role=\"img\" aria-label=\"A tapered shuttle carries a red weft through alternating cream warp threads\">\n<defs>\n  <pattern id=\"warp\" width=\"24\" height=\"8\" patternUnits=\"userSpaceOnUse\">\n    <rect x=\"4\" width=\"5\" height=\"8\" fill=\"#fff2d8\"/>\n    <rect x=\"9\" width=\"2\" height=\"8\" fill=\"#644724\"/>\n  </pattern>\n  <pattern id=\"woven\" width=\"48\" height=\"26\" patternUnits=\"userSpaceOnUse\">\n    <path fill=\"#a52d1e\" d=\"M0 0H48V26H0Z\"/>\n    <path d=\"M6 0V13M30 13V26\" stroke=\"#ffeac2\" stroke-width=\"8\"/>\n    <path d=\"M0 13H48\" stroke=\"#491f13\" stroke-width=\"2\"/>\n  </pattern>\n  <linearGradient id=\"wood\" x2=\"0\" y2=\"1\">\n    <stop stop-color=\"#ffc67d\"/><stop offset=\".48\" stop-color=\"#db7d39\"/><stop offset=\"1\" stop-color=\"#934922\"/>\n  </linearGradient>\n</defs>\n<rect x=\"28\" y=\"34\" width=\"744\" height=\"352\" rx=\"10\" fill=\"#4a3026\"/>\n<rect x=\"48\" y=\"58\" width=\"704\" height=\"275\" fill=\"#2d4850\"/>\n<path fill=\"url(#warp)\" d=\"M48 50H752V382H48Z\"/>\n<path fill=\"url(#woven)\" d=\"M48 286H752V382H48Z\"/>\n<g fill=\"#412719\" stroke=\"#2c190e\" stroke-width=\"4\">\n  <rect x=\"12\" y=\"22\" width=\"776\" height=\"38\" rx=\"14\" fill=\"url(#wood)\"/>\n  <circle cx=\"40\" cy=\"41\" r=\"5\"/><circle cx=\"760\" cy=\"41\" r=\"5\"/>\n  <rect x=\"12\" y=\"355\" width=\"776\" height=\"38\" rx=\"14\" fill=\"url(#wood)\"/>\n</g>\n<path d=\"M54 284L54 213H158\" stroke=\"#b61c12\" stroke-width=\"13\" fill=\"none\" id=\"thread\"/>\n<g id=\"boat\">\n  <path fill=\"url(#wood)\" stroke=\"#3c2418\" stroke-width=\"5\" d=\"M-113 0Q-60-68 0-56Q65-66 113 0Q65 66 0 56Q-60 68-113 0Z\"/>\n  <rect x=\"-66\" y=\"-28\" rx=\"24\" width=\"132\" height=\"56\" fill=\"#412719\"/>\n  <path stroke=\"#edd8a8\" stroke-width=\"10\" d=\"M-65 0H65\"/>\n  <rect x=\"-43\" y=\"-21\" width=\"86\" height=\"42\" rx=\"12\" fill=\"#e73623\"/>\n  <path stroke=\"#ffac78\" stroke-width=\"37\" stroke-dasharray=\"3 6\" d=\"M-34 0H34\"/>\n</g>\n<g stroke=\"#f8dab1\" stroke-width=\"4\" fill=\"none\" id=\"reeds\"></g>\n</svg>\n<div><button type=\"button\" aria-pressed=\"false\">Pass shuttle</button><output>Left selvage</output></div>\n<p>The warp runs vertically. With each pass, a single length of red weft ties the threads together.</p>\n</main>\n<script>\nconst boat=document.querySelector('#boat'),thread=document.querySelector('#thread');\nconst reeds=document.querySelector('#reeds');\nfor(let x=66;x<750;x+=24){\n  const reed=document.createElementNS(reeds.namespaceURI,'path');\n  reed.setAttribute('d','M'+x+' 60v225');\n  reeds.append(reed);\n}\nconst state={x:158};\nfunction paint(){\n  const y=193-24*Math.sin((state.x-158)*Math.PI/484);\n  boat.setAttribute('transform','translate('+state.x+' '+y+')');\n  thread.setAttribute('d','M54 284 L54 213 L'+state.x+' '+y);\n}\npaint();\nconst sweep=window.gsap.timeline({paused:true}).to(state,{x:642,duration:.65,ease:'power2.inOut',onUpdate:paint});\nconst control=document.querySelector('button'),label=document.querySelector('output');\nconst calm=matchMedia('(prefers-reduced-motion: reduce)');\nlet passed=false;\nfunction setDirection(){\n  if(calm.matches)sweep.pause().progress(passed?1:0);\n  else if(passed)sweep.play();\n  else sweep.reverse();\n}\ncontrol.onclick=()=>{\n  passed=!passed;\n  control.setAttribute('aria-pressed',String(passed));\n  label.value=passed?'Weft inserted':'Left selvage';\n  setDirection();\n};\ncalm.addEventListener('change',setDirection);\n</script>\n</body>\n</html>\n```"
+        },
+        {
+          "role": "user",
+          "content": "Move a translucent SVG cursor from the first graduation of a ruler to the final one. Use 650ms of motion with immediate reversal on another press.  The h1 reads \"Slide Rule\". A native button named \"Measure\" reveals \"Mark reached\" on activation. Support keyboard use and reduced motion. Fit 360 and 1280 px without horizontal overflow. No remote resources. Deliver one Svelte 5 component inside a svelte fence. Local modules include svelte, three and gsap. The build rejects warnings."
+        }
+      ],
+      "tools": null
+    },
+    "tailor": {
+      "task": "fd75124c5bbe76d1095142829427817154458facb4ea3a4ced9f6840bc5965cb",
+      "example": "design_press",
+      "row": "f6f75353ea5ffa795cb2ea112f56614e736d3768c03171e0dba23212517ec2d9",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are Sakae, a software engineer. The previous exchange demonstrates a related solution from the project. Solve only the last request. Follow its exact output contract, even when it differs from the example. Adapt the technique to the new requirements. Use no unrelated example names, text, files, or extra explanation. Check boundaries, compilation, and exact behavior before answering."
+        },
+        {
+          "role": "user",
+          "content": "I need a quiet, typographic print sale for a numbered cyanotype. Illustrate a fern in white on indigo with locally generated vector branches. A pickup button should open a named modal with “Pickup details”, “Studio B” and “17 June”. Restore keyboard focus on close and let Escape work. Use “Edition 08” as the h1, “Pickup options” as the native button label and reveal “Pickup details” on activation. Return one complete offline page in an html fence. No external assets."
+        },
+        {
+          "role": "assistant",
+          "content": "```html\n<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>Edition 08</title>\n<style>\n*{box-sizing:border-box}\nbody{font:1.1rem/1.45 Georgia,serif;margin:0;color:#172644;background:#f8f5ea}\nmain{min-height:100svh;max-width:1260px;margin:auto;padding:4vw;display:grid;grid-template-columns:5fr 4fr;align-items:center;gap:7vw}\nfigure{margin:0;border:1px solid #b3ada0;background:#fffff8;padding:2vw;box-shadow:3px 7px 12px #2a251315;transform:rotate(-2deg)}\nsvg{display:block;width:100%;height:auto}\nh1,h2{font-weight:400;letter-spacing:-.055em;line-height:1.04;margin:.4em 0}\nh1{font-size:clamp(3.2rem,7.5vw,7rem)}\nh2{font-size:clamp(2rem,6vw,3rem)}\np{max-width:36ch}\nsmall,button{font:600 .87rem/1.4 system-ui;letter-spacing:.06em}\nbutton{cursor:pointer;padding:16px 19px;color:inherit;background:none;border:1px solid;margin-top:10px}\nbutton:hover{background:#172644;color:white}\nbutton:focus-visible{outline:3px solid #87401e;outline-offset:4px}\ndialog{background:#f8f5ea;border:0;color:inherit;width:min(90vw,27rem);padding:clamp(22px,5vw,45px)}\ndialog::backdrop{background:#122648b8}\n@media(max-width:720px){main{grid-template-columns:minmax(0,1fr);justify-items:center;gap:20px;padding:25px 18px}\nfigure{width:min(71vw,32svh);padding:12px}article{text-align:center}h1{margin:10px 0}p{margin:8px auto}}\n</style>\n</head>\n<body>\n<main>\n<figure>\n<svg viewBox=\"0 0 440 540\" role=\"img\" aria-label=\"A white fern silhouetted on a Prussian blue contact print\">\n<defs>\n <radialGradient id=\"dye\"><stop stop-color=\"#234e94\"/><stop offset=\"1\" stop-color=\"#11285b\"/></radialGradient>\n <filter id=\"paper\"><feTurbulence baseFrequency=\".55\" numOctaves=\"2\" seed=\"18\" type=\"fractalNoise\"/></filter>\n</defs>\n<rect width=\"440\" height=\"540\" fill=\"url(#dye)\"/>\n<g transform=\"rotate(18 220 270)\" fill=\"#f9fcf1\" opacity=\".94\">\n<path d=\"M218 524Q206 165 221 30Q213 140 226 524Z\"/>\n<g id=\"leaves\"></g>\n</g>\n<rect width=\"440\" height=\"540\" filter=\"url(#paper)\" opacity=\".14\"/>\n</svg>\n</figure>\n<article>\n<small>HERBARIUM &nbsp; / &nbsp; 12 of 30</small>\n<h1>Edition 08</h1>\n<p>One silver fern, eight minutes of June sun. Hand washed on cotton paper with a natural deckle edge.</p>\n<p><i>24 × 30 cm &nbsp; · &nbsp; $48</i></p>\n<button type=\"button\" aria-haspopup=\"dialog\">Pickup options</button>\n</article>\n</main>\n<dialog aria-labelledby=\"pickup\">\n<small>EDITION 08</small>\n<h2 id=\"pickup\">Pickup details</h2>\n<p>Collect your print at Studio B on 17 June between noon and 5 pm. Bring a rigid folder for the walk home.</p>\n<form method=\"dialog\"><button autofocus>Return to edition</button></form>\n</dialog>\n<script>\nconst fern=document.querySelector('#leaves');\nfor(let i=0;i<18;i++){\n  const length=27+127*Math.sin((i+1)*Math.PI/23);\n  for(const side of [-1,1]){\n    const y=61+22*i+side*4;\n    const branch=document.createElementNS(fern.namespaceURI,'path');\n    const points=['M0 0'];\n    for(let j=0;j<12;j++){\n      const x=j*length/12;\n      const w=Math.min(18,(12-j)*3,length/5);\n      points.push('Q'+x+' '+(-w)+' '+(x+length/12)+' '+(-w*.76)+' L'+(x+length/12)+' 0');\n    }\n    points.push('Q'+length*.44+' 19 0 2Z');\n    branch.setAttribute('d',points.join(' '));\n    branch.setAttribute('transform','translate('+(220-5*Math.sin(i/5))+' '+y+') scale('+side+' 1) rotate('+(-47+i*2.1)+')');\n    fern.append(branch);\n  }\n}\nconst reserve=document.querySelector('main button');\nconst pickup=document.querySelector('dialog');\nreserve.onclick=()=>pickup.showModal();\npickup.onclose=()=>reserve.focus({preventScroll:true});\n</script>\n</body>\n</html>\n```"
+        },
+        {
+          "role": "user",
+          "content": "Create a tailoring studio page. The appointment dialog should show “Room 3” and “11:20”. Use an accessible named modal, with focus inside while open. Support dismissal with Escape and restore focus on close. It must reopen. The h1 reads \"Fitting Room\". A native button named \"Choose time\" reveals \"Appointment\" on activation. Support keyboard use and reduced motion. Fit 360 and 1280 px without horizontal overflow. No remote resources. Deliver one Svelte 5 component inside a svelte fence. Local modules include svelte, three and gsap. The build rejects warnings."
+        }
+      ],
+      "tools": null
+    },
+    "filltool": {
+      "task": "0b23743cc49b7ec1c07b53fda3ac517f2050af7666032123553e0cfc4b1fd2c9",
+      "example": "atelier_folio",
+      "row": "e2429ff190dfd78acb1f7a395ddc78d1a8cda2c4e5d1f12a2a29356af0003d63",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are Sakae, a software engineer. The previous exchange demonstrates a related solution from the project. Solve only the last request. Follow its exact output contract, even when it differs from the example. Adapt the technique to the new requirements. Use no unrelated example names, text, files, or extra explanation. Check boundaries, compilation, and exact behavior before answering."
+        },
+        {
+          "role": "user",
+          "content": "Art direct a printmaker’s exhibition using a custom geometric diptych and strong editorial typography. Open a named native modal with the medium “Relief print” and dimensions “50 × 70 cm”. Restore keyboard focus on dismissal, prevent overflow and adapt the work to phones. Use “Forms in ink” as the h1. The “View edition” button reveals “Edition notes”. Return one standalone Svelte 5 component in a svelte fence. Use strict TypeScript, keyboard controls, local assets only and respect reduced motion."
+        },
+        {
+          "role": "assistant",
+          "content": "```svelte\n<script lang=\"ts\">\n  import { tick } from 'svelte'\n  let notes: HTMLDialogElement\n  let opener: HTMLButtonElement\n  const label = $props.id()\n  const blocks = Array.from({length: 11}, (_,i) => 10 + i * 17)\n\n  async function restore() {\n    await tick()\n    if (!notes.open && opener.isConnected) opener.focus({preventScroll:true})\n  }\n</script>\n\n<main>\n  <div class=\"byline\"><strong>EDITION HOUSE</strong><span>PRINT ROOM &nbsp; / &nbsp; Nº 06</span></div>\n  <h1>Forms in ink</h1>\n  <div class=\"exhibit\">\n    <figure>\n      <svg viewBox=\"0 0 600 370\" role=\"img\" aria-label=\"Twin linocuts in cobalt and acid yellow, one radiating sun and one arch of parallel cuts\">\n        <rect width=\"292\" height=\"370\" fill=\"#203498\"/>\n        <rect x=\"308\" width=\"292\" height=\"370\" fill=\"#ecff56\"/>\n        <g fill=\"#ecff56\">\n          <circle cx=\"146\" cy=\"180\" r=\"56\"/>\n          {#each Array(39) as _,i}\n            <path transform={'rotate('+(i*360/39)+' 146 180)'} d={'M141 119 L143 '+(39+i%4*9)+' L153 119Z'}/>\n          {/each}\n        </g>\n        <g fill=\"none\" stroke=\"#203498\" stroke-width=\"8\">\n          {#each blocks as x,i}\n            <path d={'M'+(341+x*.58)+' 340V156a'+(113-x*.58)+' '+(113-x*.58)+' 0 0 1 '+(226-x*1.16)+' 0v'+(184-i*8)}/>\n          {/each}\n        </g>\n      </svg>\n      <figcaption><span>Halo / Passage</span><span>01 + 02</span></figcaption>\n    </figure>\n    <section>\n      <p class=\"number\">06</p>\n      <h2>Two impressions</h2>\n      <p>Carved marks fan out, then fold back into a doorway. Two blocks share the same pair of inks.</p>\n      <button bind:this={opener} onclick={() => notes.showModal()} aria-haspopup=\"dialog\">View edition <span aria-hidden=\"true\">↗</span></button>\n    </section>\n  </div>\n</main>\n\n<dialog bind:this={notes} aria-labelledby={label} onclose={restore}>\n  <h2 id={label}>Edition notes</h2>\n  <dl>\n    <div><dt>Medium</dt><dd>Relief print</dd></div>\n    <div><dt>Sheet size</dt><dd>50 × 70 cm</dd></div>\n    <div><dt>Paper</dt><dd>Cotton rag</dd></div>\n    <div><dt>Run</dt><dd>24 pairs</dd></div>\n  </dl>\n  <form method=\"dialog\"><button>Close</button></form>\n</dialog>\n\n<style>\n  :global(body){margin:0;background:#f6f5ee;color:#161711}\n  main,dialog{font:16px/1.5 system-ui;box-sizing:border-box}\n  main{width:min(100%,1400px);padding:clamp(16px,4vw,68px);margin:auto}\n  .byline,figcaption,dl div,button{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem}\n  .byline,figcaption{font:12px/1.3 ui-monospace,monospace;letter-spacing:.06em}\n  .byline{padding-bottom:1rem;border-bottom:2px solid}\n  h1{font-size:clamp(2rem,12vw,10rem);letter-spacing:-.025em;word-spacing:.045em;line-height:.98;margin:.15em 0 .25em}\n  .exhibit{display:grid;grid-template-columns:2.2fr 1fr;gap:5vw}\n  figure{margin:0;min-width:0}\n  svg{display:block;width:100%;max-height:54svh}\n  figcaption{margin-top:.8rem}\n  .number{font-size:clamp(2rem,6vw,5rem);font-weight:300;line-height:1;margin:0;color:#203498}\n  h2{font-size:clamp(1.6rem,3vw,3rem);line-height:1.05;letter-spacing:-.02em;margin:.5em 0}\n  p{max-width:30ch}\n  button{padding:.85rem 1.1rem;width:100%;background:#171811;color:#fff;border:none;font:600 1rem/1.5 system-ui;cursor:pointer}\n  button:hover{background:#203498}\n  button:focus-visible{outline:3px solid #c53a12;outline-offset:4px}\n  dialog{width:min(90vw,430px);max-height:88svh;padding:1.6rem;border:0;background:#ecff56;color:#171811}\n  dialog::backdrop{background:rgb(15 15 10 / .62)}\n  dl div{padding:.7rem 0;border-top:1px solid}\n  dd{margin:0;font-weight:600}\n  @media(prefers-reduced-motion:no-preference){dialog[open]{animation:enter .18s ease-out both}}\n  @keyframes enter{from{opacity:0;transform:translateY(12px)}}\n  @media(max-width:720px){.exhibit{grid-template-columns:1fr}.number{display:none}h1{margin-block:.5em;font-size:14vw}p{max-width:42ch}svg{max-height:40svh}}\n</style>\n```"
+        },
+        {
+          "role": "user",
+          "content": "Repair a tool switch. Show an initial live status Stroke only. The activated button reads Disable fill and clicking that restores the initial button and status.  The h1 reads \"Paint Bucket\". A native button named \"Enable fill\" reveals \"Fill active\" on activation. Support keyboard use and reduced motion. Fit 360 and 1280 px without horizontal overflow. No remote resources. Deliver one Svelte 5 component inside a svelte fence. Local modules include svelte, three and gsap. The build rejects warnings."
+        }
+      ],
+      "tools": null
+    },
+    "mscheck": {
+      "task": "b6067e5dce03d751fc3eaad15d7235a762a27ffc42f58f74a525e3488fc11d19",
+      "example": "studio_pixels",
+      "row": "890a320f817fce365919f555dc1a5e935015fd154fb59ef7a37c3d7073ade590",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are Sakae, a software engineer. The previous exchange demonstrates a related solution from the project. Solve only the last request. Follow its exact output contract, even when it differs from the example. Adapt the technique to the new requirements. Use no unrelated example names, text, files, or extra explanation. Check boundaries, compilation, and exact behavior before answering."
+        },
+        {
+          "role": "user",
+          "content": "Review the frame buffer sizing function in src/lib/buffer.ts. Both CSS dimensions are positive numbers. Allocate enough physical pixels on each axis at the specified positive pixel ratio and return total pixels.\n```ts\nexport function area(w: number, h: number, ratio: number) {\n  return Math.ceil(w * h * ratio * ratio)\n}\n```\nReturn JSON with verdict, escalation_reason, findings, patches and regression_test_patch. For a blocking defect specify file, exact search and replace text and a TypeScript assertion with area in scope. Use null when escalation is unnecessary."
+        },
+        {
+          "role": "assistant",
+          "content": "{\"verdict\":\"FAIL\",\"escalation_reason\":null,\"findings\":[{\"file\":\"src/lib/buffer.ts\",\"line\":2,\"severity\":\"blocker\",\"title\":\"Fractional device pixels clip the frame\",\"evidence\":\"Math.ceil(w * h * ratio * ratio)\",\"impact\":\"A 3 by 5 CSS pixel surface at 1.5 needs 5 by 8 physical pixels. Rounding the product gives 34 and leaves six pixels missing.\"}],\"patches\":[{\"file\":\"src/lib/buffer.ts\",\"search\":\"Math.ceil(w * h * ratio * ratio)\",\"replace\":\"Math.ceil(w * ratio) * Math.ceil(h * ratio)\"}],\"regression_test_patch\":\"if (area(3, 5, 1.5) !== 40) throw Error(\\\"clipped raster\\\")\"}"
+        },
+        {
+          "role": "user",
+          "content": "Review src/lib/timing.ts before release. Return elapsed duration in milliseconds for finite start and end values. Clamp reversed intervals to zero.\n```ts\nexport const elapsed=(start:number,end:number)=>Math.max(0,end-start)\n```\nReturn exactly one JSON object with verdict (PASS or FAIL), escalation_reason (null), findings (objects containing evidence), patches (objects with file, search, replace), and regression_test_patch. A clean result has empty arrays and a null test. For a defect supply an applicable patch and a TypeScript assertion string throwing on failure. Exports are in scope. No test framework."
+        }
+      ],
+      "tools": null
+    },
+    "bands": {
+      "task": "d6903c85b6245641e78100e821b3db3b62ada7afd3a334740caf459f57e98a3d",
+      "example": "studio_pixels",
+      "row": "890a320f817fce365919f555dc1a5e935015fd154fb59ef7a37c3d7073ade590",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are Sakae, a software engineer. The previous exchange demonstrates a related solution from the project. Solve only the last request. Follow its exact output contract, even when it differs from the example. Adapt the technique to the new requirements. Use no unrelated example names, text, files, or extra explanation. Check boundaries, compilation, and exact behavior before answering."
+        },
+        {
+          "role": "user",
+          "content": "Review the frame buffer sizing function in src/lib/buffer.ts. Both CSS dimensions are positive numbers. Allocate enough physical pixels on each axis at the specified positive pixel ratio and return total pixels.\n```ts\nexport function area(w: number, h: number, ratio: number) {\n  return Math.ceil(w * h * ratio * ratio)\n}\n```\nReturn JSON with verdict, escalation_reason, findings, patches and regression_test_patch. For a blocking defect specify file, exact search and replace text and a TypeScript assertion with area in scope. Use null when escalation is unnecessary."
+        },
+        {
+          "role": "assistant",
+          "content": "{\"verdict\":\"FAIL\",\"escalation_reason\":null,\"findings\":[{\"file\":\"src/lib/buffer.ts\",\"line\":2,\"severity\":\"blocker\",\"title\":\"Fractional device pixels clip the frame\",\"evidence\":\"Math.ceil(w * h * ratio * ratio)\",\"impact\":\"A 3 by 5 CSS pixel surface at 1.5 needs 5 by 8 physical pixels. Rounding the product gives 34 and leaves six pixels missing.\"}],\"patches\":[{\"file\":\"src/lib/buffer.ts\",\"search\":\"Math.ceil(w * h * ratio * ratio)\",\"replace\":\"Math.ceil(w * ratio) * Math.ceil(h * ratio)\"}],\"regression_test_patch\":\"if (area(3, 5, 1.5) !== 40) throw Error(\\\"clipped raster\\\")\"}"
+        },
+        {
+          "role": "user",
+          "content": "Review src/lib/channel.ts before release. Map a zero-based interleaved sample index to its channel number. Inputs are safe nonnegative integers and channels is positive.\n```ts\nexport const channel=(i:number,channels:number)=>Math.floor(i/channels)\n```\nReturn exactly one JSON object with verdict (PASS or FAIL), escalation_reason (null), findings (objects containing evidence), patches (objects with file, search, replace), and regression_test_patch. A clean result has empty arrays and a null test. For a defect supply an applicable patch and a TypeScript assertion string throwing on failure. Exports are in scope. No test framework."
+        }
+      ],
+      "tools": null
+    }
+  }
+}

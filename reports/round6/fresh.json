@@ -1,0 +1,547 @@
+{
+  "model": "Qwen/Qwen3.5-9B",
+  "config": {
+    "attempts": 1,
+    "cap": 24576,
+    "count": 38,
+    "examples": false,
+    "feedback": false,
+    "lock": "8a3092a10b012237e36d01146e294106012033da6446102d5c57cb750f9e5f66",
+    "panel": "fresh",
+    "params": {
+      "min_p": 0.0,
+      "temp": 0.6,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "presence_penalty": 0.0,
+    "profile": "cuda_bf16",
+    "public": "6c3845c462a5fe28c733f9d7ca27d761a6dbc85cb782dfef36f8b8bc58dcdeb3",
+    "repeat": {
+      "repetition_context_size": 256,
+      "repetition_penalty": 1.04
+    },
+    "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+    "sampler": "74719ac83958de99a9e46e62b9aec7b84e2d64075ab50166bd679f268a7dd1c0",
+    "seed": 20270104,
+    "source": "270bdd9016bdb8fbca58b011e43d63991a35e097aefb5a28dacb62cec305dd3f",
+    "system": false,
+    "template": "3a92d38d6c881105d88058c4d7371d062cc47e651c56377d31db090c009423fc",
+    "thinking": true
+  },
+  "device": "NVIDIA H100 NVL",
+  "receipt": "ddaa42176efc4a6553918b2a4da88e710d298cc8923142f470602603a4829ca0",
+  "first_pass": true,
+  "decisions": {
+    "tilebytes": {
+      "track": "rust_build",
+      "prompt": "ef899118abc71c81ca7fd767a26b5c6ae023e06294b97f1a2eb7226208701677",
+      "answer": "433840d184703200a1f5904db4f5b3709f7a621f036bddcfff7c623caad0b139",
+      "grade": "ebaea1a9fbdb8e3627ba1f381667c3bca09d31184f311984712e7821474d35c7",
+      "passed": true,
+      "reason": "cargo_test",
+      "finish": "stop",
+      "tokens": 8461
+    },
+    "queueframes": {
+      "track": "rust_build",
+      "prompt": "34185f3be57f007d8dfc4a25761c61008d9ed1ad1fd4cd0ad2cce35da6b3f3bb",
+      "answer": "6bd0248921c4089fad1baa5a54b9391b3cc3e5acab23d9f1a8401c747f492232",
+      "grade": "ebaea1a9fbdb8e3627ba1f381667c3bca09d31184f311984712e7821474d35c7",
+      "passed": true,
+      "reason": "cargo_test",
+      "finish": "stop",
+      "tokens": 6447
+    },
+    "flight": {
+      "track": "rust_build",
+      "prompt": "a53fd127e030ffcb15fc78c6060251f731f27c96a3d85472a4ca7eea5cb7f7c6",
+      "answer": "68992e15e8ee221948dbe26a9c78b6cb3af60c4921e22cec72cdde0f23425c8f",
+      "grade": "f7c1d066c08ef41d420de82ceed6f06cc8f2f7722d2477207f6a8be4933cf7f9",
+      "passed": false,
+      "reason": "compile",
+      "finish": "stop",
+      "tokens": 13943
+    },
+    "foldclip": {
+      "track": "rust_build",
+      "prompt": "19d477f2f993b7e96e6c47ae75df9f824872b1c1f50c648f051238141648ca92",
+      "answer": "896a244f0bc53f29928b2eff6c080d33877e81546009e99658c625cb633bae49",
+      "grade": "6229c29c87ffb9a50b806dc6539c9f4356609d228804d431a52bf5481ad627d9",
+      "passed": false,
+      "reason": "compile",
+      "finish": "stop",
+      "tokens": 7072
+    },
+    "thumbs": {
+      "track": "rust_repair",
+      "prompt": "90eaf28febfa3c8a1533a72b2cda4b422476e66496c953634fc285ff983e90e6",
+      "answer": "f4d134a3234575454ce784ed9c987118d7695ddfc37b66288c22b36931b1e3b1",
+      "grade": "ebaea1a9fbdb8e3627ba1f381667c3bca09d31184f311984712e7821474d35c7",
+      "passed": true,
+      "reason": "cargo_test",
+      "finish": "stop",
+      "tokens": 8663
+    },
+    "readchunk": {
+      "track": "rust_repair",
+      "prompt": "9346e8e07c6baee481a7acb6b0c21082a09c88b5989233eee0bdb6017dc67ea4",
+      "answer": "7955560128857c5122053468354d81a9da2ca25196b472b6dcfdbb1673c6c1a2",
+      "grade": "fb7fe08295438dd863edef0ab37a30283b3e0dab7614de83d62e043b8d63a1db",
+      "passed": false,
+      "reason": "test",
+      "finish": "stop",
+      "tokens": 7813
+    },
+    "lane": {
+      "track": "rust_repair",
+      "prompt": "8f1798a9fd3f20f5a83c783d9d9929ba63622cd2d595290aea0e5848b6947cd5",
+      "answer": "8bf71b452c4847e7c770b40998abdb8829d7a598095439791162e18c0160a56f",
+      "grade": "813cb1dc92ed2f14d6588f326c0b657c5da558a8b0e6ce00e83578e0a4cc72a6",
+      "passed": false,
+      "reason": "compiler_warning",
+      "finish": "stop",
+      "tokens": 5839
+    },
+    "handles": {
+      "track": "rust_repair",
+      "prompt": "9c6029fe1c5aed7472275277ae6afc92e96b0247f2555248e216c8c1c3ab72b9",
+      "answer": "3776d82c14429735dc2f15b1caf035bbca8645308cfdfe4401dbce8750176c5b",
+      "grade": "8db2456fec10e09c6dba8194ee9111010b550ee3d0440a8d2e7b5b4736c34cff",
+      "passed": false,
+      "reason": "compile",
+      "finish": "stop",
+      "tokens": 7699
+    },
+    "unpackmask": {
+      "track": "wasm32",
+      "prompt": "4de228060eff344d62bb786147a2458ebc618f2541ae657ae930e4356b226099",
+      "answer": "469c6aca9c954473813844753872638288f9400595701b1248acfde8a537de51",
+      "grade": "a9cff561a155530b1ff782287b5967ae06eac64096aa243c17a77c16a471fbf1",
+      "passed": true,
+      "reason": "native_test_and_wasm_export",
+      "finish": "stop",
+      "tokens": 11218
+    },
+    "polarity": {
+      "track": "wasm32",
+      "prompt": "3184166e3875848714e84472b762fc51a1100378620ab7872b40992ebedbe5c2",
+      "answer": "54f7904926692c69dbe46d2445e1e7a5616d40423bd1c7f2b75e93276de91585",
+      "grade": "66451c97a561203d4aeb675a2cb93fbae082a42d157c9b03106f4c81b6d21ffd",
+      "passed": false,
+      "reason": "compile",
+      "finish": "stop",
+      "tokens": 7495
+    },
+    "dragid": {
+      "track": "ts_repair",
+      "prompt": "08bf0b7cdf215b5fb9c78684c00acecfdbbddb147131e8f407f69e469f7be89a",
+      "answer": "6936d387bc3fd91a525df7ef0ea451002f5f99c14faf677fb99086004dc2c67c",
+      "grade": "b9b732bfe8e92d454c8c3b513315343248eec1468de8a2cc1e8e81de67bbaf67",
+      "passed": true,
+      "reason": "behavior_verified",
+      "finish": "stop",
+      "tokens": 2887
+    },
+    "pinvalue": {
+      "track": "ts_repair",
+      "prompt": "5bb222167d9b25bb57d0ef84d2e1649f2781e5c9eef82c19f6bfff9a9636cb59",
+      "answer": "44ba3e58dc3c92801144ad21c31f33be4abf5ec202d4ad0f27c4735aed9bbc0e",
+      "grade": "b9b732bfe8e92d454c8c3b513315343248eec1468de8a2cc1e8e81de67bbaf67",
+      "passed": true,
+      "reason": "behavior_verified",
+      "finish": "stop",
+      "tokens": 9293
+    },
+    "ratiobox": {
+      "track": "shipping",
+      "prompt": "0e00b0ed9e44039953f59f391fefd25df234f4b59638047f1d8ab8078e6034a3",
+      "answer": "777f47009c9dc8bca6f83ddce2bed8285ff734656c79156f89e1a9cab44f212e",
+      "grade": "b9b732bfe8e92d454c8c3b513315343248eec1468de8a2cc1e8e81de67bbaf67",
+      "passed": true,
+      "reason": "behavior_verified",
+      "finish": "stop",
+      "tokens": 4043
+    },
+    "buckets": {
+      "track": "shipping",
+      "prompt": "54cb3a9fc6c79621756141a537def137e3851a2edd2304e178abb68b089050f7",
+      "answer": "cdeb93cd0e179b8265f67b475ea1988571434a672bd7ece1048171212d4e086b",
+      "grade": "8e75cde3aaebea73c4d0ac7e17d49982136548d93ad8490de9fcc874899e2168",
+      "passed": false,
+      "reason": "wrong release decision or missing replacement",
+      "finish": "stop",
+      "tokens": 12545
+    },
+    "equalrgb": {
+      "track": "shipping",
+      "prompt": "a4e94d68486d6507acc141ffee8b4685c24478dbd82a74cf63010dcbfd079a6d",
+      "answer": "9257637ced84239dc4ae3add06f75bd33fbe184c06565c921c960aa96aa77928",
+      "grade": "b9b732bfe8e92d454c8c3b513315343248eec1468de8a2cc1e8e81de67bbaf67",
+      "passed": true,
+      "reason": "behavior_verified",
+      "finish": "stop",
+      "tokens": 4347
+    },
+    "repaint": {
+      "track": "shipping",
+      "prompt": "92096cdee64c10bb3a4315fcdeca21f8e16943f913ca2d6232dbd0392f58a0a6",
+      "answer": "90f01b7cbcea88443226c3d42f003d481240ba74b59a49144e8409636c7044ae",
+      "grade": "b9b732bfe8e92d454c8c3b513315343248eec1468de8a2cc1e8e81de67bbaf67",
+      "passed": true,
+      "reason": "behavior_verified",
+      "finish": "stop",
+      "tokens": 6703
+    },
+    "baseline": {
+      "track": "shipping",
+      "prompt": "14bd69654cabbd5ea56c778b943c0798ba353c1a7fb65b2a1ec778e662055977",
+      "answer": "1a4b7b2e5053eb5a0fd46226215b33ec502893c64e33bc9ce97e5147598a8014",
+      "grade": "8e75cde3aaebea73c4d0ac7e17d49982136548d93ad8490de9fcc874899e2168",
+      "passed": false,
+      "reason": "wrong release decision or missing replacement",
+      "finish": "stop",
+      "tokens": 8676
+    },
+    "solo": {
+      "track": "shipping",
+      "prompt": "caa903d70f36ce3137159d5c4643108c7e1bf6dff51e65f907a02a5b909bb5ec",
+      "answer": "97dc8eb760f3a1808faa6e2ecab43885deae84eaf0fb6ec06aa8e1933853fc5d",
+      "grade": "b9b732bfe8e92d454c8c3b513315343248eec1468de8a2cc1e8e81de67bbaf67",
+      "passed": true,
+      "reason": "behavior_verified",
+      "finish": "stop",
+      "tokens": 4120
+    },
+    "readcamera": {
+      "track": "agent",
+      "prompt": "5c42f739522b7d2cc088c0733a55b411680f9cc0a0689032db318008927a6815",
+      "answer": "47784d3859951684ee6dde966a0f107b896e38ed07895bfdfee30328488d1499",
+      "grade": "570566d0ccba5ca30a110a35899bd49ab098850eb07d038864098b398d246a5f",
+      "passed": true,
+      "reason": "correct_action",
+      "finish": "stop",
+      "tokens": 116
+    },
+    "edittooltip": {
+      "track": "agent",
+      "prompt": "01b203da94814ad5ed0edbff81bfa08f57f2e126477fee44b67a9ac92cafef1a",
+      "answer": "b63b0bbb0031518278e29282ec2a81e5144f9ab3592fce18d09333ce23ace2a5",
+      "grade": "570566d0ccba5ca30a110a35899bd49ab098850eb07d038864098b398d246a5f",
+      "passed": true,
+      "reason": "correct_action",
+      "finish": "stop",
+      "tokens": 149
+    },
+    "cargo": {
+      "track": "3d",
+      "prompt": "6d8c6eeec6f063bd66ca92d8426039067fdde3598aa955e245de345136a58c20",
+      "answer": "2964004e483f2f1e931ac4d957641a76abf6a3c26181a3dce8d26f86824d6d6b",
+      "grade": "b0099b27fa9467d8bb1d05d54b8fd8dbd6cf8e13aaa2b70e3af8445bb344c726",
+      "passed": false,
+      "reason": "locator.boundingBox: Timeout 2100ms exceeded.",
+      "finish": "stop",
+      "tokens": 4031
+    },
+    "scope": {
+      "track": "3d",
+      "prompt": "a9f214994cb936cbb5dae9933be72d629dc467bcf8ef32b7b6b2a73688ce8d45",
+      "answer": "ef75e31be54c58e84c9ec59b4e0fe7088e45430e7d533a720cc827f17c7e85de",
+      "grade": "b0099b27fa9467d8bb1d05d54b8fd8dbd6cf8e13aaa2b70e3af8445bb344c726",
+      "passed": false,
+      "reason": "locator.boundingBox: Timeout 2100ms exceeded.",
+      "finish": "stop",
+      "tokens": 4188
+    },
+    "pages": {
+      "track": "3d",
+      "prompt": "f425ba307d66e02cf55295c36aed82081d38d8ac2a65ea60d4f87d57eb338373",
+      "answer": "eca1afcd9c56ead13e083039100efb8ace6bff766323a1be261880afd3291d9e",
+      "grade": "b0099b27fa9467d8bb1d05d54b8fd8dbd6cf8e13aaa2b70e3af8445bb344c726",
+      "passed": false,
+      "reason": "locator.boundingBox: Timeout 2100ms exceeded.",
+      "finish": "stop",
+      "tokens": 5205
+    },
+    "plunger": {
+      "track": "motion",
+      "prompt": "0e7c3253830eee799d9637a693d7774ae2b50ba932f810a81bb1fc83ddfcb07d",
+      "answer": "9e7a485fe4bf4e0a47b27ade09835b512b028e6ae9d0762e3afc77ad5624a47f",
+      "grade": "2e03b0a53c1cf744ed6a9adb99f5b8d31fc9db48959736d698c35a43fb194a69",
+      "passed": false,
+      "reason": "live GSAP tween; activation; interruption state; blocked operation; reduced endpoint",
+      "finish": "stop",
+      "tokens": 3484
+    },
+    "radar": {
+      "track": "motion",
+      "prompt": "25b276b503df93ff7a543d2254054a5457de05e51a4040a006f35fd15622570e",
+      "answer": "d509c50dd388e598a2116ea414a45bec54b7f3c2136b6f05e712d1a4345008f0",
+      "grade": "6bdc7f730c5226eacbef7f5d618ffc8afb14a55893becc3644edb55dc4ed0bb6",
+      "passed": false,
+      "reason": "activation; interruption state; blocked operation; reduced endpoint",
+      "finish": "stop",
+      "tokens": 4960
+    },
+    "shaft": {
+      "track": "motion",
+      "prompt": "b1164da3a14d5fb5f85798d90339405e63570479a73045c884d4944a160d8ee7",
+      "answer": "481fe03e888b6204e1ce2fe8b2eee66c00b2bf721df635ecffd8986427e996c8",
+      "grade": "6b49ce13212b60dfdad7282b6a73197c23d0e35cb0fdb45efc42cfd1c1d0f935",
+      "passed": false,
+      "reason": "ScrollTrigger is not defined; page.screenshot: Clipped area is either empty or outside the resulting image; Can't find variable: ScrollTrigger",
+      "finish": "stop",
+      "tokens": 4833
+    },
+    "clayroom": {
+      "track": "layout",
+      "prompt": "d78ef239f6662206768c230c579edd822343a21fc16077cc8e461ba9275600f9",
+      "answer": "f4e4ad3149482f43c1b4408c1165c1ee78c96cf9f94c7bc753dc49af55deb5af",
+      "grade": "9cf05a34bb906d054da4bab7acd88dc5c750c9299b9d54fa527a634d194bc621",
+      "passed": false,
+      "reason": "external request; named modal; locator.evaluate: Timeout 2100ms exceeded.",
+      "finish": "stop",
+      "tokens": 3588
+    },
+    "hangar": {
+      "track": "layout",
+      "prompt": "27d0dcebd6acc848c0b019cbea0ecfde63ab2fcf92aeb83751917bfe7337a5b8",
+      "answer": "d0dbb8bf6fb4976841ba494c9d91d23a95c6e9cd7b6433ff41138805b4ffd515",
+      "grade": "12eda0778cf728b8bb0f735c821e0d0c7cde4cfae6d8f0853fe803946bec9a97",
+      "passed": false,
+      "reason": "named modal; locator.evaluate: Timeout 2100ms exceeded.",
+      "finish": "stop",
+      "tokens": 4381
+    },
+    "plum": {
+      "track": "layout",
+      "prompt": "0a284180d9757b62bf0370f1925599f1f1eff59b7837323dd324c8b63c731e9d",
+      "answer": "77929e6057c603b95fbb37cce52a9356c06f8c3b9a69267cefecef3fceb018b2",
+      "grade": "92be708b9e7165ad720983a91e0047ed90fc6b3829e97f059edcc38cd5fee440",
+      "passed": false,
+      "reason": "accessibility; dismiss; blocked operation; endpoint visible initially; named modal; locator.evaluate: Timeout 2100ms exceeded.",
+      "finish": "stop",
+      "tokens": 4212
+    },
+    "onion": {
+      "track": "svelte",
+      "prompt": "9782c95e670a1b390faa4ac8ad2162b1cbaddd0bb76c2bf1806020c20c6e52c6",
+      "answer": "854161dfee801e9eed3a119cf8edbe1b8d20ba469771258b0c1791930d442a51",
+      "grade": "bfeac614a558409f078e1fb475048a7660e082c6d6dfadd5dddcaa84eb1df348",
+      "passed": false,
+      "reason": "compile: Attribute shorthand cannot be empty\nhttps://svelte.dev/e/attribute_empty_shorthand",
+      "finish": "stop",
+      "tokens": 5585
+    },
+    "freeze": {
+      "track": "svelte",
+      "prompt": "33332d8a501e582d4b42a1afec51cacfe722e23c7d5111572c1ef3e5647aaa21",
+      "answer": "1246b0926deaa4b03b73f28ef00d779e864c85b778a8380793131c66f823629d",
+      "grade": "da9bf34598740386ac1b9d8ca48ca34792357fe63d87764dbd42586e1f39eff6",
+      "passed": false,
+      "reason": "event_directive_deprecated; legacy_mode_deprecated; control missing",
+      "finish": "stop",
+      "tokens": 6643
+    },
+    "spacing": {
+      "track": "svelte",
+      "prompt": "1500b2d9744407538d1c4b437bdccef662904ed57014f2cdfe661b7e2449c961",
+      "answer": "da0e1dc8bfd3fdf9f7956c176f63385b63c1a555fe6da535106025f5841a32d5",
+      "grade": "4fa6472baec78b588925625e241abcda1a07aff2d70bf85ed41eb3db27839b53",
+      "passed": false,
+      "reason": "a11y_role_has_required_aria_props; a11y_role_supports_aria_props; event_directive_deprecated; element_invalid_self_closing_tag; legacy_mode_deprecated; control missing",
+      "finish": "stop",
+      "tokens": 3227
+    },
+    "glasshouse": {
+      "track": "3d",
+      "prompt": "661c4a0e96034bf784aa0f2f0b5048b97a564bcb611d2fa83fed7435a050ca10",
+      "answer": "a19ee22e825583da3ba79e6988d6369f2a1f5aadc82148492a50860e0578b0a2",
+      "grade": "7b79a18dfd598864b31e84f73e3655cfcbdf59aedf87b6b54a393f66561837a9",
+      "passed": false,
+      "reason": "one requested code fence required",
+      "finish": "stop",
+      "tokens": 4596
+    },
+    "sliderule": {
+      "track": "motion",
+      "prompt": "06577cd9b1a23be8c7cba6e42545168414ee0befa3c6837336c67391c056e1dc",
+      "answer": "aa2fc4c414c73ca689048101c3c78d78813423eaccb48e3cefc8c513f8a7e82b",
+      "grade": "5015c03486f05ee2f7a6833b9d5431ba8a0cda727cd0b6e6e7c19af312f4292b",
+      "passed": false,
+      "reason": "compile: A component can have a single top-level `<script>` element and/or a single top-level `<script module>` element\nhttps://svelte.dev/e/script_duplicate",
+      "finish": "stop",
+      "tokens": 4724
+    },
+    "tailor": {
+      "track": "layout",
+      "prompt": "8cb350863f4858c6ed17fc1981e1a86e6db3c4709ba2885184c6ce4f1237e9f3",
+      "answer": "95e19c2445916d5f1b843fd32822a502bd756fc411c9a7ded4952b42cb8eca59",
+      "grade": "f342717bb1475c8cbc49b24513cc5699f50c81f0bc73e68982a488134daeaa60",
+      "passed": false,
+      "reason": "a11y_accesskey; a11y_no_redundant_roles; named modal; locator.evaluate: Timeout 2100ms exceeded.",
+      "finish": "stop",
+      "tokens": 4119
+    },
+    "filltool": {
+      "track": "svelte",
+      "prompt": "44fbc12e09967507e0dc6dddbf054e6413711a55fe4c0115cecc28236d604609",
+      "answer": "9c213b2adc31c1e59031cbbc3161a40385285d0f15285d63009594c8a9d60ebc",
+      "grade": "c1fb78529fc191c10ca1882376a2a0f1086a0de67ed448136a621bf350a1811e",
+      "passed": false,
+      "reason": "compile: Expected token if\nhttps://svelte.dev/e/expected_token",
+      "finish": "stop",
+      "tokens": 7062
+    },
+    "mscheck": {
+      "track": "review",
+      "prompt": "942109125aac4a645b3ba130e937fc3d5da267a2d5e16a63f3d4f6fd3df6c341",
+      "answer": "59e9d1f8e99e95bdb540c9cc1b5f83e5709a481779d91c0f6b10b3f90c530ced",
+      "grade": "97624791f0dc67b8253f37f9ab8bd7b89cca7312554d786624a4c5cc42ba8660",
+      "passed": false,
+      "reason": "verdict or review protocol",
+      "finish": "stop",
+      "tokens": 5785
+    },
+    "bands": {
+      "track": "review",
+      "prompt": "5e2f047f3c1074791ca3d7389bd309b36550d1b5b47f0b6e0074fa32806d01fd",
+      "answer": "445b4d31d1c6d77f2f5514f1a52371fc5e0d59eca46d7dae319475fdd4edb0ca",
+      "grade": "48d3512d3a7d71e16284350a1c8e315b822312a3024cbc8a96e5a17fc3544103",
+      "passed": false,
+      "reason": "missing evidence, patch or regression",
+      "finish": "stop",
+      "tokens": 6594
+    }
+  },
+  "total": {
+    "passed": 12,
+    "total": 38,
+    "tracks": {
+      "rust_build": [
+        2,
+        4
+      ],
+      "rust_repair": [
+        1,
+        4
+      ],
+      "wasm32": [
+        1,
+        2
+      ],
+      "ts_repair": [
+        2,
+        2
+      ],
+      "shipping": [
+        4,
+        6
+      ],
+      "agent": [
+        2,
+        2
+      ],
+      "3d": [
+        0,
+        4
+      ],
+      "motion": [
+        0,
+        4
+      ],
+      "layout": [
+        0,
+        4
+      ],
+      "svelte": [
+        0,
+        4
+      ],
+      "review": [
+        0,
+        2
+      ]
+    }
+  },
+  "observations": {
+    "runs": 96,
+    "frames": 144
+  },
+  "elapsed": 1303.8939140329603,
+  "training": false,
+  "primary": {
+    "passed": 12,
+    "total": 32,
+    "tracks": {
+      "rust_build": [
+        2,
+        4
+      ],
+      "rust_repair": [
+        1,
+        4
+      ],
+      "wasm32": [
+        1,
+        2
+      ],
+      "ts_repair": [
+        2,
+        2
+      ],
+      "shipping": [
+        4,
+        6
+      ],
+      "agent": [
+        2,
+        2
+      ],
+      "3d": [
+        0,
+        3
+      ],
+      "motion": [
+        0,
+        3
+      ],
+      "layout": [
+        0,
+        3
+      ],
+      "svelte": [
+        0,
+        3
+      ]
+    }
+  },
+  "project": {
+    "passed": 0,
+    "total": 6,
+    "tracks": {
+      "3d": [
+        0,
+        1
+      ],
+      "motion": [
+        0,
+        1
+      ],
+      "layout": [
+        0,
+        1
+      ],
+      "svelte": [
+        0,
+        1
+      ],
+      "review": [
+        0,
+        2
+      ]
+    }
+  },
+  "controls": 76,
+  "passed": false
+}

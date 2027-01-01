@@ -1,0 +1,110 @@
+Archive rebuild and validation
+Combined V4 verified. 5,143 training rows, 547 validation rows, 1,881 preferences and 192 RL prompts.
+384 files checked. Corpus receipt 05109a71dd39f1f7b51b270a55627c8d485a3b0d10325a2499a7f6aa5129557c
+886 files 81826056 bytes e79eb78fcf3aa832405577b8a024b2b91b178b57d9ba0182d63bba85b487d07e
+sakae-mini-v4-ready.tar.gz: OK
+886 verified members
+
+Final extracted tests, dry runs, and verification
+........................................................................ [ 72%]
+...........................                                              [100%]
+99 passed in 29.03s
+{
+  "dry_run_ok": true,
+  "train_rows": 5143,
+  "valid_rows": 547,
+  "grad_accum": 16,
+  "train_mod_grad_accum": 7,
+  "vlm_images_resolved": 328,
+  "density_adjusted_rows": 1475,
+  "batch_conflicts": {
+    "exposures": 7714,
+    "width": 16,
+    "before": 19,
+    "after": 0,
+    "tail_rows": 2571,
+    "original_tail_edges": 1578,
+    "tail_edges": 0,
+    "core_rows": 4069,
+    "tail_outside_core": 0
+  },
+  "selection_rows": 424,
+  "image_root": "data/sakae_mini_v4_ready/vlm_images",
+  "filtered_contaminated_rust_rows": 0,
+  "filtered_poisoned_reactivity_rows": 0
+}
+{
+  "schema": "sakae-v4-dpo-dry-run",
+  "dry_run_ok": true,
+  "num_pairs": 1881,
+  "bad_pairs": 0,
+  "categories": {
+    "xml_tool_hygiene": 262,
+    "ship_auditor_contrastive": 570,
+    "rust_2024_canon": 144,
+    "component_edit": 17,
+    "svelte5_sk37_canon": 471,
+    "webgpu_motion": 175,
+    "drizzle_write": 18,
+    "axum_http": 224
+  },
+  "sha256": "acf0eeed5de3fbd74e19c0a3a989e1fa7e7d1c1d2e4b50787cb80e82fcf85671",
+  "density_adjusted_pairs": 0,
+  "batch_conflicts": {
+    "exposures": 1881,
+    "width": 16,
+    "before": 143,
+    "after": 0
+  },
+  "tokenized_pairs": 1881,
+  "max_length": 5286,
+  "config": {
+    "beta": 0.1,
+    "anchor_nll_weight": 0.1,
+    "lr": 1.5e-05,
+    "grad_accum": 16,
+    "epochs": 1.0,
+    "max_seq_len": 20480
+  }
+}
+ "dry_run_ok": true,
+  "num_prompts": 192,
+  "browser_grounded_audits": 32,
+  "numeric_witnesses": 32,
+  "tracks": [
+    "agentic_grounding",
+    "rust_2024",
+    "ship_auditor",
+    "sk35_ts",
+    "svelte5",
+    "wasm32"
+  ],
+  "first_6_scheduled_tracks": [
+    "agentic_grounding",
+    "rust_2024",
+    "ship_auditor",
+    "sk35_ts",
+    "svelte5",
+    "wasm32"
+  ],
+  "frozen_bench_leaks": [],
+  "xml_malformed_penalty": -2.0,
+  "clean_pr_fp_penalty": -1.5,
+  "config": {
+    "group_size": 8,
+    "max_steps": 64,
+    "save_every": 8,
+    "eps_low": 0.2,
+    "eps_high": 0.28,
+    "kl_beta": 0.04,
+    "max_kl_ema": 0.012,
+    "lr": 2.5e-06
+  }
+}
+Combined V4 verified. 5,143 training rows, 547 validation rows, 1,881 preferences and 192 RL prompts.
+384 files checked. Corpus receipt 05109a71dd39f1f7b51b270a55627c8d485a3b0d10325a2499a7f6aa5129557c
+
+Agentic control checks
+Red-Team Agentic Gate self-test: gold=14/14 PASS, negative=14/14 FAIL
+
+SFT, DPO and RLVR dry runs matched byte for byte.

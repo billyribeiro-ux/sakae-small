@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Red Thread</title>
+<style>
+*{box-sizing:border-box}
+body,h1,p,figure{margin:0}
+button{font:inherit;color:inherit;cursor:pointer;min-height:48px;padding:.7rem 1.6rem;border:0}
+button:focus-visible{outline:2px solid currentColor;outline-offset:-5px}
+body{background:#fff6df;color:#812418;font:16px system-ui}
+main{padding:4vmin;margin:auto;max-width:1000px;display:grid;height:100svh;min-height:430px;grid-template-rows:auto auto minmax(0,1fr) auto;gap:2vh}
+header,footer{display:flex;align-items:center;justify-content:space-between;font:14px monospace;letter-spacing:.07em;border-block:1px solid;padding:.7rem 0}
+h1{font:italic clamp(48px,12vw,15vh)/1 Georgia;letter-spacing:-.06em;text-align:center}
+svg{height:100%;width:100%;min-height:0}
+button{background:#942919;color:#fff6df;font:18px Georgia;border-radius:4em}
+</style>
+</head>
+<body>
+<main>
+ <header>SEWING ROOM <span>Pattern 027</span></header>
+ <h1>Red Thread</h1>
+ <svg viewBox="0 0 720 395" role="img" aria-label="Vermilion thread follows an ornamental seam between two brass needles">
+  <defs>
+   <pattern id="paper" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M0 0H12V12" fill="none" stroke="#dbc8aa" stroke-width="1"/></pattern>
+   <path id="seam" d="M50 193C88 47 166 17 224 144S348 348 387 309C460 236 366 110 279 186S96 330 163 349C262 378 394 68 492 56S634 133 595 197S452 265 492 315S666 289 670 175"/>
+  </defs>
+  <rect width="720" height="395" fill="url(#paper)"/>
+  <use href="#seam" fill="none" stroke="#715e48" stroke-width="4" stroke-dasharray="4 11"/>
+  <use id="red" href="#seam" fill="none" stroke="#be291a" stroke-width="11" stroke-linecap="round"/>
+  <g fill="#be291a"><circle cx="50" cy="193" r="11"/><circle cx="670" cy="175" r="11"/></g>
+  <g stroke="#66512d" stroke-width="3"><path d="M50 193L22 290M670 175L686 57"/></g>
+  <circle id="head" r="14" fill="#fff6df" stroke="#be291a" stroke-width="7"/>
+ </svg>
+ <footer><button aria-pressed="false">Trace</button><output>Ready</output></footer>
+</main>
+<script>
+const path=document.querySelector('#seam');
+const thread=document.querySelector('#red');
+const needle=document.querySelector('#head');
+const button=document.querySelector('button');
+const label=document.querySelector('output');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+const length=path.getTotalLength();
+thread.style.strokeDasharray=String(length);
+let complete=false;
+const progress={distance:0};
+function draw(){
+  const pt=path.getPointAtLength(progress.distance);
+  thread.style.strokeDashoffset=String(length-progress.distance);
+  needle.setAttribute('cx',pt.x);
+  needle.setAttribute('cy',pt.y);
+}
+function finish(){label.textContent=complete?'Stitched':'Ready'}
+draw();
+const tween=gsap.to(progress,{distance:length,paused:true,duration:.65,ease:'power1.inOut',
+  onUpdate:draw,onComplete:finish,onReverseComplete:finish});
+function update(){
+  const target=Number(complete);
+  if(reduce.matches||tween.progress()===target){
+    tween.pause().progress(target);
+    draw();
+    finish();
+  }else{
+    label.textContent='Tracing';
+    if(complete)tween.play();else tween.reverse();
+  }
+}
+button.onclick=()=>{
+  complete=!complete;
+  button.setAttribute('aria-pressed',String(complete));
+  update();
+};
+reduce.addEventListener('change',update);
+</script>
+</body>
+</html>

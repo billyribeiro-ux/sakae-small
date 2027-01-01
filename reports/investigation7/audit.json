@@ -1,0 +1,143 @@
+{
+  "candidate_zip": {
+    "sha256": "6e7e21928810385fde0411a78b0dc4490ec0cb65e046a3dcb9c00d470e448f3c",
+    "verified_files": 5089
+  },
+  "unspent_measurement_usd": 0.9761270167073235,
+  "sft_scenarios": {
+    "v3_at_quote": {
+      "hours": 1.3969444444444445,
+      "compute_usd": 3.0593083333333335
+    },
+    "scale_tokens": {
+      "hours": 2.5561298333149907,
+      "compute_usd": 5.5979243349598296
+    },
+    "scale_updates": {
+      "hours": 3.1948636831275725,
+      "compute_usd": 6.996751466049384
+    }
+  },
+  "old_screen": {
+    "seconds": 1303.8939140329603,
+    "compute_usd": 1.155394884934762,
+    "tokens": 224746,
+    "longest": 13943,
+    "cap": 24576,
+    "passed": 12,
+    "peak_bytes": 40268524544
+  },
+  "matched_budgets": {
+    "8192": 315
+  },
+  "smoke_peaks": {
+    "NVIDIA H100 NVL": {
+      "peak_allocated_bytes": 34889786368,
+      "peak_reserved_bytes": 37199282176,
+      "passed": false,
+      "temporary_adapter_removed": true
+    },
+    "NVIDIA A100-SXM4-80GB": {
+      "peak_allocated_bytes": 34889786368,
+      "peak_reserved_bytes": 37199282176,
+      "passed": true,
+      "temporary_adapter_removed": true
+    }
+  },
+  "cuda_rust": {
+    "build": {
+      "first_pass": 2,
+      "recovered": 6,
+      "after_retry": 8,
+      "count": 8
+    },
+    "bug_fix": {
+      "first_pass": 3,
+      "recovered": 4,
+      "after_retry": 7,
+      "count": 8
+    }
+  },
+  "history": {
+    "sft": {
+      "passed": 111,
+      "vs_sft_gains": 0,
+      "vs_sft_losses": 0,
+      "tracks": {
+        "agentic_grounding": 39,
+        "rust_2024": 0,
+        "ship_auditor": 34,
+        "sk35_ts": 14,
+        "svelte5": 19,
+        "wasm32": 5
+      }
+    },
+    "dapo16": {
+      "passed": 119,
+      "vs_sft_gains": 22,
+      "vs_sft_losses": 14,
+      "tracks": {
+        "agentic_grounding": 48,
+        "rust_2024": 0,
+        "ship_auditor": 27,
+        "sk35_ts": 12,
+        "svelte5": 23,
+        "wasm32": 9
+      }
+    },
+    "dapo32": {
+      "passed": 109,
+      "vs_sft_gains": 20,
+      "vs_sft_losses": 22,
+      "tracks": {
+        "agentic_grounding": 47,
+        "rust_2024": 0,
+        "ship_auditor": 26,
+        "sk35_ts": 13,
+        "svelte5": 14,
+        "wasm32": 9
+      }
+    }
+  },
+  "benchmark": "6b693b18801cf9adb10935ad36aaf43815c84b8fcb0249998b0ebe4fe4ba99e1",
+  "temperature": 0.35,
+  "rl_before_step33_end": {
+    "took_seconds": 5639,
+    "updates": {
+      "agentic_grounding": 7,
+      "ship_auditor": 2,
+      "svelte5": 23,
+      "rust_2024": 1
+    },
+    "zero_variance_skips": {
+      "rust_2024": 22,
+      "agentic_grounding": 16,
+      "ship_auditor": 21
+    }
+  },
+  "local_history_cap1024": {
+    "8": {
+      "batch_seconds": 1290.259,
+      "batches": 80,
+      "tasks": 300
+    },
+    "6": {
+      "batch_seconds": 1227.044,
+      "batches": 80,
+      "tasks": 300
+    }
+  },
+  "base": {
+    "tensors": 775,
+    "values": 9653104368
+  },
+  "old_lora": {
+    "tensors": 496,
+    "values": 173113344
+  },
+  "dpo": {
+    "tokens": 3120612,
+    "pairs": 1905,
+    "answer_tokens": 1154268
+  }
+}

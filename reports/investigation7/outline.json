@@ -1,0 +1,44 @@
+{
+  "plan": "a65a3970f83d113c8adeb5f8efa1b101eaa1c92ab69193123f0bf51e0593deeb",
+  "results": {
+    "with_outline": {
+      "build": {
+        "passed": 8,
+        "total": 8,
+        "distinct_texts": 8,
+        "reasons": {
+          "cargo_test_ok": 8
+        }
+      },
+      "bug_fix": {
+        "passed": 8,
+        "total": 8,
+        "distinct_texts": 7,
+        "reasons": {
+          "cargo_test_ok": 8
+        }
+      }
+    },
+    "without_outline": {
+      "build": {
+        "passed": 0,
+        "total": 8,
+        "distinct_texts": 8,
+        "reasons": {
+          "cargo_test_failed": 5,
+          "incomplete_rust_contract": 1,
+          "missing_rust_block": 2
+        }
+      },
+      "bug_fix": {
+        "passed": 0,
+        "total": 8,
+        "distinct_texts": 8,
+        "reasons": {
+          "cargo_test_failed": 7,
+          "missing_rust_block": 1
+        }
+      }
+    }
+  }
+}

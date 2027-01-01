@@ -1,0 +1,14 @@
+torch==2.16.0
+torchvision==0.29.2
+transformers==5.27.1
+peft==0.22.0
+accelerate==1.16.0
+numpy==2.6.0
+pillow==13.0.0
+safetensors==0.8.0
+sentencepiece==0.2.3
+huggingface-hub==2.9.0
+flash-linear-attention==0.6.2
+fla-core==0.6.2
+# Transformers 5.27.1 requires >=0.23.1,<0.24
+tokenizers==0.23.3

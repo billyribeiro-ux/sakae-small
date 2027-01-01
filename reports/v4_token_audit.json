@@ -1,0 +1,49 @@
+{
+  "receipt": "05109a71dd39f1f7b51b270a55627c8d485a3b0d10325a2499a7f6aa5129557c",
+  "tokenizer": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+  "train": {
+    "rows": 5091,
+    "filtered": 0,
+    "images": 309,
+    "max_length": 22263,
+    "min_labels": 30,
+    "above_20k": 160
+  },
+  "valid": {
+    "rows": 547,
+    "filtered": 0,
+    "images": 5,
+    "max_length": 15447,
+    "min_labels": 32,
+    "above_20k": 0
+  },
+  "dpo": {
+    "pairs": 1829,
+    "max_length": 5286
+  },
+  "rlvr": {
+    "count": 192,
+    "max_length": 1304
+  },
+  "stack": {
+    "count": 100,
+    "max_length": 13135
+  },
+  "bench": {
+    "count": 200,
+    "max_length": 777
+  },
+  "visual": {
+    "count": 6,
+    "max_length": 64
+  },
+  "transfer": {
+    "count": 6,
+    "max_length": 102
+  },
+  "stress": {
+    "stress_20k_attachment_read": 20397,
+    "stress_20k_direct_drizzle_todo": 20402,
+    "stress_20k_post_plan_go_continue": 20490
+  }
+}

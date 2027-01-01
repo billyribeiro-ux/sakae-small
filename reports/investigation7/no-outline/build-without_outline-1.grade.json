@@ -1,0 +1,12 @@
+{
+  "reward": -0.45,
+  "passed": false,
+  "reason": "cargo_test_failed",
+  "diagnostics": [
+    "error[E0282] L26:76: type annotations needed for `axum::extract::Path<_>`",
+    "error[E0599] L33:83: no method named `into_response` found for tuple `(StatusCode, &str)` in the current scope — method not found in `(StatusCode, &str)`",
+    "error[E0599] L39:50: no method named `to_rfc3339` found for struct `jiff::Timestamp` in the current scope — method not found in `jiff::Timestamp`",
+    "error[E0599] L56:54: no method named `into_response` found for tuple `(StatusCode, &str)` in the current scope — method not found in `(StatusCode, &str)`"
+  ],
+  "id": "d1d0ff3dc0ff4bdccb731f77e6fcc23373cccc741c886588db67e90a0fb69194"
+}

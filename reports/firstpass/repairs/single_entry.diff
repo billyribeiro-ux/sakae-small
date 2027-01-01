@@ -1,0 +1,13 @@
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -23,9 +23,7 @@
+     if res.is_err() {
+         return StatusCode::INTERNAL_SERVER_ERROR;
+     }
+-    let _ = app.counts.entry(channel).or_insert(0);
+-    let mut entry = app.counts.get_mut(&channel).unwrap();
+-    *entry += 1;
++    *app.counts.entry(channel).or_default() += 1;
+     StatusCode::NO_CONTENT
+ }
+ 

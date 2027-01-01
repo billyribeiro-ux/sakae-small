@@ -1,0 +1,106 @@
+{
+  "koi": {
+    "output": "21be742e9dd80ee6706fc4e3279e990531a1410f638e41f16408d2f8edb0c9f5",
+    "grade": "2748421da1cba3fe2b9a845725acc95521e86d50b0e64301cbc334a1abb0d16b",
+    "original_pass": false,
+    "extra": {},
+    "issues": [
+      "format Expecting value: line 51 column 12 (char 1882)"
+    ],
+    "passed": false
+  },
+  "rocket": {
+    "output": "b69a943c38e21e90a57562dd486730f53c0cecd777a111aed2ef7198f3dec825",
+    "grade": "9bca5157cd655b7ee82040b63cefcb534c3c3e6eb58a24a1af2c72b51c85463e",
+    "original_pass": true,
+    "extra": {
+      "excess": 0,
+      "issues": []
+    },
+    "issues": [],
+    "passed": true
+  },
+  "delivery": {
+    "output": "01c7420583c4599de104151980cb92097857abeb978c069d02a12ef8048ac95e",
+    "grade": "ec288bc4c41eebf98b9b9be351a3b73baf4a6f131cf4d24627dbe868539c0d21",
+    "original_pass": false,
+    "extra": {
+      "excess": 0,
+      "issues": []
+    },
+    "issues": [
+      "mid no intermediate frame"
+    ],
+    "passed": false
+  },
+  "oven": {
+    "output": "c3027da4571a6caf407c02c045d2aec3267707d2d8ccb759ed571f590bf0a219",
+    "grade": "eec8e0b2e15960dd313a4b26a82bfe50e7dbf3102dc596e88ac7e88d404fd977",
+    "original_pass": false,
+    "extra": {
+      "excess": 0,
+      "issues": []
+    },
+    "issues": [
+      "mid no intermediate frame"
+    ],
+    "passed": false
+  },
+  "wheel": {
+    "output": "50f7efe6c9a8c9d0d88f111c570617aa278cf7d61be99a2048fbd5dc9f1553c4",
+    "grade": "c4e8adfa4e0521eda12374acf2d7a1290a5c808d144a06e8b9190cbd44945ca8",
+    "original_pass": true,
+    "extra": {
+      "excess": 0.15232216193363302,
+      "issues": [
+        "Moving subject crosses the frame. Reduce travel or part dimensions and keep the full path in the central image area."
+      ]
+    },
+    "issues": [
+      "Moving subject crosses the frame. Reduce travel or part dimensions and keep the full path in the central image area.",
+      "Too many shapes. Use fewer distinct parts."
+    ],
+    "passed": false
+  },
+  "carriage": {
+    "output": "24a591a91f84414d9c7098302377d964dbba2d7017f95d155516455935bb2e3d",
+    "grade": "fbe127317ae5b8c926774c8a1c5714681a859fbe47effc2c57882d441c0f0e95",
+    "original_pass": true,
+    "extra": {
+      "excess": 0,
+      "issues": []
+    },
+    "issues": [],
+    "passed": true
+  },
+  "liftkite": {
+    "output": "be93b9169c0eae35942fa696f5401cfbf2831d0d36f57236566e77417bfef252",
+    "grade": "f375bb8e5f6870c9912e47820836ca6515283d939ed6ac5441f9a4166aa84e52",
+    "original_pass": true,
+    "extra": {
+      "excess": 0,
+      "issues": []
+    },
+    "issues": [],
+    "passed": true
+  },
+  "barrier": {
+    "output": "1e711b30f38b9dab8252f5b6b6853a2ea115b501291fcf9b676855489e46c736",
+    "grade": "0999f5c32f123620e6e26025bced1ef43e21babe9bdc9005b937bac48ed5a3fa",
+    "original_pass": false,
+    "extra": {
+      "excess": 0,
+      "issues": [
+        "Duplicate moving geometry. Remove coincident parts and give each part a distinct position or size."
+      ]
+    },
+    "issues": [
+      "static artwork",
+      "mid no intermediate frame",
+      "returning no intermediate frame",
+      "Duplicate moving geometry. Remove coincident parts and give each part a distinct position or size.",
+      "Pivot should stay fixed during rotation."
+    ],
+    "passed": false
+  }
+}

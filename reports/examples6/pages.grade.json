@@ -1,0 +1,121 @@
+{
+  "id": "pages",
+  "answer": "3f770511c72cb0f71d203acc54f227206caa47bb2b773a936205a3615b110aec",
+  "grade": {
+    "passed": false,
+    "reason": "locator.click: Timeout 2100ms exceeded.",
+    "warnings": [],
+    "runs": [
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "locator.click: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pages-chromium-360-motion-initial.png",
+            "sha256": "d602d7a6e4092df882ae2042be996c4a511933ab8f1e67502f7312f24c9e72a7"
+          },
+          "mid": {
+            "file": "pages-chromium-360-motion-mid.png",
+            "sha256": "d602d7a6e4092df882ae2042be996c4a511933ab8f1e67502f7312f24c9e72a7"
+          },
+          "end": {
+            "file": "pages-chromium-360-motion-end.png",
+            "sha256": "d602d7a6e4092df882ae2042be996c4a511933ab8f1e67502f7312f24c9e72a7"
+          }
+        },
+        "clip": {
+          "x": 32,
+          "y": 321.703125,
+          "width": 296,
+          "height": 500
+        },
+        "violations": [],
+        "gl": {
+          "draws": 372,
+          "instances": 0,
+          "matrices": 4,
+          "perspective": 1
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "locator.click: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pages-chromium-1280-motion-initial.png",
+            "sha256": "a9f6962dd04a3d1d2b69b9342a748d1dc8a8ae3befc9faba41679f774f4a53d5"
+          },
+          "mid": {
+            "file": "pages-chromium-1280-motion-mid.png",
+            "sha256": "a9f6962dd04a3d1d2b69b9342a748d1dc8a8ae3befc9faba41679f774f4a53d5"
+          },
+          "end": {
+            "file": "pages-chromium-1280-motion-end.png",
+            "sha256": "a9f6962dd04a3d1d2b69b9342a748d1dc8a8ae3befc9faba41679f774f4a53d5"
+          }
+        },
+        "clip": {
+          "x": 32,
+          "y": 327.703125,
+          "width": 1216,
+          "height": 500
+        },
+        "violations": [],
+        "gl": {
+          "draws": 384,
+          "instances": 0,
+          "matrices": 4,
+          "perspective": 1
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "locator.click: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pages-chromium-360-still-initial.png",
+            "sha256": "d602d7a6e4092df882ae2042be996c4a511933ab8f1e67502f7312f24c9e72a7"
+          },
+          "early": {
+            "file": "pages-chromium-360-still-early.png",
+            "sha256": "d602d7a6e4092df882ae2042be996c4a511933ab8f1e67502f7312f24c9e72a7"
+          },
+          "end": {
+            "file": "pages-chromium-360-still-end.png",
+            "sha256": "d602d7a6e4092df882ae2042be996c4a511933ab8f1e67502f7312f24c9e72a7"
+          }
+        },
+        "clip": {
+          "x": 32,
+          "y": 321.703125,
+          "width": 296,
+          "height": 500
+        },
+        "gl": {
+          "draws": 284,
+          "instances": 0,
+          "matrices": 4,
+          "perspective": 1
+        }
+      }
+    ]
+  }
+}

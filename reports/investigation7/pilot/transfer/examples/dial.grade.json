@@ -1,0 +1,136 @@
+{
+  "binding": "f430f2fb24f9f6f5a005d947a959e5ba23aaae2415bbe26edea8452a2576cd56",
+  "grade": {
+    "passed": false,
+    "reason": "anim.onUpdate is not a function; accessibility; activation; locator.click: Timeout 2100ms exceeded.; reduced endpoint",
+    "warnings": [],
+    "runs": [
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "accessibility",
+          "activation",
+          "locator.click: Timeout 2100ms exceeded."
+        ],
+        "errors": [
+          "anim.onUpdate is not a function"
+        ],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_dial-chromium-360-motion-initial.png",
+            "sha256": "828c280db4f7e25be40690949dbd0c5d4d1404b195078024629a1d266491e353"
+          },
+          "mid": {
+            "file": "pilot_dial-chromium-360-motion-mid.png",
+            "sha256": "e10effd8da22e54ca2929655515d1833819b14b263f41afe734ddec17e1bd1c5"
+          },
+          "end": {
+            "file": "pilot_dial-chromium-360-motion-end.png",
+            "sha256": "7674433a19ad511377973570e0c17b4fac4fc17423550e9a6717e98cef8a69cb"
+          }
+        },
+        "clip": {
+          "x": 0,
+          "y": 188.5625,
+          "width": 360,
+          "height": 400
+        },
+        "violations": [
+          "color-contrast"
+        ],
+        "gl": {
+          "draws": 644,
+          "instances": 0,
+          "matrices": 41,
+          "perspective": 2
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "accessibility",
+          "activation",
+          "locator.click: Timeout 2100ms exceeded."
+        ],
+        "errors": [
+          "anim.onUpdate is not a function"
+        ],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_dial-chromium-1280-motion-initial.png",
+            "sha256": "719671d28057af6e617a38487c40a42d067295706ac0b58ce7af72345b8fc6b0"
+          },
+          "mid": {
+            "file": "pilot_dial-chromium-1280-motion-mid.png",
+            "sha256": "689f647fa1ccb0b3a0f4059df0729ef3cfd94344b42fea39d7f8bb956bfd619f"
+          },
+          "end": {
+            "file": "pilot_dial-chromium-1280-motion-end.png",
+            "sha256": "5fcb58f40ce6df6298f3ad3cc85a49af0788f3d9c08e90c292332dc9ecd77d8f"
+          }
+        },
+        "clip": {
+          "x": 0,
+          "y": 188.5625,
+          "width": 1280,
+          "height": 400
+        },
+        "violations": [
+          "color-contrast"
+        ],
+        "gl": {
+          "draws": 658,
+          "instances": 0,
+          "matrices": 41,
+          "perspective": 2
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "reduced endpoint",
+          "activation",
+          "locator.click: Timeout 2100ms exceeded."
+        ],
+        "errors": [
+          "anim.onUpdate is not a function"
+        ],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_dial-chromium-360-still-initial.png",
+            "sha256": "828c280db4f7e25be40690949dbd0c5d4d1404b195078024629a1d266491e353"
+          },
+          "early": {
+            "file": "pilot_dial-chromium-360-still-early.png",
+            "sha256": "38cd7f2d31cc7d4b04bc5962aa35a426c421b355236d6e1e60af628d7d925379"
+          },
+          "end": {
+            "file": "pilot_dial-chromium-360-still-end.png",
+            "sha256": "7674433a19ad511377973570e0c17b4fac4fc17423550e9a6717e98cef8a69cb"
+          }
+        },
+        "clip": {
+          "x": 0,
+          "y": 188.5625,
+          "width": 360,
+          "height": 400
+        },
+        "gl": {
+          "draws": 476,
+          "instances": 0,
+          "matrices": 37,
+          "perspective": 2
+        }
+      }
+    ]
+  }
+}

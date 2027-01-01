@@ -1,0 +1,8 @@
+kiln good True behavior_verified
+kiln bad False dismiss; focus restoration; reopen
+eclipse good True behavior_verified
+eclipse bad False named modal; locator.evaluate: Timeout 2100ms exceeded.
+seed good True behavior_verified
+seed bad False focus restoration; reopen
+gig good True behavior_verified
+gig bad False reopen

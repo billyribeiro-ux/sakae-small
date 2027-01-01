@@ -1,0 +1,158 @@
+{
+  "binding": "c9bf490d04378ef9c123f29a40a50161563ef56860f9093030490b26acadd4c5",
+  "grade": {
+    "passed": false,
+    "reason": "Invalid or unexpected token; accessibility; activation; perspective draw; interruption state; reduced endpoint",
+    "warnings": [],
+    "runs": [
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "accessibility",
+          "activation",
+          "perspective draw",
+          "interruption state"
+        ],
+        "errors": [
+          "Invalid or unexpected token"
+        ],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_bridge-chromium-360-motion-initial.png",
+            "sha256": "1164370c9792323bfd6de6b09617e304044665afdcfd7a0e446f1b7e9827e6f6"
+          },
+          "mid": {
+            "file": "pilot_bridge-chromium-360-motion-mid.png",
+            "sha256": "1164370c9792323bfd6de6b09617e304044665afdcfd7a0e446f1b7e9827e6f6"
+          },
+          "end": {
+            "file": "pilot_bridge-chromium-360-motion-end.png",
+            "sha256": "1164370c9792323bfd6de6b09617e304044665afdcfd7a0e446f1b7e9827e6f6"
+          },
+          "recovered": {
+            "file": "pilot_bridge-chromium-360-motion-recovered.png",
+            "sha256": "1164370c9792323bfd6de6b09617e304044665afdcfd7a0e446f1b7e9827e6f6"
+          },
+          "back": {
+            "file": "pilot_bridge-chromium-360-motion-back.png",
+            "sha256": "1164370c9792323bfd6de6b09617e304044665afdcfd7a0e446f1b7e9827e6f6"
+          }
+        },
+        "clip": {
+          "x": 7.203125,
+          "y": 68,
+          "width": 345.59375,
+          "height": 209.4375
+        },
+        "violations": [
+          "color-contrast"
+        ],
+        "gl": {
+          "draws": 0,
+          "instances": 0,
+          "matrices": 0,
+          "perspective": 0
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "accessibility",
+          "activation",
+          "perspective draw",
+          "interruption state"
+        ],
+        "errors": [
+          "Invalid or unexpected token"
+        ],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_bridge-chromium-1280-motion-initial.png",
+            "sha256": "e10f6b226275f02ea039e81c41c7207ebaf6d6f08df05262552c9ecc676e8740"
+          },
+          "mid": {
+            "file": "pilot_bridge-chromium-1280-motion-mid.png",
+            "sha256": "e10f6b226275f02ea039e81c41c7207ebaf6d6f08df05262552c9ecc676e8740"
+          },
+          "end": {
+            "file": "pilot_bridge-chromium-1280-motion-end.png",
+            "sha256": "e10f6b226275f02ea039e81c41c7207ebaf6d6f08df05262552c9ecc676e8740"
+          },
+          "recovered": {
+            "file": "pilot_bridge-chromium-1280-motion-recovered.png",
+            "sha256": "e10f6b226275f02ea039e81c41c7207ebaf6d6f08df05262552c9ecc676e8740"
+          },
+          "back": {
+            "file": "pilot_bridge-chromium-1280-motion-back.png",
+            "sha256": "e10f6b226275f02ea039e81c41c7207ebaf6d6f08df05262552c9ecc676e8740"
+          }
+        },
+        "clip": {
+          "x": 316.09375,
+          "y": 137,
+          "width": 647.796875,
+          "height": 392.59375
+        },
+        "violations": [
+          "color-contrast"
+        ],
+        "gl": {
+          "draws": 0,
+          "instances": 0,
+          "matrices": 0,
+          "perspective": 0
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "reduced endpoint",
+          "activation",
+          "perspective draw"
+        ],
+        "errors": [
+          "Invalid or unexpected token"
+        ],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_bridge-chromium-360-still-initial.png",
+            "sha256": "1164370c9792323bfd6de6b09617e304044665afdcfd7a0e446f1b7e9827e6f6"
+          },
+          "early": {
+            "file": "pilot_bridge-chromium-360-still-early.png",
+            "sha256": "1164370c9792323bfd6de6b09617e304044665afdcfd7a0e446f1b7e9827e6f6"
+          },
+          "end": {
+            "file": "pilot_bridge-chromium-360-still-end.png",
+            "sha256": "1164370c9792323bfd6de6b09617e304044665afdcfd7a0e446f1b7e9827e6f6"
+          },
+          "back": {
+            "file": "pilot_bridge-chromium-360-still-back.png",
+            "sha256": "1164370c9792323bfd6de6b09617e304044665afdcfd7a0e446f1b7e9827e6f6"
+          }
+        },
+        "clip": {
+          "x": 7.203125,
+          "y": 68,
+          "width": 345.59375,
+          "height": 209.4375
+        },
+        "gl": {
+          "draws": 0,
+          "instances": 0,
+          "matrices": 0,
+          "perspective": 0
+        }
+      }
+    ]
+  }
+}

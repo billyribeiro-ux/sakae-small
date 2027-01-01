@@ -21,11 +21,11 @@ from typing import Any
 
 sys.dont_write_bytecode = True
 
-FORGE_27B_ROOT = Path("/Users/billyribeiro/forge-27b-v1")
+FORGE_27B_ROOT = Path.home() / "forge-27b-v1"
 FORGE_GRADERS_DIR = FORGE_27B_ROOT / "v1" / "evals" / "graders"
 EVAL_44_BUNDLE_PATH = FORGE_27B_ROOT / "v1" / "evals" / "benchmarks" / "eval_44_bundle_v2.jsonl"
 
-FORGE_DESIGN_ROOT = Path("/Users/billyribeiro/forge-design-27b")
+FORGE_DESIGN_ROOT = Path.home() / "forge-design-27b"
 FORGE_DESIGN_EVALS = FORGE_DESIGN_ROOT / "evals"
 FORGE_DESIGN_VERIFIERS = FORGE_DESIGN_ROOT / "verifiers"
 ARENA_BRIEFS_20_PATH = FORGE_DESIGN_EVALS / "arena_briefs_20.jsonl"

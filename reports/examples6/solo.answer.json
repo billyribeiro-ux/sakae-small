@@ -1,0 +1,11 @@
+{
+  "id": "solo",
+  "request": "749e857efe284b7c477676d687971329c33803237ad5a7a14792f6d2e9badc30",
+  "prompt": "66c4fc08748b9fa3c0bb95594e05e760f23c5eb10ca001b987d73aaa4d7dc758",
+  "input_tokens": 333,
+  "response": "9a914a9f72ed2807c82f97cdafbd8855c0a706005f72e6fccc196b4ebcc6694d",
+  "tokens": 44,
+  "sequence": "9ed0093a9140b63d87620d95f5d543bac0ddc3f319b1605daed0268c81b143a9",
+  "finish": "stop",
+  "text": "{\"verdict\":\"FAIL\",\"replacement\":\"export function solo(old: string | null, next: string): string | null {\\n  if (old === next) return null;\\n  return next;\\n}\"}"
+}

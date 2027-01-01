@@ -1,0 +1,283 @@
+{
+  "id": "gauge",
+  "answer": "d82d0e54513f6fd3cd91e19b17ea767771ebbd8cffd1d113040e52e2254b8ab9",
+  "grade": {
+    "passed": false,
+    "reason": "locator.click: Timeout 2100ms exceeded.",
+    "warnings": [],
+    "runs": [
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "locator.click: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "gauge-chromium-360-motion-initial.png",
+            "sha256": "2457adae805479401924d5335b328aa1d329c78e4125d119fa32b81bbd4c5b73"
+          },
+          "mid": {
+            "file": "gauge-chromium-360-motion-mid.png",
+            "sha256": "2457adae805479401924d5335b328aa1d329c78e4125d119fa32b81bbd4c5b73"
+          },
+          "end": {
+            "file": "gauge-chromium-360-motion-end.png",
+            "sha256": "2457adae805479401924d5335b328aa1d329c78e4125d119fa32b81bbd4c5b73"
+          }
+        },
+        "clip": {
+          "x": 30,
+          "y": 246.71875,
+          "width": 300,
+          "height": 300
+        },
+        "violations": []
+      },
+      {
+        "name": "chromium",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "locator.click: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "gauge-chromium-1280-motion-initial.png",
+            "sha256": "02407f10336330742f989f45ddcd3d50b745287a4c61823bf5efd0590d633b8a"
+          },
+          "mid": {
+            "file": "gauge-chromium-1280-motion-mid.png",
+            "sha256": "02407f10336330742f989f45ddcd3d50b745287a4c61823bf5efd0590d633b8a"
+          },
+          "end": {
+            "file": "gauge-chromium-1280-motion-end.png",
+            "sha256": "02407f10336330742f989f45ddcd3d50b745287a4c61823bf5efd0590d633b8a"
+          }
+        },
+        "clip": {
+          "x": 490,
+          "y": 246.71875,
+          "width": 300,
+          "height": 300
+        },
+        "violations": []
+      },
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "locator.click: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "gauge-chromium-360-still-initial.png",
+            "sha256": "2457adae805479401924d5335b328aa1d329c78e4125d119fa32b81bbd4c5b73"
+          },
+          "early": {
+            "file": "gauge-chromium-360-still-early.png",
+            "sha256": "17022be76303100f4cab10238ca1f1310d869958c0245ce2ef79b473c3bff506"
+          },
+          "end": {
+            "file": "gauge-chromium-360-still-end.png",
+            "sha256": "2457adae805479401924d5335b328aa1d329c78e4125d119fa32b81bbd4c5b73"
+          }
+        },
+        "clip": {
+          "x": 30,
+          "y": 246.71875,
+          "width": 300,
+          "height": 300
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "locator.click: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "gauge-firefox-360-motion-initial.png",
+            "sha256": "e5591a408ca8ce5742379bfcd33d87e9790d8136a5091d87eb9e98ffdd75f4e4"
+          },
+          "mid": {
+            "file": "gauge-firefox-360-motion-mid.png",
+            "sha256": "e5591a408ca8ce5742379bfcd33d87e9790d8136a5091d87eb9e98ffdd75f4e4"
+          },
+          "end": {
+            "file": "gauge-firefox-360-motion-end.png",
+            "sha256": "e5591a408ca8ce5742379bfcd33d87e9790d8136a5091d87eb9e98ffdd75f4e4"
+          }
+        },
+        "clip": {
+          "x": 30,
+          "y": 245.71665954589844,
+          "width": 300,
+          "height": 300.00001525878906
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "locator.click: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "gauge-firefox-1280-motion-initial.png",
+            "sha256": "e5591a408ca8ce5742379bfcd33d87e9790d8136a5091d87eb9e98ffdd75f4e4"
+          },
+          "mid": {
+            "file": "gauge-firefox-1280-motion-mid.png",
+            "sha256": "e5591a408ca8ce5742379bfcd33d87e9790d8136a5091d87eb9e98ffdd75f4e4"
+          },
+          "end": {
+            "file": "gauge-firefox-1280-motion-end.png",
+            "sha256": "e5591a408ca8ce5742379bfcd33d87e9790d8136a5091d87eb9e98ffdd75f4e4"
+          }
+        },
+        "clip": {
+          "x": 490,
+          "y": 245.71665954589844,
+          "width": 300,
+          "height": 300.00001525878906
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "locator.click: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "gauge-firefox-360-still-initial.png",
+            "sha256": "e5591a408ca8ce5742379bfcd33d87e9790d8136a5091d87eb9e98ffdd75f4e4"
+          },
+          "early": {
+            "file": "gauge-firefox-360-still-early.png",
+            "sha256": "e5591a408ca8ce5742379bfcd33d87e9790d8136a5091d87eb9e98ffdd75f4e4"
+          },
+          "end": {
+            "file": "gauge-firefox-360-still-end.png",
+            "sha256": "e5591a408ca8ce5742379bfcd33d87e9790d8136a5091d87eb9e98ffdd75f4e4"
+          }
+        },
+        "clip": {
+          "x": 30,
+          "y": 245.71665954589844,
+          "width": 300,
+          "height": 300.00001525878906
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "locator.click: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "gauge-webkit-360-motion-initial.png",
+            "sha256": "cafd64efb6248223be57d611ff934e3c2b3fe64a457106f3876395caf057db76"
+          },
+          "mid": {
+            "file": "gauge-webkit-360-motion-mid.png",
+            "sha256": "cafd64efb6248223be57d611ff934e3c2b3fe64a457106f3876395caf057db76"
+          },
+          "end": {
+            "file": "gauge-webkit-360-motion-end.png",
+            "sha256": "cafd64efb6248223be57d611ff934e3c2b3fe64a457106f3876395caf057db76"
+          }
+        },
+        "clip": {
+          "x": 30,
+          "y": 246.71875,
+          "width": 300,
+          "height": 300
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "locator.click: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "gauge-webkit-1280-motion-initial.png",
+            "sha256": "cafd64efb6248223be57d611ff934e3c2b3fe64a457106f3876395caf057db76"
+          },
+          "mid": {
+            "file": "gauge-webkit-1280-motion-mid.png",
+            "sha256": "cafd64efb6248223be57d611ff934e3c2b3fe64a457106f3876395caf057db76"
+          },
+          "end": {
+            "file": "gauge-webkit-1280-motion-end.png",
+            "sha256": "cafd64efb6248223be57d611ff934e3c2b3fe64a457106f3876395caf057db76"
+          }
+        },
+        "clip": {
+          "x": 490,
+          "y": 246.71875,
+          "width": 300,
+          "height": 300
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "locator.click: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "gauge-webkit-360-still-initial.png",
+            "sha256": "cafd64efb6248223be57d611ff934e3c2b3fe64a457106f3876395caf057db76"
+          },
+          "early": {
+            "file": "gauge-webkit-360-still-early.png",
+            "sha256": "cafd64efb6248223be57d611ff934e3c2b3fe64a457106f3876395caf057db76"
+          },
+          "end": {
+            "file": "gauge-webkit-360-still-end.png",
+            "sha256": "cafd64efb6248223be57d611ff934e3c2b3fe64a457106f3876395caf057db76"
+          }
+        },
+        "clip": {
+          "x": 30,
+          "y": 246.71875,
+          "width": 300,
+          "height": 300
+        }
+      }
+    ]
+  }
+}

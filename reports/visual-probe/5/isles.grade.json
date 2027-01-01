@@ -1,0 +1,166 @@
+{
+  "id": "isles",
+  "answer": "b8956d4e715a369d94e5795698c3d2c7f6e2eb8eff925240130e00713dbc9895",
+  "grade": {
+    "passed": false,
+    "reason": "named modal; locator.evaluate: Timeout 2100ms exceeded.",
+    "warnings": [],
+    "runs": [
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "isles-chromium-360-motion-initial.png",
+            "sha256": "6b068acc72392d88bc556c688815b6ad2853c18aa326e7ad5ac13b41e254da87"
+          }
+        },
+        "violations": []
+      },
+      {
+        "name": "chromium",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "isles-chromium-1280-motion-initial.png",
+            "sha256": "cab07572aa33ac0441dd055bb6353fa24ee0483ae17e27150403b22e52578f0a"
+          }
+        },
+        "violations": []
+      },
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "isles-chromium-360-still-initial.png",
+            "sha256": "6b068acc72392d88bc556c688815b6ad2853c18aa326e7ad5ac13b41e254da87"
+          }
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "isles-firefox-360-motion-initial.png",
+            "sha256": "d453cd656c126b20ec455102c36f7a56981582e43cb6615c92560d5d1be375b1"
+          }
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "isles-firefox-1280-motion-initial.png",
+            "sha256": "02c583289279d2e46fd5f82cfa99e542cfcead8148bf0af0c1e2aeb11d703efb"
+          }
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "isles-firefox-360-still-initial.png",
+            "sha256": "d453cd656c126b20ec455102c36f7a56981582e43cb6615c92560d5d1be375b1"
+          }
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "isles-webkit-360-motion-initial.png",
+            "sha256": "70520fbf724d11a8e35c126a6aaa57afcd0ad7f20ff58346644f9a8dfbbf5830"
+          }
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "isles-webkit-1280-motion-initial.png",
+            "sha256": "d1354542bd3bb6df50c828f7b4e2179041622ead80c00dc614315df70d543405"
+          }
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "named modal",
+          "locator.evaluate: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "isles-webkit-360-still-initial.png",
+            "sha256": "70520fbf724d11a8e35c126a6aaa57afcd0ad7f20ff58346644f9a8dfbbf5830"
+          }
+        }
+      }
+    ]
+  }
+}

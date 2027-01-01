@@ -1,0 +1,145 @@
+{
+  "id": "beacon",
+  "answer": "3027b9d2c49b619b05a7394e9c0a4c0f304e671bd840a332ae802450a91d003f",
+  "grade": {
+    "passed": false,
+    "reason": "interruption state; return state; reduced endpoint; activation",
+    "warnings": [],
+    "runs": [
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "interruption state",
+          "return state"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "beacon-chromium-360-motion-initial.png",
+            "sha256": "f22292a8697f5b98c833c5d8d0b7b4143e552e0816d0e08671dc6695b3081291"
+          },
+          "mid": {
+            "file": "beacon-chromium-360-motion-mid.png",
+            "sha256": "d9bbefb18e0cd07d865bab0d42ca356417dd2fede291ec23d49efb50441b5d8f"
+          },
+          "end": {
+            "file": "beacon-chromium-360-motion-end.png",
+            "sha256": "58510cc3025a3a0400a737ade4f95f06abbfac1db85bde9241e03e5a1368678e"
+          },
+          "recovered": {
+            "file": "beacon-chromium-360-motion-recovered.png",
+            "sha256": "947640a20ac73dfb54753ef7904951472fc9b423baa284d07b230c59c1739c33"
+          },
+          "back": {
+            "file": "beacon-chromium-360-motion-back.png",
+            "sha256": "aa230ac5b6b63ca29c1d4fefe58b6155846ee2e7880a78bba9caa5b44002b09d"
+          }
+        },
+        "clip": {
+          "x": 0,
+          "y": 76,
+          "width": 360,
+          "height": 492
+        },
+        "violations": [],
+        "gl": {
+          "draws": 595,
+          "instances": 0,
+          "matrices": 184,
+          "perspective": 1
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "interruption state",
+          "return state"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "beacon-chromium-1280-motion-initial.png",
+            "sha256": "a87416bfc7319c726928504aa08543b8c3368d61b22c0f913f865a1556476bda"
+          },
+          "mid": {
+            "file": "beacon-chromium-1280-motion-mid.png",
+            "sha256": "8728540791f42068280e8014c5ea0b3f6399674734adae15f18cbffc763680ac"
+          },
+          "end": {
+            "file": "beacon-chromium-1280-motion-end.png",
+            "sha256": "0381b6abfa0c07405ee6814c734d2805a68b4a89f01e3b7fbe3f9730b053d450"
+          },
+          "recovered": {
+            "file": "beacon-chromium-1280-motion-recovered.png",
+            "sha256": "eec63e1d8f013633837faca2acbaf0cc283d1c6df11e920314e39153167ef78d"
+          },
+          "back": {
+            "file": "beacon-chromium-1280-motion-back.png",
+            "sha256": "02b77a568d576d0771bbe486eb26b1b318a71ead86742c2b9afada48f7ae8cac"
+          }
+        },
+        "clip": {
+          "x": 0,
+          "y": 95,
+          "width": 1280,
+          "height": 492
+        },
+        "violations": [],
+        "gl": {
+          "draws": 614,
+          "instances": 0,
+          "matrices": 172,
+          "perspective": 1
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "reduced endpoint",
+          "activation",
+          "return state"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "beacon-chromium-360-still-initial.png",
+            "sha256": "ce560d8be1647fd2ce294a6e11027f33f578bdec42bb305fbb69f83516ab57a2"
+          },
+          "early": {
+            "file": "beacon-chromium-360-still-early.png",
+            "sha256": "8eb9d033210ff0b86664716ee08b739ec06e59e73d904f492497fdee3ce37a64"
+          },
+          "end": {
+            "file": "beacon-chromium-360-still-end.png",
+            "sha256": "8eb9d033210ff0b86664716ee08b739ec06e59e73d904f492497fdee3ce37a64"
+          },
+          "back": {
+            "file": "beacon-chromium-360-still-back.png",
+            "sha256": "8eb9d033210ff0b86664716ee08b739ec06e59e73d904f492497fdee3ce37a64"
+          }
+        },
+        "clip": {
+          "x": 0,
+          "y": 76,
+          "width": 360,
+          "height": 492
+        },
+        "gl": {
+          "draws": 424,
+          "instances": 0,
+          "matrices": 7,
+          "perspective": 1
+        }
+      }
+    ]
+  }
+}

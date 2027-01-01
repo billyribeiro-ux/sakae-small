@@ -1,0 +1,110 @@
+{
+  "sha256": "16dae9887b71cf200b6088e7ae0e8f3e8d23769a9e9c50cd8934874fbb79ff58",
+  "eligible_for_training": false,
+  "model_updated": false,
+  "integrated": false,
+  "checks": {
+    "practice_ship_framing": {
+      "broken": {
+        "input": "c03f926cb87da782e9d2b5a51eef515bb6fc2a0a0f737c35ad3ef39d2799e883",
+        "typecheck": 0,
+        "execution": 1
+      },
+      "correct": {
+        "input": "982d334f6a7cad310e21a256ec80aa7895a938b4464b167039eb7023ddd41e0a",
+        "typecheck": 0,
+        "execution": 0
+      },
+      "audit": {
+        "passed": true,
+        "reward": 1.0,
+        "reason": "auditor_fail_verified",
+        "details": {}
+      },
+      "supervised_tokens": 234
+    },
+    "practice_ship_retry": {
+      "broken": {
+        "input": "fb96736808f586cc6936795ee5a40e5cca499b67785214f540c1c7890c22b952",
+        "typecheck": 0,
+        "execution": 1
+      },
+      "correct": {
+        "input": "8dc508ce81559c3d40de7e4f492bb46a80efcbb955ffe5fe9ea2388d8b60f902",
+        "typecheck": 0,
+        "execution": 0
+      },
+      "audit": {
+        "passed": true,
+        "reward": 1.0,
+        "reason": "auditor_fail_verified",
+        "details": {}
+      },
+      "supervised_tokens": 213
+    },
+    "practice_ship_texture": {
+      "broken": {
+        "input": "5773a8d3db7dacaec9741b4e2e27ae198101bcb1146d98a3350bdd096829f12c",
+        "typecheck": 0,
+        "execution": 1
+      },
+      "correct": {
+        "input": "e0a2b4b2f100bdf631f666337a60e9ab64c78e6abd92d83737d4492441cb82c1",
+        "typecheck": 0,
+        "execution": 0
+      },
+      "supervised_tokens": 193
+    },
+    "practice_ship_raf": {
+      "broken": {
+        "input": "c504354bc04b0107591ad0b22431a6a4982c9b47f613801dd0e3ea2bbf5dc64e",
+        "typecheck": 0,
+        "execution": 1
+      },
+      "correct": {
+        "input": "c97d2b2de554dc32faf8a14d38de53732bbb43ee79b4085e026e8b52425f8791",
+        "typecheck": 0,
+        "execution": 0
+      },
+      "supervised_tokens": 210
+    },
+    "practice_ship_hue": {
+      "broken": {
+        "input": "ba561d4102a9acad4b67da5216c20b0245c4ca1fb9cf7733b91fa798c0dbd114",
+        "typecheck": 0,
+        "execution": 1
+      },
+      "correct": {
+        "input": "01a2f77fbf54721f41f9bcb09d201167152d60a03a4ec0a6a22c7cfa0b613fdd",
+        "typecheck": 0,
+        "execution": 0
+      },
+      "supervised_tokens": 173
+    },
+    "practice_ship_columns": {
+      "broken": {
+        "input": "57e412711db1328ca3f10a4becb31c634d8344199d1baf77328366185a54a5b3",
+        "typecheck": 0,
+        "execution": 1
+      },
+      "correct": {
+        "input": "94f4e5bb023f5a7636d7db6bce06767aacfc76f68cb4b9445714d0f66fa3aef4",
+        "typecheck": 0,
+        "execution": 0
+      },
+      "supervised_tokens": 134
+    }
+  },
+  "max_jaccard": {
+    "sibling": 0.22551928783382788,
+    "fresh": 0.026442307692307692,
+    "frozen": 0.03814713896457766,
+    "long": 0,
+    "open": 0,
+    "sft_train": 0.2719298245614035,
+    "sft_valid": 0.18725099601593626,
+    "dpo_v4_train": 0.2605042016806723,
+    "rlvr_v4_prompts": 0.07507380851961198
+  },
+  "builder": "920ecc22af87df6741039bc81696c0a415acd4c992c19279e2b94fd4c20d1a33"
+}

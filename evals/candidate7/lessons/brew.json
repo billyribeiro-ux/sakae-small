@@ -1,0 +1,18 @@
+[
+  "sft",
+  "svelte",
+  "Design a small coffee ratio tool with the heading Bean ledger. A Cup uses 240 ml and a Flask uses 640 ml. With a fixed 1:16 ratio derive an output initially reading “15 g coffee for 240 ml”. Switch servings by keyboard as well as pointer. Send only one svelte fence using Svelte 5 runes.",
+  {
+    "title": "Bean ledger",
+    "button": "Flask",
+    "output": "40 g coffee for 640 ml",
+    "kind": "toggle",
+    "details": [],
+    "initial": "15 g coffee for 240 ml",
+    "undo": "Cup"
+  },
+  [
+    "pots[size].water / 16",
+    "pots[0].water / 16"
+  ]
+]

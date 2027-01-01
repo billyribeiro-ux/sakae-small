@@ -1,0 +1,385 @@
+{
+  "binding": "24f9eb9b0020e5472f6af945130b078bf31535aa1b07195c8408eed0e4642164",
+  "doc": {
+    "runs": [
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "live GSAP tween",
+          "reverse tween",
+          "return state"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "beacon-chromium-360-motion-initial.png",
+            "sha256": "ebc18c55758916141fbb4d3c3c11f4b8e34a7d7f31f3a80360e7eca549a653db"
+          },
+          "mid": {
+            "file": "beacon-chromium-360-motion-mid.png",
+            "sha256": "68bdc7fa3851a9fac269caf2f362f03369cd0d60ff5f8b5f2c16c418d9ec3fea"
+          },
+          "end": {
+            "file": "beacon-chromium-360-motion-end.png",
+            "sha256": "ebc18c55758916141fbb4d3c3c11f4b8e34a7d7f31f3a80360e7eca549a653db"
+          },
+          "returning": {
+            "file": "beacon-chromium-360-motion-returning.png",
+            "sha256": "181b606bb4238dd3daf829ec5437aa3dd903e2fddd918f3593e1d561402f58a8"
+          },
+          "recovered": {
+            "file": "beacon-chromium-360-motion-recovered.png",
+            "sha256": "ebc18c55758916141fbb4d3c3c11f4b8e34a7d7f31f3a80360e7eca549a653db"
+          },
+          "back": {
+            "file": "beacon-chromium-360-motion-back.png",
+            "sha256": "ebc18c55758916141fbb4d3c3c11f4b8e34a7d7f31f3a80360e7eca549a653db"
+          }
+        },
+        "clip": {
+          "x": 0,
+          "y": 272.765625,
+          "width": 360,
+          "height": 240
+        },
+        "audits": {
+          "initial": [],
+          "end": []
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "live GSAP tween",
+          "reverse tween",
+          "return state"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "beacon-chromium-1280-motion-initial.png",
+            "sha256": "ebc18c55758916141fbb4d3c3c11f4b8e34a7d7f31f3a80360e7eca549a653db"
+          },
+          "mid": {
+            "file": "beacon-chromium-1280-motion-mid.png",
+            "sha256": "47ef00b9b7847ce1bae7d130492ce528bdce2619115e4c79758edc63dc3a1543"
+          },
+          "end": {
+            "file": "beacon-chromium-1280-motion-end.png",
+            "sha256": "ebc18c55758916141fbb4d3c3c11f4b8e34a7d7f31f3a80360e7eca549a653db"
+          },
+          "returning": {
+            "file": "beacon-chromium-1280-motion-returning.png",
+            "sha256": "5560b457c6ef9f34aa8fc1c48fe0976e06276620f986385aa3210f3dae93934c"
+          },
+          "recovered": {
+            "file": "beacon-chromium-1280-motion-recovered.png",
+            "sha256": "ebc18c55758916141fbb4d3c3c11f4b8e34a7d7f31f3a80360e7eca549a653db"
+          },
+          "back": {
+            "file": "beacon-chromium-1280-motion-back.png",
+            "sha256": "ebc18c55758916141fbb4d3c3c11f4b8e34a7d7f31f3a80360e7eca549a653db"
+          }
+        },
+        "clip": {
+          "x": 460,
+          "y": 282.265625,
+          "width": 360,
+          "height": 240
+        },
+        "audits": {
+          "initial": [],
+          "end": []
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "reduced endpoint",
+          "return state"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "beacon-chromium-360-still-initial.png",
+            "sha256": "ebc18c55758916141fbb4d3c3c11f4b8e34a7d7f31f3a80360e7eca549a653db"
+          },
+          "early": {
+            "file": "beacon-chromium-360-still-early.png",
+            "sha256": "10fe0e6a6e65ae0c6443a5cd50953317cae6fe5b51f02ba507c1444421b8be79"
+          },
+          "end": {
+            "file": "beacon-chromium-360-still-end.png",
+            "sha256": "ebc18c55758916141fbb4d3c3c11f4b8e34a7d7f31f3a80360e7eca549a653db"
+          },
+          "back": {
+            "file": "beacon-chromium-360-still-back.png",
+            "sha256": "2fcb4e6660409f3b1d20257cd126de8f499199df7fbdb875bbf9d565ad7f6a33"
+          }
+        },
+        "clip": {
+          "x": 0,
+          "y": 272.765625,
+          "width": 360,
+          "height": 240
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "live GSAP tween",
+          "reverse tween",
+          "return state"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "beacon-firefox-360-motion-initial.png",
+            "sha256": "2bb05d08b9da7fb1c48fbb786195607ab9f87548d4cab9e14d7f734669eb9f8d"
+          },
+          "mid": {
+            "file": "beacon-firefox-360-motion-mid.png",
+            "sha256": "423ad6d6306c2add25b645e1e3f9616a83f2b22844bb1ea28a37f8d465ddc0c3"
+          },
+          "end": {
+            "file": "beacon-firefox-360-motion-end.png",
+            "sha256": "5fe0f5ef18bc3b6fa0f0bdc4ab3e9850de98f787ec1a57d7a136344e2aef4b46"
+          },
+          "returning": {
+            "file": "beacon-firefox-360-motion-returning.png",
+            "sha256": "0d42eb1b5e2a486021e95995df83b56dad48c842068c4ed531f66276deb6a9ea"
+          },
+          "recovered": {
+            "file": "beacon-firefox-360-motion-recovered.png",
+            "sha256": "5fe0f5ef18bc3b6fa0f0bdc4ab3e9850de98f787ec1a57d7a136344e2aef4b46"
+          },
+          "back": {
+            "file": "beacon-firefox-360-motion-back.png",
+            "sha256": "5fe0f5ef18bc3b6fa0f0bdc4ab3e9850de98f787ec1a57d7a136344e2aef4b46"
+          }
+        },
+        "clip": {
+          "x": 0,
+          "y": 272.75,
+          "width": 360,
+          "height": 240
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "live GSAP tween",
+          "reverse tween",
+          "return state"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "beacon-firefox-1280-motion-initial.png",
+            "sha256": "2bb05d08b9da7fb1c48fbb786195607ab9f87548d4cab9e14d7f734669eb9f8d"
+          },
+          "mid": {
+            "file": "beacon-firefox-1280-motion-mid.png",
+            "sha256": "1fa41ced3262bc1a2a2b7c5238ae4f6766370ece86b631dd5df345c45d8a3090"
+          },
+          "end": {
+            "file": "beacon-firefox-1280-motion-end.png",
+            "sha256": "5fe0f5ef18bc3b6fa0f0bdc4ab3e9850de98f787ec1a57d7a136344e2aef4b46"
+          },
+          "returning": {
+            "file": "beacon-firefox-1280-motion-returning.png",
+            "sha256": "894f0b6ad966a03b311f0e34f91920cbce6c71d78b4095dbf0479881b4b93d90"
+          },
+          "recovered": {
+            "file": "beacon-firefox-1280-motion-recovered.png",
+            "sha256": "5fe0f5ef18bc3b6fa0f0bdc4ab3e9850de98f787ec1a57d7a136344e2aef4b46"
+          },
+          "back": {
+            "file": "beacon-firefox-1280-motion-back.png",
+            "sha256": "5fe0f5ef18bc3b6fa0f0bdc4ab3e9850de98f787ec1a57d7a136344e2aef4b46"
+          }
+        },
+        "clip": {
+          "x": 460,
+          "y": 281.75,
+          "width": 360,
+          "height": 240
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "reduced endpoint",
+          "return state"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "beacon-firefox-360-still-initial.png",
+            "sha256": "2bb05d08b9da7fb1c48fbb786195607ab9f87548d4cab9e14d7f734669eb9f8d"
+          },
+          "early": {
+            "file": "beacon-firefox-360-still-early.png",
+            "sha256": "04c0b5f75eb1bdc3960c3cc9939995c37e476deb348ae62904a58d655eb92740"
+          },
+          "end": {
+            "file": "beacon-firefox-360-still-end.png",
+            "sha256": "5fe0f5ef18bc3b6fa0f0bdc4ab3e9850de98f787ec1a57d7a136344e2aef4b46"
+          },
+          "back": {
+            "file": "beacon-firefox-360-still-back.png",
+            "sha256": "d6f05186f5c9961fd3c09dea18f99dc6082f11a947e2b632814ee57c0aa16c9d"
+          }
+        },
+        "clip": {
+          "x": 0,
+          "y": 272.75,
+          "width": 360,
+          "height": 240
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "live GSAP tween",
+          "reverse tween",
+          "return state"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "beacon-webkit-360-motion-initial.png",
+            "sha256": "f5ebcbc4ac2710128beed4ffe730d95b568e25f442766ee52264ac89bd904290"
+          },
+          "mid": {
+            "file": "beacon-webkit-360-motion-mid.png",
+            "sha256": "c31be8cbde2acf69410a848ccf38710f9e5879a9a7505ce869e65ae5bdcf10ee"
+          },
+          "end": {
+            "file": "beacon-webkit-360-motion-end.png",
+            "sha256": "f5ebcbc4ac2710128beed4ffe730d95b568e25f442766ee52264ac89bd904290"
+          },
+          "returning": {
+            "file": "beacon-webkit-360-motion-returning.png",
+            "sha256": "5c54f745141ec011847c7cc6ef7f04bc3cd0938a3bb647a0f4b85e6638ebd417"
+          },
+          "recovered": {
+            "file": "beacon-webkit-360-motion-recovered.png",
+            "sha256": "f5ebcbc4ac2710128beed4ffe730d95b568e25f442766ee52264ac89bd904290"
+          },
+          "back": {
+            "file": "beacon-webkit-360-motion-back.png",
+            "sha256": "f5ebcbc4ac2710128beed4ffe730d95b568e25f442766ee52264ac89bd904290"
+          }
+        },
+        "clip": {
+          "x": 0,
+          "y": 272.765625,
+          "width": 360,
+          "height": 240
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "live GSAP tween",
+          "reverse tween",
+          "return state"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "beacon-webkit-1280-motion-initial.png",
+            "sha256": "934ebf63f6ff3625cc414b56f9b79ec9ea17d612c1ee5466c4507eebec25e485"
+          },
+          "mid": {
+            "file": "beacon-webkit-1280-motion-mid.png",
+            "sha256": "c741ee98d736b4a6e9824573b84a1a0607fc391fe1c90dd3d36361c904602961"
+          },
+          "end": {
+            "file": "beacon-webkit-1280-motion-end.png",
+            "sha256": "934ebf63f6ff3625cc414b56f9b79ec9ea17d612c1ee5466c4507eebec25e485"
+          },
+          "returning": {
+            "file": "beacon-webkit-1280-motion-returning.png",
+            "sha256": "c42bef410c585b803481aec91e87b25a00f5c5b8d04229a4354ac7ce352b03c0"
+          },
+          "recovered": {
+            "file": "beacon-webkit-1280-motion-recovered.png",
+            "sha256": "934ebf63f6ff3625cc414b56f9b79ec9ea17d612c1ee5466c4507eebec25e485"
+          },
+          "back": {
+            "file": "beacon-webkit-1280-motion-back.png",
+            "sha256": "934ebf63f6ff3625cc414b56f9b79ec9ea17d612c1ee5466c4507eebec25e485"
+          }
+        },
+        "clip": {
+          "x": 460,
+          "y": 282.265625,
+          "width": 360,
+          "height": 240
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "reduced endpoint",
+          "return state"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "beacon-webkit-360-still-initial.png",
+            "sha256": "f5ebcbc4ac2710128beed4ffe730d95b568e25f442766ee52264ac89bd904290"
+          },
+          "early": {
+            "file": "beacon-webkit-360-still-early.png",
+            "sha256": "34e316f00237b73b1f714f080b8800a757062b4c1dbeee29475a89230a35bcac"
+          },
+          "end": {
+            "file": "beacon-webkit-360-still-end.png",
+            "sha256": "f5ebcbc4ac2710128beed4ffe730d95b568e25f442766ee52264ac89bd904290"
+          },
+          "back": {
+            "file": "beacon-webkit-360-still-back.png",
+            "sha256": "150eb192ac017f76bf0277d4e903f78b93c052bd36449109fbfe3fc3c13513eb"
+          }
+        },
+        "clip": {
+          "x": 0,
+          "y": 272.765625,
+          "width": 360,
+          "height": 240
+        }
+      }
+    ],
+    "warnings": []
+  }
+}

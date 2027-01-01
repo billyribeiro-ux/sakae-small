@@ -1,0 +1,93 @@
+{
+  "sub": {
+    "output": "aa1f800e23736e2c5c9997763bb88d1784666e045e2145ad2eef69665a9ec2ca",
+    "grade": "8cff3a298aeea8d695643fa07b508fa8e3000b9a022fb8af404d09302a6e9c1c",
+    "original_pass": false,
+    "extra": {},
+    "issues": [
+      "format Expecting value: line 50 column 4 (char 1994)"
+    ],
+    "passed": false
+  },
+  "lathe": {
+    "output": "cf9365c043e5855b4bcd179e7abf20ca5d7c3618abfc62357105183c89e7e714",
+    "grade": "ed6af002f1cb350ec606616ca218f3fe3c29ec247e776089accccec6dc984b2d",
+    "original_pass": false,
+    "extra": {},
+    "issues": [
+      "format color"
+    ],
+    "passed": false
+  },
+  "compass": {
+    "output": "6887c5d9fee4110c7953461f09219ca2d5ffde5f98deb98bd216281cfa941651",
+    "grade": "401366bdbc4c3fadc293be9b334b7d970295ccee6c79c8ed39d44bd7077c812d",
+    "original_pass": false,
+    "extra": {
+      "excess": 0,
+      "issues": [
+        "Duplicate moving geometry. Remove coincident parts and give each part a distinct position or size."
+      ]
+    },
+    "issues": [
+      "static artwork",
+      "Duplicate moving geometry. Remove coincident parts and give each part a distinct position or size.",
+      "Too many shapes. Use fewer distinct parts."
+    ],
+    "passed": false
+  },
+  "jack": {
+    "output": "ec68c5cba6cd9c957edfa4499af2a1bc7610b3f0051d128acafb8a544f557bf7",
+    "grade": "32c9f77f8eaa8545ee2680735d6e2c2ff22f5fd92db64cd134531d754490d76d",
+    "original_pass": true,
+    "extra": {
+      "excess": 0,
+      "issues": []
+    },
+    "issues": [],
+    "passed": true
+  },
+  "snail": {
+    "output": "22cc9faf8508442c37a09857736acd07cb998f1f5b1ccab0cdb29a604314c797",
+    "grade": "91688725fdc8ad4aa31387beec368609fb802552f62f96b97a766dc5efa1a613",
+    "original_pass": true,
+    "extra": {
+      "excess": 0,
+      "issues": []
+    },
+    "issues": [],
+    "passed": true
+  },
+  "windmill": {
+    "output": "6943d6fa9fed3b508317b7a4d6b6147b5e1e9a123149f4577068e5f70ff60d59",
+    "grade": "c0abda6c920e6bc60c24f525438e71d5b890067f73a252d36d114c1a04e9bc02",
+    "original_pass": true,
+    "extra": {
+      "excess": 0,
+      "issues": []
+    },
+    "issues": [],
+    "passed": true
+  },
+  "trolley": {
+    "output": "6ca796282c6c30cbcfed7c9ebca7e7336e432f03621aba0c7ed74fe0cda49c65",
+    "grade": "df0328bf4c0d01c2f93d068866f6454fdf63b1f14f83eea6a451d413fa733177",
+    "original_pass": false,
+    "extra": {},
+    "issues": [
+      "format primitive"
+    ],
+    "passed": false
+  },
+  "drawer": {
+    "output": "82da560260c918a419c65ff57b255d1f5f0beffbe0e29543cd8aeafc82052702",
+    "grade": "2dd8963ed5b7d263d3416183fd05ddfd92e2ca7449b6a808c3be38de5f10b1e0",
+    "original_pass": true,
+    "extra": {
+      "excess": 0,
+      "issues": []
+    },
+    "issues": [],
+    "passed": true
+  }
+}

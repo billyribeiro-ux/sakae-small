@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kiln sale</title>
+<style>
+body{margin:0;background:#f5ecd9;color:#352719}
+main{margin:auto;max-width:64rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));align-items:center}
+svg{width:100%;max-height:54vh;display:block;background:#c85532}
+section{padding:clamp(1rem,5vw,4rem)}h1{font:italic clamp(3rem,8vw,6rem)/1 Georgia;margin:.2em 0}
+p,button{font:1rem/1.6 system-ui}button{border:0;padding:.8em 1.3em;color:white;background:#352719}
+dialog{color:inherit;padding:2rem;border:0;max-width:min(22rem,70vw)}dialog::backdrop{background:#211304aa}
+</style></head><body>
+<main>
+<svg viewBox="0 0 400 420" role="img" aria-label="A cream stoneware jug with iron brush strokes">
+<ellipse cx="194" cy="363" rx="161" ry="19" fill="#913421"/>
+<path d="M240 140C405 80 389 316 237 292" fill="none" stroke="#efca8e" stroke-width="33"/>
+<path d="M129 61Q229 45 257 72L239 153Q322 212 272 351Q211 382 86 350Q31 223 132 157Z" fill="#fff1d3"/>
+<ellipse cx="193" cy="68" rx="63" ry="9" fill="#743820"/>
+<path d="M80 216Q235 162 284 255M76 244Q215 181 287 309" fill="none" stroke="#203b32" stroke-width="13"/>
+</svg>
+<section><b>OPEN STUDIO / 07</b><h1>Kiln sale</h1><p>One firing. Thirty wheel-thrown vessels.</p><button id="visit">Visit studio</button></section>
+</main>
+<dialog aria-labelledby="room"><h2 id="room">Clay yard</h2><p>Saturday at 11 am · Stall 6</p>
+<form method="dialog"><button autofocus>Close details</button></form></dialog>
+<script>
+const opener = document.querySelector('#visit')
+const sheet = document.querySelector('dialog')
+opener.onclick = () => sheet.showModal()
+sheet.onclose = () => opener.focus()
+</script></body></html>

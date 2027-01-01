@@ -1,0 +1,11 @@
+{
+  "id": "ratiobox",
+  "request": "c1db72ebfe75f784a7d271937ac86449ba386750899feec2f6bc39eb9ab2e22e",
+  "prompt": "3c6cfc13bbb94072569a5b8ed289f2cf909fab710473e66e32c393f9f74cce5f",
+  "input_tokens": 335,
+  "response": "c7670a7ed89c5205813ad68d97ef08f0b2189922c4933a0c0fbcfdf3c3f48a46",
+  "tokens": 10,
+  "sequence": "88bf1fe043e38d6a864649fae0c90014009c0eed384968ec02c6a2c6596a3086",
+  "finish": "stop",
+  "text": "{\"verdict\":\"PASS\",\"replacement\":null}"
+}

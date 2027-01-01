@@ -1,0 +1,9 @@
+{
+  "id": "lane",
+  "answer": "dd9386114cf30208bba49cddb195c4b5b5eec1afdcee383166699a2943e65d3a",
+  "grade": {
+    "passed": false,
+    "reason": "compile",
+    "evidence": "\n    |     ^^^^ ------------------- `*pool` moved due to this method call\n    |     |\n    |     move occurs because `*pool` has type `Arc<Semaphore>`, which does not implement the `Copy` trait\n    |\nnote: `tokio::sync::Semaphore::try_acquire_owned` takes ownership of the receiver `self`, which moves `*pool`\n   --> /usr/local/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tokio-1.55.1/src/sync/semaphore.rs:999:30\n    |\n475 | impl Semaphore {\n...\n999 |     pub fn try_acquire_owned(self: Arc<Self>) -> Result<OwnedSemaphorePermit, TryAcquireError> {\n    |                              ^^^^\nhelp: clone the value to increment its reference count\n    |\n  6 |     pool.clone().try_acquire_owned().map_err(|_| \"closed\")\n    |         ++++++++\n\nFor more information about this error, try `rustc --explain E0507`.\nerror: could not compile `sakae_rust_2024_canon` (lib test) due to 1 previous error\n\n"
+  }
+}

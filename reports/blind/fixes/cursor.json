@@ -1,0 +1,4 @@
+{
+  "verdict": "FAIL",
+  "replacement": "export const after = (time: number, id: string, t: number, k: string) => time < t || (time === t && id > k);"
+}

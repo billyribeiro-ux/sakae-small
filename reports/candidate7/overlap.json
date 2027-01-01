@@ -1,0 +1,238 @@
+{
+  "inputs": "de6f6ed86833801ac0db15979d5dafcb1b26401bce67302e0728397f54b57bbc",
+  "parent": "ddaa42176efc4a6553918b2a4da88e710d298cc8923142f470602603a4829ca0",
+  "prior_count": 297,
+  "prior_max": 0.27404718693284935,
+  "scans": [
+    {
+      "counts": {
+        "dpo_v4_train": 1897,
+        "dpo_v4_train_targets": 1897,
+        "frozen": 300,
+        "long": 3,
+        "open": 12,
+        "other_new": 40,
+        "rejections": 1897,
+        "rlvr_v4_prompts": 192,
+        "sft_train": 5252,
+        "sft_train_targets": 5252,
+        "sft_valid": 547,
+        "sft_valid_targets": 547
+      },
+      "highest": 0.2495201535508637,
+      "nearest": {
+        "craft7_abacus_question": [
+          0.015706806282722512,
+          "sft_train#5247"
+        ],
+        "craft7_abacus_visible": [
+          0.17751479289940827,
+          "other_new#40"
+        ],
+        "craft7_aperture_question": [
+          0.0,
+          null
+        ],
+        "craft7_aperture_visible": [
+          0.18976169461606354,
+          "other_new#34"
+        ],
+        "craft7_brew_question": [
+          0.0,
+          null
+        ],
+        "craft7_brew_visible": [
+          0.07022900763358779,
+          "other_new#16"
+        ],
+        "craft7_courier_question": [
+          0.012738853503184714,
+          "other_new#27"
+        ],
+        "craft7_courier_visible": [
+          0.2391496899911426,
+          "other_new#14"
+        ],
+        "craft7_eclipse_question": [
+          0.008403361344537815,
+          "other_new#39"
+        ],
+        "craft7_eclipse_visible": [
+          0.1732776617954071,
+          "other_new#36"
+        ],
+        "craft7_gig_question": [
+          0.0,
+          null
+        ],
+        "craft7_gig_visible": [
+          0.1732776617954071,
+          "other_new#8"
+        ],
+        "craft7_kiln_question": [
+          0.0,
+          null
+        ],
+        "craft7_kiln_visible": [
+          0.2315369261477046,
+          "other_new#22"
+        ],
+        "craft7_lens_question": [
+          0.00641025641025641,
+          "sft_train#2491"
+        ],
+        "craft7_lens_visible": [
+          0.07528641571194762,
+          "sft_train#3582"
+        ],
+        "craft7_lift_question": [
+          0.0,
+          null
+        ],
+        "craft7_lift_visible": [
+          0.2495201535508637,
+          "other_new#24"
+        ],
+        "craft7_press_question": [
+          0.02054794520547945,
+          "sft_train#5245"
+        ],
+        "craft7_press_visible": [
+          0.10603829160530191,
+          "other_new#38"
+        ],
+        "craft7_pressing_question": [
+          0.0,
+          null
+        ],
+        "craft7_pressing_visible": [
+          0.15185676392572944,
+          "other_new#40"
+        ],
+        "craft7_pulse_question": [
+          0.0,
+          null
+        ],
+        "craft7_pulse_visible": [
+          0.10603829160530191,
+          "other_new#16"
+        ],
+        "craft7_queue_question": [
+          0.0,
+          null
+        ],
+        "craft7_queue_visible": [
+          0.07751937984496124,
+          "other_new#16"
+        ],
+        "craft7_seed_question": [
+          0.0,
+          null
+        ],
+        "craft7_seed_visible": [
+          0.2315369261477046,
+          "other_new#10"
+        ],
+        "craft7_sundial_question": [
+          0.008403361344537815,
+          "other_new#7"
+        ],
+        "craft7_sundial_visible": [
+          0.17751479289940827,
+          "other_new#2"
+        ],
+        "craft7_zip_question": [
+          0.0,
+          null
+        ],
+        "craft7_zip_visible": [
+          0.2495201535508637,
+          "other_new#14"
+        ],
+        "interaction_fan_question": [
+          0.19672131147540983,
+          "other_new#27"
+        ],
+        "interaction_fan_visible": [
+          0.199,
+          "sft_train_targets#5247"
+        ],
+        "interaction_plotter_question": [
+          0.20833333333333334,
+          "sft_train#5250"
+        ],
+        "interaction_plotter_visible": [
+          0.22130299896587383,
+          "sft_train_targets#5249"
+        ],
+        "interaction_sail_question": [
+          0.20348837209302326,
+          "other_new#27"
+        ],
+        "interaction_sail_visible": [
+          0.217234262125903,
+          "sft_train_targets#5250"
+        ],
+        "interaction_tides_question": [
+          0.12429378531073447,
+          "sft_train#5252"
+        ],
+        "interaction_tides_visible": [
+          0.24593023255813953,
+          "sft_train_targets#5251"
+        ]
+      }
+    },
+    {
+      "counts": {
+        "dpo_v4_train": 1897,
+        "dpo_v4_train_targets": 1897,
+        "frozen": 300,
+        "long": 3,
+        "open": 12,
+        "other_new": 8,
+        "rejections": 1897,
+        "rlvr_v4_prompts": 192,
+        "sft_train": 5252,
+        "sft_train_targets": 5252,
+        "sft_valid": 547,
+        "sft_valid_targets": 547
+      },
+      "highest": 0.24448315911730545,
+      "nearest": {
+        "craft7_courier_rejected": [
+          0.17541528239202658,
+          "other_new#2"
+        ],
+        "craft7_gig_rejected": [
+          0.11867835468644639,
+          "sft_train_targets#5251"
+        ],
+        "craft7_pulse_rejected": [
+          0.06484641638225255,
+          "other_new#6"
+        ],
+        "craft7_sundial_rejected": [
+          0.12919343326195576,
+          "other_new#5"
+        ],
+        "interaction_fan_rejected": [
+          0.19913275517011342,
+          "sft_train_targets#5247"
+        ],
+        "interaction_plotter_rejected": [
+          0.22130299896587383,
+          "sft_train_targets#5249"
+        ],
+        "interaction_sail_rejected": [
+          0.21634121274409043,
+          "sft_train_targets#5250"
+        ],
+        "interaction_tides_rejected": [
+          0.24448315911730545,
+          "sft_train_targets#5251"
+        ]
+      }
+    }
+  ]
+}

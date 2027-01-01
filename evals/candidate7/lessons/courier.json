@@ -1,0 +1,16 @@
+[
+  "dpo",
+  "motion",
+  "Make a fluid SVG scene of a package crossing a bridge. Title it Parcel run. Animate with the preloaded window.gsap and use path length for position. Send parcel toggles the Delivered status and reverses continuously on a second click. Reduced motion should immediately reach the requested state. Deliver an offline page in an html code fence.",
+  {
+    "title": "Parcel run",
+    "button": "Send parcel",
+    "output": "Delivered",
+    "kind": "gsap",
+    "details": []
+  },
+  [
+    "sent=!sent",
+    "sent=true"
+  ]
+]

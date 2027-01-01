@@ -1,0 +1,20 @@
+{
+  "id": "baseline",
+  "answer": "460c8e216c183c81277395da58321f37d0dd6f4ec4536ce09691ba3d98dd4d97",
+  "grade": {
+    "passed": true,
+    "reason": "behavior_verified",
+    "warnings": [],
+    "runs": [
+      {
+        "name": "chromium",
+        "width": 1280,
+        "reduced": false,
+        "issues": [],
+        "errors": [],
+        "network": [],
+        "frames": {}
+      }
+    ]
+  }
+}

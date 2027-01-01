@@ -1,0 +1,19 @@
+[
+  "sft",
+  "layout",
+  "Return a full page inside an html fence. Make an eclipse field note titled Night watch. Use only CSS for a luminous crescent. Let View window bring up an accessible dialog for Eastern ridge with first contact 21:06 and maximum 22:19. Make it reusable with keyboard dismissal and focus return.",
+  {
+    "title": "Night watch",
+    "button": "View window",
+    "output": "Eastern ridge",
+    "kind": "toggle",
+    "details": [
+      "21:06",
+      "22:19"
+    ]
+  },
+  [
+    "aria-label=\"Observation times\"",
+    "data-name=\"Observation times\""
+  ]
+]

@@ -1,0 +1,197 @@
+{
+  "id": "watchroom",
+  "answer": "7107bbb1f8c728b23a110aafe157a315c97ea1fc87de6dac76370190d3664d71",
+  "grade": {
+    "passed": false,
+    "reason": "event_directive_deprecated; css_unused_selector; dialog focus",
+    "warnings": [
+      "event_directive_deprecated",
+      "event_directive_deprecated",
+      "css_unused_selector"
+    ],
+    "runs": [
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "dialog focus"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "watchroom-chromium-360-motion-initial.png",
+            "sha256": "0ef95ec6041b05394765a1eeb8c79e3827bb965ef96acb24f4f0ea9bc32748b1"
+          },
+          "end": {
+            "file": "watchroom-chromium-360-motion-end.png",
+            "sha256": "4378954dfa1b975236837d8a9799cd9bf5cebe14824e156b605d4313ae7271b8"
+          }
+        },
+        "violations": []
+      },
+      {
+        "name": "chromium",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "dialog focus"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "watchroom-chromium-1280-motion-initial.png",
+            "sha256": "8fc6c00686aa179ad2cb902a54781421542fb79adefffe96cfc9dc6ab74a75e5"
+          },
+          "end": {
+            "file": "watchroom-chromium-1280-motion-end.png",
+            "sha256": "ba7b4675b802d56e0a92170403b0388da62278d593d7d44fa7e6edebb6c89882"
+          }
+        },
+        "violations": []
+      },
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "dialog focus"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "watchroom-chromium-360-still-initial.png",
+            "sha256": "0ef95ec6041b05394765a1eeb8c79e3827bb965ef96acb24f4f0ea9bc32748b1"
+          },
+          "end": {
+            "file": "watchroom-chromium-360-still-end.png",
+            "sha256": "4378954dfa1b975236837d8a9799cd9bf5cebe14824e156b605d4313ae7271b8"
+          }
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "dialog focus"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "watchroom-firefox-360-motion-initial.png",
+            "sha256": "0c68cd1d5d167ffa02d3ba588c5b290e6b02e36daf382092410be341f2ccf9f0"
+          },
+          "end": {
+            "file": "watchroom-firefox-360-motion-end.png",
+            "sha256": "9e58feaa17e9f5746ed7b1a6fdbdc62077747c02ac4e76286fcab4ab9b85724e"
+          }
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "dialog focus"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "watchroom-firefox-1280-motion-initial.png",
+            "sha256": "ab93642ea268a0a1da06c6581e21761775d0f4f5659270c070af556f0953c8b7"
+          },
+          "end": {
+            "file": "watchroom-firefox-1280-motion-end.png",
+            "sha256": "d92d02f79e40e26798dda852e6b9187455dc23041c258fa141ab2948da99c1bc"
+          }
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "dialog focus"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "watchroom-firefox-360-still-initial.png",
+            "sha256": "0c68cd1d5d167ffa02d3ba588c5b290e6b02e36daf382092410be341f2ccf9f0"
+          },
+          "end": {
+            "file": "watchroom-firefox-360-still-end.png",
+            "sha256": "9e58feaa17e9f5746ed7b1a6fdbdc62077747c02ac4e76286fcab4ab9b85724e"
+          }
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "dialog focus"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "watchroom-webkit-360-motion-initial.png",
+            "sha256": "fbd1132eb795a738866d3edc312fd6eff51a6537f2d792445d0d0ef8129d547e"
+          },
+          "end": {
+            "file": "watchroom-webkit-360-motion-end.png",
+            "sha256": "b933a9a59f9d8d74ac9681f0802aeae4e1af64378d7609d68f2e44a23ff48ba7"
+          }
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "dialog focus"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "watchroom-webkit-1280-motion-initial.png",
+            "sha256": "8f9101ba759292ae1b3a8cdd65dc9b2b835f35058b9e0b977826c91fa419b787"
+          },
+          "end": {
+            "file": "watchroom-webkit-1280-motion-end.png",
+            "sha256": "e9471e97c2b49a7c99039ad7cba096c18d2cc90e8cb1c8f075db1ac644b02988"
+          }
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "dialog focus"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "watchroom-webkit-360-still-initial.png",
+            "sha256": "fbd1132eb795a738866d3edc312fd6eff51a6537f2d792445d0d0ef8129d547e"
+          },
+          "end": {
+            "file": "watchroom-webkit-360-still-end.png",
+            "sha256": "b933a9a59f9d8d74ac9681f0802aeae4e1af64378d7609d68f2e44a23ff48ba7"
+          }
+        }
+      }
+    ]
+  }
+}

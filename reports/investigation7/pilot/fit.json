@@ -1,0 +1,247 @@
+{
+  "plan": "09f5483a0367e3ed6ff6998ebf39402df160180dfedc1122dc66f1ca143ab877",
+  "script": "d95536c29bd7a8efbceaefb04087be88d46424d0f183b1606655f47eda75eb69",
+  "training": "844e6a7dbfc07bed9d4aca9b69626742bf9edba88119ed408a0488a8f34f9d7b",
+  "adapter": "9abc9cbded9db96b8daa32def5a21341d25170804b7fae09b272168f9c1cc8ba",
+  "params": 5111808,
+  "tensors": 14,
+  "train_before": {
+    "rows": {
+      "craft7_abacus": {
+        "nll": 1.1937930583953857,
+        "labels": 898
+      },
+      "craft7_aperture": {
+        "nll": 1.1386924982070923,
+        "labels": 646
+      },
+      "craft7_brew": {
+        "nll": 1.0895315408706665,
+        "labels": 345
+      },
+      "craft7_eclipse": {
+        "nll": 1.2821522951126099,
+        "labels": 569
+      },
+      "craft7_kiln": {
+        "nll": 1.3781516551971436,
+        "labels": 752
+      },
+      "craft7_lens": {
+        "nll": 1.233244776725769,
+        "labels": 391
+      },
+      "craft7_lift": {
+        "nll": 1.2470932006835938,
+        "labels": 787
+      },
+      "craft7_press": {
+        "nll": 1.1725541353225708,
+        "labels": 391
+      },
+      "craft7_pressing": {
+        "nll": 1.1718380451202393,
+        "labels": 873
+      },
+      "craft7_queue": {
+        "nll": 0.9975317716598511,
+        "labels": 315
+      },
+      "craft7_seed": {
+        "nll": 1.2312313318252563,
+        "labels": 731
+      },
+      "craft7_zip": {
+        "nll": 1.0533862113952637,
+        "labels": 645
+      }
+    },
+    "weighted": 1.1968208712289887
+  },
+  "train_after": {
+    "rows": {
+      "craft7_abacus": {
+        "nll": 0.8651532530784607,
+        "labels": 898
+      },
+      "craft7_aperture": {
+        "nll": 0.766555905342102,
+        "labels": 646
+      },
+      "craft7_brew": {
+        "nll": 0.7720922827720642,
+        "labels": 345
+      },
+      "craft7_eclipse": {
+        "nll": 0.9027222990989685,
+        "labels": 569
+      },
+      "craft7_kiln": {
+        "nll": 1.0389137268066406,
+        "labels": 752
+      },
+      "craft7_lens": {
+        "nll": 0.9054043889045715,
+        "labels": 391
+      },
+      "craft7_lift": {
+        "nll": 0.9374220967292786,
+        "labels": 787
+      },
+      "craft7_press": {
+        "nll": 0.8740234375,
+        "labels": 391
+      },
+      "craft7_pressing": {
+        "nll": 0.8953332304954529,
+        "labels": 873
+      },
+      "craft7_queue": {
+        "nll": 0.6964635848999023,
+        "labels": 315
+      },
+      "craft7_seed": {
+        "nll": 0.948236882686615,
+        "labels": 731
+      },
+      "craft7_zip": {
+        "nll": 0.7619615793228149,
+        "labels": 645
+      }
+    },
+    "weighted": 0.8787324627592245
+  },
+  "updates": [
+    {
+      "group": [
+        "craft7_press",
+        "craft7_lift",
+        "craft7_lens"
+      ],
+      "norm": 0.2606673240661621
+    },
+    {
+      "group": [
+        "craft7_queue",
+        "craft7_zip",
+        "craft7_pressing"
+      ],
+      "norm": 0.2198103666305542
+    },
+    {
+      "group": [
+        "craft7_abacus",
+        "craft7_brew",
+        "craft7_seed"
+      ],
+      "norm": 0.2702657878398895
+    },
+    {
+      "group": [
+        "craft7_kiln",
+        "craft7_eclipse",
+        "craft7_aperture"
+      ],
+      "norm": 0.37051013112068176
+    },
+    {
+      "group": [
+        "craft7_zip",
+        "craft7_press",
+        "craft7_pressing"
+      ],
+      "norm": 0.41817471385002136
+    },
+    {
+      "group": [
+        "craft7_abacus",
+        "craft7_kiln",
+        "craft7_lift"
+      ],
+      "norm": 0.3250766694545746
+    },
+    {
+      "group": [
+        "craft7_eclipse",
+        "craft7_queue",
+        "craft7_lens"
+      ],
+      "norm": 0.5562751889228821
+    },
+    {
+      "group": [
+        "craft7_seed",
+        "craft7_aperture",
+        "craft7_brew"
+      ],
+      "norm": 0.4086686670780182
+    },
+    {
+      "group": [
+        "craft7_press",
+        "craft7_zip",
+        "craft7_aperture"
+      ],
+      "norm": 0.444731205701828
+    },
+    {
+      "group": [
+        "craft7_abacus",
+        "craft7_queue",
+        "craft7_brew"
+      ],
+      "norm": 0.49634116888046265
+    },
+    {
+      "group": [
+        "craft7_lens",
+        "craft7_lift",
+        "craft7_seed"
+      ],
+      "norm": 0.5700041055679321
+    },
+    {
+      "group": [
+        "craft7_kiln",
+        "craft7_pressing",
+        "craft7_eclipse"
+      ],
+      "norm": 0.4214152693748474
+    },
+    {
+      "group": [
+        "craft7_lift",
+        "craft7_eclipse",
+        "craft7_abacus"
+      ],
+      "norm": 0.5893741846084595
+    },
+    {
+      "group": [
+        "craft7_aperture",
+        "craft7_lens",
+        "craft7_queue"
+      ],
+      "norm": 0.5545122623443604
+    },
+    {
+      "group": [
+        "craft7_pressing",
+        "craft7_kiln",
+        "craft7_brew"
+      ],
+      "norm": 0.694995641708374
+    },
+    {
+      "group": [
+        "craft7_seed",
+        "craft7_zip",
+        "craft7_press"
+      ],
+      "norm": 0.5776296854019165
+    }
+  ],
+  "seconds": 43.291907500009984,
+  "peak_bytes": 21421644108,
+  "device": "Apple M3 Ultra"
+}

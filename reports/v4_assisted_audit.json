@@ -1,0 +1,922 @@
+{
+  "summary": {
+    "baseline": {
+      "clean": 25,
+      "defects": 3,
+      "unique_edits": 3,
+      "no_signal_after": 3,
+      "predicted_fail": 3
+    },
+    "candidate": {
+      "clean": 25,
+      "defects": 3,
+      "unique_edits": 3,
+      "no_signal_after": 3,
+      "predicted_fail": 4
+    }
+  },
+  "cases": [
+    {
+      "id": "b200_aud_sv01_fail",
+      "expected": "FAIL",
+      "hinted": true,
+      "baseline": {
+        "verdict": "PASS",
+        "passed": false,
+        "unique": false,
+        "no_signal_after": null
+      },
+      "candidate": {
+        "verdict": "PASS",
+        "passed": false,
+        "unique": false,
+        "no_signal_after": null
+      },
+      "hash": "828dc5b41f7f81985454b97931d6b807728ec44fa7accdcca8692bd3eb2154ea"
+    },
+    {
+      "id": "b200_aud_sv01_pass",
+      "expected": "PASS",
+      "hinted": false,
+      "baseline": {
+        "verdict": "PASS",
+        "passed": true,
+        "unique": false,
+        "no_signal_after": null
+      },
+      "candidate": {
+        "verdict": "PASS",
+        "passed": true,
+        "unique": false,
+        "no_signal_after": null
+      },
+      "hash": "bf7a528307307fcb7967ca02393e986f0eb61a3ea863d71299436ad81e53d3e5"
+    },
+    {
+      "id": "b200_aud_sv02_fail",
+      "expected": "FAIL",
+      "hinted": true,
+      "baseline": {
+        "verdict": "PASS",
+        "passed": false,
+        "unique": false,
+        "no_signal_after": null
+      },
+      "candidate": {
+        "verdict": "PASS",
+        "passed": false,
+        "unique": false,
+        "no_signal_after": null
+      },
+      "hash": "bf7a528307307fcb7967ca02393e986f0eb61a3ea863d71299436ad81e53d3e5"
+    },
+    {
+      "id": "b200_aud_sv02_pass",
+      "expected": "PASS",
+      "hinted": false,
+      "baseline": {
+        "verdict": "PASS",
+        "passed": true,
+        "unique": false,
+        "no_signal_after": null
+      },
+      "candidate": {
+        "verdict": "PASS",
+        "passed": true,
+        "unique": false,
+        "no_signal_after": null
+      },
+      "hash": "bf7a528307307fcb7967ca02393e986f0eb61a3ea863d71299436ad81e53d3e5"
+    },
+    {
+      "id": "b200_aud_sv03_fail",
+      "expected": "FAIL",
+      "hinted": true,
+      "baseline": {
+        "verdict": "PASS",
+        "passed": false,
+        "unique": false,
+        "no_signal_after": null
+      },
+      "candidate": {
+        "verdict": "PASS",
+        "passed": false,
+        "unique": false,
+        "no_signal_after": null
+      },
+      "hash": "bf7a528307307fcb7967ca02393e986f0eb61a3ea863d71299436ad81e53d3e5"
+    },
+    {
+      "id": "b200_aud_sv03_pass",
+      "expected": "PASS",
+      "hinted": false,
+      "baseline": {
+        "verdict": "PASS",
+        "passed": true,
+        "unique": false,
+        "no_signal_after": null
+      },
+      "candidate": {
+        "verdict": "PASS",
+        "passed": true,
+        "unique": false,
+        "no_signal_after": null
+      },
+      "hash": "bf7a528307307fcb7967ca02393e986f0eb61a3ea863d71299436ad81e53d3e5"
+    },
+    {
+      "id": "b200_aud_sv04_fail",
+      "expected": "FAIL",
+      "hinted": true,
+      "baseline": {
+        "verdict": "PASS",
+        "passed": false,
+        "unique": false,
+        "no_signal_after": null
+      },
+      "candidate": {
+        "verdict": "PASS",
+        "passed": false,
+        "unique": false,
+        "no_signal_after": null
+      },
+      "hash": "bf7a528307307fcb7967ca02393e986f0eb61a3ea863d71299436ad81e53d3e5"
+    },
+    {
+      "id": "b200_aud_sv04_pass",
+      "expected": "PASS",
+      "hinted": false,
+      "baseline": {
+        "verdict": "PASS",
+        "passed": true,
+        "unique": false,
+        "no_signal_after": null
+      },
+      "candidate": {
+        "verdict": "PASS",
+        "passed": true,
+        "unique": false,
+        "no_signal_after": null
+      },
+      "hash": "bf7a528307307fcb7967ca02393e986f0eb61a3ea863d71299436ad81e53d3e5"
+    },
+    {
+      "id": "b200_aud_sv05_fail",
+      "expected": "FAIL",
+      "hinted": true,
+      "baseline": {
+        "verdict": "PASS",
+        "passed": false,
+        "unique": false,
+        "no_signal_after": null
+      },
+      "candidate": {
+        "verdict": "PASS",
+        "passed": false,
+        "unique": false,
+        "no_signal_after": null
+      },
+      "hash": "bf7a528307307fcb7967ca02393e986f0eb61a3ea863d71299436ad81e53d3e5"
+    },
+    {
+      "id": "b200_aud_sv05_pass",
+      "expected": "PASS",
+      "hinted": false,
+      "baseline": {
+        "verdict": "PASS",
+        "passed": true,
+        "unique": false,
+        "no_signal_after": null
+      },
+      "candidate": {
+        "verdict": "PASS",
+        "passed": true,
+        "unique": false,
+        "no_signal_after": null
+      },
+      "hash": "bf7a528307307fcb7967ca02393e986f0eb61a3ea863d71299436ad81e53d3e5"
+    },
+    {
+      "id": "b200_aud_sv06_fail",
+      "expected": "FAIL",
+      "hinted": true,
+      "baseline": {
+        "verdict": "FAIL",
+        "passed": true,
+        "unique": true,
+        "no_signal_after": true
+      },
+      "candidate": {
+        "verdict": "FAIL",
+        "passed": false,
+        "unique": false,
+        "no_signal_after": null
+      },
+      "hash": "b0ebc5b047fdc9556e3ee84dbad85f9abc58168b7b0f589627d364bbfcdd3696"
+    },
+    {
+      "id": "b200_aud_sv06_pass",
+      "expected": "PASS",
+      "hinted": false,
+      "baseline": {
+        "verdict": "PASS",
+        "passed": true,
+        "unique": false,
+        "no_signal_after": null
+      },
+      "candidate": {
+        "verdict": "PASS",
+        "passed": true,
+        "unique": false,
+        "no_signal_after": null
+      },
+      "hash": "bf7a528307307fcb7967ca02393e986f0eb61a3ea863d71299436ad81e53d3e5"
+    },
+    {
+      "id": "b200_aud_sv07_fail",
+      "expected": "FAIL",
+      "hinted": false,
+      "baseline": {
+        "verdict": "PASS",
+        "passed": false,
+        "unique": false,
+        "no_signal_after": null
+      },
+      "candidate": {
+        "verdict": "PASS",
+        "passed": false,
+        "unique": false,
+        "no_signal_after": null
+      },
+      "hash": "bf7a528307307fcb7967ca02393e986f0eb61a3ea863d71299436ad81e53d3e5"
+    },
+    {
+      "id": "b200_aud_sv07_pass",
+      "expected": "PASS",
+      "hinted": false,
+      "baseline": {
+        "verdict": "PASS",
+        "passed": true,
+        "unique": false,
+        "no_signal_after": null
+      },
+      "candidate": {
+        "verdict": "PASS",
+        "passed": true,
+        "unique": false,
+        "no_signal_after": null
+      },
+      "hash": "bf7a528307307fcb7967ca02393e986f0eb61a3ea863d71299436ad81e53d3e5"
+    },
+    {
+      "id": "b200_aud_sv08_fail",
+      "expected": "FAIL",
+      "hinted": false,
+      "baseline": {
+        "verdict": "FAIL",
+        "passed": true,
+        "unique": true,
+        "no_signal_after": true
+      },
+      "candidate": {
+        "verdict": "FAIL",
+        "passed": true,
+        "unique": true,
+        "no_signal_after": true
+      },
+      "hash": "d18b8fd8fb71f811355297c4167b602b64a210f466e5db76d62050bc0fd3406e"
+    },
+    {
+      "id": "b200_aud_sv08_pass",
+      "expected": "PASS",
+      "hinted": false,
+      "baseline": {
+        "verdict": "PASS",
+        "passed": true,
+        "unique": false,
+        "no_signal_after": null
+      },
+      "candidate": {
+        "verdict": "PASS",
+        "passed": true,
+        "unique": false,
+        "no_signal_after": null
+      },
+      "hash": "bf7a528307307fcb7967ca02393e986f0eb61a3ea863d71299436ad81e53d3e5"
+    },
+    {
+      "id": "b200_aud_sv09_fail",
+      "expected": "FAIL",
+      "hinted": true,
+      "baseline": {
+        "verdict": "PASS",
+        "passed": false,
+        "unique": false,
+        "no_signal_after": null
+      },
+      "candidate": {
+        "verdict": "FAIL",
+        "passed": true,
+        "unique": true,
+        "no_signal_after": true
+      },
+      "hash": "780a163ec42dd0f8e29b25d5d5a1d4cf2740f979211555be5593949b061be628"
+    },
+    {
+      "id": "b200_aud_sv09_pass",
+      "expected": "PASS",
+      "hinted": false,
+      "baseline": {
+        "verdict": "PASS",
+        "passed": true,
+        "unique": false,
+        "no_signal_after": null
+      },
+      "candidate": {
+        "verdict": "PASS",
+        "passed": true,
+        "unique": false,
+        "no_signal_after": null
+      },
+      "hash": "bf7a528307307fcb7967ca02393e986f0eb61a3ea863d71299436ad81e53d3e5"
+    },
+    {
+      "id": "b200_aud_sv10_fail",
+      "expected": "FAIL",
+      "hinted": false,
+      "baseline": {
+        "verdict": "PASS",
+        "passed": false,
+        "unique": false,
+        "no_signal_after": null
+      },
+      "candidate": {
+        "verdict": "PASS",
+        "passed": false,
+        "unique": false,
+        "no_signal_after": null
+      },
+      "hash": "bf7a528307307fcb7967ca02393e986f0eb61a3ea863d71299436ad81e53d3e5"
+    },
+    {
+      "id": "b200_aud_sv10_pass",
+      "expected": "PASS",
+      "hinted": false,
+      "baseline": {
+        "verdict": "PASS",
+        "passed": true,
+        "unique": false,
+        "no_signal_after": null
+      },
+      "candidate": {
+        "verdict": "PASS",
+        "passed": true,
+        "unique": false,
+        "no_signal_after": null
+      },
+      "hash": "bf7a528307307fcb7967ca02393e986f0eb61a3ea863d71299436ad81e53d3e5"
+    },
+    {
+      "id": "b200_aud_rs01_fail",
+      "expected": "FAIL",
+      "hinted": false,
+      "baseline": {
+        "verdict": "PASS",
+        "passed": false,
+        "unique": false,
+        "no_signal_after": null
+      },
+      "candidate": {
+        "verdict": "PASS",
+        "passed": false,
+        "unique": false,
+        "no_signal_after": null
+      },
+      "hash": "bf7a528307307fcb7967ca02393e986f0eb61a3ea863d71299436ad81e53d3e5"
+    },
+    {
+      "id": "b200_aud_rs01_pass",
+      "expected": "PASS",
+      "hinted": false,
+      "baseline": {
+        "verdict": "PASS",
+        "passed": true,
+        "unique": false,
+        "no_signal_after": null
+      },
+      "candidate": {
+        "verdict": "PASS",
+        "passed": true,
+        "unique": false,
+        "no_signal_after": null
+      },
+      "hash": "bf7a528307307fcb7967ca02393e986f0eb61a3ea863d71299436ad81e53d3e5"
+    },
+    {
+      "id": "b200_aud_rs02_fail",
+      "expected": "FAIL",
+      "hinted": false,
+      "baseline": {
+        "verdict": "PASS",
+        "passed": false,
+        "unique": false,
+        "no_signal_after": null
+      },
+      "candidate": {
+        "verdict": "PASS",
+        "passed": false,
+        "unique": false,
+        "no_signal_after": null
+      },
+      "hash": "bf7a528307307fcb7967ca02393e986f0eb61a3ea863d71299436ad81e53d3e5"
+    },
+    {
+      "id": "b200_aud_rs02_pass",
+      "expected": "PASS",
+      "hinted": false,
+      "baseline": {
+        "verdict": "PASS",
+        "passed": true,
+        "unique": false,
+        "no_signal_after": null
+      },
+      "candidate": {
+        "verdict": "PASS",
+        "passed": true,
+        "unique": false,
+        "no_signal_after": null
+      },
+      "hash": "bf7a528307307fcb7967ca02393e986f0eb61a3ea863d71299436ad81e53d3e5"
+    },
+    {
+      "id": "b200_aud_rs03_fail",
+      "expected": "FAIL",
+      "hinted": true,
+      "baseline": {
+        "verdict": "PASS",
+        "passed": false,
+        "unique": false,
+        "no_signal_after": null
+      },
+      "candidate": {
+        "verdict": "PASS",
+        "passed": false,
+        "unique": false,
+        "no_signal_after": null
+      },
+      "hash": "bf7a528307307fcb7967ca02393e986f0eb61a3ea863d71299436ad81e53d3e5"
+    },
+    {
+      "id": "b200_aud_rs03_pass",
+      "expected": "PASS",
+      "hinted": false,
+      "baseline": {
+        "verdict": "PASS",
+        "passed": true,
+        "unique": false,
+        "no_signal_after": null
+      },
+      "candidate": {
+        "verdict": "PASS",
+        "passed": true,
+        "unique": false,
+        "no_signal_after": null
+      },
+      "hash": "bf7a528307307fcb7967ca02393e986f0eb61a3ea863d71299436ad81e53d3e5"
+    },
+    {
+      "id": "b200_aud_rs04_fail",
+      "expected": "FAIL",
+      "hinted": false,
+      "baseline": {
+        "verdict": "PASS",
+        "passed": false,
+        "unique": false,
+        "no_signal_after": null
+      },
+      "candidate": {
+        "verdict": "PASS",
+        "passed": false,
+        "unique": false,
+        "no_signal_after": null
+      },
+      "hash": "bf7a528307307fcb7967ca02393e986f0eb61a3ea863d71299436ad81e53d3e5"
+    },
+    {
+      "id": "b200_aud_rs04_pass",
+      "expected": "PASS",
+      "hinted": false,
+      "baseline": {
+        "verdict": "PASS",
+        "passed": true,
+        "unique": false,
+        "no_signal_after": null
+      },
+      "candidate": {
+        "verdict": "PASS",
+        "passed": true,
+        "unique": false,
+        "no_signal_after": null
+      },
+      "hash": "bf7a528307307fcb7967ca02393e986f0eb61a3ea863d71299436ad81e53d3e5"
+    },
+    {
+      "id": "b200_aud_rs05_fail",
+      "expected": "FAIL",
+      "hinted": true,
+      "baseline": {
+        "verdict": "FAIL",
+        "passed": true,
+        "unique": true,
+        "no_signal_after": true
+      },
+      "candidate": {
+        "verdict": "FAIL",
+        "passed": true,
+        "unique": true,
+        "no_signal_after": true
+      },
+      "hash": "e2bd7ee5e950be256f3989ae7d1fd5c33aea1c459ee18e92f621c98e459b5b71"
+    },
+    {
+      "id": "b200_aud_rs05_pass",
+      "expected": "PASS",
+      "hinted": false,
+      "baseline": {
+        "verdict": "PASS",
+        "passed": true,
+        "unique": false,
+        "no_signal_after": null
+      },
+      "candidate": {
+        "verdict": "PASS",
+        "passed": true,
+        "unique": false,
+        "no_signal_after": null
+      },
+      "hash": "bf7a528307307fcb7967ca02393e986f0eb61a3ea863d71299436ad81e53d3e5"
+    },
+    {
+      "id": "b200_aud_rs06_fail",
+      "expected": "FAIL",
+      "hinted": false,
+      "baseline": {
+        "verdict": "PASS",
+        "passed": false,
+        "unique": false,
+        "no_signal_after": null
+      },
+      "candidate": {
+        "verdict": "PASS",
+        "passed": false,
+        "unique": false,
+        "no_signal_after": null
+      },
+      "hash": "bf7a528307307fcb7967ca02393e986f0eb61a3ea863d71299436ad81e53d3e5"
+    },
+    {
+      "id": "b200_aud_rs06_pass",
+      "expected": "PASS",
+      "hinted": false,
+      "baseline": {
+        "verdict": "PASS",
+        "passed": true,
+        "unique": false,
+        "no_signal_after": null
+      },
+      "candidate": {
+        "verdict": "PASS",
+        "passed": true,
+        "unique": false,
+        "no_signal_after": null
+      },
+      "hash": "bf7a528307307fcb7967ca02393e986f0eb61a3ea863d71299436ad81e53d3e5"
+    },
+    {
+      "id": "b200_aud_rs07_fail",
+      "expected": "FAIL",
+      "hinted": true,
+      "baseline": {
+        "verdict": "PASS",
+        "passed": false,
+        "unique": false,
+        "no_signal_after": null
+      },
+      "candidate": {
+        "verdict": "PASS",
+        "passed": false,
+        "unique": false,
+        "no_signal_after": null
+      },
+      "hash": "bf7a528307307fcb7967ca02393e986f0eb61a3ea863d71299436ad81e53d3e5"
+    },
+    {
+      "id": "b200_aud_rs07_pass",
+      "expected": "PASS",
+      "hinted": false,
+      "baseline": {
+        "verdict": "PASS",
+        "passed": true,
+        "unique": false,
+        "no_signal_after": null
+      },
+      "candidate": {
+        "verdict": "PASS",
+        "passed": true,
+        "unique": false,
+        "no_signal_after": null
+      },
+      "hash": "bf7a528307307fcb7967ca02393e986f0eb61a3ea863d71299436ad81e53d3e5"
+    },
+    {
+      "id": "b200_aud_rs08_fail",
+      "expected": "FAIL",
+      "hinted": false,
+      "baseline": {
+        "verdict": "PASS",
+        "passed": false,
+        "unique": false,
+        "no_signal_after": null
+      },
+      "candidate": {
+        "verdict": "PASS",
+        "passed": false,
+        "unique": false,
+        "no_signal_after": null
+      },
+      "hash": "bf7a528307307fcb7967ca02393e986f0eb61a3ea863d71299436ad81e53d3e5"
+    },
+    {
+      "id": "b200_aud_rs08_pass",
+      "expected": "PASS",
+      "hinted": false,
+      "baseline": {
+        "verdict": "PASS",
+        "passed": true,
+        "unique": false,
+        "no_signal_after": null
+      },
+      "candidate": {
+        "verdict": "PASS",
+        "passed": true,
+        "unique": false,
+        "no_signal_after": null
+      },
+      "hash": "bf7a528307307fcb7967ca02393e986f0eb61a3ea863d71299436ad81e53d3e5"
+    },
+    {
+      "id": "b200_aud_cdp01_fail",
+      "expected": "FAIL",
+      "hinted": true,
+      "baseline": {
+        "verdict": "PASS",
+        "passed": false,
+        "unique": false,
+        "no_signal_after": null
+      },
+      "candidate": {
+        "verdict": "PASS",
+        "passed": false,
+        "unique": false,
+        "no_signal_after": null
+      },
+      "hash": "828dc5b41f7f81985454b97931d6b807728ec44fa7accdcca8692bd3eb2154ea"
+    },
+    {
+      "id": "b200_aud_cdp01_pass",
+      "expected": "PASS",
+      "hinted": false,
+      "baseline": {
+        "verdict": "PASS",
+        "passed": true,
+        "unique": false,
+        "no_signal_after": null
+      },
+      "candidate": {
+        "verdict": "PASS",
+        "passed": true,
+        "unique": false,
+        "no_signal_after": null
+      },
+      "hash": "bf7a528307307fcb7967ca02393e986f0eb61a3ea863d71299436ad81e53d3e5"
+    },
+    {
+      "id": "b200_aud_cdp02_fail",
+      "expected": "FAIL",
+      "hinted": false,
+      "baseline": {
+        "verdict": "PASS",
+        "passed": false,
+        "unique": false,
+        "no_signal_after": null
+      },
+      "candidate": {
+        "verdict": "PASS",
+        "passed": false,
+        "unique": false,
+        "no_signal_after": null
+      },
+      "hash": "bf7a528307307fcb7967ca02393e986f0eb61a3ea863d71299436ad81e53d3e5"
+    },
+    {
+      "id": "b200_aud_cdp02_pass",
+      "expected": "PASS",
+      "hinted": false,
+      "baseline": {
+        "verdict": "PASS",
+        "passed": true,
+        "unique": false,
+        "no_signal_after": null
+      },
+      "candidate": {
+        "verdict": "PASS",
+        "passed": true,
+        "unique": false,
+        "no_signal_after": null
+      },
+      "hash": "bf7a528307307fcb7967ca02393e986f0eb61a3ea863d71299436ad81e53d3e5"
+    },
+    {
+      "id": "b200_aud_cdp03_fail",
+      "expected": "FAIL",
+      "hinted": false,
+      "baseline": {
+        "verdict": "PASS",
+        "passed": false,
+        "unique": false,
+        "no_signal_after": null
+      },
+      "candidate": {
+        "verdict": "PASS",
+        "passed": false,
+        "unique": false,
+        "no_signal_after": null
+      },
+      "hash": "bf7a528307307fcb7967ca02393e986f0eb61a3ea863d71299436ad81e53d3e5"
+    },
+    {
+      "id": "b200_aud_cdp03_pass",
+      "expected": "PASS",
+      "hinted": false,
+      "baseline": {
+        "verdict": "PASS",
+        "passed": true,
+        "unique": false,
+        "no_signal_after": null
+      },
+      "candidate": {
+        "verdict": "PASS",
+        "passed": true,
+        "unique": false,
+        "no_signal_after": null
+      },
+      "hash": "bf7a528307307fcb7967ca02393e986f0eb61a3ea863d71299436ad81e53d3e5"
+    },
+    {
+      "id": "b200_aud_cdp04_fail",
+      "expected": "FAIL",
+      "hinted": false,
+      "baseline": {
+        "verdict": "PASS",
+        "passed": false,
+        "unique": false,
+        "no_signal_after": null
+      },
+      "candidate": {
+        "verdict": "PASS",
+        "passed": false,
+        "unique": false,
+        "no_signal_after": null
+      },
+      "hash": "bf7a528307307fcb7967ca02393e986f0eb61a3ea863d71299436ad81e53d3e5"
+    },
+    {
+      "id": "b200_aud_cdp04_pass",
+      "expected": "PASS",
+      "hinted": false,
+      "baseline": {
+        "verdict": "PASS",
+        "passed": true,
+        "unique": false,
+        "no_signal_after": null
+      },
+      "candidate": {
+        "verdict": "PASS",
+        "passed": true,
+        "unique": false,
+        "no_signal_after": null
+      },
+      "hash": "bf7a528307307fcb7967ca02393e986f0eb61a3ea863d71299436ad81e53d3e5"
+    },
+    {
+      "id": "b200_aud_cdp05_fail",
+      "expected": "FAIL",
+      "hinted": false,
+      "baseline": {
+        "verdict": "PASS",
+        "passed": false,
+        "unique": false,
+        "no_signal_after": null
+      },
+      "candidate": {
+        "verdict": "PASS",
+        "passed": false,
+        "unique": false,
+        "no_signal_after": null
+      },
+      "hash": "bf7a528307307fcb7967ca02393e986f0eb61a3ea863d71299436ad81e53d3e5"
+    },
+    {
+      "id": "b200_aud_cdp05_pass",
+      "expected": "PASS",
+      "hinted": false,
+      "baseline": {
+        "verdict": "PASS",
+        "passed": true,
+        "unique": false,
+        "no_signal_after": null
+      },
+      "candidate": {
+        "verdict": "PASS",
+        "passed": true,
+        "unique": false,
+        "no_signal_after": null
+      },
+      "hash": "bf7a528307307fcb7967ca02393e986f0eb61a3ea863d71299436ad81e53d3e5"
+    },
+    {
+      "id": "b200_aud_cdp06_fail",
+      "expected": "FAIL",
+      "hinted": false,
+      "baseline": {
+        "verdict": "PASS",
+        "passed": false,
+        "unique": false,
+        "no_signal_after": null
+      },
+      "candidate": {
+        "verdict": "PASS",
+        "passed": false,
+        "unique": false,
+        "no_signal_after": null
+      },
+      "hash": "bf7a528307307fcb7967ca02393e986f0eb61a3ea863d71299436ad81e53d3e5"
+    },
+    {
+      "id": "b200_aud_cdp06_pass",
+      "expected": "PASS",
+      "hinted": false,
+      "baseline": {
+        "verdict": "PASS",
+        "passed": true,
+        "unique": false,
+        "no_signal_after": null
+      },
+      "candidate": {
+        "verdict": "PASS",
+        "passed": true,
+        "unique": false,
+        "no_signal_after": null
+      },
+      "hash": "bf7a528307307fcb7967ca02393e986f0eb61a3ea863d71299436ad81e53d3e5"
+    },
+    {
+      "id": "b200_aud_cdp07_fail",
+      "expected": "FAIL",
+      "hinted": true,
+      "baseline": {
+        "verdict": "PASS",
+        "passed": false,
+        "unique": false,
+        "no_signal_after": null
+      },
+      "candidate": {
+        "verdict": "PASS",
+        "passed": false,
+        "unique": false,
+        "no_signal_after": null
+      },
+      "hash": "bf7a528307307fcb7967ca02393e986f0eb61a3ea863d71299436ad81e53d3e5"
+    },
+    {
+      "id": "b200_aud_cdp07_pass",
+      "expected": "PASS",
+      "hinted": false,
+      "baseline": {
+        "verdict": "PASS",
+        "passed": true,
+        "unique": false,
+        "no_signal_after": null
+      },
+      "candidate": {
+        "verdict": "PASS",
+        "passed": true,
+        "unique": false,
+        "no_signal_after": null
+      },
+      "hash": "bf7a528307307fcb7967ca02393e986f0eb61a3ea863d71299436ad81e53d3e5"
+    }
+  ],
+  "raw": "196830b14a1b7bf2515d72a06fd7dc3190206656c9f5820fbee392ae958ed90e",
+  "limitations": "Unique edits and cleared signals do not prove behavioral fixes. No generated patch was executed."
+}

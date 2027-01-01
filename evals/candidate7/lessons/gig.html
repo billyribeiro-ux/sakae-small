@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Low brass</title>
+<style>
+body{margin:0;color:#201724;background:#eea6cd;font:18px/1.45 system-ui}
+main{margin:4vw;border:3px solid;max-width:62rem;padding:4vw}
+h1{font:900 clamp(3.5rem,14vw,10rem)/.95 system-ui;letter-spacing:-.065em;margin:.2em 0}
+.bells{display:grid;grid-template-columns:repeat(4,1fr);gap:1vw;padding-block:1rem}
+.bells i{aspect-ratio:1;background:repeating-radial-gradient(circle at center,#27182e 0 5%,#ffce5c 5.5% 8%);border-radius:50%}
+button{font:700 1rem system-ui;padding:1em;background:#27182e;color:white;border:none}
+dialog{padding:2rem;max-width:65vw;background:#ffce5c;color:inherit;border:3px solid}
+dialog::backdrop{background:rgba(30,9,22,.75)}
+</style></head><body>
+<main><strong>RESIDENCY &nbsp; 04 / 04</strong>
+<h1>Low brass</h1>
+<div class="bells" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<button type="button" id="ticket">Door policy</button></main>
+<dialog aria-labelledby="policy"><h2 id="policy">Pay at entry</h2><p>Doors at 19:00. Cash only.</p><button type="button" autofocus>Dismiss</button></dialog>
+<script type="module">
+const ticket = document.getElementById("ticket")
+const modal = document.querySelector("dialog")
+ticket.addEventListener("click", () => modal.showModal())
+modal.addEventListener("close", () => ticket.focus())
+modal.querySelector("button").onclick = () => modal.close()
+</script></body></html>

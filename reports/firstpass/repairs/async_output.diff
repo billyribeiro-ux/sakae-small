@@ -1,0 +1,10 @@
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -46,6 +46,7 @@
+             // Use assert_eq! to verify zero free permits through WATCH.get().unwrap() while writing. Do not acquire.
+             // End this future with Ok(()) after the assertion. No trailing semicolon.
+             assert_eq!(WATCH.get().unwrap().available_permits(), 0);
++            Ok(())
+         });
+         // Construct the router using an empty shared map, slots.clone() and probe.
+         // Send exactly ONE post as in storage_fault. After its completion check 204 and ONE available permit.

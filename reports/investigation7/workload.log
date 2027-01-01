@@ -1,0 +1,2 @@
+sakae_mini_v3_google_clean {'exposures': 3442, 'tokens': 7229651, 'supervised': 3362797, 'peak': 15489, 'sum_squared_lengths': 38340123529} None
+sakae_mini_v4_candidate7 {'exposures': 7896, 'tokens': 13228820, 'supervised': 4461799, 'peak': 22356, 'sum_squared_lengths': 132017562618} {'exposures': 245, 'tokens': 5290505, 'supervised': 54805, 'peak': 22356, 'sum_squared_lengths': 114260170701, 'unique': 160, 'token_share': 0.3999226688397, 'label_share': 0.012283162016038822, 'step_weight_share': 0.017514137120994606}

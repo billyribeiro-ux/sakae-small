@@ -1,0 +1,790 @@
+[
+  {
+    "dataset": "/Users/billyribeiro/sakae-mini/data/sakae_mini_v2_unified/sft_train.jsonl",
+    "total_rows": 3984,
+    "svelte_blocks_tested": 1640,
+    "svelte_compile_ok": 1640,
+    "svelte_compile_err": 0,
+    "svelte_compile_warn": 182,
+    "critical_row_count": 113,
+    "high_row_count": 0,
+    "medium_only_row_count": 583,
+    "clean_row_count": 3288,
+    "defect_counts_by_code": {
+      "exact_duplicate_row": 419,
+      "svelte_compile_warning:css_unused_selector": 77,
+      "supervised_failing_tool_call": 65,
+      "svelte_compile_warning:class_directive_deprecated": 50,
+      "legacy_svelte_config_created": 36,
+      "svelte_compile_warning:a11y_no_noninteractive_tabindex": 23,
+      "svelte_compile_warning:a11y_no_redundant_roles": 18,
+      "mislabeled_pkg_json_tsconfig": 8,
+      "svelte_compile_warning:action_deprecated": 3,
+      "invalid_props_with_args": 2,
+      "invalid_rune_import": 2,
+      "svelte_compile_warning:await_block_deprecated": 2,
+      "svelte_compile_warning:const_tag_deprecated": 2
+    },
+    "critical_high_by_prefix": {
+      "v1_stageA": 64,
+      "v4_greenfield": 24,
+      "v4_recover": 12,
+      "v19_sk35": 8,
+      "v8_p1": 2,
+      "v7_div": 2,
+      "clean_v5": 1
+    },
+    "critical_row_indices": [
+      4,
+      135,
+      172,
+      185,
+      346,
+      365,
+      367,
+      390,
+      397,
+      444,
+      527,
+      556,
+      581,
+      586,
+      665,
+      728,
+      767,
+      883,
+      891,
+      892,
+      903,
+      919,
+      942,
+      967,
+      1042,
+      1090,
+      1142,
+      1149,
+      1164,
+      1171,
+      1297,
+      1306,
+      1336,
+      1349,
+      1353,
+      1418,
+      1420,
+      1459,
+      1482,
+      1535,
+      1565,
+      1582,
+      1597,
+      1658,
+      1718,
+      1722,
+      1732,
+      1742,
+      1760,
+      1777,
+      1788,
+      1811,
+      1815,
+      1854,
+      1897,
+      1921,
+      1933,
+      2079,
+      2097,
+      2155,
+      2206,
+      2264,
+      2309,
+      2372,
+      2424,
+      2503,
+      2621,
+      2648,
+      2653,
+      2663,
+      2706,
+      2752,
+      2783,
+      2813,
+      2913,
+      2914,
+      2962,
+      2981,
+      3016,
+      3074,
+      3086,
+      3094,
+      3099,
+      3123,
+      3130,
+      3133,
+      3160,
+      3174,
+      3252,
+      3253,
+      3280,
+      3287,
+      3296,
+      3345,
+      3358,
+      3373,
+      3385,
+      3418,
+      3462,
+      3498,
+      3521,
+      3528,
+      3549,
+      3553,
+      3583,
+      3633,
+      3729,
+      3743,
+      3779,
+      3784,
+      3869,
+      3954,
+      3960
+    ],
+    "high_row_indices": [],
+    "examples_by_code": {
+      "supervised_failing_tool_call": [
+        {
+          "row_idx": 4,
+          "id": "v1_stageA_mt_stop_27",
+          "detail": "turn 2: supervised tool call ['edit_file'] failed with '\"status\": \"error\"'"
+        },
+        {
+          "row_idx": 172,
+          "id": "v1_stageA_mt_stop_45",
+          "detail": "turn 2: supervised tool call ['edit_file'] failed with '\"status\": \"error\"'"
+        },
+        {
+          "row_idx": 185,
+          "id": "v1_stageA_mt_stop_37",
+          "detail": "turn 2: supervised tool call ['edit_file'] failed with '\"status\": \"error\"'"
+        },
+        {
+          "row_idx": 346,
+          "id": "v1_stageA_mt_stop_61",
+          "detail": "turn 2: supervised tool call ['edit_file'] failed with '\"status\": \"error\"'"
+        }
+      ],
+      "exact_duplicate_row": [
+        {
+          "row_idx": 87,
+          "id": "v2_u_rs_1_v1_surg_rs24_jiff_13_upload_url",
+          "detail": "Exact duplicate of row index 11"
+        },
+        {
+          "row_idx": 187,
+          "id": "v2_u_rs_0_v17_v3rust_w2_b_std_train_40",
+          "detail": "Exact duplicate of row index 36"
+        },
+        {
+          "row_idx": 206,
+          "id": "v17_v3rust_w2_b_std_train_20",
+          "detail": "Exact duplicate of row index 108"
+        },
+        {
+          "row_idx": 217,
+          "id": "v2_u_rs_1_v1_2_salvage_v1_rs24_garde023_custom_role_invite",
+          "detail": "Exact duplicate of row index 109"
+        }
+      ],
+      "legacy_svelte_config_created": [
+        {
+          "row_idx": 135,
+          "id": "v4_greenfield_vp_sk35_015",
+          "detail": "turn 4: write_file created removed legacy /workspace/tectonic-cloud/svelte.config.js"
+        },
+        {
+          "row_idx": 367,
+          "id": "v4_recover_scaffold_008",
+          "detail": "turn 3: write_file created removed legacy /workspace/vanta-optics/svelte.config.js"
+        },
+        {
+          "row_idx": 556,
+          "id": "v4_recover_scaffold_003",
+          "detail": "turn 3: write_file created removed legacy /workspace/kova-robotics/svelte.config.js"
+        },
+        {
+          "row_idx": 581,
+          "id": "v4_greenfield_vp_sk35_014",
+          "detail": "turn 4: write_file created removed legacy /workspace/veridian-climate/svelte.config.js"
+        }
+      ],
+      "invalid_props_with_args": [
+        {
+          "row_idx": 767,
+          "id": "v8_p1_fail_train_sk_b017",
+          "detail": "turn 2: argument object to `$props(...)` fails Svelte 5 compilatio"
+        },
+        {
+          "row_idx": 2663,
+          "id": "v7_div_bug_train_sk_007",
+          "detail": "turn 2: argument object to `$props(...)` fails Svelte 5 compilatio"
+        }
+      ],
+      "mislabeled_pkg_json_tsconfig": [
+        {
+          "row_idx": 883,
+          "id": "v19_sk35_gc_008",
+          "detail": "turn 1: package.json heading wraps tsconfig extends JSON"
+        },
+        {
+          "row_idx": 1171,
+          "id": "v19_sk35_gc_005",
+          "detail": "turn 1: package.json heading wraps tsconfig extends JSON"
+        },
+        {
+          "row_idx": 1597,
+          "id": "v19_sk35_gc_009",
+          "detail": "turn 1: package.json heading wraps tsconfig extends JSON"
+        },
+        {
+          "row_idx": 1742,
+          "id": "v19_sk35_gc_007",
+          "detail": "turn 1: package.json heading wraps tsconfig extends JSON"
+        }
+      ],
+      "invalid_rune_import": [
+        {
+          "row_idx": 2648,
+          "id": "v8_p1_fail_train_sk_x004",
+          "detail": "turn 2: import { $state, $derived } from 'svelte'"
+        },
+        {
+          "row_idx": 3345,
+          "id": "v7_div_bug_train_sk_031",
+          "detail": "turn 2: import { $state, $derived } from 'svelte'"
+        }
+      ],
+      "svelte_compile_warning:css_unused_selector": [
+        {
+          "row_idx": 41,
+          "id": "forge_design_vlm_sft::ent_sft_train_vlm_build_ecom_admin_213",
+          "detail": "turn14_write_file:src/routes/+layout.svelte: warnings=['css_unused_selector', 'css_unused_selector', 'css_unused_selector']"
+        },
+        {
+          "row_idx": 78,
+          "id": "forge_design_vlm_sft::ent_sft_train_vlm_build_collab_workspace_539",
+          "detail": "turn14_write_file:src/routes/+layout.svelte: warnings=['css_unused_selector', 'css_unused_selector', 'css_unused_selector']"
+        },
+        {
+          "row_idx": 297,
+          "id": "clean_v5_vlm_div2sft_020",
+          "detail": "turn2_write_file:src/lib/components/MetricChartQueue.svelte: warnings=['css_unused_selector', 'css_unused_selector', 'css_unused_selector', 'css_unused_selector']"
+        },
+        {
+          "row_idx": 348,
+          "id": "clean_v5_vlm_div2sft_056",
+          "detail": "turn2_write_file:src/lib/components/MetricChartQueue.svelte: warnings=['css_unused_selector', 'css_unused_selector', 'css_unused_selector', 'css_unused_selector']"
+        }
+      ],
+      "svelte_compile_warning:class_directive_deprecated": [
+        {
+          "row_idx": 45,
+          "id": "v4bank_sv5_props_0021",
+          "detail": "turn1_fence: warnings=['class_directive_deprecated']"
+        },
+        {
+          "row_idx": 66,
+          "id": "v4bank_sv5_props_0025",
+          "detail": "turn1_fence: warnings=['class_directive_deprecated']"
+        },
+        {
+          "row_idx": 212,
+          "id": "v18_ink_ca_001",
+          "detail": "turn1_fence: warnings=['class_directive_deprecated']"
+        },
+        {
+          "row_idx": 264,
+          "id": "v9_onpol_onpol_s5_138_pricing_enterprise_think",
+          "detail": "turn1_fence: warnings=['class_directive_deprecated']"
+        }
+      ],
+      "svelte_compile_warning:a11y_no_redundant_roles": [
+        {
+          "row_idx": 78,
+          "id": "forge_design_vlm_sft::ent_sft_train_vlm_build_collab_workspace_539",
+          "detail": "turn22_write_file:src/routes/calendar/+page.svelte: warnings=['a11y_no_redundant_roles']"
+        },
+        {
+          "row_idx": 136,
+          "id": "forge_design_vlm_sft::ent_sft_train_vlm_audit_auth_rbac_suite_623",
+          "detail": "turn2_write_file:src/routes/org/api-keys/+page.svelte: warnings=['a11y_no_redundant_roles']"
+        },
+        {
+          "row_idx": 136,
+          "id": "forge_design_vlm_sft::ent_sft_train_vlm_audit_auth_rbac_suite_623",
+          "detail": "turn2_edit_file:src/routes/org/api-keys/+page.svelte: warnings=['a11y_no_redundant_roles']"
+        },
+        {
+          "row_idx": 425,
+          "id": "sakae_ent_ui_vlm_sft::ent_sft_train_vlm_build_fintech_ledger_125",
+          "detail": "turn22_write_file:src/routes/disputes/+page.svelte: warnings=['a11y_no_redundant_roles']"
+        }
+      ],
+      "svelte_compile_warning:a11y_no_noninteractive_tabindex": [
+        {
+          "row_idx": 111,
+          "id": "forge_design_vlm_sft::ent_sft_train_vlm_build_collab_workspace_529",
+          "detail": "turn20_write_file:src/routes/activity/+page.svelte: warnings=['a11y_no_noninteractive_tabindex', 'a11y_no_noninteractive_element_interactions']"
+        },
+        {
+          "row_idx": 171,
+          "id": "forge_design_vlm_sft::ent_sft_train_vlm_build_erp_master_detail_453",
+          "detail": "turn20_write_file:src/routes/audit-diff/+page.svelte: warnings=['a11y_no_noninteractive_tabindex', 'a11y_no_noninteractive_element_interactions']"
+        },
+        {
+          "row_idx": 425,
+          "id": "sakae_ent_ui_vlm_sft::ent_sft_train_vlm_build_fintech_ledger_125",
+          "detail": "turn24_write_file:src/routes/payouts/+page.svelte: warnings=['a11y_no_noninteractive_tabindex', 'a11y_no_noninteractive_element_interactions']"
+        },
+        {
+          "row_idx": 789,
+          "id": "forge_design_vlm_sft::ent_sft_train_vlm_build_erp_master_detail_446",
+          "detail": "turn20_write_file:src/routes/audit-diff/+page.svelte: warnings=['a11y_no_noninteractive_tabindex', 'a11y_no_noninteractive_element_interactions']"
+        }
+      ],
+      "svelte_compile_warning:action_deprecated": [
+        {
+          "row_idx": 945,
+          "id": "v4bank_sv5_props_0046",
+          "detail": "turn1_fence: warnings=['action_deprecated']"
+        },
+        {
+          "row_idx": 1338,
+          "id": "v4bank_sv5_props_0052",
+          "detail": "turn1_fence: warnings=['action_deprecated']"
+        },
+        {
+          "row_idx": 2080,
+          "id": "v4bank_sv5_props_0056",
+          "detail": "turn1_fence: warnings=['action_deprecated']"
+        }
+      ],
+      "svelte_compile_warning:await_block_deprecated": [
+        {
+          "row_idx": 2319,
+          "id": "v18_ink_p3_001",
+          "detail": "turn1_fence: warnings=['await_block_deprecated']"
+        },
+        {
+          "row_idx": 2652,
+          "id": "v10_ms_sft_s5_boundary_context_01",
+          "detail": "turn1_fence: warnings=['await_block_deprecated']"
+        }
+      ],
+      "svelte_compile_warning:const_tag_deprecated": [
+        {
+          "row_idx": 3678,
+          "id": "v4bank_cdp_test_0046",
+          "detail": "turn1_fence: warnings=['const_tag_deprecated']"
+        },
+        {
+          "row_idx": 3755,
+          "id": "v4bank_sv5_props_0055",
+          "detail": "turn1_fence: warnings=['const_tag_deprecated']"
+        }
+      ]
+    }
+  },
+  {
+    "dataset": "/Users/billyribeiro/sakae-mini/data/sakae_mini_v2_unified/sft_valid.jsonl",
+    "total_rows": 537,
+    "svelte_blocks_tested": 196,
+    "svelte_compile_ok": 196,
+    "svelte_compile_err": 0,
+    "svelte_compile_warn": 2,
+    "critical_row_count": 5,
+    "high_row_count": 0,
+    "medium_only_row_count": 2,
+    "clean_row_count": 530,
+    "defect_counts_by_code": {
+      "legacy_svelte_config_created": 5,
+      "svelte_compile_warning:a11y_no_noninteractive_element_to_interactive_role": 1,
+      "svelte_compile_warning:class_directive_deprecated": 1
+    },
+    "critical_high_by_prefix": {
+      "v4_greenfield": 3,
+      "v4_recover": 2
+    },
+    "critical_row_indices": [
+      528,
+      529,
+      530,
+      531,
+      532
+    ],
+    "high_row_indices": [],
+    "examples_by_code": {
+      "legacy_svelte_config_created": [
+        {
+          "row_idx": 528,
+          "id": "v4_greenfield_vp_sk35_025",
+          "detail": "turn 4: write_file created removed legacy /workspace/quasar-ai/svelte.config.js"
+        },
+        {
+          "row_idx": 529,
+          "id": "v4_greenfield_vp_sk35_026",
+          "detail": "turn 4: write_file created removed legacy /workspace/harbor-logistics/svelte.config.js"
+        },
+        {
+          "row_idx": 530,
+          "id": "v4_greenfield_vp_sk35_027",
+          "detail": "turn 4: write_file created removed legacy /workspace/foundry-cad/svelte.config.js"
+        },
+        {
+          "row_idx": 531,
+          "id": "v4_recover_scaffold_013",
+          "detail": "turn 3: write_file created removed legacy /workspace/zenith-compute/svelte.config.js"
+        }
+      ],
+      "svelte_compile_warning:a11y_no_noninteractive_element_to_interactive_role": [
+        {
+          "row_idx": 68,
+          "id": "clean_v4_p3_stress_valid_008",
+          "detail": "turn4_write_file:frontend/src/routes/cassettes/drawer/+page.svelte: warnings=['a11y_no_noninteractive_element_to_interactive_role']"
+        }
+      ],
+      "svelte_compile_warning:class_directive_deprecated": [
+        {
+          "row_idx": 378,
+          "id": "v2_sv5_pal_01_symbols",
+          "detail": "turn1_fence: warnings=['class_directive_deprecated']"
+        }
+      ]
+    }
+  },
+  {
+    "dataset": "/Users/billyribeiro/sakae-mini/data/sakae_mini_v2_3_controlled/sft_train.jsonl",
+    "total_rows": 3936,
+    "svelte_blocks_tested": 1261,
+    "svelte_compile_ok": 1261,
+    "svelte_compile_err": 0,
+    "svelte_compile_warn": 57,
+    "critical_row_count": 113,
+    "high_row_count": 0,
+    "medium_only_row_count": 471,
+    "clean_row_count": 3352,
+    "defect_counts_by_code": {
+      "exact_duplicate_row": 414,
+      "supervised_failing_tool_call": 65,
+      "svelte_compile_warning:class_directive_deprecated": 50,
+      "legacy_svelte_config_created": 36,
+      "mislabeled_pkg_json_tsconfig": 8,
+      "svelte_compile_warning:action_deprecated": 3,
+      "invalid_rune_import": 2,
+      "invalid_props_with_args": 2,
+      "svelte_compile_warning:const_tag_deprecated": 2,
+      "svelte_compile_warning:await_block_deprecated": 2
+    },
+    "critical_high_by_prefix": {
+      "v1_stageA": 64,
+      "v4_greenfield": 24,
+      "v4_recover": 12,
+      "v19_sk35": 8,
+      "v8_p1": 2,
+      "v7_div": 2,
+      "clean_v5": 1
+    },
+    "critical_row_indices": [
+      68,
+      162,
+      166,
+      175,
+      208,
+      215,
+      221,
+      255,
+      261,
+      300,
+      301,
+      316,
+      328,
+      332,
+      333,
+      408,
+      411,
+      502,
+      519,
+      543,
+      558,
+      582,
+      608,
+      621,
+      655,
+      692,
+      728,
+      824,
+      858,
+      861,
+      891,
+      898,
+      917,
+      1019,
+      1022,
+      1109,
+      1153,
+      1183,
+      1203,
+      1295,
+      1361,
+      1385,
+      1401,
+      1427,
+      1462,
+      1518,
+      1736,
+      1758,
+      1769,
+      1804,
+      1824,
+      1847,
+      1892,
+      1948,
+      1952,
+      1987,
+      2012,
+      2019,
+      2030,
+      2032,
+      2071,
+      2144,
+      2218,
+      2244,
+      2263,
+      2275,
+      2279,
+      2319,
+      2320,
+      2346,
+      2368,
+      2379,
+      2384,
+      2412,
+      2480,
+      2510,
+      2520,
+      2535,
+      2577,
+      2584,
+      2649,
+      2662,
+      2701,
+      2756,
+      2820,
+      2935,
+      2995,
+      3002,
+      3093,
+      3184,
+      3186,
+      3196,
+      3209,
+      3234,
+      3269,
+      3290,
+      3351,
+      3373,
+      3407,
+      3420,
+      3531,
+      3642,
+      3662,
+      3689,
+      3698,
+      3701,
+      3708,
+      3717,
+      3719,
+      3731,
+      3762,
+      3785,
+      3828
+    ],
+    "high_row_indices": [],
+    "examples_by_code": {
+      "supervised_failing_tool_call": [
+        {
+          "row_idx": 68,
+          "id": "v1_stageA_mt_stop_36",
+          "detail": "turn 2: supervised tool call ['edit_file'] failed with '\"status\": \"error\"'"
+        },
+        {
+          "row_idx": 166,
+          "id": "v1_stageA_mt_stop_19",
+          "detail": "turn 2: supervised tool call ['edit_file'] failed with '\"status\": \"error\"'"
+        },
+        {
+          "row_idx": 175,
+          "id": "v1_stageA_mt_stop_29",
+          "detail": "turn 2: supervised tool call ['edit_file'] failed with '\"status\": \"error\"'"
+        },
+        {
+          "row_idx": 208,
+          "id": "v1_stageA_mt_stop_38",
+          "detail": "turn 2: supervised tool call ['edit_file'] failed with '\"status\": \"error\"'"
+        }
+      ],
+      "exact_duplicate_row": [
+        {
+          "row_idx": 100,
+          "id": "v2_u_rs_1_v1_2_rs24_axum_dm_001_ingest_1",
+          "detail": "Exact duplicate of row index 39"
+        },
+        {
+          "row_idx": 117,
+          "id": "v2_u_rs_1_v1_surg_rs24_jwt_06_billing_jwt",
+          "detail": "Exact duplicate of row index 104"
+        },
+        {
+          "row_idx": 144,
+          "id": "v2_u_rs_1_v1_surg_rs24_axum_13_batch_gate",
+          "detail": "Exact duplicate of row index 2"
+        },
+        {
+          "row_idx": 207,
+          "id": "v2_u_rs_0_v1_surg_rs24_jiff_14_invite_exp",
+          "detail": "Exact duplicate of row index 181"
+        }
+      ],
+      "mislabeled_pkg_json_tsconfig": [
+        {
+          "row_idx": 162,
+          "id": "v19_sk35_gc_001",
+          "detail": "turn 1: package.json heading wraps tsconfig extends JSON"
+        },
+        {
+          "row_idx": 411,
+          "id": "v19_sk35_gc_008",
+          "detail": "turn 1: package.json heading wraps tsconfig extends JSON"
+        },
+        {
+          "row_idx": 728,
+          "id": "v19_sk35_gc_002",
+          "detail": "turn 1: package.json heading wraps tsconfig extends JSON"
+        },
+        {
+          "row_idx": 1401,
+          "id": "v19_sk35_gc_003",
+          "detail": "turn 1: package.json heading wraps tsconfig extends JSON"
+        }
+      ],
+      "legacy_svelte_config_created": [
+        {
+          "row_idx": 255,
+          "id": "v4_greenfield_vp_sk35_011",
+          "detail": "turn 4: write_file created removed legacy /workspace/boreal-freight/svelte.config.js"
+        },
+        {
+          "row_idx": 261,
+          "id": "v4_greenfield_vp_sk35_001",
+          "detail": "turn 4: write_file created removed legacy /workspace/aether-orbital/svelte.config.js"
+        },
+        {
+          "row_idx": 300,
+          "id": "v4_greenfield_vp_sk35_018",
+          "detail": "turn 4: write_file created removed legacy /workspace/cobalt-materials/svelte.config.js"
+        },
+        {
+          "row_idx": 316,
+          "id": "v4_recover_scaffold_012",
+          "detail": "turn 3: write_file created removed legacy /workspace/ember-audio/svelte.config.js"
+        }
+      ],
+      "invalid_rune_import": [
+        {
+          "row_idx": 917,
+          "id": "v8_p1_fail_train_sk_x004",
+          "detail": "turn 2: import { $state, $derived } from 'svelte'"
+        },
+        {
+          "row_idx": 3662,
+          "id": "v7_div_bug_train_sk_031",
+          "detail": "turn 2: import { $state, $derived } from 'svelte'"
+        }
+      ],
+      "invalid_props_with_args": [
+        {
+          "row_idx": 1427,
+          "id": "v8_p1_fail_train_sk_b017",
+          "detail": "turn 2: argument object to `$props(...)` fails Svelte 5 compilatio"
+        },
+        {
+          "row_idx": 2019,
+          "id": "v7_div_bug_train_sk_007",
+          "detail": "turn 2: argument object to `$props(...)` fails Svelte 5 compilatio"
+        }
+      ],
+      "svelte_compile_warning:class_directive_deprecated": [
+        {
+          "row_idx": 28,
+          "id": "v4bank_sv5_props_0028",
+          "detail": "turn1_fence: warnings=['class_directive_deprecated']"
+        },
+        {
+          "row_idx": 60,
+          "id": "v18_ink_p5_017",
+          "detail": "turn1_fence: warnings=['class_directive_deprecated']"
+        },
+        {
+          "row_idx": 150,
+          "id": "v4bank_sv5_props_0025",
+          "detail": "turn1_fence: warnings=['class_directive_deprecated']"
+        },
+        {
+          "row_idx": 155,
+          "id": "v18_motion_ogl_glsl_226",
+          "detail": "turn1_fence: warnings=['class_directive_deprecated']"
+        }
+      ],
+      "svelte_compile_warning:const_tag_deprecated": [
+        {
+          "row_idx": 1494,
+          "id": "v4bank_sv5_props_0055",
+          "detail": "turn1_fence: warnings=['const_tag_deprecated']"
+        },
+        {
+          "row_idx": 3297,
+          "id": "v4bank_cdp_test_0046",
+          "detail": "turn1_fence: warnings=['const_tag_deprecated']"
+        }
+      ],
+      "svelte_compile_warning:await_block_deprecated": [
+        {
+          "row_idx": 2216,
+          "id": "v18_ink_p3_001",
+          "detail": "turn1_fence: warnings=['await_block_deprecated']"
+        },
+        {
+          "row_idx": 2428,
+          "id": "v10_ms_sft_s5_boundary_context_01",
+          "detail": "turn1_fence: warnings=['await_block_deprecated']"
+        }
+      ],
+      "svelte_compile_warning:action_deprecated": [
+        {
+          "row_idx": 2717,
+          "id": "v4bank_sv5_props_0056",
+          "detail": "turn1_fence: warnings=['action_deprecated']"
+        },
+        {
+          "row_idx": 2829,
+          "id": "v4bank_sv5_props_0052",
+          "detail": "turn1_fence: warnings=['action_deprecated']"
+        },
+        {
+          "row_idx": 3748,
+          "id": "v4bank_sv5_props_0046",
+          "detail": "turn1_fence: warnings=['action_deprecated']"
+        }
+      ]
+    }
+  }
+]

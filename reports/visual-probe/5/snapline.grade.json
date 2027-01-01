@@ -1,0 +1,155 @@
+{
+  "id": "snapline",
+  "answer": "5c6c1f719d5612a201f27760cf264ffb3164bf6c89b3de13194bc4b47df5250f",
+  "grade": {
+    "passed": false,
+    "reason": "control missing",
+    "warnings": [],
+    "runs": [
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "control missing"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "snapline-chromium-360-motion-initial.png",
+            "sha256": "19875c6135c15c937393930b9372dc8281bd1ad7fb30b00202c5c3a9d055795d"
+          }
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "control missing"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "snapline-chromium-1280-motion-initial.png",
+            "sha256": "1114ad89a7d24fa41ee5a500c13ca3fbc8d7e852184d2c7b16853e53eed9d42e"
+          }
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "control missing"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "snapline-chromium-360-still-initial.png",
+            "sha256": "1787808bde930638e8b77b7cd95da639dc35272c9234289a5c2ad80a2805770b"
+          }
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "control missing"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "snapline-firefox-360-motion-initial.png",
+            "sha256": "37fc34b9d226f2bce59fdc30118f5da3aaa8d8657ef9beef077398342a880b70"
+          }
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "control missing"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "snapline-firefox-1280-motion-initial.png",
+            "sha256": "ab42970cea6e7dd34874afc9c31f23e34e55cccc9800f3c3ce99a7a78793fb0b"
+          }
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "control missing"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "snapline-firefox-360-still-initial.png",
+            "sha256": "e84b7366413e15945c315ffa9775678f1d7ff38b9dfba00e4cdbb895c55e6fbe"
+          }
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "control missing"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "snapline-webkit-360-motion-initial.png",
+            "sha256": "ffc2609c7a8b8759dca4ce746dd75f0730adc4262553d19a7d0525d2ca99566a"
+          }
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "control missing"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "snapline-webkit-1280-motion-initial.png",
+            "sha256": "d42a67a6027b1b864b4729a3b753aed619d8afc4677627037d9909044140696b"
+          }
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "control missing"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "snapline-webkit-360-still-initial.png",
+            "sha256": "cf2282b0f501f58af135b588e1f3d2ca9a3891611b7ec46737262b2b73ffd855"
+          }
+        }
+      }
+    ]
+  }
+}

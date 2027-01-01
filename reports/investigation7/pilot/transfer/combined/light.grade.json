@@ -1,0 +1,7 @@
+{
+  "binding": "313c74393c678915a897a492ee49801feaa90d1b7da9472d82d3f89386724da6",
+  "grade": {
+    "passed": false,
+    "reason": "one requested code fence required"
+  }
+}

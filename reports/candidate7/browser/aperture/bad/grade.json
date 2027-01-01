@@ -1,0 +1,357 @@
+{
+  "grade": {
+    "passed": false,
+    "reason": "live GSAP tween; activation; interruption state; reduced endpoint",
+    "runs": [
+      {
+        "clip": {
+          "height": 306,
+          "width": 306,
+          "x": 27,
+          "y": 91.21875
+        },
+        "errors": [],
+        "frames": {
+          "back": {
+            "file": "craft7_aperture-chromium-360-motion-back.png",
+            "sha256": "9229866e4c71db21e885c681a3dbccc2dea1ccea0b19e9c7d512a5d2ecee8918"
+          },
+          "end": {
+            "file": "craft7_aperture-chromium-360-motion-end.png",
+            "sha256": "9229866e4c71db21e885c681a3dbccc2dea1ccea0b19e9c7d512a5d2ecee8918"
+          },
+          "initial": {
+            "file": "craft7_aperture-chromium-360-motion-initial.png",
+            "sha256": "9229866e4c71db21e885c681a3dbccc2dea1ccea0b19e9c7d512a5d2ecee8918"
+          },
+          "mid": {
+            "file": "craft7_aperture-chromium-360-motion-mid.png",
+            "sha256": "9229866e4c71db21e885c681a3dbccc2dea1ccea0b19e9c7d512a5d2ecee8918"
+          },
+          "recovered": {
+            "file": "craft7_aperture-chromium-360-motion-recovered.png",
+            "sha256": "9229866e4c71db21e885c681a3dbccc2dea1ccea0b19e9c7d512a5d2ecee8918"
+          }
+        },
+        "issues": [
+          "live GSAP tween",
+          "activation",
+          "interruption state"
+        ],
+        "name": "chromium",
+        "network": [],
+        "reduced": false,
+        "violations": [],
+        "width": 360
+      },
+      {
+        "clip": {
+          "height": 410,
+          "width": 410,
+          "x": 435,
+          "y": 91.21875
+        },
+        "errors": [],
+        "frames": {
+          "back": {
+            "file": "craft7_aperture-chromium-1280-motion-back.png",
+            "sha256": "6aac08569aa6f33c9bfafe605cd3963315441278bc6f6da4b94067ec02743cf4"
+          },
+          "end": {
+            "file": "craft7_aperture-chromium-1280-motion-end.png",
+            "sha256": "6aac08569aa6f33c9bfafe605cd3963315441278bc6f6da4b94067ec02743cf4"
+          },
+          "initial": {
+            "file": "craft7_aperture-chromium-1280-motion-initial.png",
+            "sha256": "6aac08569aa6f33c9bfafe605cd3963315441278bc6f6da4b94067ec02743cf4"
+          },
+          "mid": {
+            "file": "craft7_aperture-chromium-1280-motion-mid.png",
+            "sha256": "6aac08569aa6f33c9bfafe605cd3963315441278bc6f6da4b94067ec02743cf4"
+          },
+          "recovered": {
+            "file": "craft7_aperture-chromium-1280-motion-recovered.png",
+            "sha256": "6aac08569aa6f33c9bfafe605cd3963315441278bc6f6da4b94067ec02743cf4"
+          }
+        },
+        "issues": [
+          "live GSAP tween",
+          "activation",
+          "interruption state"
+        ],
+        "name": "chromium",
+        "network": [],
+        "reduced": false,
+        "violations": [],
+        "width": 1280
+      },
+      {
+        "clip": {
+          "height": 306,
+          "width": 306,
+          "x": 27,
+          "y": 91.21875
+        },
+        "errors": [],
+        "frames": {
+          "back": {
+            "file": "craft7_aperture-chromium-360-still-back.png",
+            "sha256": "9229866e4c71db21e885c681a3dbccc2dea1ccea0b19e9c7d512a5d2ecee8918"
+          },
+          "early": {
+            "file": "craft7_aperture-chromium-360-still-early.png",
+            "sha256": "9229866e4c71db21e885c681a3dbccc2dea1ccea0b19e9c7d512a5d2ecee8918"
+          },
+          "end": {
+            "file": "craft7_aperture-chromium-360-still-end.png",
+            "sha256": "9229866e4c71db21e885c681a3dbccc2dea1ccea0b19e9c7d512a5d2ecee8918"
+          },
+          "initial": {
+            "file": "craft7_aperture-chromium-360-still-initial.png",
+            "sha256": "9229866e4c71db21e885c681a3dbccc2dea1ccea0b19e9c7d512a5d2ecee8918"
+          }
+        },
+        "issues": [
+          "reduced endpoint",
+          "activation"
+        ],
+        "name": "chromium",
+        "network": [],
+        "reduced": true,
+        "width": 360
+      },
+      {
+        "clip": {
+          "height": 306.00000762939453,
+          "width": 306,
+          "x": 27,
+          "y": 91.23332977294922
+        },
+        "errors": [],
+        "frames": {
+          "back": {
+            "file": "craft7_aperture-firefox-360-motion-back.png",
+            "sha256": "f72d8dae06a1b8f1519c0bdc6832533b1a381e0bc500f12e061be9b2dee9c4b4"
+          },
+          "end": {
+            "file": "craft7_aperture-firefox-360-motion-end.png",
+            "sha256": "f72d8dae06a1b8f1519c0bdc6832533b1a381e0bc500f12e061be9b2dee9c4b4"
+          },
+          "initial": {
+            "file": "craft7_aperture-firefox-360-motion-initial.png",
+            "sha256": "f72d8dae06a1b8f1519c0bdc6832533b1a381e0bc500f12e061be9b2dee9c4b4"
+          },
+          "mid": {
+            "file": "craft7_aperture-firefox-360-motion-mid.png",
+            "sha256": "f72d8dae06a1b8f1519c0bdc6832533b1a381e0bc500f12e061be9b2dee9c4b4"
+          },
+          "recovered": {
+            "file": "craft7_aperture-firefox-360-motion-recovered.png",
+            "sha256": "f72d8dae06a1b8f1519c0bdc6832533b1a381e0bc500f12e061be9b2dee9c4b4"
+          }
+        },
+        "issues": [
+          "live GSAP tween",
+          "activation",
+          "interruption state"
+        ],
+        "name": "firefox",
+        "network": [],
+        "reduced": false,
+        "width": 360
+      },
+      {
+        "clip": {
+          "height": 410.00000762939453,
+          "width": 410,
+          "x": 435,
+          "y": 91.23332977294922
+        },
+        "errors": [],
+        "frames": {
+          "back": {
+            "file": "craft7_aperture-firefox-1280-motion-back.png",
+            "sha256": "e243e493e116fd71fcabca069cd0a54eaaac6ee7960826d9f6beb53d93281bfb"
+          },
+          "end": {
+            "file": "craft7_aperture-firefox-1280-motion-end.png",
+            "sha256": "e243e493e116fd71fcabca069cd0a54eaaac6ee7960826d9f6beb53d93281bfb"
+          },
+          "initial": {
+            "file": "craft7_aperture-firefox-1280-motion-initial.png",
+            "sha256": "e243e493e116fd71fcabca069cd0a54eaaac6ee7960826d9f6beb53d93281bfb"
+          },
+          "mid": {
+            "file": "craft7_aperture-firefox-1280-motion-mid.png",
+            "sha256": "e243e493e116fd71fcabca069cd0a54eaaac6ee7960826d9f6beb53d93281bfb"
+          },
+          "recovered": {
+            "file": "craft7_aperture-firefox-1280-motion-recovered.png",
+            "sha256": "e243e493e116fd71fcabca069cd0a54eaaac6ee7960826d9f6beb53d93281bfb"
+          }
+        },
+        "issues": [
+          "live GSAP tween",
+          "activation",
+          "interruption state"
+        ],
+        "name": "firefox",
+        "network": [],
+        "reduced": false,
+        "width": 1280
+      },
+      {
+        "clip": {
+          "height": 306.00000762939453,
+          "width": 306,
+          "x": 27,
+          "y": 91.23332977294922
+        },
+        "errors": [],
+        "frames": {
+          "back": {
+            "file": "craft7_aperture-firefox-360-still-back.png",
+            "sha256": "f72d8dae06a1b8f1519c0bdc6832533b1a381e0bc500f12e061be9b2dee9c4b4"
+          },
+          "early": {
+            "file": "craft7_aperture-firefox-360-still-early.png",
+            "sha256": "f72d8dae06a1b8f1519c0bdc6832533b1a381e0bc500f12e061be9b2dee9c4b4"
+          },
+          "end": {
+            "file": "craft7_aperture-firefox-360-still-end.png",
+            "sha256": "f72d8dae06a1b8f1519c0bdc6832533b1a381e0bc500f12e061be9b2dee9c4b4"
+          },
+          "initial": {
+            "file": "craft7_aperture-firefox-360-still-initial.png",
+            "sha256": "f72d8dae06a1b8f1519c0bdc6832533b1a381e0bc500f12e061be9b2dee9c4b4"
+          }
+        },
+        "issues": [
+          "reduced endpoint",
+          "activation"
+        ],
+        "name": "firefox",
+        "network": [],
+        "reduced": true,
+        "width": 360
+      },
+      {
+        "clip": {
+          "height": 306,
+          "width": 306,
+          "x": 27,
+          "y": 91.21875
+        },
+        "errors": [],
+        "frames": {
+          "back": {
+            "file": "craft7_aperture-webkit-360-motion-back.png",
+            "sha256": "9f6f3c7cb94409969a9fc33881449f1333a122f7d57013d42fd6cc2853da0804"
+          },
+          "end": {
+            "file": "craft7_aperture-webkit-360-motion-end.png",
+            "sha256": "9f6f3c7cb94409969a9fc33881449f1333a122f7d57013d42fd6cc2853da0804"
+          },
+          "initial": {
+            "file": "craft7_aperture-webkit-360-motion-initial.png",
+            "sha256": "9f6f3c7cb94409969a9fc33881449f1333a122f7d57013d42fd6cc2853da0804"
+          },
+          "mid": {
+            "file": "craft7_aperture-webkit-360-motion-mid.png",
+            "sha256": "9f6f3c7cb94409969a9fc33881449f1333a122f7d57013d42fd6cc2853da0804"
+          },
+          "recovered": {
+            "file": "craft7_aperture-webkit-360-motion-recovered.png",
+            "sha256": "9f6f3c7cb94409969a9fc33881449f1333a122f7d57013d42fd6cc2853da0804"
+          }
+        },
+        "issues": [
+          "live GSAP tween",
+          "activation",
+          "interruption state"
+        ],
+        "name": "webkit",
+        "network": [],
+        "reduced": false,
+        "width": 360
+      },
+      {
+        "clip": {
+          "height": 410,
+          "width": 410,
+          "x": 435,
+          "y": 91.21875
+        },
+        "errors": [],
+        "frames": {
+          "back": {
+            "file": "craft7_aperture-webkit-1280-motion-back.png",
+            "sha256": "2c383a2acb8c35d891bf7dcd5bc1740eadd4ca009b985d6516f3cad3c29e0c7f"
+          },
+          "end": {
+            "file": "craft7_aperture-webkit-1280-motion-end.png",
+            "sha256": "2c383a2acb8c35d891bf7dcd5bc1740eadd4ca009b985d6516f3cad3c29e0c7f"
+          },
+          "initial": {
+            "file": "craft7_aperture-webkit-1280-motion-initial.png",
+            "sha256": "2c383a2acb8c35d891bf7dcd5bc1740eadd4ca009b985d6516f3cad3c29e0c7f"
+          },
+          "mid": {
+            "file": "craft7_aperture-webkit-1280-motion-mid.png",
+            "sha256": "2c383a2acb8c35d891bf7dcd5bc1740eadd4ca009b985d6516f3cad3c29e0c7f"
+          },
+          "recovered": {
+            "file": "craft7_aperture-webkit-1280-motion-recovered.png",
+            "sha256": "2c383a2acb8c35d891bf7dcd5bc1740eadd4ca009b985d6516f3cad3c29e0c7f"
+          }
+        },
+        "issues": [
+          "live GSAP tween",
+          "activation",
+          "interruption state"
+        ],
+        "name": "webkit",
+        "network": [],
+        "reduced": false,
+        "width": 1280
+      },
+      {
+        "clip": {
+          "height": 306,
+          "width": 306,
+          "x": 27,
+          "y": 91.21875
+        },
+        "errors": [],
+        "frames": {
+          "back": {
+            "file": "craft7_aperture-webkit-360-still-back.png",
+            "sha256": "9f6f3c7cb94409969a9fc33881449f1333a122f7d57013d42fd6cc2853da0804"
+          },
+          "early": {
+            "file": "craft7_aperture-webkit-360-still-early.png",
+            "sha256": "9f6f3c7cb94409969a9fc33881449f1333a122f7d57013d42fd6cc2853da0804"
+          },
+          "end": {
+            "file": "craft7_aperture-webkit-360-still-end.png",
+            "sha256": "9f6f3c7cb94409969a9fc33881449f1333a122f7d57013d42fd6cc2853da0804"
+          },
+          "initial": {
+            "file": "craft7_aperture-webkit-360-still-initial.png",
+            "sha256": "9f6f3c7cb94409969a9fc33881449f1333a122f7d57013d42fd6cc2853da0804"
+          }
+        },
+        "issues": [
+          "reduced endpoint",
+          "activation"
+        ],
+        "name": "webkit",
+        "network": [],
+        "reduced": true,
+        "width": 360
+      }
+    ],
+    "warnings": []
+  },
+  "inputs": "5e744c66f4d0a501b288ed1918df426f90567c703811e8115fb358d0c42c75e6"
+}

@@ -1,0 +1,12 @@
+....................................................F.........           [100%]
+=================================== FAILURES ===================================
+___________________ test_mlx_context_penalty_excludes_prompt ___________________
+
+    def test_mlx_context_penalty_excludes_prompt():
+>       import mlx.core as mx
+E       ImportError: [metal::load_device] No Metal device available. This typically occurs in headless, sandboxed, or virtualized macOS sessions where the GPU is not accessible.
+
+evals/round6/test_round6.py:325: ImportError
+=========================== short test summary info ============================
+FAILED evals/round6/test_round6.py::test_mlx_context_penalty_excludes_prompt
+1 failed, 61 passed in 2.92s

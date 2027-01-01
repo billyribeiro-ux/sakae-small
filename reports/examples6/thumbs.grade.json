@@ -1,0 +1,9 @@
+{
+  "id": "thumbs",
+  "answer": "911890dc9f766afa41c4a93f883293174ffdaaa336288f49d02313686539c2c1",
+  "grade": {
+    "passed": false,
+    "reason": "compile",
+    "evidence": "7 |  m.insert(\"x\".into(),u64::MAX);assert_eq!(hit(&m,\"x\".into()),u64::MAX);assert_eq!(*m.get(\"x\").unwrap(),u64::MAX);\n   |                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n   |                                                                        |\n   |                                                                        Atomic<u64>\n   |                                                                        u64\n   |\nnote: `Atomic<u64>` does not implement `PartialEq<u64>`\n  --> /rustc/4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25/library/core/src/sync/atomic.rs:384:0\n   |\n   = note: `Atomic<u64>` is defined in another crate\n\nSome errors have detailed explanations: E0308, E0369.\nFor more information about an error, try `rustc --explain E0308`.\nerror: could not compile `sakae_rust_2024_canon` (lib test) due to 3 previous errors\n\n"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "id": "freeze",
+  "answer": "d689e600f6da78e7ab740df6fb2e5124b001786463f3346bbf3f19ce3fb3187d",
+  "grade": {
+    "passed": false,
+    "reason": "compile: Expected token }\nhttps://svelte.dev/e/expected_token"
+  }
+}

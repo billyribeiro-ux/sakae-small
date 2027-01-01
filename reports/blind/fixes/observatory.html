@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meridian No. 8</title>
+<style>
+*{box-sizing:border-box}
+body,h1,p,figure{margin:0}
+button{font:inherit;color:inherit;cursor:pointer;min-height:48px;padding:.7rem 1.6rem;border:0}
+button:focus-visible{outline:2px solid currentColor;outline-offset:-5px}
+body{background:#081329;color:#fae7ba;font:16px/1.4 system-ui,sans-serif}
+main{max-width:1380px;margin:auto;padding:clamp(20px,4vw,56px);height:100svh;min-height:520px;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:1.5vh}
+header,footer{display:flex;justify-content:space-between;align-items:center;padding:12px 0}
+header{border-bottom:1px solid;letter-spacing:.14em;text-transform:uppercase;font:12px monospace}
+section{display:flex;align-items:baseline;justify-content:space-between;gap:.6rem;flex-wrap:wrap}
+h1{font:normal clamp(2.6rem,7vw,6rem)/1.1 Georgia,serif;letter-spacing:-.05em}
+p{max-width:27ch;font-size:15px}
+figure{position:relative}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+button{background:#f5cf8a;color:#081329;font-weight:600}
+output{font:14px monospace;letter-spacing:.05em}
+section{display:block;text-align:center}p{margin:.65rem auto;max-width:none}h1{font-style:italic}figure{background:radial-gradient(circle,#29467199,transparent 54%),radial-gradient(#b6d8ff3b .8px,transparent 1px) center/38px 38px}button{border-radius:90px}header{border-color:#695c46}
+</style>
+</head>
+<body>
+<main>
+  <header><b>Sidereal  /  Orbits</b><span>FIG. 08</span></header>
+  <section><h1>Meridian No. 8</h1><p>Bring three orbital planes into coincidence.</p></section>
+  <figure><canvas role="img" aria-label="Three nested brass rings surrounding a luminous pearl"></canvas></figure>
+  <footer><output>Oblique</output><button data-start="Oblique" data-end="Aligned" aria-pressed="false">Align</button></footer>
+</main>
+<script type="module">
+import * as T from 'three';
+const canvas = document.querySelector('canvas');
+const renderer = new T.WebGLRenderer({canvas, antialias:true, alpha:true});
+renderer.setPixelRatio(Math.min(2, devicePixelRatio));
+const scene = new T.Scene(), camera = new T.PerspectiveCamera(33,1,.05,80);
+const studio = new T.Group();
+scene.add(studio, new T.HemisphereLight(0xfff7ee,0x9a8c83,1.85));
+for (const [x,y,z,light,power] of [[4,6,4,0xfff2d3,3.4],[-4,1,2,0xd0edff,1.8],[1,-1,-3,0xffd092,2.7]]) {
+  const key = new T.DirectionalLight(light,power);
+  key.position.set(x,y,z);
+  scene.add(key);
+}
+function solid(geometry,color,metalness,roughness,group,x=0,y=0,z=0) {
+  const mat = new T.MeshStandardMaterial({color,metalness,roughness});
+  const mesh = new T.Mesh(geometry,mat);
+  mesh.position.set(x,y,z);
+  group.add(mesh);
+  return mesh;
+}
+const orb = solid(new T.SphereGeometry(.5,72,48),0xefd9dd,.15,.24,studio);
+orb.material.emissive.set(0x523348);
+const rings = [1,1.41,1.82].map((r,i)=>{
+  const g = new T.Group();
+  studio.add(g);
+  solid(new T.TorusGeometry(r,.047,18,144),0xd8a04f,.62,.27,g);
+  solid(new T.TorusGeometry(r-.087,.009,8,144),0xffce77,.52,.23,g);
+  for (let j=0;j<24;j++) {
+    const a = Math.PI*j/12;
+    const tick = solid(new T.BoxGeometry(j%6?.012:.036,j%6?.055:.12,.02),0xffd482,.4,.24,g,
+      (r-.122)*Math.sin(a),(r-.122)*Math.cos(a),0);
+    tick.rotation.z=-a;
+  }
+  const angle = i*2+.5;
+  solid(new T.SphereGeometry(.098,20,16),0xf37545,.15,.24,g,r*Math.sin(angle),r*Math.cos(angle));
+  return g;
+});
+function pose(t) {
+  const f=1-t;
+  rings[0].rotation.set(.95*f,.41*f,-.52*f);
+  rings[1].rotation.set(-.5*f,1.06*f,.31*f);
+  rings[2].rotation.set(-.74*f,-.53*f,-.61*f);
+}
+function draw(t) {
+  pose(t);
+  renderer.render(scene,camera);
+}
+function resize() {
+  const {clientWidth:w,clientHeight:h} = canvas;
+  if (!(w && h)) return;
+  renderer.setSize(w,h,false);
+  camera.aspect = w/h;
+  camera.position.z = Math.max(7.2,7.2/camera.aspect);
+  camera.updateProjectionMatrix();
+  draw(value);
+}
+new ResizeObserver(resize).observe(canvas);
+const DURATION = 600;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+const button = document.querySelector('button'), status = document.querySelector('output');
+let value = 0, target = 0, raf = 0;
+function settle() {
+  cancelAnimationFrame(raf);
+  value = target;
+  draw(value);
+  status.textContent = target ? button.dataset.end : button.dataset.start;
+}
+function reverse() {
+  target = 1 - target;
+  button.setAttribute('aria-pressed', String(Boolean(target)));
+  cancelAnimationFrame(raf);
+  if (reduce.matches) return settle();
+  const from = value, start = performance.now();
+  const span = DURATION * Math.abs(target - from);
+  status.textContent = '…';
+  function tick(now) {
+    if (!span || now >= start + span) return settle();
+    const t = Math.max(0, (now - start) / span);
+    value = from + (target - from) * (1 - (1-t)**3);
+    draw(value);
+    raf = requestAnimationFrame(tick);
+  }
+  raf = requestAnimationFrame(tick);
+}
+button.addEventListener('click', reverse);
+reduce.addEventListener('change', settle);
+settle();
+resize();
+</script>
+</body>
+</html>

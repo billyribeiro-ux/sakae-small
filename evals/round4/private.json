@@ -1,0 +1,268 @@
+{
+  "credits": {
+    "good": "pub fn refund(used:&std::sync::atomic::AtomicU32,amount:u32)->u32{\n use std::sync::atomic::Ordering;\n let previous=used.try_update(Ordering::AcqRel,Ordering::Acquire,|n|Some(n.saturating_sub(amount))).unwrap();\n previous.min(amount)\n}",
+    "bad": "pub fn refund(used:&std::sync::atomic::AtomicU32,amount:u32)->u32{\n use std::sync::atomic::Ordering;\n let previous=used.try_update(Ordering::AcqRel,Ordering::Acquire,|n|Some(n.saturating_sub(amount))).unwrap();\n previous\n}",
+    "test": "#[test]fn witness(){use std::sync::atomic::{AtomicU32,Ordering};let a=AtomicU32::new(100);assert_eq!(refund(&a,0),0);\n let sum=std::thread::scope(|s|{let h:Vec<_>=(0..12).map(|_|s.spawn(||refund(&a,9))).collect();h.into_iter().map(|j|j.join().unwrap()).sum::<u32>()});\n assert_eq!(sum,100);assert_eq!(a.load(Ordering::Relaxed),0);assert_eq!(refund(&a,u32::MAX),0)}"
+  },
+  "epochs": {
+    "good": "pub fn advance(cache:&dashmap::DashMap<u16,u64>,id:u16)->Option<u64>{let mut e=cache.get_mut(&id)?;*e=e.saturating_add(1);Some(*e)}",
+    "bad": "pub fn advance(cache:&dashmap::DashMap<u16,u64>,id:u16)->Option<u64>{let mut e=cache.get_mut(&id)?;*e=e.wrapping_add(1);Some(*e)}",
+    "test": "#[test]fn witness(){let m=dashmap::DashMap::new();assert_eq!(advance(&m,1),None);assert!(m.is_empty());m.insert(4,u64::MAX);assert_eq!(advance(&m,4),Some(u64::MAX));m.insert(2,0);\n std::thread::scope(|s|{let h:Vec<_>=(0..10).map(|_|s.spawn(||advance(&m,2).unwrap())).collect();\n let mut v:Vec<_>=h.into_iter().map(|j|j.join().unwrap()).collect();v.sort();assert_eq!(v,(1..=10).collect::<Vec<_>>())});assert_eq!(*m.get(&2).unwrap(),10);}"
+  },
+  "chord": {
+    "good": "pub async fn collect_pair(a:tokio::sync::oneshot::Receiver<u32>,b:tokio::sync::oneshot::Receiver<u32>)->Option<(u32,u32)>{tokio::try_join!(a,b).ok()}",
+    "bad": "pub async fn collect_pair(a:tokio::sync::oneshot::Receiver<u32>,b:tokio::sync::oneshot::Receiver<u32>)->Option<(u32,u32)>{Some((a.await.ok()?,b.await.ok()?))}",
+    "test": "#[tokio::test]async fn witness(){use tokio::sync::oneshot::channel;\n for rev in [false,true]{let(held,wait)=channel();let(t,lost)=channel();drop(t);let f=if rev{collect_pair(wait,lost)}else{collect_pair(lost,wait)};\n assert_eq!(tokio::time::timeout(std::time::Duration::from_millis(400),f).await.unwrap(),None);assert!(held.is_closed());}\n let(x,a)=channel();let(y,b)=channel();y.send(5).unwrap();x.send(1).unwrap();assert_eq!(collect_pair(a,b).await,Some((1,5)))}"
+  },
+  "parts": {
+    "good": "pub fn regions(values:&[u16])->Vec<(usize,usize)>{let mut out=Vec::new();let mut start=None;for(i,x)in values.iter().copied().chain([0]).enumerate(){if x>0{start.get_or_insert(i);}else if let Some(lo)=start.take(){out.push((lo,i))}}out}",
+    "bad": "pub fn regions(values:&[u16])->Vec<(usize,usize)>{let mut out=Vec::new();let mut start=None;for(i,x)in values.iter().copied().enumerate(){if x>0{start.get_or_insert(i);}else if let Some(lo)=start.take(){out.push((lo,i))}}out}",
+    "test": "#[test]fn witness(){assert!(regions(&[]).is_empty());for n in 0..1024{let v:Vec<u16>=(0..10).map(|i|if (n>>i)&1==0 {0}else{i+1}).collect();\n let mut ranges=Vec::new();let mut i=0;while i<v.len(){if v[i]==0{i+=1;continue}let start=i;while i<v.len()&&v[i]!=0{i+=1}ranges.push((start,i))}assert_eq!(regions(&v),ranges)}}"
+  },
+  "window": {
+    "good": "pub fn window(src:&[u8],start:usize,n:usize)->&[u8]{let lo=start.min(src.len()); &src[lo..lo.saturating_add(n).min(src.len())]}",
+    "bad": "pub fn window(src:&[u8],start:usize,n:usize)->&[u8]{let lo=start.min(src.len()); &src[lo..(lo+n).min(src.len())]}",
+    "test": "#[test]fn witness(){let v=[7,4,10,2];for i in [0,1,4,5,usize::MAX]{for n in [0,2,4,usize::MAX]{let x=window(&v,i,n);assert_eq!(x,v.iter().skip(i).copied().take(n).collect::<Vec<_>>());if !x.is_empty(){assert_eq!(x.as_ptr(),v[i..].as_ptr())}}}}"
+  },
+  "replay": {
+    "good": "pub fn redo(stack:&mut Vec<(u64,String)>,id:u64)->Option<String>{if stack.last()?.0!=id{return None}stack.pop().map(|v|v.1)}",
+    "bad": "pub fn redo(stack:&mut Vec<(u64,String)>,id:u64)->Option<String>{stack.pop().filter(|v|v.0==id).map(|v|v.1)}",
+    "test": "#[test]fn witness(){let mut v=Vec::new();assert_eq!(redo(&mut v,9),None);v.push((3,\"a\".into()));v.push((7,\"layer\".into()));let ptr=v.last().unwrap().1.as_ptr();assert_eq!(redo(&mut v,3),None);assert_eq!(v.len(),2);let a=redo(&mut v,7).unwrap();assert_eq!(a,\"layer\");assert_eq!(a.as_ptr(),ptr);assert_eq!(v,vec![(3,\"a\".into())]);}"
+  },
+  "fanout": {
+    "good": "use std::{future::Future,pin::Pin,sync::Arc};\npub fn lookup(src:Arc<[u8]>)->impl Fn(u8)->Pin<Box<dyn Future<Output=usize>+Send>>{move|byte|{let data=Arc::clone(&src);Box::pin(async move{data.iter().filter(|&&v|v==byte).count()})}}",
+    "bad": "use std::{future::Future,pin::Pin,sync::Arc};\npub fn lookup(src:Arc<[u8]>)->impl Fn(u8)->Pin<Box<dyn Future<Output=usize>+Send>>{move|byte|{let data=src;Box::pin(async move{data.iter().filter(|&&v|v==byte).count()})}}",
+    "test": "#[tokio::test]async fn witness(){let s:std::sync::Arc<[u8]>=std::sync::Arc::from([4,3,4]);let f=lookup(s.clone());let a=f(3);let b=f(4);drop(f);assert_eq!(std::sync::Arc::strong_count(&s),3);assert_eq!(tokio::join!(a,b),(1,2));assert_eq!(std::sync::Arc::strong_count(&s),1);}"
+  },
+  "broadcast": {
+    "good": "pub async fn event(rx:&mut tokio::sync::broadcast::Receiver<u32>)->Option<u32>{use tokio::sync::broadcast::error::RecvError;loop{match rx.recv().await{Ok(x)=>return Some(x),Err(RecvError::Lagged(_))=>continue,Err(RecvError::Closed)=>return None}}}",
+    "bad": "pub async fn event(rx:&mut tokio::sync::broadcast::Receiver<u32>)->Option<u32>{use tokio::sync::broadcast::error::RecvError;loop{match rx.recv().await{Ok(x)=>return Some(x),Err(RecvError::Lagged(_))=>return None,Err(RecvError::Closed)=>return None}}}",
+    "test": "#[tokio::test]async fn witness(){let(t,mut r)=tokio::sync::broadcast::channel(2);for i in 1..=5{t.send(i).unwrap();}drop(t);assert_eq!(event(&mut r).await,Some(4));assert_eq!(event(&mut r).await,Some(5));assert_eq!(event(&mut r).await,None)}"
+  },
+  "deltas": {
+    "good": "use wasm_bindgen::prelude::*;#[wasm_bindgen]pub fn deltas(a:&[i16])->Vec<i32>{a.windows(2).map(|p|i32::from(p[1])-i32::from(p[0])).collect()}",
+    "bad": "use wasm_bindgen::prelude::*;#[wasm_bindgen]pub fn deltas(a:&[i16])->Vec<i32>{a.windows(2).map(|p|i32::from(p[1].wrapping_sub(p[0]))).collect()}",
+    "test": "#[test]fn witness(){assert!(deltas(&[]).is_empty());assert!(deltas(&[4]).is_empty());assert_eq!(deltas(&[-32768,32767,-32768,1,1]),[65535,-65535,32769,0]);}"
+  },
+  "mono": {
+    "good": "use wasm_bindgen::prelude::*;#[wasm_bindgen]pub fn mono(stereo:&[i16])->Vec<i16>{stereo.chunks_exact(2).map(|p|((i32::from(p[0])+i32::from(p[1]))/2)as i16).collect()}",
+    "bad": "use wasm_bindgen::prelude::*;#[wasm_bindgen]pub fn mono(stereo:&[i16])->Vec<i16>{stereo.chunks_exact(2).map(|p|((i32::from(p[0])+i32::from(p[1]))>>1)as i16).collect()}",
+    "test": "#[test]fn witness(){assert_eq!(mono(&[0,-1,-1,-2,32767,32767,-32768,-32768,5]),[0,-1,32767,-32768]);assert!(mono(&[4]).is_empty());assert!(mono(&[]).is_empty())}"
+  },
+  "reorder": {
+    "good": "export function move(v:string[],a:number,b:number){const out=v.slice();if([a,b].every(x=>Number.isInteger(x)&&x>=0&&x<v.length)){const [s]=out.splice(a,1);out.splice(b,0,s)}return out}",
+    "bad": "export function move(v:string[],a:number,b:number){v.splice(b,0,...v.splice(a,1));return v}",
+    "test": "const v=Object.freeze([\"a\",\"b\",\"c\"]);for(const [i,j,x] of [[0,2,\"bca\"],[2,0,\"cab\"],[0,0,\"abc\"],[-1,0,\"abc\"],[1,3,\"abc\"],[1,.5,\"abc\"],[NaN,1,\"abc\"]]){const w=m.move(v,i,j);if(w===v||w.join(\"\")!==x)return false}return v.join(\"\")===\"abc\"",
+    "source": "export function move(v:string[],a:number,b:number){v.splice(b,0,...v.splice(a,1));return v}",
+    "expected": null
+  },
+  "unsubscribe": {
+    "good": "export function bus(){const s=new Set<()=>void>();return {watch(fn:()=>void){const slot=()=>fn();s.add(slot);return ()=>{s.delete(slot)}},fire(){for(const fn of s)fn()}}}",
+    "bad": "export function bus(){const s:(()=>void)[]=[];return {watch(fn:()=>void){s.push(fn);return ()=>{s.splice(s.indexOf(fn),1)}},fire(){s.forEach(f=>f())}}}",
+    "test": "const b=m.bus();let log=\"\";const a=()=>log+=\"a\";const x=b.watch(a),y=b.watch(()=>log+=\"b\"),z=b.watch(a);b.fire();z();z();b.fire();x();x();b.fire();y();b.fire();return log===\"abaabb\"",
+    "source": "export function bus(){const s:(()=>void)[]=[];return {watch(fn:()=>void){s.push(fn);return ()=>{s.splice(s.indexOf(fn),1)}},fire(){s.forEach(f=>f())}}}",
+    "expected": null
+  },
+  "coordinates": {
+    "good": "export const snap=(x:number,cell:number)=>Math.floor(x/cell)*cell",
+    "bad": "export const snap=(x:number,cell:number)=>Math.trunc(x/cell)*cell",
+    "test": "return [-7,-6,-1,0,2,8.5].every((x,i)=>m.snap(x,3)===[-9,-6,-3,0,0,6][i])",
+    "source": "export const snap=(x:number,cell:number)=>Math.trunc(x/cell)*cell",
+    "expected": "FAIL"
+  },
+  "overlays": {
+    "good": "export const remove=(all:string[],id:string)=>all.filter(v=>v!==id)",
+    "bad": "export const remove=(all:string[],id:string)=>all.splice(all.indexOf(id),1)",
+    "test": "const a=[\"z\",\"x\",\"z\",\"a\"],x=m.remove(a,\"z\"),y=m.remove(a,\"v\");return x.join(\"\")===\"xa\"&&y!==a&&y.join(\"\")===\"zxza\"&&a.join(\"\")===\"zxza\"",
+    "source": "export const remove=(all:string[],id:string)=>all.filter(v=>v!==id)",
+    "expected": "PASS"
+  },
+  "tickmath": {
+    "good": "export const frame=(t:number,n:number)=>((t%n)+n)%n",
+    "bad": "export const frame=(t:number,n:number)=>t%n",
+    "test": "for(let t=-27;t<=27;t++)for(let n=1;n<15;n++)if(m.frame(t,n)!==t-n*Math.floor(t/n))return false;return true",
+    "source": "export const frame=(t:number,n:number)=>t%n",
+    "expected": "FAIL"
+  },
+  "muteall": {
+    "good": "export function silent(a:{muted:boolean}[]){return a.length>0&&a.every(t=>t.muted)}",
+    "bad": "export function silent(a:{muted:boolean}[]){return a.every(t=>t.muted)}",
+    "test": "const on={muted:false},off={muted:true};return m.silent([])===false&&!m.silent([on])&&m.silent([off,off])&&!m.silent([off,on])",
+    "source": "export function silent(a:{muted:boolean}[]){return a.length>0&&a.every(t=>t.muted)}",
+    "expected": "PASS"
+  },
+  "centering": {
+    "good": "export function origin(w:number,b:number){return (w-b)/2}",
+    "bad": "export function origin(w:number,b:number){return w-b/2}",
+    "test": "return m.origin(5,2)===1.5&&m.origin(2,4)===-1&&m.origin(4,4)===0",
+    "source": "export function origin(w:number,b:number){return w-b/2}",
+    "expected": "FAIL"
+  },
+  "compaction": {
+    "good": "export const tidy=(a:number[])=>a.filter((x,i)=>i===0||x!==a[i-1])",
+    "bad": "export const tidy=(a:number[])=>Array.from(new Set(a))",
+    "test": "const a=[0,0,1,1,0,2,2,2];return m.tidy(a).join()===\"0,1,0,2\"&&a.length===8&&m.tidy([]).length===0",
+    "source": "export const tidy=(a:number[])=>a.filter((x,i)=>i===0||x!==a[i-1])",
+    "expected": "PASS"
+  },
+  "inspect": {
+    "tool": "read_file",
+    "args": {
+      "file_path": "/workspace/lumen/src/lib/transitions/iris.ts"
+    }
+  },
+  "rewrite": {
+    "tool": "edit",
+    "args": {
+      "file_path": "/workspace/catalog/src/components/Basket.svelte",
+      "old_string": "No items",
+      "new_string": "Your basket is empty"
+    }
+  },
+  "shutters": {
+    "title": "Lightwell",
+    "button": "Open slats",
+    "output": "Slats open",
+    "kind": "toggle",
+    "component": false
+  },
+  "saturn": {
+    "title": "Observatory No. 9",
+    "button": "Separate",
+    "output": "Rings apart",
+    "kind": "toggle",
+    "component": false
+  },
+  "toolbox": {
+    "title": "Casework",
+    "button": "Draw",
+    "output": "Drawer out",
+    "kind": "toggle",
+    "component": false
+  },
+  "pennant": {
+    "title": "Signal Post",
+    "button": "Hoist",
+    "output": "At masthead",
+    "kind": "gsap",
+    "component": false
+  },
+  "ferryboat": {
+    "title": "Harbor Line",
+    "button": "Depart",
+    "output": "At north dock",
+    "kind": "toggle",
+    "component": false
+  },
+  "survey": {
+    "title": "River Miles",
+    "button": "Milestones",
+    "output": "Markers on",
+    "kind": "scroll",
+    "component": false
+  },
+  "foundry": {
+    "title": "Open Studios",
+    "button": "Workshop",
+    "output": "Room Nine",
+    "kind": "toggle",
+    "component": false,
+    "details": [
+      "Soft Etching",
+      "14:00"
+    ]
+  },
+  "observing": {
+    "title": "After Dark",
+    "button": "Visit",
+    "output": "North terrace",
+    "kind": "toggle",
+    "component": false,
+    "details": [
+      "20:15",
+      "Ramp B"
+    ]
+  },
+  "bistro": {
+    "title": "Coffee Archive",
+    "button": "Origin",
+    "output": "Lot 47",
+    "kind": "toggle",
+    "component": false,
+    "details": [
+      "Ana Silva",
+      "apricot"
+    ]
+  },
+  "tickets": {
+    "title": "Box Office",
+    "button": "Add two",
+    "output": "Tickets 3",
+    "kind": "toggle",
+    "component": true,
+    "initial": "Tickets 1"
+  },
+  "curtain": {
+    "title": "Projection",
+    "button": "Blackout",
+    "output": "Dark",
+    "kind": "toggle",
+    "component": true,
+    "initial": "Lit",
+    "undo": "Restore"
+  },
+  "swatches": {
+    "title": "Pigment Index",
+    "button": "Clay",
+    "output": "Clay 12",
+    "kind": "toggle",
+    "component": true,
+    "initial": "Ash 5"
+  },
+  "tiles": {
+    "title": "Tessera",
+    "button": "Fan out",
+    "output": "Tiles separated",
+    "kind": "toggle",
+    "component": true
+  },
+  "pointer": {
+    "title": "Dispatch",
+    "button": "Send",
+    "output": "Delivered",
+    "kind": "toggle",
+    "component": true
+  },
+  "habitat": {
+    "title": "Wetlands",
+    "button": "Bird hide",
+    "output": "Lookout A",
+    "kind": "toggle",
+    "component": true,
+    "details": [
+      "Reed path",
+      "06:30"
+    ]
+  },
+  "capture": {
+    "title": "Frame Store",
+    "button": "Freeze",
+    "output": "Frozen",
+    "kind": "toggle",
+    "component": true,
+    "initial": "Running",
+    "undo": "Resume"
+  },
+  "nearclip": {
+    "source": "export const inside=(z:number,near:number,far:number)=>z>near&&z<far",
+    "expected": "PASS",
+    "file": "src/lib/depth.ts",
+    "test": "return m.inside(4,3,5)&&!m.inside(3,3,5)&&!m.inside(5,3,5)&&!m.inside(2,4,1)&&!m.inside(4,4,4)"
+  },
+  "sheets": {
+    "source": "export const column=(i:number,n:number)=>Math.floor(i/n)",
+    "expected": "FAIL",
+    "file": "src/lib/atlas.ts",
+    "test": "return [0,1,4,5,22].every((n,j)=>m.column(n,4)===[0,1,0,1,2][j])&&m.column(17,1)===0"
+  }
+}

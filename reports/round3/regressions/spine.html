@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Reading Desk</title>
+<style>
+body{margin:0;background:#292322;color:#ffebc8}
+main{height:100svh;min-height:490px;max-width:1260px;margin:auto;box-sizing:border-box;padding:4vmin;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:14px}
+header,footer{font:14px monospace;display:flex;align-items:center;justify-content:space-between;gap:4px;border-top:1px solid;padding-top:1rem}
+h1{font:clamp(41px,7.5vw,11vh)/1 Georgia;letter-spacing:-.05em;margin:0}
+figure{position:relative;margin:0}
+canvas{position:absolute;width:100%;height:100%}
+button{padding:14px 27px;cursor:pointer;font:600 17px system-ui;background:#ffebc8;color:#292322;border:0;border-radius:40px}
+button:focus-visible{outline:2px solid #ffebc8;outline-offset:4px}
+</style></head>
+<body>
+<main>
+ <header>BOOKBINDING / LINEN<span>03</span></header>
+ <h1>The Reading Desk</h1>
+ <figure><canvas aria-label="BOOKBINDING / LINEN"></canvas></figure>
+ <footer><button aria-pressed="false">Reveal</button><output>Rest</output></footer>
+</main>
+<script type="module">
+import * as T from 'three';
+const canvas=document.querySelector('canvas');
+const renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+const scene=new T.Scene(), root=new T.Group();
+root.rotation.set(-.23,-.16,-.12);
+const camera=new T.PerspectiveCamera(35,1,.1,100);
+const sun=new T.DirectionalLight(0xffedce,3.8);
+const rim=new T.DirectionalLight(0xc7e1ff,2.3);
+sun.position.set(4,6,5);
+rim.position.set(-5,1,3);
+scene.add(root,sun,rim,new T.HemisphereLight(0xfffdf1,0x9b988e,1.75));
+function add(parent,geo,color,x,y,z,metal=0,rough=.44){
+  const m=new T.Mesh(geo,new T.MeshStandardMaterial({color,metalness:metal,roughness:rough}));
+  m.position.set(x,y,z);
+  parent.add(m);
+  return m;
+}
+add(root,new T.BoxGeometry(10,7,.15),0x5c3625,0,0,-.4);
+for(let j=0;j<17;j++){
+  add(root,new T.BoxGeometry(10,.012,.01),0x76472b,0,-3.2+j*.4,-.318);
+}
+const book=new T.Group();
+root.add(book);
+add(book,new T.BoxGeometry(2.59,3.64,.12),0x193e39,1.295,0,-.205);
+add(book,new T.BoxGeometry(2.48,3.51,.25),0xffefce,1.24,0,0);
+add(book,new T.BoxGeometry(1.86,.94,.016),0xc79947,1.28,.12,.13,.35);
+const type=document.createElement('canvas');
+type.width=512;type.height=256;
+const ctx=type.getContext('2d');
+ctx.fillStyle='#193e39';ctx.fillRect(0,0,512,256);
+ctx.fillStyle='#ffebb9';ctx.font='italic 86px Georgia';ctx.textAlign='center';
+ctx.fillText('Sylvan',256,130);
+ctx.font='28px Georgia';ctx.fillText('V O L U M E   I',256,195);
+const ink=new T.CanvasTexture(type);
+ink.colorSpace=T.SRGBColorSpace;
+const plate=new T.Mesh(new T.PlaneGeometry(1.77,.86),new T.MeshBasicMaterial({map:ink}));
+plate.position.set(1.28,.12,.143);
+book.add(plate);
+const cover=new T.Group();
+cover.position.z=.218;
+book.add(cover);
+add(cover,new T.BoxGeometry(2.59,3.64,.125),0x1a504a,1.295,0,0);
+for(const x of [.18,.24,2.41])add(cover,new T.BoxGeometry(.022,3.64,.011),0xdeae58,x,0,.064,.3);
+const ring=add(cover,new T.TorusGeometry(.45,.026,12,60),0xf8c877,1.34,.15,.068,.38);
+add(cover,new T.CircleGeometry(.20,48),0xf4be68,1.34,.15,.068,.42);
+const button=document.querySelector('button'),output=document.querySelector('output');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let p=0,goal=0,frame=0;
+function draw(value){
+  p=value;
+  book.position.x=-1.3+1.25*p;
+  cover.rotation.y=-2.89*p;
+  renderer.render(scene,camera);
+}
+function size(){
+  const w=canvas.clientWidth,h=canvas.clientHeight;
+  if(!w||!h)return;
+  renderer.setSize(w,h,false);
+  camera.aspect=w/h;
+  camera.position.z=Math.max(10,11.1/camera.aspect);
+  camera.updateProjectionMatrix();
+  draw(p);
+}
+function settle(){
+  cancelAnimationFrame(frame);
+  draw(goal);
+  output.textContent=goal?'Cover lifted':'Rest';
+}
+button.addEventListener('click',()=>{
+  goal=1-goal;
+  button.setAttribute('aria-pressed',String(Boolean(goal)));
+  const origin=p,start=performance.now(),duration=600*Math.abs(goal-p);
+  cancelAnimationFrame(frame);
+  if(!duration||reduced.matches)return settle();
+  output.textContent='Moving';
+  function tick(t){
+    const u=Math.max(0,(t-start)/duration);
+    if(u>=1)return settle();
+    draw(origin+(goal-origin)*u*u*(3-2*u));
+    frame=requestAnimationFrame(tick);
+  }
+  frame=requestAnimationFrame(tick);
+});
+reduced.addEventListener('change',settle);
+new ResizeObserver(size).observe(canvas);
+canvas.addEventListener('webglcontextrestored',size);
+size();
+</script>
+</body>
+</html>
+

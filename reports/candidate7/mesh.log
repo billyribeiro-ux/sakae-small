@@ -1,0 +1,8 @@
+abacus good True behavior_verified
+abacus bad False activation; interruption state; reduced endpoint
+pressing good True behavior_verified
+pressing bad False endpoint drift
+FAILED pressing ValueError('pressing incomplete negative coverage')
+sundial good True behavior_verified
+sundial bad False return state
+Failures ['pressing']

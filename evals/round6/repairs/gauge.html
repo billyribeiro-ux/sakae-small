@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Test Bench</title>
+<style>
+*{box-sizing:border-box}
+body{background:var(--base);color:var(--ink);font:16px/1.55 system-ui;margin:0}
+main{max-width:1220px;margin:auto;padding:clamp(16px,4vw,56px)}
+header,footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header,output{font:700 .8rem/1.35 ui-monospace,monospace;letter-spacing:.06em}
+header{text-transform:uppercase;border-bottom:1px solid;padding-bottom:1em}
+h1{font:var(--weight,600) clamp(2.6rem,7.2vw,6.7rem)/1 var(--font,system-ui);letter-spacing:-.058em;margin:.26em 0}
+section{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr);gap:4vw;align-items:center;padding:22px 0}
+p{max-width:35ch;margin:1.1rem 0 1.7rem}
+button{background:var(--ink);color:var(--base);font:700 1rem system-ui;cursor:pointer;border:0;border-radius:var(--radius,0);padding:14px 22px}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:5px}
+svg,canvas{display:block;width:100%}
+canvas{height:clamp(290px,49vw,570px)}
+figure{margin:0}
+dialog{border:1px solid var(--ink);background:var(--base);color:var(--ink);padding:clamp(21px,4vw,42px);width:min(90vw,29rem)}
+dialog::backdrop{background:#111b22ba}
+h2{font:500 2.3rem/1.1 var(--font,system-ui);margin:10px 0}
+@media(prefers-reduced-motion:no-preference){dialog[open]{animation:arrive .18s ease-out}@keyframes arrive{from{opacity:0;transform:translateY(10px)}}}
+@media(max-width:740px){
+ section{grid-template-columns:minmax(0,1fr);gap:14px;padding-top:18px}
+ figure{grid-row:1}
+ canvas{height:min(85vw,43svh)}
+ svg{max-height:42svh}
+ p{margin:.55em 0 1em}
+ footer{gap:9px}
+}
+:root{--base:#193233;--ink:#ffefbb;--radius:4px;}
+
+</style></head>
+<body>
+<main>
+<header><strong>Hydraulics laboratory</strong><span>A · 02</span></header>
+<section>
+<article><h1>Test Bench</h1><p>Run the pressure test and watch the needle travel from the idle stop to the high-pressure band.</p>
+<footer><button type="button" aria-pressed="false">Pressurize</button><output></output></footer></article>
+<figure><svg role="img" aria-label="Brass pressure dial" viewBox="0 0 440 380">
+        <defs><linearGradient id="rim" x2="1" y2="1"><stop stop-color="#b47631"/><stop offset=".5" stop-color="#ffe5a1"/><stop offset="1" stop-color="#93571b"/></linearGradient></defs>
+        <circle cx="220" cy="190" r="184" fill="url(#rim)"/><circle cx="220" cy="190" r="168" fill="#fff1c9" stroke="#432c1c" stroke-width="8"/>
+        <path d="M310 100 A127 127 0 0 1 342 225" stroke="#ca411b" stroke-width="18" fill="none"/>
+        <g id="marks" stroke="#2c3631"/>
+        <g fill="#263935" text-anchor="middle" font-family="monospace" font-weight="700" font-size="18"><text x="132" y="237">0</text><text x="220" y="101">5</text><text x="310" y="237">10</text><text x="220" y="290">BAR</text></g>
+        <path id="dial" d="M220 46L230 220L210 220Z" fill="#ae3218"/>
+        <circle cx="220" cy="190" r="18" fill="url(#rim)" stroke="#5c361b" stroke-width="4"/>
+        </svg></figure>
+</section>
+</main>
+
+<script type="module">
+const control=document.querySelector('main button');
+const status=document.querySelector('output');
+
+const marks=document.querySelector('#marks');
+for(let i=0;i<=50;i++){
+ const tick=document.createElementNS(marks.namespaceURI,'path');
+ tick.setAttribute('d','M220 45v'+(i%5?11:27));
+ tick.setAttribute('transform','rotate('+(-120+4.8*i)+' 220 190)');
+ tick.setAttribute('stroke-width',i%5?'2':'4');
+ marks.append(tick);
+}
+const hand=document.querySelector('#dial');
+function draw(p){hand.setAttribute('transform','rotate('+(-120+240*p)+' 220 190)')}
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+const state={f:0};
+let expanded=false;
+const motion=window.gsap.to(state,{f:1,duration:.65,ease:"power1.inOut",paused:true,onUpdate:()=>draw(state.f)});
+draw(0);
+function setPosition(){
+ if(reduce.matches){motion.pause().progress(+expanded);draw(+expanded)}
+ else if(expanded)motion.play();
+ else motion.reverse();
+}
+reduce.addEventListener('change',setPosition);
+control.addEventListener('click',()=>{
+ expanded=!expanded;
+ control.setAttribute('aria-pressed',String(expanded));
+ status.value=expanded?'Pressure set':'At rest';
+ setPosition();
+});
+</script>
+</body></html>

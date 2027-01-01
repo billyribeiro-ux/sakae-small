@@ -1,0 +1,67 @@
+{
+  "binding": "534bac85c455b4b9d9f2d325e58121dcfd53ed2b7fc6e0bf90245783cfb71663",
+  "doc": {
+    "runs": [
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "dialog focus",
+          "open color-contrast",
+          "dismiss"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "florist-chromium-360-motion-initial.png",
+            "sha256": "cbb843e34c85003be0f1bddd71088817f5dc38780d7e85641c493ea9599951c1"
+          },
+          "end": {
+            "file": "florist-chromium-360-motion-end.png",
+            "sha256": "c5b3823e7039e4caad9a7b1c68124bb498292e4d73950a5664121329f3ac4f2b"
+          }
+        },
+        "audits": {
+          "initial": [],
+          "open": [
+            {
+              "rule": "color-contrast",
+              "nodes": [
+                {
+                  "target": [
+                    "#modalTitle"
+                  ],
+                  "ratio": 2.72
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "dialog focus",
+          "dismiss"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "florist-chromium-360-still-initial.png",
+            "sha256": "cbb843e34c85003be0f1bddd71088817f5dc38780d7e85641c493ea9599951c1"
+          },
+          "end": {
+            "file": "florist-chromium-360-still-end.png",
+            "sha256": "8a6c1300759e789e42d4902f6af309864e8de5e8e591ce1ffc3690add1d1801f"
+          }
+        }
+      }
+    ],
+    "warnings": []
+  }
+}

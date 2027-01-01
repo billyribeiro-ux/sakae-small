@@ -1,0 +1,352 @@
+{
+  "binding": "e22031cee3bb263f5ce34981eb64300e989d71e2df2e63ffef932da4f981fbb7",
+  "doc": {
+    "runs": [
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": false,
+        "issues": [],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "compass-chromium-360-motion-initial.png",
+            "sha256": "07eac6199e672ef4fc773d1fafaa5d17cdc18574ce7600a1740c1c2f1ead9439"
+          },
+          "mid": {
+            "file": "compass-chromium-360-motion-mid.png",
+            "sha256": "dbb72127f85fb2f12c4ed3269d68521c5f388003128e33dc48233839e65959ae"
+          },
+          "end": {
+            "file": "compass-chromium-360-motion-end.png",
+            "sha256": "07eac6199e672ef4fc773d1fafaa5d17cdc18574ce7600a1740c1c2f1ead9439"
+          },
+          "returning": {
+            "file": "compass-chromium-360-motion-returning.png",
+            "sha256": "7da0a656ee06a12f87da938e9798aca4cb0e2e340408524a559513cfc0000de3"
+          },
+          "recovered": {
+            "file": "compass-chromium-360-motion-recovered.png",
+            "sha256": "07eac6199e672ef4fc773d1fafaa5d17cdc18574ce7600a1740c1c2f1ead9439"
+          },
+          "back": {
+            "file": "compass-chromium-360-motion-back.png",
+            "sha256": "07eac6199e672ef4fc773d1fafaa5d17cdc18574ce7600a1740c1c2f1ead9439"
+          }
+        },
+        "clip": {
+          "x": 16.203125,
+          "y": 71.1875,
+          "width": 327.59375,
+          "height": 184.265625
+        },
+        "audits": {
+          "initial": [],
+          "end": []
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 1280,
+        "reduced": false,
+        "issues": [],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "compass-chromium-1280-motion-initial.png",
+            "sha256": "256564b9b11d04e245e61200a43e061763c88dd26f81ac60d1f3e8133369ee29"
+          },
+          "mid": {
+            "file": "compass-chromium-1280-motion-mid.png",
+            "sha256": "bd588858e97a94b8efdb11f5c426a094abe8a216becf295f361da11ac2bfcd3a"
+          },
+          "end": {
+            "file": "compass-chromium-1280-motion-end.png",
+            "sha256": "256564b9b11d04e245e61200a43e061763c88dd26f81ac60d1f3e8133369ee29"
+          },
+          "returning": {
+            "file": "compass-chromium-1280-motion-returning.png",
+            "sha256": "0919665ed76e283bc381f8819fcff0781b32308e0067680baf02c244a6b2d71e"
+          },
+          "recovered": {
+            "file": "compass-chromium-1280-motion-recovered.png",
+            "sha256": "256564b9b11d04e245e61200a43e061763c88dd26f81ac60d1f3e8133369ee29"
+          },
+          "back": {
+            "file": "compass-chromium-1280-motion-back.png",
+            "sha256": "256564b9b11d04e245e61200a43e061763c88dd26f81ac60d1f3e8133369ee29"
+          }
+        },
+        "clip": {
+          "x": 265,
+          "y": 146.15625,
+          "width": 750,
+          "height": 421.875
+        },
+        "audits": {
+          "initial": [],
+          "end": []
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": true,
+        "issues": [],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "compass-chromium-360-still-initial.png",
+            "sha256": "07eac6199e672ef4fc773d1fafaa5d17cdc18574ce7600a1740c1c2f1ead9439"
+          },
+          "early": {
+            "file": "compass-chromium-360-still-early.png",
+            "sha256": "07eac6199e672ef4fc773d1fafaa5d17cdc18574ce7600a1740c1c2f1ead9439"
+          },
+          "end": {
+            "file": "compass-chromium-360-still-end.png",
+            "sha256": "07eac6199e672ef4fc773d1fafaa5d17cdc18574ce7600a1740c1c2f1ead9439"
+          },
+          "back": {
+            "file": "compass-chromium-360-still-back.png",
+            "sha256": "07eac6199e672ef4fc773d1fafaa5d17cdc18574ce7600a1740c1c2f1ead9439"
+          }
+        },
+        "clip": {
+          "x": 16.203125,
+          "y": 71.1875,
+          "width": 327.59375,
+          "height": 184.265625
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 360,
+        "reduced": false,
+        "issues": [],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "compass-firefox-360-motion-initial.png",
+            "sha256": "d31c8be01f1467615c0b47ede80b4d3689cdd4b2773a6b2e21c205e765023749"
+          },
+          "mid": {
+            "file": "compass-firefox-360-motion-mid.png",
+            "sha256": "dbcd64ad68222f7dd9ab12067c43e098057dd0bd8c018a84f7f6fa5c7ec65838"
+          },
+          "end": {
+            "file": "compass-firefox-360-motion-end.png",
+            "sha256": "d31c8be01f1467615c0b47ede80b4d3689cdd4b2773a6b2e21c205e765023749"
+          },
+          "returning": {
+            "file": "compass-firefox-360-motion-returning.png",
+            "sha256": "9f5156c1653d270c5c63755983fa5edc90cd306698b5277fe539d3c5b0552df9"
+          },
+          "recovered": {
+            "file": "compass-firefox-360-motion-recovered.png",
+            "sha256": "d31c8be01f1467615c0b47ede80b4d3689cdd4b2773a6b2e21c205e765023749"
+          },
+          "back": {
+            "file": "compass-firefox-360-motion-back.png",
+            "sha256": "d31c8be01f1467615c0b47ede80b4d3689cdd4b2773a6b2e21c205e765023749"
+          }
+        },
+        "clip": {
+          "x": 16.200000762939453,
+          "y": 73.19999694824219,
+          "width": 327.6000175476074,
+          "height": 184.28334045410156
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 1280,
+        "reduced": false,
+        "issues": [],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "compass-firefox-1280-motion-initial.png",
+            "sha256": "579e93d577cb38512cefccc221399b88fef443436b88c2644dec09711a962589"
+          },
+          "mid": {
+            "file": "compass-firefox-1280-motion-mid.png",
+            "sha256": "99af1546339d447abf29e8fc850ad2a4f0f0325ab21ab69b726d053d50a0ea4f"
+          },
+          "end": {
+            "file": "compass-firefox-1280-motion-end.png",
+            "sha256": "579e93d577cb38512cefccc221399b88fef443436b88c2644dec09711a962589"
+          },
+          "returning": {
+            "file": "compass-firefox-1280-motion-returning.png",
+            "sha256": "0d6ad8aa693dee0daf62917061e7ac244fc1d4838c5b6a8c493d94ebb5b453dd"
+          },
+          "recovered": {
+            "file": "compass-firefox-1280-motion-recovered.png",
+            "sha256": "579e93d577cb38512cefccc221399b88fef443436b88c2644dec09711a962589"
+          },
+          "back": {
+            "file": "compass-firefox-1280-motion-back.png",
+            "sha256": "579e93d577cb38512cefccc221399b88fef443436b88c2644dec09711a962589"
+          }
+        },
+        "clip": {
+          "x": 265,
+          "y": 148.1666717529297,
+          "width": 750,
+          "height": 421.88331604003906
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 360,
+        "reduced": true,
+        "issues": [],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "compass-firefox-360-still-initial.png",
+            "sha256": "d31c8be01f1467615c0b47ede80b4d3689cdd4b2773a6b2e21c205e765023749"
+          },
+          "early": {
+            "file": "compass-firefox-360-still-early.png",
+            "sha256": "d31c8be01f1467615c0b47ede80b4d3689cdd4b2773a6b2e21c205e765023749"
+          },
+          "end": {
+            "file": "compass-firefox-360-still-end.png",
+            "sha256": "d31c8be01f1467615c0b47ede80b4d3689cdd4b2773a6b2e21c205e765023749"
+          },
+          "back": {
+            "file": "compass-firefox-360-still-back.png",
+            "sha256": "d31c8be01f1467615c0b47ede80b4d3689cdd4b2773a6b2e21c205e765023749"
+          }
+        },
+        "clip": {
+          "x": 16.200000762939453,
+          "y": 73.19999694824219,
+          "width": 327.6000175476074,
+          "height": 184.28334045410156
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 360,
+        "reduced": false,
+        "issues": [],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "compass-webkit-360-motion-initial.png",
+            "sha256": "6346733644edeca914bfd2f35a7b6b222ea537332193d0b9369012520148c32b"
+          },
+          "mid": {
+            "file": "compass-webkit-360-motion-mid.png",
+            "sha256": "97e6faaf844f9a1d18f3ebe3b4f4cde4edfd4af07e3374de1ef9392bdf43c462"
+          },
+          "end": {
+            "file": "compass-webkit-360-motion-end.png",
+            "sha256": "6346733644edeca914bfd2f35a7b6b222ea537332193d0b9369012520148c32b"
+          },
+          "returning": {
+            "file": "compass-webkit-360-motion-returning.png",
+            "sha256": "fe63659275f1e7d7f272635d3265192a311c7671ec80169e867fc92904de4573"
+          },
+          "recovered": {
+            "file": "compass-webkit-360-motion-recovered.png",
+            "sha256": "6346733644edeca914bfd2f35a7b6b222ea537332193d0b9369012520148c32b"
+          },
+          "back": {
+            "file": "compass-webkit-360-motion-back.png",
+            "sha256": "6346733644edeca914bfd2f35a7b6b222ea537332193d0b9369012520148c32b"
+          }
+        },
+        "clip": {
+          "x": 16.203125,
+          "y": 71.1875,
+          "width": 327.59375,
+          "height": 184.265625
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 1280,
+        "reduced": false,
+        "issues": [],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "compass-webkit-1280-motion-initial.png",
+            "sha256": "7f72e1eeaadd7e7769331abef990a589abbcddbf83ca586f2f1e2b15cb0ee6c0"
+          },
+          "mid": {
+            "file": "compass-webkit-1280-motion-mid.png",
+            "sha256": "75a915944800bb7f10d46503d77de332a3c1a43fb32cf0962f6753417045236f"
+          },
+          "end": {
+            "file": "compass-webkit-1280-motion-end.png",
+            "sha256": "7f72e1eeaadd7e7769331abef990a589abbcddbf83ca586f2f1e2b15cb0ee6c0"
+          },
+          "returning": {
+            "file": "compass-webkit-1280-motion-returning.png",
+            "sha256": "fa29604d69f91b1b5f9a759d4e91b54db4cc39759a87407251d6037dab548c82"
+          },
+          "recovered": {
+            "file": "compass-webkit-1280-motion-recovered.png",
+            "sha256": "7f72e1eeaadd7e7769331abef990a589abbcddbf83ca586f2f1e2b15cb0ee6c0"
+          },
+          "back": {
+            "file": "compass-webkit-1280-motion-back.png",
+            "sha256": "7f72e1eeaadd7e7769331abef990a589abbcddbf83ca586f2f1e2b15cb0ee6c0"
+          }
+        },
+        "clip": {
+          "x": 265,
+          "y": 146.15625,
+          "width": 750,
+          "height": 421.875
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 360,
+        "reduced": true,
+        "issues": [],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "compass-webkit-360-still-initial.png",
+            "sha256": "6346733644edeca914bfd2f35a7b6b222ea537332193d0b9369012520148c32b"
+          },
+          "early": {
+            "file": "compass-webkit-360-still-early.png",
+            "sha256": "6346733644edeca914bfd2f35a7b6b222ea537332193d0b9369012520148c32b"
+          },
+          "end": {
+            "file": "compass-webkit-360-still-end.png",
+            "sha256": "6346733644edeca914bfd2f35a7b6b222ea537332193d0b9369012520148c32b"
+          },
+          "back": {
+            "file": "compass-webkit-360-still-back.png",
+            "sha256": "6346733644edeca914bfd2f35a7b6b222ea537332193d0b9369012520148c32b"
+          }
+        },
+        "clip": {
+          "x": 16.203125,
+          "y": 71.1875,
+          "width": 327.59375,
+          "height": 184.265625
+        }
+      }
+    ],
+    "warnings": []
+  }
+}

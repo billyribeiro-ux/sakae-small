@@ -1,0 +1,123 @@
+build existing 1391 2048
+step 512 8 18871711232
+bug_fix existing 1785 2048
+step 512 8 18938833486
+build existing 0 True cargo_test_ok
+build existing 1 True cargo_test_ok
+build existing 2 True cargo_test_ok
+build existing 3 False cargo_test_failed
+build existing 4 True cargo_test_ok
+build existing 5 True cargo_test_ok
+build existing 6 True cargo_test_ok
+build existing 7 True cargo_test_ok
+bug_fix existing 0 True cargo_test_ok
+bug_fix existing 1 False upload_contract_failed
+bug_fix existing 2 True cargo_test_ok
+bug_fix existing 3 True cargo_test_ok
+bug_fix existing 4 True cargo_test_ok
+bug_fix existing 5 True cargo_test_ok
+bug_fix existing 6 True cargo_test_ok
+bug_fix existing 7 True cargo_test_ok
+{'build': {'existing': 7}, 'bug_fix': {'existing': 7}}
+build existing 1391 2048
+step 512 8 18804602780
+step 1024 8 18871711644
+step 1536 1 18036579414
+bug_fix existing 1785 2048
+step 512 8 18871725214
+step 1024 8 18938833934
+build existing 0 True cargo_test_ok
+build existing 1 True cargo_test_ok
+build existing 2 True cargo_test_ok
+build existing 3 True cargo_test_ok
+build existing 4 True cargo_test_ok
+build existing 5 False cargo_test_failed
+build existing 6 False cargo_test_failed
+build existing 7 True cargo_test_ok
+bug_fix existing 0 True cargo_test_ok
+bug_fix existing 1 False upload_contract_failed
+bug_fix existing 2 True cargo_test_ok
+bug_fix existing 3 True cargo_test_ok
+bug_fix existing 4 True cargo_test_ok
+bug_fix existing 5 True cargo_test_ok
+bug_fix existing 6 True cargo_test_ok
+bug_fix existing 7 True cargo_test_ok
+{'build': {'existing': 6}, 'bug_fix': {'existing': 7}}
+build existing 1391 2048
+step 512 8 18894087110
+step 1024 8 18894087202
+step 1536 8 18961195974
+bug_fix existing 1785 2048
+step 512 8 18961207754
+step 1024 8 19028316710
+step 1536 8 19028316618
+step 2048 8 19095425482
+build existing 0 True cargo_test_ok
+build existing 1 True cargo_test_ok
+build existing 2 True cargo_test_ok
+build existing 3 True cargo_test_ok
+build existing 4 True cargo_test_ok
+build existing 5 True cargo_test_ok
+build existing 6 True cargo_test_ok
+build existing 7 True cargo_test_ok
+bug_fix existing 0 True cargo_test_ok
+bug_fix existing 1 True cargo_test_ok
+bug_fix existing 2 True cargo_test_ok
+bug_fix existing 3 False upload_contract_failed
+bug_fix existing 4 True cargo_test_ok
+bug_fix existing 5 True cargo_test_ok
+bug_fix existing 6 True cargo_test_ok
+bug_fix existing 7 True cargo_test_ok
+{'build': {'existing': 8}, 'bug_fix': {'existing': 7}}
+build existing 1391 2048
+step 512 8 18826977786
+step 1024 8 18894086650
+step 1536 8 18894086650
+step 2048 8 18961195514
+bug_fix existing 1785 2048
+step 512 8 18961207294
+step 1024 8 18961207294
+step 1536 8 19028316158
+step 2048 8 19028316158
+step 2560 8 19095425022
+step 3072 1 18316215186
+build existing 0 True cargo_test_ok
+build existing 1 True cargo_test_ok
+build existing 2 True cargo_test_ok
+build existing 3 False cargo_test_failed
+build existing 4 True cargo_test_ok
+build existing 5 True cargo_test_ok
+build existing 6 True cargo_test_ok
+build existing 7 True cargo_test_ok
+bug_fix existing 0 True cargo_test_ok
+bug_fix existing 1 True cargo_test_ok
+bug_fix existing 2 True cargo_test_ok
+bug_fix existing 3 True cargo_test_ok
+bug_fix existing 4 True cargo_test_ok
+bug_fix existing 5 True cargo_test_ok
+bug_fix existing 6 True cargo_test_ok
+bug_fix existing 7 True cargo_test_ok
+{'build': {'existing': 7}, 'bug_fix': {'existing': 8}}
+Retries 7 ['20270125-build-existing-3', '20270125-bug_fix-existing-1', '20270127-build-existing-5', '20270127-build-existing-6', '20270127-bug_fix-existing-1', '20270129-bug_fix-existing-3', '20270131-build-existing-3']
+step 512 7 18947102736
+step 1024 7 18947102736
+step 1536 7 18947102736
+step 2048 7 19005822992
+step 2560 7 19005822992
+20270125-build-existing-3 544 stop
+20270127-build-existing-6 549 stop
+20270131-build-existing-3 552 stop
+20270127-build-existing-5 576 stop
+step 3072 3 18403378043
+20270129-bug_fix-existing-3 709 stop
+20270127-bug_fix-existing-1 710 stop
+step 3584 1 18063779760
+20270125-bug_fix-existing-1 764 stop
+20270125-build-existing-3 False cargo_test_failed
+20270125-bug_fix-existing-1 True cargo_test_ok
+20270127-build-existing-5 True cargo_test_ok
+20270127-build-existing-6 True cargo_test_ok
+20270127-bug_fix-existing-1 True cargo_test_ok
+20270129-bug_fix-existing-3 False upload_contract_failed
+20270131-build-existing-3 True cargo_test_ok
+{'20270125-build-existing': (7, 7), '20270125-bug_fix-existing': (7, 8), '20270127-build-existing': (6, 8), '20270127-bug_fix-existing': (7, 8), '20270129-build-existing': (8, 8), '20270129-bug_fix-existing': (7, 7), '20270131-build-existing': (7, 8), '20270131-bug_fix-existing': (8, 8)}

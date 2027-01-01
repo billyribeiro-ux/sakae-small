@@ -1,0 +1,27 @@
+{
+  "run": {
+    "start": "2027-01-01T19:38:43.167523+00:00",
+    "name": "sakae-r6-smoke-1798832323",
+    "mode": "--smoke-only",
+    "bundle": {
+      "archive": "4451bebdc696bf21b20b57b0dd55bc4c27a39abc894624c835a32ffa2f75e2c4",
+      "manifest": "f226fd2eeb87c65cb8c60fc8966aea1562df46590272efcac4cb764bd6a59996",
+      "worker": "sha256:8a26881bb4355f918a144ced4eb4e972aa5210bce96e1fc53b881940a03014a9",
+      "launcher": "a3feff1d0082f8839a4b8df1211733eaa895f8018085bec7c37d9eb4822a6356"
+    },
+    "rate": 3.19,
+    "limit_seconds": 4200,
+    "gpu": "NVIDIA H100 NVL",
+    "image": "runpod/pytorch:3.1.1-cu1320-torch2150-ubuntu2404",
+    "training": false,
+    "terminated": true,
+    "ended": "2027-01-01T19:46:56.810876+00:00",
+    "elapsed": 493.64077087499027,
+    "estimated": 0.437420571969783
+  },
+  "log_sha256": "f278d3668f75d7de5fa3e9b4f5efe0d064bb826d492233a73e926f73eb4aaef2",
+  "evidence": [
+    "Verified teardown 493.64077087499027 0.437420571969783",
+    "subprocess.TimeoutExpired (SSH command omitted)"
+  ]
+}

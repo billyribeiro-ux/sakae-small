@@ -1,0 +1,41 @@
+{
+  "confirm": {
+    "base": {
+      "jack": "The saddle and piston float above the cylinder at full travel. The plate appears below the saddle.",
+      "snail": "The foot floats below the shell. The eye stalks and flowers are missing.",
+      "windmill": "The three bars are parallel and detach from the hub. They do not form a rotor.",
+      "drawer": "The drawer travels beside the cabinet. The blue folder is missing."
+    },
+    "prior": {
+      "jack": "The piston and plate separate from the body and saddle.",
+      "windmill": "The bars detach when turning. There is no radial three-blade rotor."
+    },
+    "current": {
+      "sub": "The yellow body and blue windows move. A recognizable propeller is missing and the thin lower parts are detached.",
+      "compass": "The dial, circular rim and tick marks are missing. The small crossed lines do not read as a needle.",
+      "windmill": "The blue bars are parallel and separate from the hub. The white tower is missing.",
+      "drawer": "The drawer moves along the right side of the cabinet and never enters it."
+    }
+  },
+  "agent": {
+    "base": {
+      "rocket": "The nose, body, fins and window look like disconnected shapes.",
+      "carriage": "The carriage has no recognizable rail or blue lens. Parts are suspended around it.",
+      "liftkite": "The rising group lacks the diamond outline and attached ribbon."
+    },
+    "prior": {
+      "oven": "Three round buns ride on the tray. The bright trim around the opening is missing."
+    },
+    "current": {
+      "delivery": "The envelope moves to the slot. The flap has almost no contrast against the envelope."
+    }
+  },
+  "repair": {
+    "base": {
+      "wheel": "The wheel and spokes rotate. A distinct stationary pointer is missing."
+    },
+    "current": {
+      "oven": "The yellow block slides correctly, but there are no three separate buns or bright oven trim."
+    }
+  }
+}

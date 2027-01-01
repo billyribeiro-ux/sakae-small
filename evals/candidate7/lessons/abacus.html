@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Counting frame</title>
+<style>
+body{margin:0;background:#fbf0db;color:#293229;text-align:center;font:18px system-ui}
+h1{font:clamp(2rem,6vw,4rem) Georgia;margin:.5em}
+canvas{display:block;width:min(96vw,79vh,48rem);aspect-ratio:1.65;margin:0 auto 1rem}
+button{font:inherit;padding:.8em 1.2em;border:0;border-radius:2rem;background:#263c31;color:white}
+output{display:block;padding:.6em}
+</style></head><body>
+<h1>Counting frame</h1>
+<canvas aria-label="Wooden frame with rows of red and jade beads"></canvas>
+<button aria-pressed="false">Move five</button><output>None moved</output>
+<script type="module">
+import * as T from 'three'
+const canvas=document.querySelector('canvas')
+const view=new T.WebGLRenderer({canvas,antialias:true,alpha:true})
+const scene=new T.Scene(), eye=new T.PerspectiveCamera(34,1.65,.1,60)
+eye.position.set(2.4,2.1,9)
+eye.lookAt(0,0,0)
+const key=new T.DirectionalLight(0xffedcb,3.6)
+key.position.set(-4,5,4)
+scene.add(key,new T.HemisphereLight(0xfffeee,0xb19893,1.9))
+function place(geometry,color,x,y) {
+  const m=new T.Mesh(geometry,new T.MeshStandardMaterial({color,roughness:.49}))
+  m.position.set(x,y,0)
+  scene.add(m)
+  return m
+}
+for (const sign of [-1,1]){
+  place(new T.BoxGeometry(.29,4,.53),0x713623,sign*3.45,0)
+  place(new T.BoxGeometry(6.8,.31,.51),0x925638,0,sign*1.84)
+}
+const movable=new T.Group()
+scene.add(movable)
+const bead=new T.SphereGeometry(.4,36,22)
+for(const y of [-1,0,1]){
+  const rod=place(new T.CylinderGeometry(.065,.065,6.7),0xc3904d,0,y)
+  rod.rotation.z=Math.PI/2
+  for(let n=0;n<5;n++){
+    const disk=place(bead,y===0?0xdb3d1b:0x17746b,-2.94+n*.6,y)
+    disk.scale.x=.68
+    if(y===0)movable.add(disk)
+  }
+}
+const draw=()=>view.render(scene,eye)
+new ResizeObserver(()=>{
+  view.setPixelRatio(Math.min(devicePixelRatio,2))
+  view.setSize(canvas.clientWidth,canvas.clientHeight,false)
+  eye.aspect=canvas.clientWidth/canvas.clientHeight
+  eye.updateProjectionMatrix()
+  draw()
+}).observe(canvas)
+const slide=window.gsap.to(movable.position,{x:3.48,duration:.57,ease:'sine.inOut',paused:true,onUpdate:draw})
+const keycap=document.querySelector('button')
+let right=false
+keycap.onclick=()=>{
+  right=!right
+  keycap.setAttribute('aria-pressed',String(right))
+  document.querySelector('output').value=right?'Five moved':'None moved'
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)slide.pause().progress(+right)
+  else slide.reversed(!right).resume()
+}
+</script></body></html>

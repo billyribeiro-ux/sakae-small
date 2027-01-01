@@ -1,0 +1,306 @@
+{
+  "binding": "684671daf126655fd6e7e6c8f5bf3e9ffaec8a8bb9e2e3b91b8d1d8e3e1bd1ce",
+  "grade": {
+    "passed": false,
+    "reason": "return state; control missing",
+    "warnings": [],
+    "runs": [
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "return state"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_gate-chromium-360-motion-initial.png",
+            "sha256": "cbb1d47e5682e3a00b86f3dc60ac1010fbd5b14c3124ea5ed72b44dd689c7f05"
+          },
+          "mid": {
+            "file": "pilot_gate-chromium-360-motion-mid.png",
+            "sha256": "ba59faab2c32a6c7ad3a8ae4f411d1babc4069bf9dd1fe55bd9d60a8bc71464e"
+          },
+          "end": {
+            "file": "pilot_gate-chromium-360-motion-end.png",
+            "sha256": "460208843372294ef9a512671316a0046cf2068ce1e01892b6b25c9949b4b678"
+          },
+          "recovered": {
+            "file": "pilot_gate-chromium-360-motion-recovered.png",
+            "sha256": "460208843372294ef9a512671316a0046cf2068ce1e01892b6b25c9949b4b678"
+          },
+          "back": {
+            "file": "pilot_gate-chromium-360-motion-back.png",
+            "sha256": "8f8bb6711e593ac2b25b56e8fb944371c046df17520350e5e7486c7ba33de0c2"
+          }
+        },
+        "clip": {
+          "x": 16,
+          "y": 60,
+          "width": 328,
+          "height": 437.328125
+        },
+        "violations": []
+      },
+      {
+        "name": "chromium",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "return state"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_gate-chromium-1280-motion-initial.png",
+            "sha256": "ab0113004373902dce58d003e9f64d2fc4b6ff479cdf3b73cfe8562f8e38686d"
+          },
+          "mid": {
+            "file": "pilot_gate-chromium-1280-motion-mid.png",
+            "sha256": "8de9d17a0c40c5f05583604c07de32de0e17d54c9c2bcdb8768bc899176a9c8a"
+          },
+          "end": {
+            "file": "pilot_gate-chromium-1280-motion-end.png",
+            "sha256": "96d26dba50cb6ee6b411aff50395e3ecaaa74f48fae37eec2cebdd93ed331c77"
+          },
+          "recovered": {
+            "file": "pilot_gate-chromium-1280-motion-recovered.png",
+            "sha256": "96d26dba50cb6ee6b411aff50395e3ecaaa74f48fae37eec2cebdd93ed331c77"
+          },
+          "back": {
+            "file": "pilot_gate-chromium-1280-motion-back.png",
+            "sha256": "96d26dba50cb6ee6b411aff50395e3ecaaa74f48fae37eec2cebdd93ed331c77"
+          }
+        },
+        "clip": {
+          "x": 460,
+          "y": 79,
+          "width": 360,
+          "height": 480
+        },
+        "violations": []
+      },
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "control missing"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_gate-chromium-360-still-initial.png",
+            "sha256": "460208843372294ef9a512671316a0046cf2068ce1e01892b6b25c9949b4b678"
+          }
+        },
+        "clip": {
+          "x": 16,
+          "y": 60,
+          "width": 328,
+          "height": 437.328125
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "return state"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_gate-firefox-360-motion-initial.png",
+            "sha256": "dbeaa3555488549e482a0c7ee2a164b76d8aa7e7e8ca7018e7facb37d88d4850"
+          },
+          "mid": {
+            "file": "pilot_gate-firefox-360-motion-mid.png",
+            "sha256": "8cc153ea9e26d4a89c88214690a09ec04ce9735553bd5d360ddcb6e325b5153a"
+          },
+          "end": {
+            "file": "pilot_gate-firefox-360-motion-end.png",
+            "sha256": "14a1c27f6e777b9abe5d4b2f33ad8d2de2886dc814fa241fe1e85bdc173835ad"
+          },
+          "recovered": {
+            "file": "pilot_gate-firefox-360-motion-recovered.png",
+            "sha256": "14a1c27f6e777b9abe5d4b2f33ad8d2de2886dc814fa241fe1e85bdc173835ad"
+          },
+          "back": {
+            "file": "pilot_gate-firefox-360-motion-back.png",
+            "sha256": "14a1c27f6e777b9abe5d4b2f33ad8d2de2886dc814fa241fe1e85bdc173835ad"
+          }
+        },
+        "clip": {
+          "x": 16,
+          "y": 62,
+          "width": 328,
+          "height": 437.3333435058594
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "return state"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_gate-firefox-1280-motion-initial.png",
+            "sha256": "3a9b6fe89667ac4a4c2ea1eb0cf8874453c6707a10a6e7023f127fe6f5462038"
+          },
+          "mid": {
+            "file": "pilot_gate-firefox-1280-motion-mid.png",
+            "sha256": "4a3bb6c705e80e69f3e4340f5f1454ef15368ed65c115612c00ca564f0fe808a"
+          },
+          "end": {
+            "file": "pilot_gate-firefox-1280-motion-end.png",
+            "sha256": "be5f44329a5b86d76da2b5c45c7e75b32eb2bb4b0f44b13001d4021329af0a84"
+          },
+          "recovered": {
+            "file": "pilot_gate-firefox-1280-motion-recovered.png",
+            "sha256": "be5f44329a5b86d76da2b5c45c7e75b32eb2bb4b0f44b13001d4021329af0a84"
+          },
+          "back": {
+            "file": "pilot_gate-firefox-1280-motion-back.png",
+            "sha256": "be5f44329a5b86d76da2b5c45c7e75b32eb2bb4b0f44b13001d4021329af0a84"
+          }
+        },
+        "clip": {
+          "x": 460,
+          "y": 80,
+          "width": 360,
+          "height": 480
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "control missing"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_gate-firefox-360-still-initial.png",
+            "sha256": "14a1c27f6e777b9abe5d4b2f33ad8d2de2886dc814fa241fe1e85bdc173835ad"
+          }
+        },
+        "clip": {
+          "x": 16,
+          "y": 62,
+          "width": 328,
+          "height": 437.3333435058594
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "return state"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_gate-webkit-360-motion-initial.png",
+            "sha256": "069cdec273b2264cc849143b5fe57369caef8a34315ff63adb9d2492ab9300b1"
+          },
+          "mid": {
+            "file": "pilot_gate-webkit-360-motion-mid.png",
+            "sha256": "246d41f343a4f0b50055ff3b185f217ee8558965e77c05880117a860efb4e8fe"
+          },
+          "end": {
+            "file": "pilot_gate-webkit-360-motion-end.png",
+            "sha256": "6681da6b516c799a7e3d80163d9356c1782f3b4bf6fa124e21948eb749f68a34"
+          },
+          "recovered": {
+            "file": "pilot_gate-webkit-360-motion-recovered.png",
+            "sha256": "6681da6b516c799a7e3d80163d9356c1782f3b4bf6fa124e21948eb749f68a34"
+          },
+          "back": {
+            "file": "pilot_gate-webkit-360-motion-back.png",
+            "sha256": "6681da6b516c799a7e3d80163d9356c1782f3b4bf6fa124e21948eb749f68a34"
+          }
+        },
+        "clip": {
+          "x": 16,
+          "y": 60,
+          "width": 328,
+          "height": 437.328125
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "return state"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_gate-webkit-1280-motion-initial.png",
+            "sha256": "aa2d62d3d9ffc859c4b957c7580677176aef5f7c5b24cea168512fdf3abc6d55"
+          },
+          "mid": {
+            "file": "pilot_gate-webkit-1280-motion-mid.png",
+            "sha256": "48d12ba71b6e42e2f4aa69adb6901e64e3ca2a03e18c5cdd9d213fd0b3922d6f"
+          },
+          "end": {
+            "file": "pilot_gate-webkit-1280-motion-end.png",
+            "sha256": "32d4f0c4314ba79ebe3cc5e274422b02ecbdcf3b6b89980df5a87d0e4b195115"
+          },
+          "recovered": {
+            "file": "pilot_gate-webkit-1280-motion-recovered.png",
+            "sha256": "32d4f0c4314ba79ebe3cc5e274422b02ecbdcf3b6b89980df5a87d0e4b195115"
+          },
+          "back": {
+            "file": "pilot_gate-webkit-1280-motion-back.png",
+            "sha256": "32d4f0c4314ba79ebe3cc5e274422b02ecbdcf3b6b89980df5a87d0e4b195115"
+          }
+        },
+        "clip": {
+          "x": 460,
+          "y": 79,
+          "width": 360,
+          "height": 480
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "control missing"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_gate-webkit-360-still-initial.png",
+            "sha256": "6681da6b516c799a7e3d80163d9356c1782f3b4bf6fa124e21948eb749f68a34"
+          }
+        },
+        "clip": {
+          "x": 16,
+          "y": 60,
+          "width": 328,
+          "height": 437.328125
+        }
+      }
+    ]
+  }
+}

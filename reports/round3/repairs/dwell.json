@@ -1,0 +1,22 @@
+{
+  "verdict": "FAIL",
+  "escalation_reason": null,
+  "findings": [
+    {
+      "file": "src/lib/stay.ts",
+      "line": 1,
+      "severity": "blocker",
+      "title": "Closed upper bound",
+      "evidence": "at<=end",
+      "impact": "The closing instant remains active. An empty interval also admits its single timestamp."
+    }
+  ],
+  "patches": [
+    {
+      "file": "src/lib/stay.ts",
+      "search": "at<=end",
+      "replace": "at<end"
+    }
+  ],
+  "regression_test_patch": "if (active(2,2,2) || active(2,6,6) || active(2,6,1) || !active(2,6,2) || !active(2,6,5)) throw new Error(\"Invalid half-open exhibit interval\")"
+}

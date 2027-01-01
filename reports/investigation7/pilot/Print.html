@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Print after dark</title>
+<style>
+body{margin:0;background:#ffde00;color:#000}
+main{min-height:100vh;display:grid;place-items:center;padding:clamp(1rem,4vw,4rem)}
+h1{font:clamp(4rem,12vw,14rem) Georgia;margin:0}
+svg{width:clamp(12rem,25vw,24rem);height:auto}
+dialog{color:inherit;padding:0;border:0}
+dialog::backdrop{background:#00000088}
+dialog[open]::backdrop{animation:fadein .2s}
+dialog{animation:popin .3s}
+dialog::backdrop{animation:fadein .2s}
+dialog{max-width:min(32rem,90vw)}
+dialog h2{font:1.5rem system-ui;margin:0 0 1rem}
+dialog p{font:1rem system-ui;margin:0 0 1.5rem}
+dialog form{display:flex;justify-content:flex-end}
+dialog button{font:1rem system-ui;padding:.6em 1.2em;background:#000;color:#ffde00;border:0}
+dialog button:focus{outline:3px solid #fff}
+main button{font:1rem system-ui;padding:.8em 1.6em;background:#000;color:#ffde00;border:0}
+main button:focus{outline:3px solid #fff}
+</style></head><body>
+<main>
+<h1>Print after dark</h1>
+<svg viewBox="0 0 200 200" role="img" aria-label="A red relief print of an eye">
+<circle cx="100" cy="100" r="90" fill="#d90000"/>
+<path d="M100 100m-40 0a40 40 0 1 1 80 0a40 40 0 1 1 -80 0" fill="none" stroke="#fff" stroke-width="12"/>
+<path d="M100 100m-20 0a20 20 0 1 1 40 0a20 20 0 1 1 -40 0" fill="#fff"/>
+<path d="M100 100m-10 0a10 10 0 1 1 20 0a10 10 0 1 1 -20 0" fill="#000"/>
+<path d="M100 100m-5 0a5 5 0 1 1 10 0a5 5 0 1 1 -10 0" fill="#fff"/>
+</svg>
+<button>Opening hours</button>
+</main>
+<dialog aria-labelledby="hours"><h2 id="hours">North loft</h2><p>Thursday · 21:30</p>
+<form method="dialog"><button autofocus>Close</button></form></dialog>
+<script>
+const btn = document.querySelector('main button')
+const sheet = document.querySelector('dialog')
+const opener = btn
+const close = sheet.querySelector('button')
+opener.onclick = () => sheet.showModal()
+close.onclick = () => sheet.close()
+sheet.onclose = () => opener.focus()
+</script></body></html>

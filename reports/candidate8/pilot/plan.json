@@ -1,0 +1,34 @@
+{
+  "model": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "seed": 80217,
+  "cap": 3072,
+  "arms": [
+    "base",
+    "prior",
+    "current"
+  ],
+  "prior": "9abc9cbded9db96b8daa32def5a21341d25170804b7fae09b272168f9c1cc8ba",
+  "training": "f116e13d311b484f13885d9981b0fa2b490dc92952e00c7d2d1e6c619ecb242c",
+  "panel": "58b06d186e36f185cf6aa19e4fed74a90774ad82887dcd775068bf5b7cc00dcb",
+  "inputs": "8cd9f6321830f7dd10b814f9c8fec38efb79f5e87831d52b95bedf7274ee2c10",
+  "settings": "greedy, nonthinking, single answer, no repair",
+  "train": {
+    "last_block": 31,
+    "rank": 64,
+    "scale": 2.0,
+    "epochs": 2,
+    "lr": 8e-05,
+    "batch": 4
+  },
+  "files": {
+    "browser.py": "39e6d1bcf4f6fd3034c09b6583ffb93866b550b5f28f9fe2e5679d05f05f4108",
+    "web.cjs": "1625654af8aa601dc1136f238572a6675bb878268095d6034e49c94802e0701b",
+    "pilot.py": "0e93654f0ffba6807316e791a0f6e75b2379308d1124194055932cab8ba7cf0c",
+    "tune.py": "9c7ab564dcfc827208bb9639ede4bdc07b0c7c46be75d285d27ea85f547b098a",
+    "prompts.py": "d4f4e7fe7a76205596a4d4411c331e52970574f1dcb10599401516ee5ce63dd4",
+    "lessons.py": "eadbac06b9189504d17c3ecf182465652b115c49b34237429b99fb74e8417ce8",
+    "scenes.py": "1efb7d2d61251f6cb127f5ef96f1240ebf1d5e219bb562c3a382c1d3f089562d",
+    "solids.py": "1226ff5835ab16546b1b687b09b857d3e5a99becdbd01375a0db76494c21a847",
+    "briefs.json": "72c244a6a58eb9c39fd48916a776cfa53179c9cfcc83f82d6e425917a19eef8b"
+  }
+}

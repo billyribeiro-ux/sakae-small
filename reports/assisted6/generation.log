@@ -1,0 +1,43 @@
+Flagged 26 of 38
+Batch 0 13 longest prefill 3599
+baseline 18 stop
+buckets 44 stop
+handles 79 stop
+foldclip 119 stop
+lane 155 stop
+polarity 165 stop
+readchunk 201 stop
+step 512 6 19033372418
+step 1024 6 19134035502
+radar 1409 stop
+step 1536 5 19013532813
+plunger 1649 stop
+step 2048 4 18859475784
+scope 2147 stop
+cargo 2220 stop
+step 2560 2 18417110758
+pages 2723 stop
+step 3072 1 18098673338
+step 3584 1 18115450554
+step 4096 1 18132227770
+step 4608 1 18163628902
+flight 4608 length
+Batch 13 13 longest prefill 3623
+mscheck 43 stop
+bands 300 stop
+step 512 11 19971523462
+step 1024 11 20156073082
+spacing 1306 stop
+onion 1443 stop
+freeze 1489 stop
+step 1536 8 19677090364
+filltool 1525 stop
+step 2048 7 19573362936
+tailor 1984 stop
+glasshouse 2130 stop
+hangar 2219 stop
+clayroom 2273 stop
+plum 2356 stop
+step 2560 2 18417122392
+sliderule 2629 stop
+shaft 2968 stop

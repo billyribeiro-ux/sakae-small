@@ -38,7 +38,7 @@ import sakae_clean_v7_greenfield as gf7  # noqa: E402
 import sakae_clean_v7_svelte5 as s5v7  # noqa: E402
 
 V5_DATA_DIR = PIPELINE_DIR.parent / "data" / "sakae_clean_v5"
-VLM_ASSETS_ROOT = Path("/Users/billyribeiro/forge-design-27b/lanes/d6_vlm_visual_elevation")
+VLM_ASSETS_ROOT = Path("/Users/billyribeiro/sakae-design/lanes/d6_vlm_visual_elevation")
 VLM_RENDERS_DIR = VLM_ASSETS_ROOT / "renders"
 VLM_CAPTURES_DIR = VLM_ASSETS_ROOT / "captures"
 

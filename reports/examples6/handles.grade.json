@@ -1,0 +1,9 @@
+{
+  "id": "handles",
+  "answer": "8452b98ed0e1aa0c5e2a962cf9904fbe00a66ae8fb38aa2948bda9e21e1a21e7",
+  "grade": {
+    "passed": false,
+    "reason": "compiler_warning",
+    "evidence": "6.rs:8:9\n  |\n8 |     let mut last_hash = s.find('#')?;\n  |         ^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_last_hash`\n  |\n  = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default\n\nwarning: `sakae_rust_2024_canon` (lib test) generated 2 warnings (run `cargo fix --lib -p sakae_rust_2024_canon --tests` to apply 2 suggestions)\n    Finished `test` profile [unoptimized] target(s) in 0.14s\n     Running unittests src/answer_8abb27abb5755534bc3f72b1d6a78a3d5bb619720df6054eb63a9d3125265016.rs (target/debug/build/sakae_rust_2024_canon/9a700b75e74e1569/out/sakae_rust_2024_canon-9a700b75e74e1569)\n"
+  }
+}

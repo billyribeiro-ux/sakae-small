@@ -1,0 +1,174 @@
+{
+  "counts": {
+    "other_new": 38,
+    "sft_train": 5215,
+    "sft_train_targets": 5215,
+    "sft_valid": 547,
+    "sft_valid_targets": 547,
+    "dpo_v4_train": 1881,
+    "dpo_v4_train_targets": 1881,
+    "rejections": 1881,
+    "rlvr_v4_prompts": 192,
+    "frozen": 300,
+    "open": 12,
+    "long": 3
+  },
+  "highest": 0.5533333333333333,
+  "nearest": {
+    "credits": [
+      0.24822695035460993,
+      "other_new#4"
+    ],
+    "epochs": [
+      0.24183006535947713,
+      "other_new#1"
+    ],
+    "chord": [
+      0.23026315789473684,
+      "other_new#4"
+    ],
+    "parts": [
+      0.24822695035460993,
+      "other_new#1"
+    ],
+    "window": [
+      0.1935483870967742,
+      "other_new#4"
+    ],
+    "replay": [
+      0.21243523316062177,
+      "other_new#2"
+    ],
+    "fanout": [
+      0.14840989399293286,
+      "other_new#6"
+    ],
+    "broadcast": [
+      0.19213973799126638,
+      "other_new#3"
+    ],
+    "deltas": [
+      0.3508771929824561,
+      "other_new#10"
+    ],
+    "mono": [
+      0.3508771929824561,
+      "other_new#9"
+    ],
+    "reorder": [
+      0.08755760368663594,
+      "other_new#12"
+    ],
+    "unsubscribe": [
+      0.08755760368663594,
+      "other_new#11"
+    ],
+    "coordinates": [
+      0.2624113475177305,
+      "other_new#15"
+    ],
+    "overlays": [
+      0.2465753424657534,
+      "other_new#13"
+    ],
+    "tickmath": [
+      0.2624113475177305,
+      "other_new#13"
+    ],
+    "muteall": [
+      0.25517241379310346,
+      "other_new#17"
+    ],
+    "centering": [
+      0.25547445255474455,
+      "other_new#13"
+    ],
+    "compaction": [
+      0.22085889570552147,
+      "other_new#13"
+    ],
+    "inspect": [
+      0.022727272727272728,
+      "sft_valid#18"
+    ],
+    "rewrite": [
+      0.0036363636363636364,
+      "sft_train#2191"
+    ],
+    "shutters": [
+      0.5533333333333333,
+      "other_new#23"
+    ],
+    "saturn": [
+      0.5496688741721855,
+      "other_new#23"
+    ],
+    "toolbox": [
+      0.5533333333333333,
+      "other_new#21"
+    ],
+    "pennant": [
+      0.39285714285714285,
+      "other_new#25"
+    ],
+    "ferryboat": [
+      0.39285714285714285,
+      "other_new#24"
+    ],
+    "survey": [
+      0.3776223776223776,
+      "other_new#24"
+    ],
+    "foundry": [
+      0.46496815286624205,
+      "other_new#29"
+    ],
+    "observing": [
+      0.46835443037974683,
+      "other_new#29"
+    ],
+    "bistro": [
+      0.46835443037974683,
+      "other_new#28"
+    ],
+    "tickets": [
+      0.3986013986013986,
+      "other_new#36"
+    ],
+    "curtain": [
+      0.4172661870503597,
+      "other_new#36"
+    ],
+    "swatches": [
+      0.36538461538461536,
+      "other_new#36"
+    ],
+    "tiles": [
+      0.3684210526315789,
+      "other_new#23"
+    ],
+    "pointer": [
+      0.40425531914893614,
+      "other_new#36"
+    ],
+    "habitat": [
+      0.36,
+      "other_new#27"
+    ],
+    "capture": [
+      0.4172661870503597,
+      "other_new#31"
+    ],
+    "nearclip": [
+      0.4,
+      "other_new#38"
+    ],
+    "sheets": [
+      0.4,
+      "other_new#37"
+    ]
+  },
+  "prior": 0.18220338983050846,
+  "practice": 0.072992700729927,
+  "panel": "e9a6d9e1fb6bc6c0c6790d7c33f1315fc75462ddd9af7f68a7babdbf1a3c3b1f"
+}

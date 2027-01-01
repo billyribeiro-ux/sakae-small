@@ -1,0 +1,153 @@
+{
+  "grade": {
+    "passed": true,
+    "reason": "behavior_verified",
+    "runs": [
+      {
+        "clip": {
+          "height": 209.4375,
+          "width": 345.59375,
+          "x": 7.203125,
+          "y": 68
+        },
+        "errors": [],
+        "frames": {
+          "back": {
+            "file": "craft7_abacus-chromium-360-motion-back.png",
+            "sha256": "672fc7cc82bb13f6a5754462b906ae6b9f886d562e61f62a6457ad9ead20a401"
+          },
+          "end": {
+            "file": "craft7_abacus-chromium-360-motion-end.png",
+            "sha256": "125fe0e1a4fe72f5552386116e1224367785267a4a5d1ac704c33f1375eb0eda"
+          },
+          "initial": {
+            "file": "craft7_abacus-chromium-360-motion-initial.png",
+            "sha256": "672fc7cc82bb13f6a5754462b906ae6b9f886d562e61f62a6457ad9ead20a401"
+          },
+          "mid": {
+            "file": "craft7_abacus-chromium-360-motion-mid.png",
+            "sha256": "1214a3fac2e1b7638edf0104bb5dca69baa9f33c53fefb79539a5eb40b74cf20"
+          },
+          "recovered": {
+            "file": "craft7_abacus-chromium-360-motion-recovered.png",
+            "sha256": "125fe0e1a4fe72f5552386116e1224367785267a4a5d1ac704c33f1375eb0eda"
+          }
+        },
+        "gl": {
+          "draws": 836,
+          "instances": 0,
+          "matrices": 194,
+          "perspective": 1
+        },
+        "issues": [],
+        "name": "chromium",
+        "network": [],
+        "pixel_change": {
+          "change": 0.06754,
+          "drift": 0.0,
+          "interruption": 0.0,
+          "progress": 0.036169,
+          "remaining": 0.067915
+        },
+        "reduced": false,
+        "violations": [],
+        "width": 360
+      },
+      {
+        "clip": {
+          "height": 392.59375,
+          "width": 647.796875,
+          "x": 316.09375,
+          "y": 137
+        },
+        "errors": [],
+        "frames": {
+          "back": {
+            "file": "craft7_abacus-chromium-1280-motion-back.png",
+            "sha256": "f31d45732adbe1e952a1960f58546131983367aa64f9ea9ba9ee3d8e1a4a35c0"
+          },
+          "end": {
+            "file": "craft7_abacus-chromium-1280-motion-end.png",
+            "sha256": "ad8df5862e65717d7afb553f5526797e3288e4684ca6b1c69203739dc87d6061"
+          },
+          "initial": {
+            "file": "craft7_abacus-chromium-1280-motion-initial.png",
+            "sha256": "f31d45732adbe1e952a1960f58546131983367aa64f9ea9ba9ee3d8e1a4a35c0"
+          },
+          "mid": {
+            "file": "craft7_abacus-chromium-1280-motion-mid.png",
+            "sha256": "0cc025eed11078efd3832edf810a5b3c314a87315c8810569f8e07475dcb77ce"
+          },
+          "recovered": {
+            "file": "craft7_abacus-chromium-1280-motion-recovered.png",
+            "sha256": "ad8df5862e65717d7afb553f5526797e3288e4684ca6b1c69203739dc87d6061"
+          }
+        },
+        "gl": {
+          "draws": 814,
+          "instances": 0,
+          "matrices": 194,
+          "perspective": 1
+        },
+        "issues": [],
+        "name": "chromium",
+        "network": [],
+        "pixel_change": {
+          "change": 0.0662,
+          "drift": 0.0,
+          "interruption": 0.0,
+          "progress": 0.037027,
+          "remaining": 0.066567
+        },
+        "reduced": false,
+        "violations": [],
+        "width": 1280
+      },
+      {
+        "clip": {
+          "height": 209.4375,
+          "width": 345.59375,
+          "x": 7.203125,
+          "y": 68
+        },
+        "errors": [],
+        "frames": {
+          "back": {
+            "file": "craft7_abacus-chromium-360-still-back.png",
+            "sha256": "672fc7cc82bb13f6a5754462b906ae6b9f886d562e61f62a6457ad9ead20a401"
+          },
+          "early": {
+            "file": "craft7_abacus-chromium-360-still-early.png",
+            "sha256": "125fe0e1a4fe72f5552386116e1224367785267a4a5d1ac704c33f1375eb0eda"
+          },
+          "end": {
+            "file": "craft7_abacus-chromium-360-still-end.png",
+            "sha256": "125fe0e1a4fe72f5552386116e1224367785267a4a5d1ac704c33f1375eb0eda"
+          },
+          "initial": {
+            "file": "craft7_abacus-chromium-360-still-initial.png",
+            "sha256": "672fc7cc82bb13f6a5754462b906ae6b9f886d562e61f62a6457ad9ead20a401"
+          }
+        },
+        "gl": {
+          "draws": 44,
+          "instances": 0,
+          "matrices": 27,
+          "perspective": 1
+        },
+        "issues": [],
+        "name": "chromium",
+        "network": [],
+        "pixel_change": {
+          "change": 0.06754,
+          "drift": 0.0,
+          "settling": 0.0
+        },
+        "reduced": true,
+        "width": 360
+      }
+    ],
+    "warnings": []
+  },
+  "inputs": "adbd3c0f9c158c1a79ffda529e5ed2e246b01ae903f1c7f66377a206c0ff27e3"
+}

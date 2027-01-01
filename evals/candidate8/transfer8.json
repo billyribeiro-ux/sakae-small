@@ -1,0 +1,74 @@
+[
+  [
+    "koi",
+    "motion",
+    "Koi pond",
+    "Swim across",
+    "Other bank",
+    "Draw a koi pond with green lily pads and a bright orange fish with fins, an eye and triangular tail. Move the whole fish visibly from left to right.",
+    "x+"
+  ],
+  [
+    "rocket",
+    "3d",
+    "Launch pad",
+    "Lift off",
+    "Cleared pad",
+    "Make a silver space rocket with a pointed red nose, round window and fins on a wide launch pad. Raise the whole rocket vertically into the air.",
+    "y+"
+  ],
+  [
+    "delivery",
+    "motion",
+    "Air mail",
+    "Drop letter",
+    "Delivered",
+    "Draw an envelope with a triangular flap above a dark red mailbox slot. Move the entire envelope from top to bottom towards the slot.",
+    "y+"
+  ],
+  [
+    "oven",
+    "3d",
+    "Test kitchen",
+    "Slide tray",
+    "Tray exposed",
+    "Build a dark box oven with a bright frame around its opening and a tray holding three small round yellow buns. Pull the tray and buns out towards the viewer along positive Z.",
+    "z+"
+  ],
+  [
+    "wheel",
+    "motion",
+    "Fair day",
+    "Spin wheel",
+    "Winner",
+    "Draw a vivid prize wheel with spokes and colored dots on a pedestal with a fixed pointer. Turn the decorated wheel clockwise by a quarter turn about its center.",
+    "r+"
+  ],
+  [
+    "carriage",
+    "3d",
+    "Optics bench",
+    "Move lens",
+    "In focus",
+    "On a long brass rail supported by feet, model a red sliding carriage holding an upright blue optical lens in a dark rim. Slide the carriage and lens left along the rail.",
+    "x-"
+  ],
+  [
+    "liftkite",
+    "motion",
+    "High wind",
+    "Fly kite",
+    "Aloft",
+    "Show an illustrated diamond kite with two triangular panels, crossbars and a ribbon below a cloud. Pull the kite and ribbon diagonally upwards to the right.",
+    "y-"
+  ],
+  [
+    "barrier",
+    "3d",
+    "Toll lane",
+    "Raise barrier",
+    "Lane clear",
+    "Design a toll barrier with a fixed yellow post on the left. A red and white striped horizontal arm extends right from its hinge. Rotate the arm upward around positive Z at its left end.",
+    "rz+"
+  ]
+]

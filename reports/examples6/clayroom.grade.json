@@ -1,0 +1,155 @@
+{
+  "id": "clayroom",
+  "answer": "dd8578d63e26abf8f07fc478fe2e859387718fc0ad45ea2c12b82ee5388bfbfe",
+  "grade": {
+    "passed": false,
+    "reason": "locator.isVisible: Error: strict mode violation: getByRole('button', { name: 'Check firing', exact: true }) resolved to 3 elements:",
+    "warnings": [],
+    "runs": [
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "locator.isVisible: Error: strict mode violation: getByRole('button', { name: 'Check firing', exact: true }) resolved to 3 elements:"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "clayroom-chromium-360-motion-initial.png",
+            "sha256": "647861e325d7244d2e8a2e43bb03e64b4900591938defec130e33ea41fcd20a9"
+          }
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "locator.isVisible: Error: strict mode violation: getByRole('button', { name: 'Check firing', exact: true }) resolved to 3 elements:"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "clayroom-chromium-1280-motion-initial.png",
+            "sha256": "055ae73d3784573d6435238b4533e4ac0dae2de07b0c2af9aa5221d142312a1a"
+          }
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "locator.isVisible: Error: strict mode violation: getByRole('button', { name: 'Check firing', exact: true }) resolved to 3 elements:"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "clayroom-chromium-360-still-initial.png",
+            "sha256": "647861e325d7244d2e8a2e43bb03e64b4900591938defec130e33ea41fcd20a9"
+          }
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "locator.isVisible: Error: strict mode violation: getByRole('button', { name: 'Check firing', exact: true }) resolved to 3 elements:"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "clayroom-firefox-360-motion-initial.png",
+            "sha256": "4cc7598ee49be97c13991fd545713ffb9e304265d81b90d13155b44e0c76f9fd"
+          }
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "locator.isVisible: Error: strict mode violation: getByRole('button', { name: 'Check firing', exact: true }) resolved to 3 elements:"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "clayroom-firefox-1280-motion-initial.png",
+            "sha256": "4a9d07ad69cfeb4bbbc9b6a725713e5be5868d821f660d5df281df6dbeed43db"
+          }
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "locator.isVisible: Error: strict mode violation: getByRole('button', { name: 'Check firing', exact: true }) resolved to 3 elements:"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "clayroom-firefox-360-still-initial.png",
+            "sha256": "4cc7598ee49be97c13991fd545713ffb9e304265d81b90d13155b44e0c76f9fd"
+          }
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "locator.isVisible: Error: strict mode violation: getByRole('button', { name: 'Check firing', exact: true }) resolved to 3 elements:"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "clayroom-webkit-360-motion-initial.png",
+            "sha256": "7944882b1a5e09bb2c2c7096bb1b5e1a2dca68cdbf4f234c6ca564de70cfa552"
+          }
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "locator.isVisible: Error: strict mode violation: getByRole('button', { name: 'Check firing', exact: true }) resolved to 3 elements:"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "clayroom-webkit-1280-motion-initial.png",
+            "sha256": "65c949ae960420f8592a3c4f29a960d430d29a7a19058c021df7883f50f9e3ae"
+          }
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "locator.isVisible: Error: strict mode violation: getByRole('button', { name: 'Check firing', exact: true }) resolved to 3 elements:"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "clayroom-webkit-360-still-initial.png",
+            "sha256": "7944882b1a5e09bb2c2c7096bb1b5e1a2dca68cdbf4f234c6ca564de70cfa552"
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,369 @@
+{
+  "binding": "5d99f5d4a092e4c65476a0e098c6cbd591a27013c5f444e69c64ded0437180bc",
+  "grade": {
+    "passed": false,
+    "reason": "horizontal overflow",
+    "warnings": [],
+    "runs": [
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "horizontal overflow",
+          "horizontal overflow",
+          "horizontal overflow"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_ferry-chromium-360-motion-initial.png",
+            "sha256": "b796fd18a470d77289cefa4a03dfbcda2bdcf83587d9cb6937c7705b94e08ebc"
+          },
+          "mid": {
+            "file": "pilot_ferry-chromium-360-motion-mid.png",
+            "sha256": "561fad513ecbdbcd539798c6f2c9f6f955ac66890b56bf0f622bd23f7033efd6"
+          },
+          "end": {
+            "file": "pilot_ferry-chromium-360-motion-end.png",
+            "sha256": "07abb5228882ef553f3a0978b37933087f8efe535c625bde63d4d6c3a207eb4e"
+          },
+          "recovered": {
+            "file": "pilot_ferry-chromium-360-motion-recovered.png",
+            "sha256": "6f9b1b6301557d39761dcc84b8907dd4f4e9e74571ac45a5a825f25497588637"
+          },
+          "back": {
+            "file": "pilot_ferry-chromium-360-motion-back.png",
+            "sha256": "d1f67de487fdb0347107ce31104439e2cf47f547b5c9fb673aa74de8ad5485f0"
+          }
+        },
+        "clip": {
+          "x": 16,
+          "y": 71.1875,
+          "width": 338.390625,
+          "height": 178.859375
+        },
+        "violations": []
+      },
+      {
+        "name": "chromium",
+        "width": 1280,
+        "reduced": false,
+        "issues": [],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_ferry-chromium-1280-motion-initial.png",
+            "sha256": "42c3facf32cc7b6c52f00b4e9e7f25c4c882527a8bfebfbeee7f2af494bddf4a"
+          },
+          "mid": {
+            "file": "pilot_ferry-chromium-1280-motion-mid.png",
+            "sha256": "631c4f1b03433dde41750d2de353b99e2c73ddeff48b7f9f4ec6cd815e09463e"
+          },
+          "end": {
+            "file": "pilot_ferry-chromium-1280-motion-end.png",
+            "sha256": "2b34f177c723a3ef2a393e7e5155c6f2310b3d94b552c61a370b7cbdd3e46303"
+          },
+          "recovered": {
+            "file": "pilot_ferry-chromium-1280-motion-recovered.png",
+            "sha256": "2b34f177c723a3ef2a393e7e5155c6f2310b3d94b552c61a370b7cbdd3e46303"
+          },
+          "back": {
+            "file": "pilot_ferry-chromium-1280-motion-back.png",
+            "sha256": "42c3facf32cc7b6c52f00b4e9e7f25c4c882527a8bfebfbeee7f2af494bddf4a"
+          }
+        },
+        "clip": {
+          "x": 208,
+          "y": 155,
+          "width": 864,
+          "height": 456.671875
+        },
+        "violations": [],
+        "pixel_change": {
+          "change": 0.057888,
+          "drift": 0.0,
+          "progress": 0.045771,
+          "remaining": 0.057941,
+          "interruption": 0.0
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "horizontal overflow",
+          "horizontal overflow",
+          "horizontal overflow"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_ferry-chromium-360-still-initial.png",
+            "sha256": "b796fd18a470d77289cefa4a03dfbcda2bdcf83587d9cb6937c7705b94e08ebc"
+          },
+          "early": {
+            "file": "pilot_ferry-chromium-360-still-early.png",
+            "sha256": "07abb5228882ef553f3a0978b37933087f8efe535c625bde63d4d6c3a207eb4e"
+          },
+          "end": {
+            "file": "pilot_ferry-chromium-360-still-end.png",
+            "sha256": "07abb5228882ef553f3a0978b37933087f8efe535c625bde63d4d6c3a207eb4e"
+          },
+          "back": {
+            "file": "pilot_ferry-chromium-360-still-back.png",
+            "sha256": "b796fd18a470d77289cefa4a03dfbcda2bdcf83587d9cb6937c7705b94e08ebc"
+          }
+        },
+        "clip": {
+          "x": 16,
+          "y": 71.1875,
+          "width": 338.390625,
+          "height": 178.859375
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "horizontal overflow",
+          "horizontal overflow",
+          "horizontal overflow"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_ferry-firefox-360-motion-initial.png",
+            "sha256": "956849e44291f1ce1347c4c03e3fdc262e1ab86cbd9c834d16dc9d29946513d4"
+          },
+          "mid": {
+            "file": "pilot_ferry-firefox-360-motion-mid.png",
+            "sha256": "53e84a84405cb8ef20f9fe1dd87914e7e226d91a80b02ee55e5711052602f257"
+          },
+          "end": {
+            "file": "pilot_ferry-firefox-360-motion-end.png",
+            "sha256": "e8cfc23adf29ccd165e358651ff50c6226dd0f6e0f399bd4cca8f3d7f59481be"
+          },
+          "recovered": {
+            "file": "pilot_ferry-firefox-360-motion-recovered.png",
+            "sha256": "e8cfc23adf29ccd165e358651ff50c6226dd0f6e0f399bd4cca8f3d7f59481be"
+          },
+          "back": {
+            "file": "pilot_ferry-firefox-360-motion-back.png",
+            "sha256": "956849e44291f1ce1347c4c03e3fdc262e1ab86cbd9c834d16dc9d29946513d4"
+          }
+        },
+        "clip": {
+          "x": 16,
+          "y": 73.19999694824219,
+          "width": 338.3999938964844,
+          "height": 178.86666870117188
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 1280,
+        "reduced": false,
+        "issues": [],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_ferry-firefox-1280-motion-initial.png",
+            "sha256": "534ad7634fbf579b17c3f57942b7b1255e89e16cab6ba7dd288ab630c73a5a26"
+          },
+          "mid": {
+            "file": "pilot_ferry-firefox-1280-motion-mid.png",
+            "sha256": "4038b97dac288fd8f5a22a09d8377de14015718587594b2919852e6c27304203"
+          },
+          "end": {
+            "file": "pilot_ferry-firefox-1280-motion-end.png",
+            "sha256": "e2a03201b7e4f8d55f2263064031632627d03e01a03f513a405204471fb6cf7b"
+          },
+          "recovered": {
+            "file": "pilot_ferry-firefox-1280-motion-recovered.png",
+            "sha256": "e2a03201b7e4f8d55f2263064031632627d03e01a03f513a405204471fb6cf7b"
+          },
+          "back": {
+            "file": "pilot_ferry-firefox-1280-motion-back.png",
+            "sha256": "534ad7634fbf579b17c3f57942b7b1255e89e16cab6ba7dd288ab630c73a5a26"
+          }
+        },
+        "clip": {
+          "x": 208,
+          "y": 156,
+          "width": 864,
+          "height": 456.683349609375
+        },
+        "pixel_change": {
+          "change": 0.057896,
+          "drift": 0.0,
+          "progress": 0.032032,
+          "remaining": 0.057931,
+          "interruption": 0.0
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "horizontal overflow",
+          "horizontal overflow",
+          "horizontal overflow"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_ferry-firefox-360-still-initial.png",
+            "sha256": "956849e44291f1ce1347c4c03e3fdc262e1ab86cbd9c834d16dc9d29946513d4"
+          },
+          "early": {
+            "file": "pilot_ferry-firefox-360-still-early.png",
+            "sha256": "e8cfc23adf29ccd165e358651ff50c6226dd0f6e0f399bd4cca8f3d7f59481be"
+          },
+          "end": {
+            "file": "pilot_ferry-firefox-360-still-end.png",
+            "sha256": "e8cfc23adf29ccd165e358651ff50c6226dd0f6e0f399bd4cca8f3d7f59481be"
+          },
+          "back": {
+            "file": "pilot_ferry-firefox-360-still-back.png",
+            "sha256": "956849e44291f1ce1347c4c03e3fdc262e1ab86cbd9c834d16dc9d29946513d4"
+          }
+        },
+        "clip": {
+          "x": 16,
+          "y": 73.19999694824219,
+          "width": 338.3999938964844,
+          "height": 178.86666870117188
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "horizontal overflow",
+          "horizontal overflow",
+          "horizontal overflow"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_ferry-webkit-360-motion-initial.png",
+            "sha256": "7c9a88b86f1a7c20d7c3be8c06424f0cd412dc1cb83f0d297921d6a89cba0f32"
+          },
+          "mid": {
+            "file": "pilot_ferry-webkit-360-motion-mid.png",
+            "sha256": "4e95788a2e7d03458a1bed9bf8b81959bb960609e22d9663b3d39bf1ef224e9f"
+          },
+          "end": {
+            "file": "pilot_ferry-webkit-360-motion-end.png",
+            "sha256": "132ab34788fa0d92bacd1faef5649bbbb4efd7fb7ea35d8e57ebf3cdd0b6ab91"
+          },
+          "recovered": {
+            "file": "pilot_ferry-webkit-360-motion-recovered.png",
+            "sha256": "132ab34788fa0d92bacd1faef5649bbbb4efd7fb7ea35d8e57ebf3cdd0b6ab91"
+          },
+          "back": {
+            "file": "pilot_ferry-webkit-360-motion-back.png",
+            "sha256": "7c9a88b86f1a7c20d7c3be8c06424f0cd412dc1cb83f0d297921d6a89cba0f32"
+          }
+        },
+        "clip": {
+          "x": 16,
+          "y": 71.1875,
+          "width": 338.390625,
+          "height": 178.859375
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 1280,
+        "reduced": false,
+        "issues": [],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_ferry-webkit-1280-motion-initial.png",
+            "sha256": "3225e5ba1cd9e555ba11f7f5abe86a05ad5c5566b6df3ee05fa953f67dd705aa"
+          },
+          "mid": {
+            "file": "pilot_ferry-webkit-1280-motion-mid.png",
+            "sha256": "9d0009f43d92a0d5994a07fc0cea60dd418c11560e115ab153db41454ea59c3d"
+          },
+          "end": {
+            "file": "pilot_ferry-webkit-1280-motion-end.png",
+            "sha256": "a2e5d9bab30bfe969e2fa1f063d895bf329aee56152be6449becc2f37934000c"
+          },
+          "recovered": {
+            "file": "pilot_ferry-webkit-1280-motion-recovered.png",
+            "sha256": "a2e5d9bab30bfe969e2fa1f063d895bf329aee56152be6449becc2f37934000c"
+          },
+          "back": {
+            "file": "pilot_ferry-webkit-1280-motion-back.png",
+            "sha256": "3225e5ba1cd9e555ba11f7f5abe86a05ad5c5566b6df3ee05fa953f67dd705aa"
+          }
+        },
+        "clip": {
+          "x": 208,
+          "y": 155,
+          "width": 864,
+          "height": 456.671875
+        },
+        "pixel_change": {
+          "change": 0.05786,
+          "drift": 0.0,
+          "progress": 0.035298,
+          "remaining": 0.057985,
+          "interruption": 0.0
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "horizontal overflow",
+          "horizontal overflow",
+          "horizontal overflow"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_ferry-webkit-360-still-initial.png",
+            "sha256": "7c9a88b86f1a7c20d7c3be8c06424f0cd412dc1cb83f0d297921d6a89cba0f32"
+          },
+          "early": {
+            "file": "pilot_ferry-webkit-360-still-early.png",
+            "sha256": "132ab34788fa0d92bacd1faef5649bbbb4efd7fb7ea35d8e57ebf3cdd0b6ab91"
+          },
+          "end": {
+            "file": "pilot_ferry-webkit-360-still-end.png",
+            "sha256": "132ab34788fa0d92bacd1faef5649bbbb4efd7fb7ea35d8e57ebf3cdd0b6ab91"
+          },
+          "back": {
+            "file": "pilot_ferry-webkit-360-still-back.png",
+            "sha256": "7c9a88b86f1a7c20d7c3be8c06424f0cd412dc1cb83f0d297921d6a89cba0f32"
+          }
+        },
+        "clip": {
+          "x": 16,
+          "y": 71.1875,
+          "width": 338.390625,
+          "height": 178.859375
+        }
+      }
+    ]
+  }
+}

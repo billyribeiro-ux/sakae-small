@@ -1,0 +1,8 @@
+{
+  "id": "ratiobox",
+  "answer": "52166324a16ea27369580e1caa018e5f59a42938fa10590c644f7e486a316455",
+  "grade": {
+    "passed": false,
+    "reason": "wrong release decision or missing replacement"
+  }
+}

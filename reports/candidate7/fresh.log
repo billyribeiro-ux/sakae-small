@@ -1,0 +1,36 @@
+Control cargo_test_failed
+build existing 1391 2048
+step 512 8 18871711636
+bug_fix existing 1785 2048
+step 512 8 18938834711
+build existing 0 True cargo_test_ok
+build existing 1 True cargo_test_ok
+build existing 2 True cargo_test_ok
+build existing 3 False cargo_test_failed
+build existing 4 True cargo_test_ok
+build existing 5 True cargo_test_ok
+build existing 6 True cargo_test_ok
+build existing 7 True cargo_test_ok
+bug_fix existing 0 True cargo_test_ok
+bug_fix existing 1 True cargo_test_ok
+bug_fix existing 2 False upload_contract_failed
+bug_fix existing 3 True cargo_test_ok
+bug_fix existing 4 True cargo_test_ok
+bug_fix existing 5 True cargo_test_ok
+bug_fix existing 6 True cargo_test_ok
+bug_fix existing 7 True cargo_test_ok
+{'build': {'existing': 7}, 'bug_fix': {'existing': 7}}
+Retries 10 ['build-existing-3', 'bug_fix-existing-2', 'induced-E0271-0', 'induced-E0271-1', 'induced-E0271-2', 'induced-E0271-3', 'induced-E0271-4', 'induced-E0271-5', 'induced-E0271-6', 'induced-E0271-7']
+step 512 10 19392521653
+step 1024 10 19476407733
+build-existing-3 616 stop
+bug_fix-existing-2 697 stop
+induced-E0271-2 699 stop
+induced-E0271-3 699 stop
+induced-E0271-7 699 stop
+induced-E0271-6 706 stop
+induced-E0271-1 711 stop
+induced-E0271-0 732 stop
+induced-E0271-5 736 stop
+induced-E0271-4 746 stop
+{'build-existing': (7, 7), 'bug_fix-existing': (7, 8), 'induced-E0271': (0, 8)}

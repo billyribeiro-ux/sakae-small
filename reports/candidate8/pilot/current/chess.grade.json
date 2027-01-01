@@ -1,0 +1,173 @@
+{
+  "binding": "46315fd2c264baec3cc7d16ae4be810e54d7db663b42e0e0132f08afc3f95f8a",
+  "doc": {
+    "runs": [
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "reverse tween",
+          "return state"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "chess-chromium-360-motion-initial.png",
+            "sha256": "66a10b33011e4237f8cf791bbb82ccbf868391dbbd4ba2e9208a7b745184d394"
+          },
+          "mid": {
+            "file": "chess-chromium-360-motion-mid.png",
+            "sha256": "66a10b33011e4237f8cf791bbb82ccbf868391dbbd4ba2e9208a7b745184d394"
+          },
+          "end": {
+            "file": "chess-chromium-360-motion-end.png",
+            "sha256": "66a10b33011e4237f8cf791bbb82ccbf868391dbbd4ba2e9208a7b745184d394"
+          },
+          "returning": {
+            "file": "chess-chromium-360-motion-returning.png",
+            "sha256": "66a10b33011e4237f8cf791bbb82ccbf868391dbbd4ba2e9208a7b745184d394"
+          },
+          "recovered": {
+            "file": "chess-chromium-360-motion-recovered.png",
+            "sha256": "66a10b33011e4237f8cf791bbb82ccbf868391dbbd4ba2e9208a7b745184d394"
+          },
+          "back": {
+            "file": "chess-chromium-360-motion-back.png",
+            "sha256": "66a10b33011e4237f8cf791bbb82ccbf868391dbbd4ba2e9208a7b745184d394"
+          }
+        },
+        "clip": {
+          "x": 0,
+          "y": 227.5,
+          "width": 360,
+          "height": 360
+        },
+        "audits": {
+          "initial": [],
+          "end": []
+        },
+        "start": {
+          "draws": 62,
+          "instances": 0,
+          "matrices": 62,
+          "perspective": 1
+        },
+        "end": {
+          "draws": 2604,
+          "instances": 0,
+          "matrices": 62,
+          "perspective": 1
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "reverse tween",
+          "return state"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "chess-chromium-1280-motion-initial.png",
+            "sha256": "66a10b33011e4237f8cf791bbb82ccbf868391dbbd4ba2e9208a7b745184d394"
+          },
+          "mid": {
+            "file": "chess-chromium-1280-motion-mid.png",
+            "sha256": "66a10b33011e4237f8cf791bbb82ccbf868391dbbd4ba2e9208a7b745184d394"
+          },
+          "end": {
+            "file": "chess-chromium-1280-motion-end.png",
+            "sha256": "66a10b33011e4237f8cf791bbb82ccbf868391dbbd4ba2e9208a7b745184d394"
+          },
+          "returning": {
+            "file": "chess-chromium-1280-motion-returning.png",
+            "sha256": "66a10b33011e4237f8cf791bbb82ccbf868391dbbd4ba2e9208a7b745184d394"
+          },
+          "recovered": {
+            "file": "chess-chromium-1280-motion-recovered.png",
+            "sha256": "66a10b33011e4237f8cf791bbb82ccbf868391dbbd4ba2e9208a7b745184d394"
+          },
+          "back": {
+            "file": "chess-chromium-1280-motion-back.png",
+            "sha256": "66a10b33011e4237f8cf791bbb82ccbf868391dbbd4ba2e9208a7b745184d394"
+          }
+        },
+        "clip": {
+          "x": 460,
+          "y": 237,
+          "width": 360,
+          "height": 360
+        },
+        "audits": {
+          "initial": [],
+          "end": []
+        },
+        "start": {
+          "draws": 62,
+          "instances": 0,
+          "matrices": 62,
+          "perspective": 1
+        },
+        "end": {
+          "draws": 2666,
+          "instances": 0,
+          "matrices": 62,
+          "perspective": 1
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "no redraw",
+          "return state"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "chess-chromium-360-still-initial.png",
+            "sha256": "66a10b33011e4237f8cf791bbb82ccbf868391dbbd4ba2e9208a7b745184d394"
+          },
+          "early": {
+            "file": "chess-chromium-360-still-early.png",
+            "sha256": "66a10b33011e4237f8cf791bbb82ccbf868391dbbd4ba2e9208a7b745184d394"
+          },
+          "end": {
+            "file": "chess-chromium-360-still-end.png",
+            "sha256": "66a10b33011e4237f8cf791bbb82ccbf868391dbbd4ba2e9208a7b745184d394"
+          },
+          "back": {
+            "file": "chess-chromium-360-still-back.png",
+            "sha256": "66a10b33011e4237f8cf791bbb82ccbf868391dbbd4ba2e9208a7b745184d394"
+          }
+        },
+        "clip": {
+          "x": 0,
+          "y": 227.5,
+          "width": 360,
+          "height": 360
+        },
+        "start": {
+          "draws": 62,
+          "instances": 0,
+          "matrices": 62,
+          "perspective": 1
+        },
+        "end": {
+          "draws": 62,
+          "instances": 0,
+          "matrices": 62,
+          "perspective": 1
+        }
+      }
+    ],
+    "warnings": []
+  }
+}

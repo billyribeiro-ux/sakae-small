@@ -1,0 +1,503 @@
+{
+  "cutoff": "2026-12-31",
+  "checked_utc": "2027-01-01T02:48:42.714434+00:00",
+  "policy": "Highest stable non-yanked/non-deprecated release published by cutoff, Node LTS.",
+  "npm": {
+    "@cloudflare/config": {
+      "version": "1.3.1",
+      "published": "2026-12-21T11:47:26.222Z",
+      "source": "https://registry.npmjs.org/@cloudflare%2Fconfig"
+    },
+    "@cloudflare/vite-plugin": {
+      "version": "2.2.3",
+      "published": "2026-12-22T14:41:43.605Z",
+      "source": "https://registry.npmjs.org/@cloudflare%2Fvite-plugin"
+    },
+    "@iconify/svelte": {
+      "version": "5.2.5",
+      "published": "2026-12-05T06:54:02.027Z",
+      "source": "https://registry.npmjs.org/@iconify%2Fsvelte"
+    },
+    "@neondatabase/serverless": {
+      "version": "1.2.2",
+      "published": "2026-11-27T12:04:17.334Z",
+      "source": "https://registry.npmjs.org/@neondatabase%2Fserverless"
+    },
+    "@playwright/test": {
+      "version": "1.66.1",
+      "published": "2026-12-17T23:42:38.333Z",
+      "source": "https://registry.npmjs.org/@playwright%2Ftest"
+    },
+    "@sveltejs/adapter-auto": {
+      "version": "10.0.0",
+      "published": "2026-12-08T15:15:23.891Z",
+      "source": "https://registry.npmjs.org/@sveltejs%2Fadapter-auto"
+    },
+    "@sveltejs/adapter-cloudflare": {
+      "version": "10.1.0",
+      "published": "2026-12-22T22:23:39.622Z",
+      "source": "https://registry.npmjs.org/@sveltejs%2Fadapter-cloudflare"
+    },
+    "@sveltejs/adapter-node": {
+      "version": "6.0.9",
+      "published": "2026-12-31T09:21:07.874Z",
+      "source": "https://registry.npmjs.org/@sveltejs%2Fadapter-node"
+    },
+    "@sveltejs/adapter-static": {
+      "version": "4.0.3",
+      "published": "2026-12-31T09:20:35.158Z",
+      "source": "https://registry.npmjs.org/@sveltejs%2Fadapter-static"
+    },
+    "@sveltejs/adapter-vercel": {
+      "version": "7.0.6",
+      "published": "2026-12-31T09:21:54.851Z",
+      "source": "https://registry.npmjs.org/@sveltejs%2Fadapter-vercel"
+    },
+    "@sveltejs/enhanced-img": {
+      "version": "1.0.2",
+      "published": "2026-12-22T00:28:03.304Z",
+      "source": "https://registry.npmjs.org/@sveltejs%2Fenhanced-img"
+    },
+    "@sveltejs/kit": {
+      "version": "3.7.1",
+      "published": "2026-12-31T09:23:32.877Z",
+      "source": "https://registry.npmjs.org/@sveltejs%2Fkit"
+    },
+    "@sveltejs/ts-content-mapper": {
+      "version": "0.2.2",
+      "published": "2026-12-21T22:25:03.405Z",
+      "source": "https://registry.npmjs.org/@sveltejs%2Fts-content-mapper"
+    },
+    "@sveltejs/vite-plugin-svelte": {
+      "version": "7.4.0",
+      "published": "2026-12-21T19:26:45.006Z",
+      "source": "https://registry.npmjs.org/@sveltejs%2Fvite-plugin-svelte"
+    },
+    "@types/node": {
+      "version": "26.6.12",
+      "published": "2026-12-10T11:38:42.682Z",
+      "source": "https://registry.npmjs.org/@types%2Fnode"
+    },
+    "@types/three": {
+      "version": "0.188.0",
+      "published": "2026-12-21T18:35:16.653Z",
+      "source": "https://registry.npmjs.org/@types%2Fthree"
+    },
+    "@webgpu/glslang": {
+      "version": "0.0.15",
+      "published": "2020-03-07T03:17:42.262Z",
+      "source": "https://registry.npmjs.org/@webgpu%2Fglslang"
+    },
+    "axe-core": {
+      "version": "4.14.1",
+      "published": "2026-11-16T11:56:28.504Z",
+      "source": "https://registry.npmjs.org/axe-core"
+    },
+    "better-auth": {
+      "version": "1.7.32",
+      "published": "2026-12-23T23:28:10.618Z",
+      "source": "https://registry.npmjs.org/better-auth"
+    },
+    "bits-ui": {
+      "version": "2.24.5",
+      "published": "2026-12-30T16:43:04.961Z",
+      "source": "https://registry.npmjs.org/bits-ui"
+    },
+    "drizzle-kit": {
+      "version": "0.31.11",
+      "published": "2026-09-21T10:06:58.727Z",
+      "source": "https://registry.npmjs.org/drizzle-kit"
+    },
+    "drizzle-orm": {
+      "version": "0.45.4",
+      "published": "2026-10-08T10:50:41.953Z",
+      "source": "https://registry.npmjs.org/drizzle-orm"
+    },
+    "gsap": {
+      "version": "3.15.1",
+      "published": "2026-11-04T01:06:00.570Z",
+      "source": "https://registry.npmjs.org/gsap"
+    },
+    "lenis": {
+      "version": "1.3.32",
+      "published": "2026-12-18T18:14:19.028Z",
+      "source": "https://registry.npmjs.org/lenis"
+    },
+    "mode-watcher": {
+      "version": "1.1.0",
+      "published": "2025-06-28T00:39:02.520Z",
+      "source": "https://registry.npmjs.org/mode-watcher"
+    },
+    "ogl": {
+      "version": "1.0.11",
+      "published": "2025-01-27T09:59:29.634Z",
+      "source": "https://registry.npmjs.org/ogl"
+    },
+    "oxfmt": {
+      "version": "0.85.0",
+      "published": "2026-12-28T10:10:30.836Z",
+      "source": "https://registry.npmjs.org/oxfmt"
+    },
+    "oxlint": {
+      "version": "1.100.0",
+      "published": "2026-12-28T10:09:20.524Z",
+      "source": "https://registry.npmjs.org/oxlint"
+    },
+    "pg": {
+      "version": "8.23.1",
+      "published": "2026-09-30T15:39:58.489Z",
+      "source": "https://registry.npmjs.org/pg"
+    },
+    "phosphor-svelte": {
+      "version": "3.1.1",
+      "published": "2026-10-09T04:10:44.762Z",
+      "source": "https://registry.npmjs.org/phosphor-svelte"
+    },
+    "playwright": {
+      "version": "1.66.1",
+      "published": "2026-12-17T23:43:04.519Z",
+      "source": "https://registry.npmjs.org/playwright"
+    },
+    "playwright-core": {
+      "version": "1.66.1",
+      "published": "2026-12-17T23:46:01.714Z",
+      "source": "https://registry.npmjs.org/playwright-core"
+    },
+    "pnpm": {
+      "version": "12.31.0",
+      "published": "2026-12-25T01:15:20.624Z",
+      "source": "https://registry.npmjs.org/pnpm"
+    },
+    "postgres": {
+      "version": "4.4.0",
+      "published": "2026-12-26T12:44:53.285Z",
+      "source": "https://registry.npmjs.org/postgres"
+    },
+    "runed": {
+      "version": "0.38.0",
+      "published": "2026-10-23T01:25:44.808Z",
+      "source": "https://registry.npmjs.org/runed"
+    },
+    "sv": {
+      "version": "1.13.0",
+      "published": "2026-12-31T09:46:50.585Z",
+      "source": "https://registry.npmjs.org/sv"
+    },
+    "svelte": {
+      "version": "5.64.0",
+      "published": "2026-12-30T13:57:52.653Z",
+      "source": "https://registry.npmjs.org/svelte"
+    },
+    "svelte-check": {
+      "version": "4.8.2",
+      "published": "2026-12-21T22:27:29.497Z",
+      "source": "https://registry.npmjs.org/svelte-check"
+    },
+    "svelte-sonner": {
+      "version": "1.2.3",
+      "published": "2026-11-02T22:13:37.526Z",
+      "source": "https://registry.npmjs.org/svelte-sonner"
+    },
+    "tempus": {
+      "version": "1.0.0",
+      "published": "2026-07-29T14:33:25.282Z",
+      "source": "https://registry.npmjs.org/tempus"
+    },
+    "three": {
+      "version": "0.188.0",
+      "published": "2026-12-21T05:03:45.873Z",
+      "source": "https://registry.npmjs.org/three"
+    },
+    "tsrs": {
+      "version": "7.1.1",
+      "published": "2026-12-31T03:16:37.600Z",
+      "source": "https://registry.npmjs.org/tsrs"
+    },
+    "typescript": {
+      "version": "7.1.2",
+      "published": "2026-12-17T21:07:07.951Z",
+      "source": "https://registry.npmjs.org/typescript"
+    },
+    "valibot": {
+      "version": "1.6.0",
+      "published": "2026-12-04T07:05:35.370Z",
+      "source": "https://registry.npmjs.org/valibot"
+    },
+    "vite": {
+      "version": "8.4.6",
+      "published": "2026-12-24T05:15:29.329Z",
+      "source": "https://registry.npmjs.org/vite"
+    },
+    "vite-plus": {
+      "version": "1.12.0",
+      "published": "2026-12-24T02:06:41.427Z",
+      "source": "https://registry.npmjs.org/vite-plus"
+    },
+    "vitest": {
+      "version": "5.1.2",
+      "published": "2026-11-25T11:52:10.118Z",
+      "source": "https://registry.npmjs.org/vitest"
+    }
+  },
+  "pypi": {
+    "transformers": {
+      "version": "5.27.1",
+      "published": "2026-12-11T15:38:10.458478Z",
+      "source": "https://pypi.org/pypi/transformers/json"
+    },
+    "torch": {
+      "version": "2.16.0",
+      "published": "2026-12-17T15:29:08.554089Z",
+      "source": "https://pypi.org/pypi/torch/json"
+    },
+    "torchvision": {
+      "version": "0.29.2",
+      "published": "2026-10-28T15:21:30.558790Z",
+      "source": "https://pypi.org/pypi/torchvision/json"
+    },
+    "peft": {
+      "version": "0.22.0",
+      "published": "2026-11-19T14:55:39.080205Z",
+      "source": "https://pypi.org/pypi/peft/json"
+    },
+    "accelerate": {
+      "version": "1.16.0",
+      "published": "2026-11-16T21:00:36.979651Z",
+      "source": "https://pypi.org/pypi/accelerate/json"
+    },
+    "safetensors": {
+      "version": "0.8.0",
+      "published": "2026-06-09T07:52:07.624876Z",
+      "source": "https://pypi.org/pypi/safetensors/json"
+    },
+    "pillow": {
+      "version": "13.0.0",
+      "published": "2026-10-16T22:15:24.672561Z",
+      "source": "https://pypi.org/pypi/pillow/json"
+    },
+    "sentencepiece": {
+      "version": "0.2.3",
+      "published": "2026-11-05T05:35:20.926893Z",
+      "source": "https://pypi.org/pypi/sentencepiece/json"
+    },
+    "hf-transfer": {
+      "version": "0.1.9",
+      "published": "2025-01-07T10:04:11.539376Z",
+      "source": "https://pypi.org/pypi/hf-transfer/json"
+    },
+    "flash-linear-attention": {
+      "version": "0.6.2",
+      "published": "2026-12-18T08:18:12.127722Z",
+      "source": "https://pypi.org/pypi/flash-linear-attention/json"
+    },
+    "fla-core": {
+      "version": "0.6.2",
+      "published": "2026-12-18T08:18:09.390045Z",
+      "source": "https://pypi.org/pypi/fla-core/json"
+    },
+    "numpy": {
+      "version": "2.6.0",
+      "published": "2026-12-28T19:11:19.567099Z",
+      "source": "https://pypi.org/pypi/numpy/json"
+    },
+    "mlx": {
+      "version": "0.33.0",
+      "published": "2026-12-18T07:27:14.136009Z",
+      "source": "https://pypi.org/pypi/mlx/json"
+    },
+    "mlx-lm": {
+      "version": "0.32.2",
+      "published": "2026-10-16T02:49:33.320649Z",
+      "source": "https://pypi.org/pypi/mlx-lm/json"
+    },
+    "mlx-vlm": {
+      "version": "0.8.6",
+      "published": "2026-12-21T17:10:53.673434Z",
+      "source": "https://pypi.org/pypi/mlx-vlm/json"
+    },
+    "pytest": {
+      "version": "9.2.0",
+      "published": "2026-10-27T21:30:19.131148Z",
+      "source": "https://pypi.org/pypi/pytest/json"
+    },
+    "ruff": {
+      "version": "0.17.8",
+      "published": "2026-12-17T17:06:41.509378Z",
+      "source": "https://pypi.org/pypi/ruff/json"
+    },
+    "tokenizers": {
+      "version": "1.0.1",
+      "published": "2026-12-24T14:45:15.211386Z",
+      "source": "https://pypi.org/pypi/tokenizers/json"
+    },
+    "huggingface-hub": {
+      "version": "2.9.0",
+      "published": "2026-12-30T15:47:15.847230Z",
+      "source": "https://pypi.org/pypi/huggingface-hub/json"
+    },
+    "uv": {
+      "version": "0.14.0",
+      "published": "2026-12-17T22:56:35.296922Z",
+      "source": "https://pypi.org/pypi/uv/json"
+    }
+  },
+  "cargo": {
+    "argon2": {
+      "version": "0.6.0",
+      "published": "2026-08-27T16:54:18.571817Z",
+      "source": "https://crates.io/api/v1/crates/argon2"
+    },
+    "axum": {
+      "version": "0.8.9",
+      "published": "2026-04-14T07:55:20.258398Z",
+      "source": "https://crates.io/api/v1/crates/axum"
+    },
+    "bytes": {
+      "version": "1.12.2",
+      "published": "2026-11-17T20:58:59.774443Z",
+      "source": "https://crates.io/api/v1/crates/bytes"
+    },
+    "dashmap": {
+      "version": "6.2.1",
+      "published": "2026-05-17T21:28:34.356251Z",
+      "source": "https://crates.io/api/v1/crates/dashmap"
+    },
+    "garde": {
+      "version": "0.23.0",
+      "published": "2026-05-23T15:01:07.928313Z",
+      "source": "https://crates.io/api/v1/crates/garde"
+    },
+    "http": {
+      "version": "1.6.0",
+      "published": "2026-12-01T18:53:07.382889Z",
+      "source": "https://crates.io/api/v1/crates/http"
+    },
+    "jiff": {
+      "version": "1.2.0",
+      "published": "2026-12-31T23:59:05.164126Z",
+      "source": "https://crates.io/api/v1/crates/jiff"
+    },
+    "js-sys": {
+      "version": "0.3.109",
+      "published": "2026-12-31T03:22:48.565837Z",
+      "source": "https://crates.io/api/v1/crates/js-sys"
+    },
+    "jsonwebtoken": {
+      "version": "12.0.0",
+      "published": "2026-11-13T14:18:13.273032Z",
+      "source": "https://crates.io/api/v1/crates/jsonwebtoken"
+    },
+    "password-hash": {
+      "version": "0.6.1",
+      "published": "2026-04-08T01:00:26.839021Z",
+      "source": "https://crates.io/api/v1/crates/password-hash"
+    },
+    "prost": {
+      "version": "0.14.6",
+      "published": "2026-11-12T17:42:17.010527Z",
+      "source": "https://crates.io/api/v1/crates/prost"
+    },
+    "reqwest": {
+      "version": "0.13.6",
+      "published": "2026-12-29T14:49:15.786549Z",
+      "source": "https://crates.io/api/v1/crates/reqwest"
+    },
+    "secrecy": {
+      "version": "0.10.3",
+      "published": "2024-10-09T19:23:36.825181Z",
+      "source": "https://crates.io/api/v1/crates/secrecy"
+    },
+    "serde": {
+      "version": "1.0.230",
+      "published": "2026-12-08T22:29:31.624491Z",
+      "source": "https://crates.io/api/v1/crates/serde"
+    },
+    "serde-wasm-bindgen": {
+      "version": "0.6.5",
+      "published": "2024-02-27T21:32:21.678632Z",
+      "source": "https://crates.io/api/v1/crates/serde-wasm-bindgen"
+    },
+    "serde_json": {
+      "version": "1.0.158",
+      "published": "2026-12-30T18:25:27.463693Z",
+      "source": "https://crates.io/api/v1/crates/serde_json"
+    },
+    "sqlx": {
+      "version": "0.9.1",
+      "published": "2026-11-18T01:37:20.911043Z",
+      "source": "https://crates.io/api/v1/crates/sqlx"
+    },
+    "thiserror": {
+      "version": "2.0.29",
+      "published": "2026-12-31T22:18:06.856192Z",
+      "source": "https://crates.io/api/v1/crates/thiserror"
+    },
+    "tokio": {
+      "version": "1.55.1",
+      "published": "2026-12-27T19:19:34.642942Z",
+      "source": "https://crates.io/api/v1/crates/tokio"
+    },
+    "tonic": {
+      "version": "0.14.11",
+      "published": "2026-12-16T00:13:23.57679Z",
+      "source": "https://crates.io/api/v1/crates/tonic"
+    },
+    "tonic-prost": {
+      "version": "0.14.11",
+      "published": "2026-12-16T00:13:36.769461Z",
+      "source": "https://crates.io/api/v1/crates/tonic-prost"
+    },
+    "tower": {
+      "version": "0.5.3",
+      "published": "2026-01-12T18:43:05.227461Z",
+      "source": "https://crates.io/api/v1/crates/tower"
+    },
+    "tower-http": {
+      "version": "0.7.1",
+      "published": "2026-08-31T14:49:25.697237Z",
+      "source": "https://crates.io/api/v1/crates/tower-http"
+    },
+    "tracing": {
+      "version": "0.1.45",
+      "published": "2026-12-14T21:02:45.707107Z",
+      "source": "https://crates.io/api/v1/crates/tracing"
+    },
+    "ts-rs": {
+      "version": "12.0.1",
+      "published": "2026-01-31T19:05:25.017774Z",
+      "source": "https://crates.io/api/v1/crates/ts-rs"
+    },
+    "uuid": {
+      "version": "1.30.1",
+      "published": "2026-12-31T02:15:16.681984Z",
+      "source": "https://crates.io/api/v1/crates/uuid"
+    },
+    "wasm-bindgen": {
+      "version": "0.2.132",
+      "published": "2026-12-31T03:22:46.73127Z",
+      "source": "https://crates.io/api/v1/crates/wasm-bindgen"
+    },
+    "wasm-bindgen-futures": {
+      "version": "0.4.82",
+      "published": "2026-12-31T03:22:53.842553Z",
+      "source": "https://crates.io/api/v1/crates/wasm-bindgen-futures"
+    },
+    "web-sys": {
+      "version": "0.3.109",
+      "published": "2026-12-31T03:22:51.094077Z",
+      "source": "https://crates.io/api/v1/crates/web-sys"
+    }
+  },
+  "runtime": {
+    "node": {
+      "version": "26.15.1",
+      "published": "2026-12-17",
+      "source": "https://nodejs.org/dist/index.json"
+    },
+    "rust": {
+      "version": "1.101.0",
+      "published": "2026-12-24",
+      "source": "https://static.rust-lang.org/dist/channel-rust-stable.toml"
+    }
+  }
+}

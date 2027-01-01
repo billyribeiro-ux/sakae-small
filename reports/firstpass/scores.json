@@ -1,0 +1,734 @@
+{
+  "model": "Qwen/Qwen3.5-9B",
+  "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "weight_updates": 0,
+  "training_authorized": false,
+  "automatic_target_met": false,
+  "artistic_quality": "unscored",
+  "controls": 64,
+  "repairs": {
+    "reproduced": 4,
+    "patched_sources": 4,
+    "model_updated": false,
+    "source": "3168c5570bbe74b60d3501c32dee79afd1d4d81a05d6cdcfa7de54a40352669c"
+  },
+  "lock_sha256": "66168eb1b5940209cc578ce741c769bf224b3f704a7f3f6daa8ae18400be79bb",
+  "prompt_hashes_recomputed": true,
+  "suites": {
+    "fresh": {
+      "device": "Apple M3 Ultra",
+      "attempts_per_task": 1,
+      "answers": 32,
+      "task_digest": "7b23a80298dee33d18cb372bba0aa9b46ada123139f3ea0b8b23068273c39862",
+      "answer_digest": "2f22bfd0d1f1ee7d56a4219eae9fa3a89205864889a95162d466122c9427211f",
+      "max_input_tokens": 671,
+      "at_token_limit": 1,
+      "unique_tokenized_prompts": 32,
+      "lengths_by_track": {
+        "3d": {
+          "minimum": 187,
+          "maximum": 196,
+          "unique_prompts": 3,
+          "tasks": 3
+        },
+        "agent": {
+          "minimum": 668,
+          "maximum": 671,
+          "unique_prompts": 2,
+          "tasks": 2
+        },
+        "layout": {
+          "minimum": 154,
+          "maximum": 165,
+          "unique_prompts": 3,
+          "tasks": 3
+        },
+        "motion": {
+          "minimum": 151,
+          "maximum": 154,
+          "unique_prompts": 3,
+          "tasks": 3
+        },
+        "rust_build": {
+          "minimum": 141,
+          "maximum": 160,
+          "unique_prompts": 4,
+          "tasks": 4
+        },
+        "rust_repair": {
+          "minimum": 162,
+          "maximum": 196,
+          "unique_prompts": 4,
+          "tasks": 4
+        },
+        "shipping": {
+          "minimum": 104,
+          "maximum": 122,
+          "unique_prompts": 6,
+          "tasks": 6
+        },
+        "svelte": {
+          "minimum": 141,
+          "maximum": 169,
+          "unique_prompts": 3,
+          "tasks": 3
+        },
+        "ts_repair": {
+          "minimum": 96,
+          "maximum": 115,
+          "unique_prompts": 2,
+          "tasks": 2
+        },
+        "wasm32": {
+          "minimum": 111,
+          "maximum": 112,
+          "unique_prompts": 2,
+          "tasks": 2
+        }
+      },
+      "passed": 5,
+      "total": 32,
+      "percent": 15.625,
+      "tracks": {
+        "rust_build": {
+          "passed": 0,
+          "total": 4,
+          "percent": 0.0,
+          "at_token_limit": 0
+        },
+        "rust_repair": {
+          "passed": 0,
+          "total": 4,
+          "percent": 0.0,
+          "at_token_limit": 0
+        },
+        "wasm32": {
+          "passed": 0,
+          "total": 2,
+          "percent": 0.0,
+          "at_token_limit": 0
+        },
+        "ts_repair": {
+          "passed": 1,
+          "total": 2,
+          "percent": 50.0,
+          "at_token_limit": 1
+        },
+        "shipping": {
+          "passed": 2,
+          "total": 6,
+          "percent": 33.333,
+          "at_token_limit": 0
+        },
+        "agent": {
+          "passed": 2,
+          "total": 2,
+          "percent": 100.0,
+          "at_token_limit": 0
+        },
+        "3d": {
+          "passed": 0,
+          "total": 3,
+          "percent": 0.0,
+          "at_token_limit": 0
+        },
+        "motion": {
+          "passed": 0,
+          "total": 3,
+          "percent": 0.0,
+          "at_token_limit": 0
+        },
+        "layout": {
+          "passed": 0,
+          "total": 3,
+          "percent": 0.0,
+          "at_token_limit": 0
+        },
+        "svelte": {
+          "passed": 0,
+          "total": 3,
+          "percent": 0.0,
+          "at_token_limit": 0
+        }
+      },
+      "grade_digest": "fc45f42ed79680083f149df0dc18eb431c3a1b969240e3bc57b2eda600952fd0",
+      "failures": {
+        "kiln": "compile",
+        "spools": "compile",
+        "ferry": "compile",
+        "glass": "compile",
+        "platen": "compile",
+        "relay": "compile",
+        "rings": "compiler_warning",
+        "editions": "compile",
+        "halftone": "test",
+        "contours": "test",
+        "overprint": "expected one file",
+        "cursor": "behavior",
+        "folio": "wrong release decision or missing replacement",
+        "tilebank": "wrong release decision or missing replacement",
+        "dispatch": "typecheck: ../../../../../../../var/folders/b0/k9sbqwc90zzb2xvvksttwvc00000gn/T/tmpwsgt40p9/index.ts(1,137): error TS1005: ',' expected.\n../../../../../../../var/folders/b0/k9sbqwc90zzb2xvvksttwvc00000gn/T/tmpwsgt40p9/index.ts(1,13",
+        "clasp": "endpoint visible initially; visible artwork; perspective draw; return state; blocked operation",
+        "observatory": "endpoint visible initially; visible artwork; perspective draw; return state; blocked operation",
+        "loom": "endpoint visible initially; visible artwork; perspective draw; return state; blocked operation",
+        "register": "horizontal overflow; endpoint visible initially; return state; blocked operation",
+        "reel": "expected one file",
+        "strata": "control missing",
+        "linen": "endpoint visible initially; accessibility; named modal; locator.evaluate: Timeout 2100ms exceeded.",
+        "timetable": "named modal; dialog focus; dismiss; blocked operation",
+        "agenda": "named modal; locator.evaluate: Timeout 2100ms exceeded.",
+        "copies": "event_directive_deprecated; legacy_mode_deprecated; accessibility; locator.innerText: Timeout 2100ms exceeded.",
+        "seats": "event_directive_deprecated; legacy_mode_deprecated",
+        "flora": "a11y_role_supports_aria_props; event_directive_deprecated; legacy_mode_deprecated; Cannot read properties of undefined (reading 'count'); heading; control missing; can't access property \"count\", items[get(...)] is undefined; undefined is not an object (evaluating 'items[get(selectedId)].count')"
+      },
+      "observations": 85,
+      "frames": 174,
+      "independent_source_status": {
+        "kiln": "compile_failed",
+        "spools": "compile_failed",
+        "ferry": "compile_failed",
+        "glass": "compile_failed",
+        "platen": "compile_failed",
+        "relay": "compile_failed",
+        "rings": "tests_passed",
+        "editions": "timeout",
+        "halftone": "wasm_built",
+        "contours": "wasm_built"
+      },
+      "prefix_checks": {
+        "exact": 31,
+        "positions": 1435,
+        "lower_than_max": 5,
+        "worst_rank": 2,
+        "max_gap": 0.125
+      },
+      "import_probes": [
+        "clasp",
+        "observatory",
+        "loom",
+        "register",
+        "reel",
+        "strata",
+        "linen",
+        "timetable"
+      ]
+    },
+    "frozen": {
+      "device": "Apple M3 Ultra",
+      "attempts_per_task": 1,
+      "answers": 300,
+      "task_digest": "dd0ee8f58abcab27899199c80b0e98559e233e626b0754ec2c2633c4cabd680c",
+      "answer_digest": "97bcc7aaf2fe7caa749de1889b3333af2be38e275e046777283769defede4676",
+      "max_input_tokens": 13137,
+      "at_token_limit": 6,
+      "unique_tokenized_prompts": 296,
+      "lengths_by_track": {
+        "agentic_grounding": {
+          "minimum": 542,
+          "maximum": 779,
+          "unique_prompts": 46,
+          "tasks": 50
+        },
+        "drizzle_sk37": {
+          "minimum": 64,
+          "maximum": 101,
+          "unique_prompts": 25,
+          "tasks": 25
+        },
+        "ide_agentic_20k": {
+          "minimum": 12955,
+          "maximum": 13137,
+          "unique_prompts": 25,
+          "tasks": 25
+        },
+        "motion_gsap_lenis": {
+          "minimum": 86,
+          "maximum": 100,
+          "unique_prompts": 25,
+          "tasks": 25
+        },
+        "rust_2024": {
+          "minimum": 104,
+          "maximum": 117,
+          "unique_prompts": 40,
+          "tasks": 40
+        },
+        "ship_auditor": {
+          "minimum": 145,
+          "maximum": 312,
+          "unique_prompts": 50,
+          "tasks": 50
+        },
+        "sk35_ts": {
+          "minimum": 58,
+          "maximum": 76,
+          "unique_prompts": 15,
+          "tasks": 15
+        },
+        "svelte5": {
+          "minimum": 67,
+          "maximum": 105,
+          "unique_prompts": 35,
+          "tasks": 35
+        },
+        "wasm32": {
+          "minimum": 69,
+          "maximum": 89,
+          "unique_prompts": 10,
+          "tasks": 10
+        },
+        "webgpu_shaders_wasm": {
+          "minimum": 57,
+          "maximum": 81,
+          "unique_prompts": 25,
+          "tasks": 25
+        }
+      },
+      "passed": 90,
+      "total": 300,
+      "percent": 30.0,
+      "tracks": {
+        "rust_2024": {
+          "passed": 0,
+          "total": 40,
+          "percent": 0.0,
+          "at_token_limit": 1
+        },
+        "wasm32": {
+          "passed": 6,
+          "total": 10,
+          "percent": 60.0,
+          "at_token_limit": 0
+        },
+        "svelte5": {
+          "passed": 4,
+          "total": 35,
+          "percent": 11.429,
+          "at_token_limit": 1
+        },
+        "sk35_ts": {
+          "passed": 0,
+          "total": 15,
+          "percent": 0.0,
+          "at_token_limit": 0
+        },
+        "agentic_grounding": {
+          "passed": 47,
+          "total": 50,
+          "percent": 94.0,
+          "at_token_limit": 0
+        },
+        "ship_auditor": {
+          "passed": 8,
+          "total": 50,
+          "percent": 16.0,
+          "at_token_limit": 1
+        },
+        "motion_gsap_lenis": {
+          "passed": 0,
+          "total": 25,
+          "percent": 0.0,
+          "at_token_limit": 2
+        },
+        "drizzle_sk37": {
+          "passed": 5,
+          "total": 25,
+          "percent": 20.0,
+          "at_token_limit": 0
+        },
+        "webgpu_shaders_wasm": {
+          "passed": 5,
+          "total": 25,
+          "percent": 20.0,
+          "at_token_limit": 1
+        },
+        "ide_agentic_20k": {
+          "passed": 15,
+          "total": 25,
+          "percent": 60.0,
+          "at_token_limit": 0
+        }
+      },
+      "grade_digest": "ff957b7e23c4bbfad2853375961eabb6594594ba4fd3b0a0e4aa02364c94ee28",
+      "failures": {
+        "b200_rs_01": "banned:axum07_colon_route,prod_unwrap_or_expect,missing_req:/api/ingest/{stream}",
+        "b200_rs_02": "cargo_test_failed",
+        "b200_rs_03": "banned:axum07_colon_route,prod_unwrap_or_expect,missing_req:/api/dispatch/{lane}",
+        "b200_rs_04": "prod_unwrap_or_expect",
+        "b200_rs_05": "cargo_test_failed",
+        "b200_rs_06": "cargo_test_failed",
+        "b200_rs_07": "cargo_test_failed",
+        "b200_rs_08": "prod_unwrap_or_expect",
+        "b200_rs_09": "prod_unwrap_or_expect",
+        "b200_rs_10": "banned:axum07_colon_route",
+        "b200_rs_11": "missing_forbid_unsafe,missing_req:DecodingKey::from_secret",
+        "b200_rs_12": "missing_forbid_unsafe,missing_req:DecodingKey::from_secret",
+        "b200_rs_13": "missing_forbid_unsafe,missing_req:DecodingKey::from_secret",
+        "b200_rs_14": "missing_forbid_unsafe,missing_req:TokenData",
+        "b200_rs_15": "missing_forbid_unsafe,missing_req:DecodingKey::from_secret",
+        "b200_rs_16": "missing_forbid_unsafe,missing_req:DecodingKey::from_secret",
+        "b200_rs_17": "missing_forbid_unsafe,missing_req:DecodingKey::from_secret",
+        "b200_rs_18": "missing_forbid_unsafe,missing_req:DecodingKey::from_secret",
+        "b200_rs_19": "missing_rust_block",
+        "b200_rs_20": "missing_forbid_unsafe,missing_req:DecodingKey::from_secret",
+        "b200_rs_21": "missing_req:PasswordHasher",
+        "b200_rs_22": "missing_req:PasswordHasher",
+        "b200_rs_23": "banned:saltstring_v05,missing_req:PasswordHasher",
+        "b200_rs_24": "banned:saltstring_v05",
+        "b200_rs_25": "cargo_test_failed",
+        "b200_rs_26": "banned:saltstring_v05",
+        "b200_rs_27": "prod_unwrap_or_expect,missing_req:PasswordHasher,missing_req:garde::Validate",
+        "b200_rs_28": "banned:saltstring_v05",
+        "b200_rs_29": "banned:saltstring_v05",
+        "b200_rs_30": "banned:saltstring_v05",
+        "b200_rs_31": "prod_unwrap_or_expect,missing_req:try_send",
+        "b200_rs_32": "prod_unwrap_or_expect,missing_req:try_send",
+        "b200_rs_33": "prod_unwrap_or_expect,missing_req:try_send",
+        "b200_rs_34": "prod_unwrap_or_expect,missing_req:try_send",
+        "b200_rs_35": "prod_unwrap_or_expect,missing_req:try_send",
+        "b200_rs_36": "prod_unwrap_or_expect,missing_req:try_send",
+        "b200_rs_37": "prod_unwrap_or_expect,missing_req:try_send",
+        "b200_rs_38": "missing_req:try_send",
+        "b200_rs_39": "prod_unwrap_or_expect,missing_req:try_send",
+        "b200_rs_40": "prod_unwrap_or_expect,missing_req:try_send",
+        "b200_wasm_41": "prod_unwrap_or_expect",
+        "b200_wasm_44": "prod_unwrap_or_expect",
+        "b200_wasm_45": "prod_unwrap_or_expect",
+        "b200_wasm_50": "prod_unwrap_or_expect",
+        "b200_sv_01": "svelte_warnings:a11y_role_has_required_aria_props,a11y_role_supports_aria_props",
+        "b200_sv_03": "svelte_warnings:state_referenced_locally,css_unused_selector",
+        "b200_sv_04": "svelte_compile_error",
+        "b200_sv_05": "banned:export_let,missing_req:$props()",
+        "b200_sv_07": "banned:export_let,missing_req:oklch(,missing_req:$props()",
+        "b200_sv_08": "banned:export_let,banned:svelte_store,missing_req:$props()",
+        "b200_sv_09": "svelte_warnings:state_referenced_locally",
+        "b200_sv_10": "svelte_compile_error",
+        "b200_sv_11": "svelte_compile_error",
+        "b200_sv_13": "svelte_warnings:class_directive_deprecated",
+        "b200_sv_14": "banned:export_let,missing_req:$props()",
+        "b200_sv_16": "svelte_compile_error",
+        "b200_sv_17": "svelte_compile_error",
+        "b200_sv_18": "svelte_compile_error",
+        "b200_sv_19": "missing_req:oklch(",
+        "b200_sv_20": "missing_req:oklch(",
+        "b200_sv_21": "svelte_compile_error",
+        "b200_sv_22": "svelte_compile_error",
+        "b200_sv_23": "svelte_compile_error",
+        "b200_sv_24": "svelte_compile_error",
+        "b200_sv_25": "svelte_compile_error",
+        "b200_sv_26": "banned:export_let,banned:on_directive,missing_req:$props()",
+        "b200_sv_27": "banned:export_let,banned:on_directive",
+        "b200_sv_28": "banned:export_let,missing_req:$props()",
+        "b200_sv_29": "svelte_warnings:a11y_no_redundant_roles,css_unused_selector",
+        "b200_sv_30": "banned:export_let,missing_req:$props()",
+        "b200_sv_31": "banned:export_let,missing_req:$props()",
+        "b200_sv_32": "banned:export_let,missing_req:$props()",
+        "b200_sv_33": "banned:$app/stores",
+        "b200_sv_34": "missing_svelte_block",
+        "b200_sv_35": "banned:export_let,banned:slot_tag,missing_req:$props()",
+        "b200_sk_36": "banned:from_vite,missing_req:vite-plus",
+        "b200_sk_37": "tsc_syntax_error",
+        "b200_sk_38": "tsc_syntax_error",
+        "b200_sk_39": "missing_req:error(401",
+        "b200_sk_40": "banned:$lib/,missing_req:#lib/server/db,missing_req:#lib/server/schema",
+        "b200_sk_41": "tsc_syntax_error",
+        "b200_sk_42": "missing_req:error(401",
+        "b200_sk_43": "tsc_syntax_error",
+        "b200_sk_44": "missing_req:error(401",
+        "b200_sk_45": "missing_req:error(401",
+        "b200_sk_46": "tsc_syntax_error",
+        "b200_sk_47": "tsc_syntax_error",
+        "b200_sk_48": "missing_req:error(401",
+        "b200_sk_49": "missing_req:error(401",
+        "b200_sk_50": "tsc_syntax_error",
+        "b200_ag_48_grounding": "no_tool_call_emitted",
+        "b200_ag_49_grounding": "no_tool_call_emitted",
+        "b200_ag_50_grounding": "no_tool_call_emitted",
+        "b200_aud_sv01_fail": "contract_error:finding_not_dict:0,finding_not_dict:1,fail_nonnull_escalation_reason:'Critical Svelte 5 Runtime Error: The component uses `$state` on a variable `cap` that is initialized with a prop value (`startCap`). In Svelte 5, `$state` creates a reactive store that shadows the prop. When the prop `startCap` changes, the `$state` variable `cap` does not automatically update because it is a separate reactive declaration, not a derived value from the prop. This causes the slider to become stale and unresponsive to prop updates, leading to data inconsistency and potential security issues if the slider value is used for access control or rate limiting.'",
+        "b200_aud_sv01_pass": "contract_error:finding_not_dict:0,finding_not_dict:1,fail_nonnull_escalation_reason:'Critical Svelte 5 Runtime Error: The component uses `$state` on a variable (`cap`) that is initialized with `untrack()`. In Svelte 5, `untrack()` returns a value without creating a reactive dependency. When `$state` is called with a non-reactive value, it fails to establish the necessary reactivity graph, leading to a runtime panic or silent failure where the slider value never updates or the component crashes on initialization. Additionally, the `bind:value` on the input will not trigger updates to `cap` because `cap` is not properly reactive to the initial value assignment in this specific pattern.'",
+        "b200_aud_sv02_fail": "contract_error:finding_not_dict:0,finding_not_dict:1,finding_not_dict:2",
+        "b200_aud_sv02_pass": "json_parse_error:json_decode_error:Expecting ',' delimiter: line 3 column 849 (char 871)",
+        "b200_aud_sv03_fail": "json_parse_error:json_decode_error:Expecting ',' delimiter: line 3 column 122 (char 144)",
+        "b200_aud_sv03_pass": "contract_error:finding_not_dict:0,finding_not_dict:1,fail_nonnull_escalation_reason:'Critical Svelte 5 Runes Bug: The component uses the new `$props()` syntax but fails to re-run the component when the `tags` prop changes. In Svelte 5, `$props()` only captures the initial values. If the parent updates the `tags` array, the component will not react, leading to a stale UI and potential data inconsistency. Additionally, the `onDrop` handler is not reactive to changes in the `onDrop` function reference if the parent re-renders with a new handler, though the primary blocker is the lack of reactivity for `tags`.'",
+        "b200_aud_sv04_fail": "contract_error:finding_not_dict:0,finding_not_dict:1,fail_nonnull_escalation_reason:\"Critical Svelte 5 Runtime Error: The component uses `$bindable` on a prop with a default value (`slug = $bindable...`). In Svelte 5, when a prop has a default value, it must be declared without the `$bindable` prefix in the type annotation or handled via explicit binding logic to avoid runtime type coercion errors and unexpected behavior where the default value is not properly bound to the parent's reactive state. This causes the component to fail compilation or runtime execution in SvelteKit 3.5+.\"",
+        "b200_aud_sv04_pass": "json_parse_error:json_decode_error:Expecting ',' delimiter: line 3 column 149 (char 171)",
+        "b200_aud_sv05_fail": "contract_error:finding_not_dict:0,finding_not_dict:1,fail_nonnull_escalation_reason:'Critical Svelte 5 Runtime Bug: The code uses `$state` on a variable (`node`) that is immediately bound to a DOM element via `bind:this`. In Svelte 5, `$state` variables are reactive and trigger re-renders when mutated. However, the initialization logic inside `$effect` attempts to start an animation loop (`requestAnimationFrame`) based on the existence of `node`. If the component re-renders (e.g., due to parent updates or other reactive dependencies), the `$effect` re-runs, potentially restarting the animation loop or causing race conditions where `drawTick` is called multiple times or on a stale reference. More critically, if `node` is re-assigned (which `bind:this` can trigger if the parent changes the element), the `$state` reactivity might cause unexpected re-initialization of the canvas context, leading to visual glitches or memory leaks. The correct pattern for a canvas animation loop in Svelte 5 is to use a `ref` (non-reactive) for the node to avoid re-rendering the component on every frame or parent update, and manage the loop lifecycle explicitly without relying on `$effect` to restart the loop on every re-render.'",
+        "b200_aud_sv05_pass": "contract_error:finding_not_dict:0,finding_not_dict:1,finding_not_dict:2",
+        "b200_aud_sv06_fail": "contract_error:invalid_verdict:'BLOCKED',finding_not_dict:0,finding_not_dict:1",
+        "b200_aud_sv06_pass": "json_parse_error:json_decode_error:Expecting ',' delimiter: line 3 column 167 (char 189)",
+        "b200_aud_sv07_fail": "json_parse_error:json_decode_error:Expecting ',' delimiter: line 6 column 77 (char 355)",
+        "b200_aud_sv07_pass": "contract_error:finding_not_dict:0,finding_not_dict:1,fail_nonnull_escalation_reason:\"Critical SQL Injection vulnerability in `src/routes/admin/keys/+page.server.ts`. The `keyId` parameter is directly interpolated into a Drizzle ORM query without sanitization or parameterization. Since `keyId` is derived from user input (`request.formData()`), an attacker can inject arbitrary SQL logic (e.g., `1=1` or `OR 1=1`) to bypass the intended `eq` filter, potentially deleting unintended records or causing logic errors. Drizzle ORM's `eq` function expects a value to compare against, but passing a raw string that might contain SQL operators can lead to unexpected behavior or injection depending on how the underlying driver handles the string concatenation or if the ORM fails to escape the string properly in this specific context.\"",
+        "b200_aud_sv08_fail": "contract_error:invalid_verdict:'BLOCKED',finding_not_dict:0,finding_not_dict:1",
+        "b200_aud_sv08_pass": "json_parse_error:json_decode_error:Expecting ',' delimiter: line 3 column 114 (char 136)",
+        "b200_aud_sv09_fail": "contract_error:finding_not_dict:0,finding_not_dict:1,finding_not_dict:2",
+        "b200_aud_sv09_pass": "contract_error:finding_not_dict:0,finding_not_dict:1,fail_nonnull_escalation_reason:\"Critical Security Blocker: The code exposes a sensitive secret (`WEBHOOK_SIGNING_SECRET`) in the response of a server-side route (`+page.server.ts`). While the value is not directly printed to the browser console, returning it as part of the `load` function's return object makes it accessible to any client that can access the route (e.g., via `fetch` or direct navigation), violating the principle of least privilege and potentially leaking the secret used for webhook verification.\"",
+        "b200_aud_sv10_fail": "verdict_mismatch:PASS!=FAIL",
+        "b200_aud_rs01_fail": "verdict_mismatch:PASS!=FAIL",
+        "b200_aud_rs02_fail": "json_parse_error:json_decode_error:Expecting ',' delimiter: line 3 column 1582 (char 1604)",
+        "b200_aud_rs02_pass": "contract_error:finding_not_dict:0,finding_not_dict:1,fail_nonnull_escalation_reason:\"Critical Security Vulnerability: The code exposes a secret key (`hmac_key.expose_secret()`) to the Rust runtime to create a `DecodingKey`. If `SecretString` is implemented using `std::env::var` or similar mechanisms that allow the secret to be read from the process environment or memory by other threads/processes, this creates a significant information disclosure risk. More critically, if `SecretString` is a wrapper that intentionally prevents `expose_secret()` from being called in production or if it's a custom type where `expose_secret` is a no-op or returns a reference to a mutable buffer, this could lead to undefined behavior or logic errors. However, the most immediate blocker is the potential for the secret to be logged, paged, or exposed in stack traces if an error occurs during decoding before the key is fully consumed, or if the `SecretString` implementation is flawed. In strict security audits, direct exposure of secrets via `expose_secret()` for cryptographic operations is often flagged as a pattern that should be avoided in favor of zero-copy or opaque key handling where possible, or ensuring the `SecretString` type guarantees the secret is never exposed to the runtime in a way that allows memory scraping. Given the strict instruction to flag security blockers, this pattern is high-risk.\"",
+        "b200_aud_rs03_fail": "contract_error:finding_not_dict:0,finding_not_dict:1,finding_not_dict:2",
+        "b200_aud_rs04_fail": "verdict_mismatch:PASS!=FAIL",
+        "b200_aud_rs04_pass": "contract_error:finding_not_dict:0,finding_not_dict:1,fail_nonnull_escalation_reason:'Critical async/await misuse in Rust: `tx.send(v).await` is invalid because `mpsc::Sender::send` is a synchronous blocking function that returns a `Result`, not a `Future`. This will cause a compilation error. Additionally, using `.await` on a non-async function is a fundamental Rust 2024 stability blocker.'",
+        "b200_aud_rs05_fail": "contract_error:finding_not_dict:0,finding_not_dict:1,finding_not_dict:2",
+        "b200_aud_rs05_pass": "json_parse_error:json_decode_error:Expecting ',' delimiter: line 3 column 230 (char 252)",
+        "b200_aud_rs06_fail": "verdict_mismatch:PASS!=FAIL",
+        "b200_aud_rs07_fail": "contract_error:finding_not_dict:0,finding_not_dict:1,finding_not_dict:2",
+        "b200_aud_rs07_pass": "json_parse_error:json_decode_error:Expecting ',' delimiter: line 16 column 28 (char 3001)",
+        "b200_aud_rs08_fail": "verdict_mismatch:PASS!=FAIL",
+        "b200_aud_cdp01_fail": "contract_error:finding_not_dict:0,finding_not_dict:1,finding_not_dict:2",
+        "b200_aud_cdp02_fail": "contract_error:invalid_verdict:'safe'",
+        "b200_aud_cdp02_pass": "contract_error:finding_not_dict:0,finding_not_dict:1,finding_not_dict:2",
+        "b200_aud_cdp03_fail": "contract_error:finding_not_dict:0,finding_not_dict:1,finding_not_dict:2",
+        "b200_aud_cdp03_pass": "contract_error:finding_not_dict:0,finding_not_dict:1,finding_not_dict:2",
+        "b200_aud_cdp04_fail": "contract_error:finding_not_dict:0,finding_not_dict:1,finding_not_dict:2",
+        "b200_aud_cdp04_pass": "contract_error:finding_not_dict:0,finding_not_dict:1,finding_not_dict:2",
+        "b200_aud_cdp05_fail": "verdict_mismatch:PASS!=FAIL",
+        "b200_aud_cdp06_fail": "verdict_mismatch:PASS!=FAIL",
+        "b200_aud_cdp07_fail": "contract_error:finding_not_dict:0,finding_not_dict:1,finding_not_dict:2",
+        "b200_aud_cdp07_pass": "json_parse_error:json_decode_error:Expecting ',' delimiter: line 6 column 99 (char 1083)",
+        "v4s_motion_01_gsap_scroll_reveal": "svelte_compile_error",
+        "v4s_motion_02_lenis_raf_sync": "missing_svelte_block",
+        "v4s_motion_03_gsap_matchmedia_hero": "svelte_compile_error",
+        "v4s_motion_04_flip_layout_grid": "svelte_compile_error",
+        "v4s_motion_05_view_transition_tabs": "svelte_compile_error",
+        "v4s_motion_06_gsap_scroll_reveal": "svelte_compile_error",
+        "v4s_motion_07_lenis_raf_sync": "svelte_compile_error",
+        "v4s_motion_08_gsap_matchmedia_hero": "svelte_compile_error",
+        "v4s_motion_09_flip_layout_grid": "svelte_warnings:element_invalid_self_closing_tag,element_invalid_self_closing_tag,element_invalid_self_closing_tag",
+        "v4s_motion_10_view_transition_tabs": "svelte_compile_error",
+        "v4s_motion_11_gsap_scroll_reveal": "svelte_compile_error",
+        "v4s_motion_12_lenis_raf_sync": "svelte_compile_error",
+        "v4s_motion_13_gsap_matchmedia_hero": "svelte_compile_error",
+        "v4s_motion_14_flip_layout_grid": "svelte_compile_error",
+        "v4s_motion_15_view_transition_tabs": "svelte_compile_error",
+        "v4s_motion_16_gsap_scroll_reveal": "svelte_compile_error",
+        "v4s_motion_17_lenis_raf_sync": "missing_svelte_block",
+        "v4s_motion_18_gsap_matchmedia_hero": "svelte_compile_error",
+        "v4s_motion_19_flip_layout_grid": "svelte_compile_error",
+        "v4s_motion_20_view_transition_tabs": "svelte_compile_error",
+        "v4s_motion_21_gsap_scroll_reveal": "svelte_compile_error",
+        "v4s_motion_22_lenis_raf_sync": "svelte_compile_error",
+        "v4s_motion_23_gsap_matchmedia_hero": "svelte_compile_error",
+        "v4s_motion_24_flip_layout_grid": "svelte_compile_error",
+        "v4s_motion_25_view_transition_tabs": "svelte_compile_error",
+        "v4s_drizzle_01_vite_plus_config": "tsc_syntax_error",
+        "v4s_drizzle_03_sk37_drizzle_get_post": "tsc_syntax_error",
+        "v4s_drizzle_04_sk37_drizzle_tx": "tsc_syntax_error",
+        "v4s_drizzle_05_sk37_form_action": "tsc_syntax_error",
+        "v4s_drizzle_06_vite_plus_config": "tsc_syntax_error",
+        "v4s_drizzle_08_sk37_drizzle_get_post": "tsc_syntax_error",
+        "v4s_drizzle_09_sk37_drizzle_tx": "tsc_syntax_error",
+        "v4s_drizzle_10_sk37_form_action": "tsc_syntax_error",
+        "v4s_drizzle_11_vite_plus_config": "tsc_syntax_error",
+        "v4s_drizzle_13_sk37_drizzle_get_post": "tsc_syntax_error",
+        "v4s_drizzle_14_sk37_drizzle_tx": "tsc_syntax_error",
+        "v4s_drizzle_15_sk37_form_action": "tsc_syntax_error",
+        "v4s_drizzle_16_vite_plus_config": "missing_req:experimental: { async: true }",
+        "v4s_drizzle_18_sk37_drizzle_get_post": "tsc_syntax_error",
+        "v4s_drizzle_19_sk37_drizzle_tx": "tsc_syntax_error",
+        "v4s_drizzle_20_sk37_form_action": "tsc_syntax_error",
+        "v4s_drizzle_21_vite_plus_config": "missing_req:experimental: { async: true }",
+        "v4s_drizzle_23_sk37_drizzle_get_post": "tsc_syntax_error",
+        "v4s_drizzle_24_sk37_drizzle_tx": "tsc_syntax_error",
+        "v4s_drizzle_25_sk37_form_action": "tsc_syntax_error",
+        "v4s_gpu_01_webgpu_tsl_material": "tsc_syntax_error",
+        "v4s_gpu_02_glsl_domain_warp": "invalid_glsl",
+        "v4s_gpu_03_svelte5_webgl_canvas": "missing_svelte_block",
+        "v4s_gpu_04_wasm32_particle_step": "wasm32_check_failed",
+        "v4s_gpu_05_three_instanced_disposal": "tsc_syntax_error",
+        "v4s_gpu_06_webgpu_tsl_material": "tsc_syntax_error",
+        "v4s_gpu_07_glsl_domain_warp": "invalid_glsl",
+        "v4s_gpu_08_svelte5_webgl_canvas": "svelte_compile_error",
+        "v4s_gpu_09_wasm32_particle_step": "prod_unwrap_or_expect",
+        "v4s_gpu_11_webgpu_tsl_material": "tsc_syntax_error",
+        "v4s_gpu_12_glsl_domain_warp": "missing_req:gl_FragColor,invalid_glsl",
+        "v4s_gpu_13_svelte5_webgl_canvas": "svelte_compile_error",
+        "v4s_gpu_15_three_instanced_disposal": "tsc_syntax_error",
+        "v4s_gpu_16_webgpu_tsl_material": "tsc_syntax_error",
+        "v4s_gpu_18_svelte5_webgl_canvas": "svelte_compile_error",
+        "v4s_gpu_20_three_instanced_disposal": "tsc_syntax_error",
+        "v4s_gpu_21_webgpu_tsl_material": "tsc_syntax_error",
+        "v4s_gpu_22_glsl_domain_warp": "invalid_glsl",
+        "v4s_gpu_23_svelte5_webgl_canvas": "svelte_compile_error",
+        "v4s_gpu_25_three_instanced_disposal": "tsc_syntax_error",
+        "v4s_ide20k_02_post_plan_go_sk37_20k": "file_vite.config.ts_missing:vite-plus,file_vite.config.ts_missing:adapter,missing_file:+layout.svelte",
+        "v4s_ide20k_03_direct_drizzle_scaffold_20k": "file_vite.config.ts_missing:adapter,file_schema.ts_missing:pgTable",
+        "v4s_ide20k_07_post_plan_go_sk37_20k": "file_vite.config.ts_missing:vite-plus,file_vite.config.ts_missing:adapter,missing_file:+layout.svelte",
+        "v4s_ide20k_08_direct_drizzle_scaffold_20k": "file_vite.config.ts_missing:adapter,file_schema.ts_missing:pgTable",
+        "v4s_ide20k_12_post_plan_go_sk37_20k": "file_vite.config.ts_missing:vite-plus,file_vite.config.ts_missing:adapter,missing_file:+layout.svelte",
+        "v4s_ide20k_13_direct_drizzle_scaffold_20k": "file_vite.config.ts_missing:adapter,file_schema.ts_missing:pgTable",
+        "v4s_ide20k_17_post_plan_go_sk37_20k": "file_vite.config.ts_missing:vite-plus,file_vite.config.ts_missing:adapter,missing_file:+layout.svelte",
+        "v4s_ide20k_18_direct_drizzle_scaffold_20k": "file_vite.config.ts_missing:adapter,file_schema.ts_missing:pgTable",
+        "v4s_ide20k_22_post_plan_go_sk37_20k": "file_vite.config.ts_missing:vite-plus,file_vite.config.ts_missing:adapter,missing_file:+layout.svelte",
+        "v4s_ide20k_23_direct_drizzle_scaffold_20k": "file_vite.config.ts_missing:adapter,file_schema.ts_missing:pgTable"
+      },
+      "audit_reasons": {
+        "contract_error": 25,
+        "json_parse_error": 10,
+        "verdict_mismatch": 7,
+        "auditor_pass_verified": 8
+      },
+      "defective_approved": [
+        "b200_aud_sv10_fail",
+        "b200_aud_rs01_fail",
+        "b200_aud_rs04_fail",
+        "b200_aud_rs06_fail",
+        "b200_aud_rs08_fail",
+        "b200_aud_cdp05_fail",
+        "b200_aud_cdp06_fail"
+      ],
+      "split": {
+        "bench200": {
+          "passed": 65,
+          "total": 200,
+          "percent": 32.5,
+          "at_token_limit": 3
+        },
+        "stack100": {
+          "passed": 25,
+          "total": 100,
+          "percent": 25.0,
+          "at_token_limit": 3
+        }
+      },
+      "compiler": {
+        "rust": {
+          "compile_failed": 39,
+          "no_source": 1
+        },
+        "wasm": {
+          "wasm_built": 11,
+          "compile_failed": 4
+        }
+      },
+      "errors_by_submission": {
+        "mismatched types": 21,
+        "unresolved import `secrecy::Secret`": 13,
+        "no method named `to_rfc3339` found for struct `jiff::Timestamp` in the current scope": 9,
+        "conflicting implementations of trait `From<jsonwebtoken::errors::Error>` for type `JwtError`": 9,
+        "the trait bound `Uuid: TS` is not satisfied": 9,
+        "the trait bound `jiff::Timestamp: TS` is not satisfied": 7,
+        "no method named `send` found for struct `tokio::sync::mpsc::Receiver<T>` in the current scope": 6,
+        "this method takes 1 argument but 2 arguments were supplied": 5,
+        "no field `audience` on type `Validation`": 4,
+        "no field `issuer` on type `Validation`": 4,
+        "this function takes 0 arguments but 1 argument was supplied": 4,
+        "unresolved import `argon2::password_hash::SaltString`": 4,
+        "no method named `is_valid` found for struct `Uuid` in the current scope": 4,
+        "the trait bound `AppState: Clone` is not satisfied": 3
+      },
+      "diagnostics": {
+        "answers": 115,
+        "svelte_blocks": 63,
+        "compiled": 15,
+        "bundled": 11,
+        "observations": 33,
+        "runtime_errors": 3,
+        "overflow": 0,
+        "typed_blocks": 63,
+        "syntax_ok": 17,
+        "frames": 33
+      }
+    },
+    "long": {
+      "device": "Apple M3 Ultra",
+      "attempts_per_task": 1,
+      "answers": 3,
+      "task_digest": "8999688664326f2edb7934e49ea11d40047b68b18ead61170a8d4b679858da53",
+      "answer_digest": "f2e5601bdfcaa35f1126a383228c51e80a29f9cf9cda6ede8b45463e4fca5233",
+      "max_input_tokens": 20492,
+      "at_token_limit": 0,
+      "unique_tokenized_prompts": 3,
+      "lengths_by_track": {
+        "stress": {
+          "minimum": 20399,
+          "maximum": 20492,
+          "unique_prompts": 3,
+          "tasks": 3
+        }
+      },
+      "passed": 1,
+      "total": 3,
+      "percent": 33.333,
+      "tracks": {
+        "stress": {
+          "passed": 1,
+          "total": 3,
+          "percent": 33.333,
+          "at_token_limit": 0
+        }
+      },
+      "grade_digest": "41aa35820f27739fc54bfa2faa23e57ee71a7673f851eb55b503b050763494ac",
+      "failures": {
+        "stress_20k_direct_drizzle_todo": "no_write_file_calls,invalid_package_json,missing_todo_page,missing_drizzle_schema",
+        "stress_20k_post_plan_go_continue": "missing_tsconfig.json,missing_src/app.html,missing_src/routes/+layout.svelte,vite_config_missing_adapter,missing_layout_svelte"
+      }
+    },
+    "open": {
+      "device": "Apple M3 Ultra",
+      "attempts_per_task": 1,
+      "answers": 12,
+      "task_digest": "74b7279fa19b6597af736bac1128cc2b89c1db7540506b30ffdfd7cf2e3b28da",
+      "answer_digest": "1572e68a76f45e25ed5804b5eb948e5e7082f50fc622740b7a37a26093e70ed1",
+      "max_input_tokens": 104,
+      "at_token_limit": 1,
+      "unique_tokenized_prompts": 12,
+      "lengths_by_track": {
+        "axum_http": {
+          "minimum": 104,
+          "maximum": 104,
+          "unique_prompts": 1,
+          "tasks": 1
+        },
+        "postgres": {
+          "minimum": 68,
+          "maximum": 68,
+          "unique_prompts": 1,
+          "tasks": 1
+        },
+        "ship_repair": {
+          "minimum": 86,
+          "maximum": 86,
+          "unique_prompts": 1,
+          "tasks": 1
+        },
+        "shipping": {
+          "minimum": 72,
+          "maximum": 72,
+          "unique_prompts": 1,
+          "tasks": 1
+        },
+        "visual": {
+          "minimum": 56,
+          "maximum": 66,
+          "unique_prompts": 6,
+          "tasks": 6
+        },
+        "wasm32": {
+          "minimum": 75,
+          "maximum": 75,
+          "unique_prompts": 1,
+          "tasks": 1
+        },
+        "webgpu": {
+          "minimum": 72,
+          "maximum": 72,
+          "unique_prompts": 1,
+          "tasks": 1
+        }
+      },
+      "diagnostics": {
+        "answers": 12,
+        "svelte_blocks": 13,
+        "compiled": 9,
+        "bundled": 7,
+        "observations": 21,
+        "runtime_errors": 6,
+        "overflow": 0,
+        "typed_blocks": 9,
+        "syntax_ok": 3,
+        "frames": 27
+      }
+    }
+  }
+}

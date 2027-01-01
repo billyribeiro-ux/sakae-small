@@ -1,0 +1,211 @@
+{
+  "binding": "0c7f2acee797b888cf581f50e77013718e965f06f30c8bd73a3b9a55d31aa26f",
+  "grade": {
+    "passed": false,
+    "reason": "class_directive_deprecated; event_directive_deprecated; accessibility; live status; locator.click: Timeout 2100ms exceeded.",
+    "warnings": [
+      "class_directive_deprecated",
+      "class_directive_deprecated",
+      "event_directive_deprecated"
+    ],
+    "runs": [
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "accessibility",
+          "live status",
+          "locator.click: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_pack-chromium-360-motion-initial.png",
+            "sha256": "b0171eb054156d7e191fc2fe24f1e03ab6120340e61c3a37ec6c6da06bd2a5bc"
+          },
+          "end": {
+            "file": "pilot_pack-chromium-360-motion-end.png",
+            "sha256": "4970a16d260b0807db5ffa5faf573bf4542f94fa0a505a3871856ab56ac897f7"
+          }
+        },
+        "violations": [
+          "color-contrast"
+        ]
+      },
+      {
+        "name": "chromium",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "accessibility",
+          "live status",
+          "locator.click: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_pack-chromium-1280-motion-initial.png",
+            "sha256": "c758a0856e76079ec570725a905baf3fa250947422e4737d2edac3034d20dc56"
+          },
+          "end": {
+            "file": "pilot_pack-chromium-1280-motion-end.png",
+            "sha256": "04beebdc1ce26edc4e4949338cde5a4a80408d6da19a8a9592a351a72ccaee7d"
+          }
+        },
+        "violations": [
+          "color-contrast"
+        ]
+      },
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "live status",
+          "locator.click: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_pack-chromium-360-still-initial.png",
+            "sha256": "b0171eb054156d7e191fc2fe24f1e03ab6120340e61c3a37ec6c6da06bd2a5bc"
+          },
+          "end": {
+            "file": "pilot_pack-chromium-360-still-end.png",
+            "sha256": "4970a16d260b0807db5ffa5faf573bf4542f94fa0a505a3871856ab56ac897f7"
+          }
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "live status",
+          "locator.click: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_pack-firefox-360-motion-initial.png",
+            "sha256": "3393d4ca867d9cf4723de40e3535b0151e41e6fcdc72dca93179b1a6ad8de7a8"
+          },
+          "end": {
+            "file": "pilot_pack-firefox-360-motion-end.png",
+            "sha256": "58d6ef93a0840943d29eff8f489f4f50ab089b0c0cfd4d9b9760c678cb516627"
+          }
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "live status",
+          "locator.click: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_pack-firefox-1280-motion-initial.png",
+            "sha256": "a75e825ef0079c8cb868e992ce0515821a3ae43a1caedd3a6dfe8d080d3e5674"
+          },
+          "end": {
+            "file": "pilot_pack-firefox-1280-motion-end.png",
+            "sha256": "eb2bbd6be461a2df3d60fb47e2b8dc97c1e644791b0935666a41244b1b365d21"
+          }
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "live status",
+          "locator.click: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_pack-firefox-360-still-initial.png",
+            "sha256": "3393d4ca867d9cf4723de40e3535b0151e41e6fcdc72dca93179b1a6ad8de7a8"
+          },
+          "end": {
+            "file": "pilot_pack-firefox-360-still-end.png",
+            "sha256": "58d6ef93a0840943d29eff8f489f4f50ab089b0c0cfd4d9b9760c678cb516627"
+          }
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "live status",
+          "locator.click: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_pack-webkit-360-motion-initial.png",
+            "sha256": "881b4952e6a8fcabf8847e0f63a82b56cfd95c0e30e87f78d2743d3c8c904eb8"
+          },
+          "end": {
+            "file": "pilot_pack-webkit-360-motion-end.png",
+            "sha256": "11d487ffd6d225e1cfbacd4cffcd86e3459d29aab09fe05ee429856d6af96f97"
+          }
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "live status",
+          "locator.click: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_pack-webkit-1280-motion-initial.png",
+            "sha256": "ccceae6f27e3372d95c1c098d153469dfbf8ed7102b6ac158d6d4a946927812b"
+          },
+          "end": {
+            "file": "pilot_pack-webkit-1280-motion-end.png",
+            "sha256": "b01efbe3f960b35475c47361eb7682def4313601f832651e2fd7a5003ebc0693"
+          }
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "live status",
+          "locator.click: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_pack-webkit-360-still-initial.png",
+            "sha256": "881b4952e6a8fcabf8847e0f63a82b56cfd95c0e30e87f78d2743d3c8c904eb8"
+          },
+          "end": {
+            "file": "pilot_pack-webkit-360-still-end.png",
+            "sha256": "11d487ffd6d225e1cfbacd4cffcd86e3459d29aab09fe05ee429856d6af96f97"
+          }
+        }
+      }
+    ]
+  }
+}

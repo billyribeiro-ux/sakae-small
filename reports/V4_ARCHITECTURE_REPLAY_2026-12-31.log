@@ -1,0 +1,1001 @@
+Sakae Mini V4 | local verification | December 31 2026
+Selected logs from the final checks and retained fixture replays. Machine-specific directories normalized.
+
+== pins2 ==
+Using CPython 3.13.18 interpreter at: <home>/.local/share/uv/python/cpython-3.13.18-macos-aarch64-none/bin/python3.13
+Creating virtual environment at: exports/.v4ready/.venv
+Activate with: source exports/.v4ready/.venv/bin/activate
+Using Python 3.13.18 environment at: exports/.v4ready/.venv
+Resolved 54 packages in 13ms
+Installed 54 packages in 692ms
+ + accelerate==1.16.0
+ + annotated-doc==0.0.7
+ + annotated-types==0.9.0
+ + anyio==4.17.0
+ + click==8.5.1
+ + filelock==4.7.0
+ + fsspec==2026.9.0
+ + h11==0.16.0
+ + hf-xet==1.8.2
+ + httpcore2==2.18.4
+ + httpx2==2.18.4
+ + huggingface-hub==2.9.0
+ + idna==3.22
+ + iniconfig==2.3.1
+ + jinja2==3.1.6
+ + kernels==0.19.3
+ + markdown-it-py==4.4.0
+ + markupsafe==3.0.4
+ + mdurl==0.1.2
+ + mlx==0.33.0
+ + mlx-lm==0.32.2
+ + mlx-metal==0.33.0
+ + mpmath==1.3.0
+ + networkx==3.7
+ + numpy==2.6.0
+ + packaging==26.4
+ + peft==0.22.0
+ + pillow==13.0.0
+ + pluggy==1.7.0
+ + protobuf==7.37.1
+ + psutil==7.2.2
+ + pydantic==2.14.4
+ + pydantic-core==2.50.5
+ + pygments==2.21.1
+ + pytest==9.2.0
+ + pyyaml==6.0.5
+ + regex==2026.12.32
+ + rich==15.0.0
+ + ruff==0.17.8
+ + safetensors==0.8.0
+ + sentencepiece==0.2.3
+ + setuptools==84.2.1
+ + shellingham==1.5.4
+ + sympy==1.14.0
+ + tokenizers==0.23.3
+ + tomlkit==0.15.3
+ + torch==2.16.0
+ + torchvision==0.29.2
+ + tqdm==4.70.2
+ + transformers==5.27.1
+ + truststore==0.10.5
+ + typer==0.35.0
+ + typing-extensions==4.16.0
+ + typing-inspection==0.4.5
+Using Python 3.13.18 environment at: exports/.v4ready/.venv
+Checked 54 packages in 4ms
+All installed packages are compatible
+
+== gateresults ==
+integration_gate 0
+capability_gate 0
+contracts 0
+studio_gate 0
+scroll_gate 0
+ui_regression 0
+gallery 0
+routes 0
+showcase 0
+numerics 0
+repairs 0
+controls 0
+workshop_gate 0
+remount 0
+
+== exhaustive ==
+[audit] Compiling & unit-testing ALL 307 V4 Rust 2024 rows via cargo test --offline --lib...
+[audit] PASS: ALL 307/307 V4 Rust 2024 modules compiled & executed 307 unit tests (0 failed)!
+[audit] Checking ALL 64 V4 WASM32 rows via cargo check --target wasm32-unknown-unknown --offline...
+[audit] PASS: ALL 64/64 V4 WASM32 modules compiled cleanly to wasm32-unknown-unknown!
+[audit] PASS: ALL 1782/1782 TypeScript 7.1 blocks parsed with 0 errors!
+[audit] PASS: ALL 1829/1829 DPO pairs verified (488 chosen Svelte 0-err/0-warn, 281/281 rejected Svelte compiled, 144/144 chosen Rust live `cargo test` passed 170 tests)!
+[audit] PASS: ALL 516/516 Ship Auditor rows pass strict 5-key contract!
+{
+  "schema": "sakae-v4-exhaustive-e2e-audit-v1",
+  "passed": true,
+  "receipt": "05109a71dd39f1f7b51b270a55627c8d485a3b0d10325a2499a7f6aa5129557c",
+  "v4_sft_rust_live_cargo_tests": "307/307 (307 unit tests passed)",
+  "v4_sft_wasm32_live_checks": "64/64",
+  "ts71_ast_blocks_verified": "1782/1782 (0 errors)",
+  "ui_repair_preferences": 17,
+  "dpo_pairs_verified": "1829/1829",
+  "dpo_chosen_svelte564_0warn": "488/488",
+  "dpo_rejected_svelte564_compiled": "281/281",
+  "dpo_chosen_rust_live_cargo_tests": "144/144 (170 unit tests passed)",
+  "ship_auditor_contract_verified": "516/516",
+  "elapsed_sec": 50.4
+}
+svelte 320
+0 160 75 Rust defects detected
+75 160 150 Rust defects detected
+150 160 160 Rust defects detected
+rust 160
+
+== integration_gate.log ==
+Kit 144
+   Compiling unicode-ident v1.0.27
+   Compiling proc-macro2 v1.0.113
+   Compiling quote v1.0.47
+   Compiling wasm-bindgen-shared v0.2.132
+   Compiling rustversion v1.0.23
+   Compiling bumpalo v3.20.4
+   Compiling futures-core v0.3.34
+   Compiling cfg-if v1.0.5
+   Compiling slab v0.4.12
+   Compiling pin-project-lite v0.2.19
+   Compiling futures-task v0.3.34
+   Compiling futures-util v0.3.34
+   Compiling serde_core v1.0.230
+   Compiling serde v1.0.230
+   Compiling wasm-bindgen v0.2.132
+   Compiling syn v3.0.14
+   Compiling thiserror v2.0.28
+   Compiling wasm-bindgen-macro-support v0.2.132
+   Compiling serde_derive v1.0.230
+   Compiling thiserror-impl v2.0.28
+   Compiling wasm-bindgen-macro v0.2.132
+   Compiling js-sys v0.3.109
+   Compiling web-sys v0.3.109
+   Compiling wasm-bindgen-futures v0.4.82
+   Compiling serde-wasm-bindgen v0.6.5
+   Compiling sakae_wasm32_canon v0.1.0 (<temp>)
+    Finished `test` profile [unoptimized] target(s) in 11.36s
+     Running unittests src/lib.rs (<repo>/exports/.v4ready/target/debug/build/sakae_wasm32_canon/d50b8270b8cac19b/out/sakae_wasm32_canon-d50b8270b8cac19b)
+   Compiling wasm-bindgen-shared v0.2.132
+   Compiling unicode-ident v1.0.27
+   Compiling slab v0.4.12
+   Compiling pin-project-lite v0.2.19
+   Compiling futures-task v0.3.34
+   Compiling futures-core v0.3.34
+   Compiling cfg-if v1.0.5
+   Compiling serde_core v1.0.230
+   Compiling serde v1.0.230
+   Compiling futures-util v0.3.34
+   Compiling thiserror v2.0.28
+   Compiling wasm-bindgen v0.2.132
+   Compiling js-sys v0.3.109
+   Compiling serde-wasm-bindgen v0.6.5
+   Compiling web-sys v0.3.109
+   Compiling wasm-bindgen-futures v0.4.82
+   Compiling sakae_wasm32_canon v0.1.0 (<temp>)
+    Finished `dev` profile [unoptimized] target(s) in 7.67s
+WASM 60
+Shaders 144
+
+== capability_gate.log ==
+[{'browser': 'chromium', 'version': '161.0.8219.4', 'checked': 256, 'detected': 256, 'worst': 0.00022397333353652016, 'worstPlain': 1.5291312926990486e-07, 'minBroken': 0.10546875, 'adapter': 'google', 'architecture': 'swiftshader', 'samples': 67}, {'browser': 'webkit', 'version': '27.2', 'checked': 256, 'detected': 256, 'worst': 2.384185793236071e-07, 'worstPlain': 1.5291312926990486e-07, 'minBroken': 0.10546875, 'adapter': 'apple', 'architecture': 'apple', 'samples': 67}]
+{'checked': 189, 'controls': 189, 'rollbacks': 189, 'races': 189, 'tenant': 189, 'stale': 189, 'denied': 189, 'engine': 'postgres (PostgreSQL) 18.7'}
+{'correct': 256, 'controls': 256, 'requests': 3584}
+{'sft_train': {'release': 64, 'transaction': 31, 'http': 32, 'gpu': 48}, 'dpo_v4_train': {'gpu': 175, 'transaction': 18, 'http': 224, 'release': 224}}
+
+== contracts.log ==
+{'motion_edits': 300, 'invalid_xml': 60, 'missing_test': 60, 'bad_edit': 180, 'sft_repairs': 180, 'dpo_repairs': 240, 'dpo_clean': 60, 'long_context_edits': 160, 'passing_ts_cases': 780, 'failing_ts_controls': 960, 'rust_regressions_detected': 300, 'published': {'motion': 262, 'review': 294, 'service': 55, 'ui': 17, 'print': 232, 'mined': 296, 'travel': 32, 'gpu': 175, 'transaction': 18, 'http': 224, 'release': 224}, 'control_pool': {'motion': 300, 'review': 300, 'service': 300, 'ui': 17, 'print': 283, 'mined': 480, 'travel': 32, 'gpu': 208, 'transaction': 158, 'http': 224, 'release': 224}, 'passed': True, 'receipt': '05109a71dd39f1f7b51b270a55627c8d485a3b0d10325a2499a7f6aa5129557c'}
+
+== studio_gate.log ==
+tsc passed
+vp passed
+{'chromium': '161.0.8219.4', 'correct': 599, 'detected': 459, 'captures': 100, 'moving': 20, 'web_lock': '34dc4ac282da8a9a96c51551da7d645882590d17d712ce4a633a1727cd8865f8', 'source': 'd9019e391da9eebae4f550323897d0b12b89fbc3390858fd64dcf8e11747a585', 'driver': '920c3bb32bc82bac7711ebf786d80a112655b200b7b8b9bb73d41a9aa58465e8', 'passed': True}
+
+== scroll_gate.log ==
+{'passed': True, 'sizes': [{'width': 1280, 'checked': 64, 'caught': 32, 'ticker': 1}, {'width': 390, 'checked': 64, 'caught': 32, 'ticker': 1}], 'shots': ['travel-1280.png', 'travel-390.png'], 'errors': [], 'html': 'bd8d7ce0b2158526c98ea5a04784c52552c6052b0ed634bb5b519e7fabdbf3f1', 'receipt': '05109a71dd39f1f7b51b270a55627c8d485a3b0d10325a2499a7f6aa5129557c', 'web_lock': '34dc4ac282da8a9a96c51551da7d645882590d17d712ce4a633a1727cd8865f8'}
+
+== ui_regression.log ==
+{
+  "chromium": "161.0.8219.4",
+  "results": [
+    {
+      "id": "Optic_0",
+      "chosen": {
+        "ok": true,
+        "depth": [
+          1.62,
+          2.007,
+          2.861,
+          3.713,
+          4.1,
+          2.861,
+          1.62
+        ]
+      },
+      "rejected": {
+        "ok": false,
+        "depth": [
+          0,
+          0.387,
+          1.628,
+          3.721,
+          6.201,
+          7.443,
+          7.443
+        ]
+      }
+    },
+    {
+      "id": "Optic_1",
+      "chosen": {
+        "ok": true,
+        "max": 0.9200000000000002
+      },
+      "rejected": {
+        "ok": false,
+        "max": 1.4057742265676678
+      }
+    },
+    {
+      "id": "Optic_2",
+      "chosen": {
+        "ok": true,
+        "before": 1,
+        "after": 0
+      },
+      "rejected": {
+        "ok": false,
+        "before": 1,
+        "after": 1,
+        "detachedResizeErrors": [
+          "Cannot destructure property 'clientWidth' of 'r' as it is null."
+        ]
+      }
+    },
+    {
+      "id": "Optic_3",
+      "chosen": {
+        "ok": true,
+        "vertical": 85,
+        "yaw": 0
+      },
+      "rejected": {
+        "ok": false,
+        "vertical": 0,
+        "yaw": 0
+      }
+    },
+    {
+      "id": "Optic_4",
+      "chosen": {
+        "ok": true,
+        "attempts": 0
+      },
+      "rejected": {
+        "ok": false,
+        "attempts": 1
+      }
+    },
+    {
+      "id": "Optic_5",
+      "chosen": {
+        "ok": true,
+        "ratio": 1.7492877492877492
+      },
+      "rejected": {
+        "ok": false,
+        "ratio": 6
+      }
+    },
+    {
+      "id": "Optic_6",
+      "chosen": {
+        "ok": true,
+        "requests": 1
+      },
+      "rejected": {
+        "ok": false,
+        "requests": 5
+      }
+    },
+    {
+      "id": "Pulse_0",
+      "chosen": {
+        "ok": true,
+        "frames": 1,
+        "error": 7.999999999697138e-05
+      },
+      "rejected": {
+        "ok": false,
+        "frames": 6,
+        "error": 0.00010661142150070191
+      }
+    },
+    {
+      "id": "Pulse_1",
+      "chosen": {
+        "ok": true,
+        "frames": 6,
+        "error": 0.00012612233598474631
+      },
+      "rejected": {
+        "ok": false,
+        "frames": 6,
+        "error": 88.50323340794057
+      }
+    },
+    {
+      "id": "Pulse_2",
+      "chosen": {
+        "ok": true,
+        "sums": [
+          13110,
+          12620,
+          11940
+        ],
+        "expected": [
+          13110,
+          12620,
+          11940
+        ]
+      },
+      "rejected": {
+        "ok": false,
+        "sums": [
+          13110,
+          13110,
+          13110
+        ],
+        "expected": [
+          13110,
+          12620,
+          11940
+        ]
+      }
+    },
+    {
+      "id": "Pulse_3",
+      "chosen": {
+        "ok": true,
+        "output": "Interval 24 \u00b7 960 requests"
+      },
+      "rejected": {
+        "ok": false,
+        "output": "Interval 19 \u00b7 680 requests"
+      }
+    },
+    {
+      "id": "Dispatch_0",
+      "chosen": {
+        "ok": true,
+        "other": "false"
+      },
+      "rejected": {
+        "ok": false,
+        "other": "true"
+      }
+    },
+    {
+      "id": "Dispatch_1",
+      "chosen": {
+        "ok": true,
+        "animations": 0
+      },
+      "rejected": {
+        "ok": false,
+        "animations": 1
+      }
+    },
+    {
+      "id": "Dispatch_2",
+      "chosen": {
+        "ok": true,
+        "width": 320
+      },
+      "rejected": {
+        "ok": false,
+        "width": 1280
+      }
+    },
+    {
+      "id": "Recovery_0",
+      "chosen": {
+        "ok": true,
+        "status": "Save failed. Your draft is still here.",
+        "draft": "Original"
+      },
+      "rejected": {
+        "ok": false,
+        "status": "Project saved",
+        "draft": "Original"
+      }
+    },
+    {
+      "id": "Recovery_1",
+      "chosen": {
+        "ok": true,
+        "aborted": true
+      },
+      "rejected": {
+        "ok": false,
+        "aborted": false
+      }
+    },
+    {
+      "id": "Recovery_2",
+      "chosen": {
+        "ok": true,
+        "calls": 1,
+        "disabled": true
+      },
+      "rejected": {
+        "ok": false,
+        "calls": 1,
+        "disabled": false
+      }
+    }
+  ],
+  "receipt": "05109a71dd39f1f7b51b270a55627c8d485a3b0d10325a2499a7f6aa5129557c",
+  "lock": "34dc4ac282da8a9a96c51551da7d645882590d17d712ce4a633a1727cd8865f8",
+  "passed": true
+}
+
+== gallery.log ==
+{'passed': True, 'errors': [], 'shots': ['studies-1440.png', 'forms-390.png'], 'html': 'e394b4d3a9fa6b439f1c9c02d177e4d7720133dd1875ca6e10ffd6143611821b', 'receipt': '05109a71dd39f1f7b51b270a55627c8d485a3b0d10325a2499a7f6aa5129557c', 'targets': 420}
+
+== routes.log ==
+{'current': [{'engine': 'chromium', 'version': '161.0.8219.4', 'width': 1440, 'errors': [], 'passed': True}, {'engine': 'chromium', 'version': '161.0.8219.4', 'width': 390, 'errors': [], 'passed': True}, {'engine': 'chromium', 'version': '161.0.8219.4', 'width': 320, 'errors': [], 'passed': True}, {'engine': 'webkit', 'version': '27.2', 'width': 1440, 'errors': [], 'passed': True}, {'engine': 'webkit', 'version': '27.2', 'width': 390, 'errors': [], 'passed': True}, {'engine': 'webkit', 'version': '27.2', 'width': 320, 'errors': [], 'passed': True}, {'engine': 'firefox', 'version': '162.0.1', 'width': 1440, 'errors': [], 'passed': True}, {'engine': 'firefox', 'version': '162.0.1', 'width': 390, 'errors': [], 'passed': True}, {'engine': 'firefox', 'version': '162.0.1', 'width': 320, 'errors': [], 'passed': True}], 'beacon': [{'engine': 'chromium', 'version': '161.0.8219.4', 'width': 1440, 'errors': [], 'passed': True}, {'engine': 'chromium', 'version': '161.0.8219.4', 'width': 390, 'errors': [], 'passed': True}, {'engine': 'chromium', 'version': '161.0.8219.4', 'width': 320, 'errors': [], 'passed': True}, {'engine': 'webkit', 'version': '27.2', 'width': 1440, 'errors': [], 'passed': True}, {'engine': 'webkit', 'version': '27.2', 'width': 390, 'errors': [], 'passed': True}, {'engine': 'webkit', 'version': '27.2', 'width': 320, 'errors': [], 'passed': True}, {'engine': 'firefox', 'version': '162.0.1', 'width': 1440, 'errors': [], 'passed': True}, {'engine': 'firefox', 'version': '162.0.1', 'width': 390, 'errors': [], 'passed': True}, {'engine': 'firefox', 'version': '162.0.1', 'width': 320, 'errors': [], 'passed': True}]}
+
+== showcase.log ==
+{'fallback': True, 'passed': True, 'chromium': '161.0.8219.4', 'results': [{'width': 1440, 'reduced': False, 'depths': [1.62, 2.007, 2.86, 3.712, 4.1, 2.86, 1.62], 'positions': [-420, -35.2507, 0], 'frames': 6, 'violations': [], 'errors': []}, {'width': 1440, 'reduced': True, 'depths': [1.62, 2.86, 2.86, 4.1, 4.1, 2.86, 1.62], 'positions': [], 'frames': 2, 'violations': [], 'errors': []}, {'width': 390, 'reduced': False, 'depths': [1.62, 2.008, 2.86, 3.712, 4.1, 2.86, 1.62], 'positions': [-420, -35.2507, 0], 'frames': 6, 'violations': [], 'errors': []}, {'width': 390, 'reduced': True, 'depths': [1.62, 2.86, 2.86, 4.1, 4.1, 2.86, 1.62], 'positions': [], 'frames': 2, 'violations': [], 'errors': []}, {'width': 320, 'reduced': False, 'depths': [1.62, 2.008, 2.86, 3.712, 4.1, 2.86, 1.62], 'positions': [-420, -35.2507, 0], 'frames': 6, 'violations': [], 'errors': []}, {'width': 320, 'reduced': True, 'depths': [1.62, 2.86, 2.86, 4.1, 4.1, 2.86, 1.62], 'positions': [], 'frames': 2, 'violations': [], 'errors': []}, {'width': 768, 'reduced': False, 'depths': [1.62, 2.008, 2.86, 3.712, 4.1, 2.86, 1.62], 'positions': [-420, -35.2507, 0], 'frames': 6, 'violations': [], 'errors': []}, {'width': 768, 'reduced': True, 'depths': [1.62, 2.86, 2.86, 4.1, 4.1, 2.86, 1.62], 'positions': [], 'frames': 2, 'violations': [], 'errors': []}], 'files': {'Recovery.svelte': '3e532e7fa5e71da66bc1ce0c013be83babb1ec5a50c227f6f7413ee66ed2d8ff', 'Optic.svelte': '7bf435a1d5b4fdbac7399f2c18173955635bbf8ac79100b6adb20ffe3fc6bff7', 'Pulse.svelte': '47ce663336d81e2c246997fc5cc0c9d27e021e4dbd0a9358b1a0431b45373db8', 'Dispatch.svelte': 'a277dda2813dc5833b5ece962988e8ec3652c14ea323a113e9df051435573e47'}, 'html': '059bf16cef149412b41542d0921381c93db28b7a1ffc34a52bf0f9f916a85cc9'}
+
+== numerics.log ==
+{'passed': True, 'bank': 'dec2ac01c18e292e9885ea5a18b9b28230de6d14f26eaf09c4409848490e1275', 'source': 'c1e628e4bb90f00d5a0e0ce88e3a03bf849518ad76ed6b47d6a5ed5f58c70de4', 'native': 64, 'wasm': 64, 'partial': ['rlvr3_wasm_14_lerp_buf', 'rlvr3_wasm_19_clamp_rms', 'rlvr3_wasm_23_clamp_rms', 'rlvr3_wasm_25_dot_prod', 'rlvr3_wasm_27_clamp_rms', 'rlvr3_wasm_29_dot_prod', 'rlvr3_wasm_30_lerp_buf', 'rlvr3_wasm_32_moving_avg'], 'binary': '73f029ba7c912caac8da3485ca0d28748ac11a1359ed4fde7b000d02731612e5'}
+
+== repairs.log ==
+{'receipt': '05109a71dd39f1f7b51b270a55627c8d485a3b0d10325a2499a7f6aa5129557c', 'applied': 6, 'svelte': 3, 'delete_handlers': 1, 'rust_patches': 2, 'rust_tests': 4, 'expected_panics': 2, 'passed': True}
+
+== controls.log ==
+sakae_bench_200_v1 25
+sakae_bench_200_v1 50
+sakae_bench_200_v1 75
+sakae_bench_200_v1 100
+sakae_bench_200_v1 125
+sakae_bench_200_v1 150
+sakae_bench_200_v1 175
+sakae_bench_200_v1 200
+sakae_stack_100_v4 25
+sakae_stack_100_v4 50
+sakae_stack_100_v4 75
+sakae_stack_100_v4 100
+
+== workshop_gate.log ==
+Loading svelte-check in workspace: <repo>/exports/.v4ready/workshop/web
+Getting Svelte diagnostics...
+
+svelte-check found 0 errors and 0 warnings
+
+ng...
+✓ 168 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                     0.36 kB │ gzip:   0.27 kB
+dist/assets/index-DRzy2R5a.css     17.42 kB │ gzip:   2.64 kB
+dist/assets/index-DkfH10H8.js   1,462.50 kB │ gzip: 401.31 kB
+
+✓ built in 297ms
+
+Reef 6 0
+Mineral 12 0
+Orbit 18 0
+Passage 24 0
+Contact 30 0
+Ribbon 36 0
+Beacon 42 0
+
+postgres (PostgreSQL) 18.7 checks 192
+18 modules
+Engine checks 48
+
+== remount.log ==
+Repeated mount tests passed 18
+
+== parentchecks ==
+metrics {'passed': 240, 'caught': 240, 'distinct_vectors': 240, 'scalar_checks': 12000}
+paths {'passed': 153, 'caught': 153, 'distinct_vectors': 153, 'scalar_checks': 2142}
+wasm {'passed': 37, 'caught': 37, 'distinct_vectors': 37, 'scalar_checks': 205}
+
+Loading svelte-check in workspace: <temp>
+Getting Svelte diagnostics...
+
+svelte-check found 0 errors and 0 warnings
+
+e...
+dist/index.html                   0.70 kB │ gzip:  0.47 kB
+dist/assets/index-BCtar3Lm.css  156.45 kB │ gzip:  9.28 kB
+dist/assets/index-CD6EWuRB.js   220.04 kB │ gzip: 31.67 kB
+
+✓ built in 345ms
+
+{ matched: 123, geometry: 123 }
+ts {'service': 619, 'probes': 12724, 'spatial': 585, 'layout': 236, 'caught': 1440}
+native {'axum': {'checked': 104, 'caught': 104, 'probes': 1456}, 'wasm': {'checked': 43, 'caught': 43, 'probes': 215}}
+db {'queries': 74, 'writes': {'checked': 27, 'controls': 27, 'rollbacks': 27, 'races': 27, 'tenant': 27, 'stale': 27, 'denied': 27}}
+gpu [{'browser': 'chromium', 'version': '161.0.8219.4', 'checked': 133, 'detected': 133, 'worst': 0.0004150837786156547, 'worstPlain': 3.2424926743601645e-07, 'minBroken': 1, 'adapter': 'google', 'architecture': 'swiftshader', 'samples': 67}, {'browser': 'webkit', 'version': '27.2', 'checked': 133, 'detected': 133, 'worst': 3.2424926743601645e-07, 'worstPlain': 3.2424926743601645e-07, 'minBroken': 1, 'adapter': 'apple', 'architecture': 'apple', 'samples': 67}]
+
+twvc00000gn/T/tmp2tpel6qn
+Getting Svelte diagnostics...
+
+svelte-check found 0 errors and 0 warnings
+
+                   1.05 kB │ gzip:  0.62 kB
+dist/assets/index-DpTQVVEi.css  293.61 kB │ gzip: 19.04 kB
+dist/assets/index-DTQCSPYV.js   476.80 kB │ gzip: 51.95 kB
+
+✓ built in 873ms
+
+                   1.05 kB │ gzip:  0.62 kB
+dist/assets/index-BLByaSmA.css  293.44 kB │ gzip: 19.00 kB
+dist/assets/index-DKMnzke_.js   476.72 kB │ gzip: 51.93 kB
+
+✓ built in 732ms
+
+0 Basin
+25 Signal
+50 Pinna
+75 Lattice
+100 Marina
+125 Reef
+150 Basin
+175 Rings
+200 Chalice
+215 rendered endpoints and negative controls matched
+
+== lastcheck ==
+changed 1827
+prompt {'full': 0, 'text': 0}
+{'chosen': 0, 'chosen_code': 0, 'chosen_structure': 0, 'rejected': 0, 'rejected_code': 0, 'rejected_structure': 0}
+[]
+
+== panels4 ==
+[Counter({7: 6, 1: 6, 0: 6, 9: 6, 5: 6, 4: 5, 8: 5, 6: 5, 2: 5, 3: 4}), Counter({4: 8, 6: 8, 1: 7, 5: 7, 3: 6, 7: 6, 2: 6, 0: 6}), Counter({7: 8, 1: 8, 2: 8, 0: 7, 6: 7, 5: 7, 3: 5, 4: 4})]
+{'question': 0, 'chosen': 0, 'chosen_code': 0, 'chosen_structure': 0, 'rejected': 0, 'rejected_code': 0, 'rejected_structure': 0}
+
+twvc00000gn/T/tmpbbxe6e77
+Getting Svelte diagnostics...
+
+svelte-check found 0 errors and 0 warnings
+
+                   1.05 kB │ gzip:  0.62 kB
+dist/assets/index-DYyO2W1k.css   81.35 kB │ gzip:  5.47 kB
+dist/assets/index-BuxWeupT.js   134.14 kB │ gzip: 29.10 kB
+
+✓ built in 219ms
+
+                   1.05 kB │ gzip:  0.62 kB
+dist/assets/index-C1TRsXCO.css   81.33 kB │ gzip:  5.48 kB
+dist/assets/index-DG9llL7n.js   134.20 kB │ gzip: 28.87 kB
+
+✓ built in 186ms
+
+Verified 54 panels and faults on two viewports
+
+== cycles ==
+Verified 54 panels, cycles and faults on two viewports
+
+== scene4 ==
+{'question': 0, 'chosen': 0, 'chosen_code': 0, 'chosen_structure': 0, 'rejected': 0, 'rejected_code': 0, 'rejected_structure': 0}
+
+twvc00000gn/T/tmprhor5nu2
+Getting Svelte diagnostics...
+
+svelte-check found 0 errors and 0 warnings
+
+                   1.05 kB │ gzip:  0.62 kB
+dist/assets/index-CSRGYExi.css  488.34 kB │ gzip: 38.18 kB
+dist/assets/index-Cyf06m9b.js   527.11 kB │ gzip: 61.19 kB
+
+✓ built in 663ms
+
+                   1.05 kB │ gzip:  0.62 kB
+dist/assets/index-DNk6aI2e.css  488.02 kB │ gzip: 38.29 kB
+dist/assets/index-B1ceximl.js   527.03 kB │ gzip: 61.17 kB
+
+✓ built in 670ms
+
+0 Basin
+25 Signal
+50 Pinna
+75 Lattice
+100 Marina
+125 Reef
+150 Basin
+175 Rings
+200 Chalice
+{ focus: 215, interrupted: 69, remounted: 146, errors: [] }
+
+== recordarch ==
+{'service': Counter({'pipeline': 93, 'index-list': 87, 'fold': 82, 'flat-map': 82, 'partition': 78, 'generator': 70, 'accumulator': 64, 'reverse-buffer': 63}), 'spatial': Counter({'composed': 84, 'object-frame': 76, 'projector': 74, 'homogeneous': 73, 'affine-basis': 72, 'vector': 70, 'axis-functions': 68, 'camera-closure': 68}), 'layout': Counter({'local-frame': 39, 'corner-function': 32, 'dimensions': 32, 'nested-frame': 29, 'edges': 28, 'measure-place': 26, 'alignment': 26, 'rectangles': 24}), 'composition': Counter({'0': 32, '2': 31, '4': 30, '3': 28, '1': 26, '5': 24, '7': 24, '6': 20}), 'lens': Counter({'2': 25, '6': 21, '7': 20, '5': 19, '1': 18, '3': 16, '0': 12, '4': 12}), 'clock': Counter({'1': 90, '0': 70, '2': 55}), 'control': Counter({'7': 6, '1': 6, '0': 6, '9': 6, '5': 6, '4': 5, '8': 5, '6': 5, '2': 5, '3': 4}), 'presentation': Counter({'4': 8, '6': 8, '1': 7, '5': 7, '3': 6, '7': 6, '2': 6, '0': 6}), 'summary': Counter({'7': 8, '1': 8, '2': 8, '0': 7, '6': 7, '5': 7, '3': 5, '4': 4})} {'full': 456, 'text': 470} {'sft_train.jsonl': 1179, 'dpo_v4_train.jsonl': 648} {'full': 0, 'text': 0} {'chosen': 0, 'chosen_code': 0, 'chosen_structure': 0, 'rejected': 0, 'rejected_code': 0, 'rejected_structure': 0}
+Validation and frozen prompt separation passed
+DPO independent scan {'comparisons': 1768140, 'edges': 0, 'flagged': 0}
+SFT 5143 valid 547 preferences 1881 core 5143
+
+== fullgallery ==
+{'caught': 1440, 'layout': 236, 'probes': 12724, 'service': 619, 'spatial': 585} 136 reviews
+
+twvc00000gn/T/tmpna5c8d2d
+Getting Svelte diagnostics...
+
+svelte-check found 0 errors and 0 warnings
+
+                   1.05 kB │ gzip:  0.62 kB
+dist/assets/index-DYyO2W1k.css   81.35 kB │ gzip:  5.47 kB
+dist/assets/index-BuxWeupT.js   134.14 kB │ gzip: 29.10 kB
+
+✓ built in 219ms
+
+                   1.05 kB │ gzip:  0.62 kB
+dist/assets/index-C1TRsXCO.css   81.33 kB │ gzip:  5.48 kB
+dist/assets/index-DG9llL7n.js   134.20 kB │ gzip: 28.87 kB
+
+✓ built in 198ms
+
+Verified 54 panels, cycles and faults on two viewports
+
+twvc00000gn/T/tmpqa03q2q_
+Getting Svelte diagnostics...
+
+svelte-check found 0 errors and 0 warnings
+
+                   1.05 kB │ gzip:  0.62 kB
+dist/assets/index-CSRGYExi.css  488.34 kB │ gzip: 38.18 kB
+dist/assets/index-Cyf06m9b.js   527.11 kB │ gzip: 61.19 kB
+
+✓ built in 718ms
+
+                   1.05 kB │ gzip:  0.62 kB
+dist/assets/index-DNk6aI2e.css  488.02 kB │ gzip: 38.29 kB
+dist/assets/index-B1ceximl.js   527.03 kB │ gzip: 61.17 kB
+
+✓ built in 675ms
+
+0 Basin
+25 Signal
+50 Pinna
+75 Lattice
+100 Marina
+125 Reef
+150 Basin
+175 Rings
+200 Chalice
+{ focus: 215, interrupted: 69, remounted: 146, errors: [] }
+Architecture replay passed
+
+== install ==
+{'pairs': 1795, 'chosen_forms': 1795, 'visible_forms': 1795, 'token_shapes': 1380, 'top_frequency': 1, 'pair_forms': 1795, 'effective_forms': 1795.0}
+layout_prior {'statements': [236, 1, 236, 27730]}
+spatial_prior {'statements': [585, 1, 585, 170820]}
+service_prior {'statements': [619, 1, 619, 191271]}
+scenes_prior {'statements': [215, 15, 93, 5294], 'elements': [215, 51, 24, 731], 'layout': [215, 2, 168, 15109]}
+layout_active {'statements': [236, 8, 39, 3443]}
+spatial_active {'statements': [585, 8, 84, 21192]}
+service_active {'statements': [619, 8, 93, 24048]}
+scenes_active {'statements': [215, 46, 23, 990], 'elements': [215, 153, 6, 97], 'layout': [215, 16, 27, 1859]}
+panels {'statements': [54, 40, 4, 18], 'elements': [54, 37, 4, 25], 'layout': [54, 8, 8, 158]}
+
+== newreview ==
+twvc00000gn/T/tmpj405r6sk
+Getting Svelte diagnostics...
+
+svelte-check found 0 errors and 0 warnings
+
+                   1.05 kB │ gzip:  0.62 kB
+dist/assets/index-C9gogBdb.css   19.76 kB │ gzip:  2.05 kB
+dist/assets/index-Iz0iYsEq.js   193.16 kB │ gzip: 55.49 kB
+
+✓ built in 138ms
+
+                   1.05 kB │ gzip:  0.62 kB
+dist/assets/index-DDUPkJ9e.css   19.73 kB │ gzip:  2.06 kB
+dist/assets/index-CPNYbCfM.js   193.16 kB │ gzip: 55.51 kB
+
+✓ built in 131ms
+
+16 moving, 16 reduced, 16 detected defects
+
+== bankrecord ==
+twvc00000gn/T/tmpi8ksumhk
+Getting Svelte diagnostics...
+
+svelte-check found 0 errors and 0 warnings
+
+                   1.05 kB │ gzip:  0.62 kB
+dist/assets/index-C9gogBdb.css   19.76 kB │ gzip:  2.05 kB
+dist/assets/index-Iz0iYsEq.js   193.16 kB │ gzip: 55.49 kB
+
+✓ built in 125ms
+
+                   1.05 kB │ gzip:  0.62 kB
+dist/assets/index-DDUPkJ9e.css   19.73 kB │ gzip:  2.06 kB
+dist/assets/index-CPNYbCfM.js   193.16 kB │ gzip: 55.51 kB
+
+✓ built in 130ms
+
+16 moving, 16 reduced, 16 detected defects
+{'pairs': 128, 'rows': 92, 'tracks': {'rust_2024': 47, 'sk35_ts': 21, 'wasm32': 17, 'agentic_grounding': 27, 'ship_auditor': 16}} {'pairs': 0, 'rows': 0, 'tracks': {}} 104 revised questions
+
+== bankbuild ==
+Validation and frozen prompt separation passed
+DPO independent scan {'comparisons': 1768140, 'edges': 0, 'flagged': 0}
+SFT 5143 valid 547 preferences 1881 core 5143
+
+== bankrebuild ==
+Validation and frozen prompt separation passed
+DPO independent scan {'comparisons': 1768140, 'edges': 0, 'flagged': 0}
+SFT 5143 valid 547 preferences 1881 core 5143
+
+== bankprocessor ==
+train {'rows': 5143, 'filtered': 0, 'images': 323, 'max_length': 22356, 'min_labels': 15, 'above_20k': 160}
+valid {'rows': 547, 'filtered': 0, 'images': 5, 'max_length': 15447, 'min_labels': 32, 'above_20k': 0}
+{'receipt': '18bbea6cf3112c3f6c81bc62dec8e3f9a4b992f1a84386667050cf9d634116eb', 'tokenizer': 'a5cd9732badce41de57e6efce8302930ded1c1188c5f81feb2bd6c24c4a1941f', 'train': {'rows': 5143, 'filtered': 0, 'images': 323, 'max_length': 22356, 'min_labels': 15, 'above_20k': 160}, 'valid': {'rows': 547, 'filtered': 0, 'images': 5, 'max_length': 15447, 'min_labels': 32, 'above_20k': 0}, 'dpo': {'pairs': 1881, 'max_length': 4622}, 'host_probes': {'train': {'id': 'pattern_b1cf69eb39f7b2abff73', 'length': 22356}, 'vision': {'id': 'forge_design_vlm_sft::ent_sft_train_vlm_build_collab_workspace_541', 'length': 15254}, 'dpo': {'id': 'dpo_mined_b9681635c0bb8a36', 'length': 4622}}, 'image_positions_verified': 328, 'rlvr': {'count': 192, 'max_length': 1419}, 'stack': {'count': 100, 'max_length': 13135}, 'bench': {'count': 200, 'max_length': 777}, 'visual': {'count': 6, 'max_length': 64}, 'transfer': {'count': 6, 'max_length': 102}, 'stress': {'stress_20k_attachment_read': 20397, 'stress_20k_direct_drizzle_todo': 20402, 'stress_20k_post_plan_go_continue': 20490}}
+
+== bankinstall ==
+{'pairs': 1795, 'chosen_forms': 1795, 'visible_forms': 1795, 'token_shapes': 1380, 'top_frequency': 1, 'pair_forms': 1795, 'effective_forms': 1795.0}
+
+== bankapp2 ==
+[v4_e2e] Running svelte-kit sync: /var/folders/b0/k9sbqwc90zzb2xvvksttwvc00000gn/T/sakae_v4_e2e_app_fmostuih/node_modules/.bin/svelte-kit sync
+[v4_e2e] PASS: svelte-kit sync
+[v4_e2e] Running tsc --noEmit: /var/folders/b0/k9sbqwc90zzb2xvvksttwvc00000gn/T/sakae_v4_e2e_app_fmostuih/node_modules/.bin/tsc --noEmit --runExternalCode
+[v4_e2e] PASS: tsc --noEmit
+[v4_e2e] Running svelte-check: <repo>/exports/.v4ready/appcheck/toolchains/v4/web/node_modules/.bin/svelte-check --tsconfig ./tsconfig.json
+[v4_e2e] PASS: svelte-check
+[v4_e2e] Running vp lint: <repo>/exports/.v4ready/appcheck/toolchains/v4/web/node_modules/.bin/vp lint
+[v4_e2e] PASS: vp lint
+[v4_e2e] Running vp build: <repo>/exports/.v4ready/appcheck/toolchains/v4/web/node_modules/.bin/vp build
+[v4_e2e] PASS: vp build
+{'passed': True, 'receipt': '18bbea6cf3112c3f6c81bc62dec8e3f9a4b992f1a84386667050cf9d634116eb', 'lock': '34dc4ac282da8a9a96c51551da7d645882590d17d712ce4a633a1727cd8865f8', 'chromium': '161.0.8219.4', 'gallery': 10, 'results': [{'width': 320, 'reducedMotion': 'no-preference', 'trace': 1, 'overflow': False, 'violations': [], 'errors': []}, {'width': 320, 'reducedMotion': 'reduce', 'trace': 0, 'overflow': False, 'violations': [], 'errors': []}, {'width': 390, 'reducedMotion': 'no-preference', 'trace': 1, 'overflow': False, 'violations': [], 'errors': []}, {'width': 390, 'reducedMotion': 'reduce', 'trace': 0, 'overflow': False, 'violations': [], 'errors': []}, {'width': 768, 'reducedMotion': 'no-preference', 'trace': 1, 'overflow': False, 'violations': [], 'errors': []}, {'width': 768, 'reducedMotion': 'reduce', 'trace': 0, 'overflow': False, 'violations': [], 'errors': []}, {'width': 1440, 'reducedMotion': 'no-preference', 'trace': 1, 'overflow': False, 'violations': [], 'errors': []}, {'width': 1440, 'reducedMotion': 'reduce', 'trace': 0, 'overflow': False, 'violations': [], 'errors': []}]}
+
+== heldscan ==
+382 424 153 7216 7216
+normal Counter({'all_validation': 35})
+without_media Counter({'all_validation': 35})
+
+== current.log ==
+........................................................................ [ 63%]
+..........................................                               [100%]
+114 passed in 95.12s (0:01:35)
+
+== evaltests ==
+.....................                                                    [100%]
+21 passed in 1.88s
+
+== common ==
+.....                                                                    [100%]
+5 passed in 0.32s
+
+== redteam ==
+Red-Team Agentic Gate self-test: gold=14/14 PASS, negative=14/14 FAIL
+
+== dryS ==
+{
+  "dry_run_ok": true,
+  "train_rows": 5143,
+  "valid_rows": 547,
+  "grad_accum": 16,
+  "train_mod_grad_accum": 7,
+  "vlm_images_resolved": 328,
+  "density_adjusted_rows": 0,
+  "batch_conflicts": {
+    "exposures": 7714,
+    "width": 16,
+    "before": 0,
+    "after": 0,
+    "tail_rows": 2571,
+    "original_tail_edges": 0,
+    "tail_edges": 0,
+    "core_rows": 5143,
+    "tail_outside_core": 0
+  },
+  "selection_rows": 424,
+  "image_root": "data/sakae_mini_v4_ready/vlm_images",
+  "filtered_contaminated_rust_rows": 0,
+  "filtered_poisoned_reactivity_rows": 0
+}
+
+== dryD ==
+{
+  "schema": "sakae-v4-dpo-dry-run",
+  "dry_run_ok": true,
+  "num_pairs": 1881,
+  "bad_pairs": 0,
+  "categories": {
+    "xml_tool_hygiene": 262,
+    "ship_auditor_contrastive": 570,
+    "rust_2024_canon": 144,
+    "component_edit": 17,
+    "svelte5_sk37_canon": 471,
+    "webgpu_motion": 175,
+    "drizzle_write": 18,
+    "axum_http": 224
+  },
+  "sha256": "789f181d02af3bf8d0198aec01e6e70369491418db62b4a7a492461dbe29221d",
+  "density_adjusted_pairs": 0,
+  "batch_conflicts": {
+    "exposures": 1881,
+    "width": 16,
+    "before": 37,
+    "after": 0
+  },
+  "tokenized_pairs": 1881,
+  "max_length": 4622,
+  "config": {
+    "beta": 0.1,
+    "anchor_nll_weight": 0.1,
+    "lr": 1.5e-05,
+    "grad_accum": 16,
+    "epochs": 1.0,
+    "max_seq_len": 20480
+  }
+}
+
+== dryR ==
+{
+  "schema": "sakae-rlvr-dapo-v3-dry-run",
+  "bank_sha256": "101bba85b84a6996cac2293c608d547747a54f409bb02b5b303e2d1cc0359be0",
+  "dry_run_ok": true,
+  "num_prompts": 192,
+  "browser_grounded_audits": 32,
+  "numeric_witnesses": 32,
+  "tracks": [
+    "agentic_grounding",
+    "rust_2024",
+    "ship_auditor",
+    "sk35_ts",
+    "svelte5",
+    "wasm32"
+  ],
+  "first_6_scheduled_tracks": [
+    "agentic_grounding",
+    "rust_2024",
+    "ship_auditor",
+    "sk35_ts",
+    "svelte5",
+    "wasm32"
+  ],
+  "frozen_bench_leaks": [],
+  "xml_malformed_penalty": -2.0,
+  "clean_pr_fp_penalty": -1.5,
+  "config": {
+    "group_size": 8,
+    "max_steps": 64,
+    "save_every": 8,
+    "eps_low": 0.2,
+    "eps_high": 0.28,
+    "kl_beta": 0.04,
+    "max_kl_ema": 0.012,
+    "lr": 2.5e-06
+  }
+}
+
+== seal ==
+Combined V4 verified. 5,143 training rows, 547 validation rows, 1,881 preferences and 192 RL prompts.
+479 files checked. Base receipt 05109a71dd39f1f7b51b270a55627c8d485a3b0d10325a2499a7f6aa5129557c
+Training receipt 18bbea6cf3112c3f6c81bc62dec8e3f9a4b992f1a84386667050cf9d634116eb
+Combined V4 verified. 5,143 training rows, 547 validation rows, 1,881 preferences and 192 RL prompts.
+479 files checked. Base receipt 05109a71dd39f1f7b51b270a55627c8d485a3b0d10325a2499a7f6aa5129557c
+Training receipt 18bbea6cf3112c3f6c81bc62dec8e3f9a4b992f1a84386667050cf9d634116eb
+Combined V4 verified. 5,143 training rows, 547 validation rows, 1,881 preferences and 192 RL prompts.
+479 files checked. Base receipt 05109a71dd39f1f7b51b270a55627c8d485a3b0d10325a2499a7f6aa5129557c
+Training receipt 18bbea6cf3112c3f6c81bc62dec8e3f9a4b992f1a84386667050cf9d634116eb
+
+== pack ==
+Combined V4 verified. 5,143 training rows, 547 validation rows, 1,881 preferences and 192 RL prompts.
+479 files checked. Base receipt 05109a71dd39f1f7b51b270a55627c8d485a3b0d10325a2499a7f6aa5129557c
+Training receipt 18bbea6cf3112c3f6c81bc62dec8e3f9a4b992f1a84386667050cf9d634116eb
+981 files 84275057 bytes 0ffec78292fff91477361ec8db39b32c2ba41ea9de61a15793fb3f158192a67e
+Combined V4 verified. 5,143 training rows, 547 validation rows, 1,881 preferences and 192 RL prompts.
+479 files checked. Base receipt 05109a71dd39f1f7b51b270a55627c8d485a3b0d10325a2499a7f6aa5129557c
+Training receipt 18bbea6cf3112c3f6c81bc62dec8e3f9a4b992f1a84386667050cf9d634116eb
+Combined V4 verified. 5,143 training rows, 547 validation rows, 1,881 preferences and 192 RL prompts.
+Training imports OK
+
+== replica ==
+Combined V4 verified. 5,143 training rows, 547 validation rows, 1,881 preferences and 192 RL prompts.
+479 files checked. Base receipt 05109a71dd39f1f7b51b270a55627c8d485a3b0d10325a2499a7f6aa5129557c
+Training receipt 18bbea6cf3112c3f6c81bc62dec8e3f9a4b992f1a84386667050cf9d634116eb
+981 files 84275057 bytes 0ffec78292fff91477361ec8db39b32c2ba41ea9de61a15793fb3f158192a67e
+Identical archive
+sakae-mini-v4-architecture.tar.gz: OK
+sakae-mini-v4-patterns.tar.gz: OK
+
+== filecmp ==
+Archive regular members compared to workspace and extracted copy 981
+sft_train.jsonl changed rows 1179
+dpo_v4_train.jsonl changed rows 648
+Prior across all stages {'full': 584, 'text': 598}
+Final across all stages {'full': 0, 'text': 0}
+
+== releasecheck ==
+........................................................................ [ 53%]
+...............................................................          [100%]
+135 passed in 96.73s (0:01:36)
+{
+  "dry_run_ok": true,
+  "train_rows": 5143,
+  "valid_rows": 547,
+  "grad_accum": 16,
+  "train_mod_grad_accum": 7,
+  "vlm_images_resolved": 328,
+  "density_adjusted_rows": 0,
+  "batch_conflicts": {
+    "exposures": 7714,
+    "width": 16,
+    "before": 0,
+    "after": 0,
+    "tail_rows": 2571,
+    "original_tail_edges": 0,
+    "tail_edges": 0,
+    "core_rows": 5143,
+    "tail_outside_core": 0
+  },
+  "selection_rows": 424,
+  "image_root": "data/sakae_mini_v4_ready/vlm_images",
+  "filtered_contaminated_rust_rows": 0,
+  "filtered_poisoned_reactivity_rows": 0
+}
+{
+  "schema": "sakae-v4-dpo-dry-run",
+  "dry_run_ok": true,
+  "num_pairs": 1881,
+  "bad_pairs": 0,
+  "categories": {
+    "xml_tool_hygiene": 262,
+    "ship_auditor_contrastive": 570,
+    "rust_2024_canon": 144,
+    "component_edit": 17,
+    "svelte5_sk37_canon": 471,
+    "webgpu_motion": 175,
+    "drizzle_write": 18,
+    "axum_http": 224
+  },
+  "sha256": "789f181d02af3bf8d0198aec01e6e70369491418db62b4a7a492461dbe29221d",
+  "density_adjusted_pairs": 0,
+  "batch_conflicts": {
+    "exposures": 1881,
+    "width": 16,
+    "before": 37,
+    "after": 0
+  },
+  "tokenized_pairs": 1881,
+  "max_length": 4622,
+  "config": {
+    "beta": 0.1,
+    "anchor_nll_weight": 0.1,
+    "lr": 1.5e-05,
+    "grad_accum": 16,
+    "epochs": 1.0,
+    "max_seq_len": 20480
+  }
+}
+ "dry_run_ok": true,
+  "num_prompts": 192,
+  "browser_grounded_audits": 32,
+  "numeric_witnesses": 32,
+  "tracks": [
+    "agentic_grounding",
+    "rust_2024",
+    "ship_auditor",
+    "sk35_ts",
+    "svelte5",
+    "wasm32"
+  ],
+  "first_6_scheduled_tracks": [
+    "agentic_grounding",
+    "rust_2024",
+    "ship_auditor",
+    "sk35_ts",
+    "svelte5",
+    "wasm32"
+  ],
+  "frozen_bench_leaks": [],
+  "xml_malformed_penalty": -2.0,
+  "clean_pr_fp_penalty": -1.5,
+  "config": {
+    "group_size": 8,
+    "max_steps": 64,
+    "save_every": 8,
+    "eps_low": 0.2,
+    "eps_high": 0.28,
+    "kl_beta": 0.04,
+    "max_kl_ema": 0.012,
+    "lr": 2.5e-06
+  }
+}
+S rehearsal identical
+D rehearsal identical
+R rehearsal identical

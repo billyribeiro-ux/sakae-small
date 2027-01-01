@@ -1,0 +1,20 @@
+{
+  "id": "equalrgb",
+  "answer": "baa76c9a3cfafeac925d115412fc1c3d90a03b1896a3450fb23250004418116a",
+  "grade": {
+    "passed": true,
+    "reason": "behavior_verified",
+    "warnings": [],
+    "runs": [
+      {
+        "name": "chromium",
+        "width": 1280,
+        "reduced": false,
+        "issues": [],
+        "errors": [],
+        "network": [],
+        "frames": {}
+      }
+    ]
+  }
+}

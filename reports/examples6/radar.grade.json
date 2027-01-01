@@ -1,0 +1,265 @@
+{
+  "id": "radar",
+  "answer": "c3b4534c1ea8aaa7c4792efecc32e8e3ee40ea38cd036e956a871c3993b2a22e",
+  "grade": {
+    "passed": false,
+    "reason": "activation; locator.click: Timeout 2100ms exceeded.; control missing",
+    "warnings": [],
+    "runs": [
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "activation",
+          "locator.click: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "radar-chromium-360-motion-initial.png",
+            "sha256": "77d82f066d3e49a851468b1f78d2aedca8450d962f73d177462d014b399b9fe7"
+          },
+          "mid": {
+            "file": "radar-chromium-360-motion-mid.png",
+            "sha256": "ce74e87e8c1f57be2685ba1b2920d27026da0aa856222b416025b7847bfff6df"
+          },
+          "end": {
+            "file": "radar-chromium-360-motion-end.png",
+            "sha256": "cf431d0453fadcb93344b996705750068372a4911ce83d84c1b5ab35f1a572a2"
+          }
+        },
+        "clip": {
+          "x": 0,
+          "y": 164,
+          "width": 360,
+          "height": 492
+        },
+        "violations": []
+      },
+      {
+        "name": "chromium",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "activation",
+          "locator.click: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "radar-chromium-1280-motion-initial.png",
+            "sha256": "f7a36089d554b3612800a7417f0997b6a1d2e0150a654f94c585182ee4cd854a"
+          },
+          "mid": {
+            "file": "radar-chromium-1280-motion-mid.png",
+            "sha256": "958877fb3aaff76f4adde877a40b83dc48fb32e23db4730f69c9bd5496bd4d1d"
+          },
+          "end": {
+            "file": "radar-chromium-1280-motion-end.png",
+            "sha256": "b89b30fdf7262e405b52c50576b3e9f056d876266c747b2550cdf4a860ec3364"
+          }
+        },
+        "clip": {
+          "x": 0,
+          "y": 164,
+          "width": 1280,
+          "height": 492
+        },
+        "violations": []
+      },
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "control missing"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "radar-chromium-360-still-initial.png",
+            "sha256": "80c422e7a850f2e16d9f1efb26cc96d50d7a22c9a451b2993b1cdb4e77bb7887"
+          }
+        },
+        "clip": {
+          "x": 0,
+          "y": 164,
+          "width": 360,
+          "height": 492
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "activation",
+          "locator.click: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "radar-firefox-360-motion-initial.png",
+            "sha256": "4d4c8395eaa312479526cea09c5b5bc9558f8aaf3a048873bff47fcfbff0cf58"
+          },
+          "mid": {
+            "file": "radar-firefox-360-motion-mid.png",
+            "sha256": "a0be68dd92d717bbfd0c8f5810e41b6fef2c72d1bd26bfe700845b7dbd06299e"
+          },
+          "end": {
+            "file": "radar-firefox-360-motion-end.png",
+            "sha256": "def92d388784e4e98b5ea0ba00793e1aebae2112932f60f03418929bed2744f9"
+          }
+        },
+        "clip": {
+          "x": 0,
+          "y": 164,
+          "width": 360,
+          "height": 492
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "activation",
+          "locator.click: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "radar-firefox-1280-motion-initial.png",
+            "sha256": "b721d43b765c4eed0871fcd5d9c57f1b655941eba40fd8dee37f9ce50f5e0d25"
+          },
+          "mid": {
+            "file": "radar-firefox-1280-motion-mid.png",
+            "sha256": "9fafb14747445e02b6be8450b0ea351ad4103198bb150218a88b602ff3011999"
+          },
+          "end": {
+            "file": "radar-firefox-1280-motion-end.png",
+            "sha256": "7a8fc74b28d5f865dc0acfb9809c6151f2270ea0df56c24b56a23cd6cc6780d3"
+          }
+        },
+        "clip": {
+          "x": 0,
+          "y": 164,
+          "width": 1280,
+          "height": 492
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "control missing"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "radar-firefox-360-still-initial.png",
+            "sha256": "003b7bc1c6e3784a8a4418b77f9b60fa74f03ab6ea0e996850f2e36801963582"
+          }
+        },
+        "clip": {
+          "x": 0,
+          "y": 164,
+          "width": 360,
+          "height": 492
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "activation",
+          "locator.click: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "radar-webkit-360-motion-initial.png",
+            "sha256": "85be5349ec3736725644b8c588462d6dd7b391b20899c3524c931ec8dfcb1355"
+          },
+          "mid": {
+            "file": "radar-webkit-360-motion-mid.png",
+            "sha256": "bcee00d97fef4b8a3ad15df86ae0ab91f32a345118ef87292e8fcae7c604dfd8"
+          },
+          "end": {
+            "file": "radar-webkit-360-motion-end.png",
+            "sha256": "15a3d47dc3772095cf016a6beef17bf5cc9967f5499f5a2896c891cb21e48d0c"
+          }
+        },
+        "clip": {
+          "x": 0,
+          "y": 164,
+          "width": 360,
+          "height": 492
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "activation",
+          "locator.click: Timeout 2100ms exceeded."
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "radar-webkit-1280-motion-initial.png",
+            "sha256": "a500b618c4346e169543e2a125752acbde0c100e7cf327ed626d8c207aa0d114"
+          },
+          "mid": {
+            "file": "radar-webkit-1280-motion-mid.png",
+            "sha256": "8c98f275e7fac86da279f621cd334da05524348a8133be929f2d0bb6f7974607"
+          },
+          "end": {
+            "file": "radar-webkit-1280-motion-end.png",
+            "sha256": "222a7255ba4bc30db983883de10bccb30cda75c82a763a87300d5023e7cb5996"
+          }
+        },
+        "clip": {
+          "x": 0,
+          "y": 164,
+          "width": 1280,
+          "height": 492
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "control missing"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "radar-webkit-360-still-initial.png",
+            "sha256": "f6a6693b8d49da616cea63267463014338c829305b8b4c9a59a37116da52b5d7"
+          }
+        },
+        "clip": {
+          "x": 0,
+          "y": 164,
+          "width": 360,
+          "height": 492
+        }
+      }
+    ]
+  }
+}

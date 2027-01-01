@@ -1,0 +1,164 @@
+{
+  "binding": "225a1d079101413ded4a1f99a6894bfd41721eba2ff4a1c3f91dfa3ac5f6d4ef",
+  "doc": {
+    "runs": [
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": false,
+        "issues": [],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "studio8_boom-chromium-360-motion-initial.png",
+            "sha256": "bed594dfa7361bf3ba14cdfd6472a48b7eb6a5e6a0f76555fdb8547e4f735939"
+          },
+          "mid": {
+            "file": "studio8_boom-chromium-360-motion-mid.png",
+            "sha256": "788d766824bd51728b310663340c21b7daa03f3229f66747f4c931d53d881316"
+          },
+          "end": {
+            "file": "studio8_boom-chromium-360-motion-end.png",
+            "sha256": "dfd4cffeaee3306ebfaef659982bc415366ba30918dd9faa4ceaf025b0b8ccd8"
+          },
+          "returning": {
+            "file": "studio8_boom-chromium-360-motion-returning.png",
+            "sha256": "14a6cb333baefaf22e7e931cea53e18187f1bc37bcbd7efa973a4971debd7c51"
+          },
+          "recovered": {
+            "file": "studio8_boom-chromium-360-motion-recovered.png",
+            "sha256": "dfd4cffeaee3306ebfaef659982bc415366ba30918dd9faa4ceaf025b0b8ccd8"
+          },
+          "back": {
+            "file": "studio8_boom-chromium-360-motion-back.png",
+            "sha256": "bed594dfa7361bf3ba14cdfd6472a48b7eb6a5e6a0f76555fdb8547e4f735939"
+          }
+        },
+        "clip": {
+          "x": 14.40625,
+          "y": 68.15625,
+          "width": 331.1875,
+          "height": 186.28125
+        },
+        "audits": {
+          "initial": [],
+          "end": []
+        },
+        "start": {
+          "draws": 12,
+          "instances": 0,
+          "matrices": 6,
+          "perspective": 2
+        },
+        "end": {
+          "draws": 270,
+          "instances": 0,
+          "matrices": 174,
+          "perspective": 2
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 1280,
+        "reduced": false,
+        "issues": [],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "studio8_boom-chromium-1280-motion-initial.png",
+            "sha256": "35c5ed2c290c8b832fdbd8f4c6c0cd8c70b7d8c2e54640486e34576432159701"
+          },
+          "mid": {
+            "file": "studio8_boom-chromium-1280-motion-mid.png",
+            "sha256": "6db098cf8c6d2a2459a25a56bb386f896a16f239b9fe6dbc293b5d9c5a9ceda0"
+          },
+          "end": {
+            "file": "studio8_boom-chromium-1280-motion-end.png",
+            "sha256": "ce5c490970c5aefdf50229e1fe3d6bfe8556c07ad3e2c044e797dbd522699834"
+          },
+          "returning": {
+            "file": "studio8_boom-chromium-1280-motion-returning.png",
+            "sha256": "a31380a8b8ed7ea5a490122e36502c433dd21e2c9161243bcc58e65e2ec7a537"
+          },
+          "recovered": {
+            "file": "studio8_boom-chromium-1280-motion-recovered.png",
+            "sha256": "ce5c490970c5aefdf50229e1fe3d6bfe8556c07ad3e2c044e797dbd522699834"
+          },
+          "back": {
+            "file": "studio8_boom-chromium-1280-motion-back.png",
+            "sha256": "35c5ed2c290c8b832fdbd8f4c6c0cd8c70b7d8c2e54640486e34576432159701"
+          }
+        },
+        "clip": {
+          "x": 280,
+          "y": 124.1875,
+          "width": 720,
+          "height": 405
+        },
+        "audits": {
+          "initial": [],
+          "end": []
+        },
+        "start": {
+          "draws": 12,
+          "instances": 0,
+          "matrices": 6,
+          "perspective": 1
+        },
+        "end": {
+          "draws": 270,
+          "instances": 0,
+          "matrices": 170,
+          "perspective": 1
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": true,
+        "issues": [],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "studio8_boom-chromium-360-still-initial.png",
+            "sha256": "bed594dfa7361bf3ba14cdfd6472a48b7eb6a5e6a0f76555fdb8547e4f735939"
+          },
+          "early": {
+            "file": "studio8_boom-chromium-360-still-early.png",
+            "sha256": "dfd4cffeaee3306ebfaef659982bc415366ba30918dd9faa4ceaf025b0b8ccd8"
+          },
+          "end": {
+            "file": "studio8_boom-chromium-360-still-end.png",
+            "sha256": "dfd4cffeaee3306ebfaef659982bc415366ba30918dd9faa4ceaf025b0b8ccd8"
+          },
+          "back": {
+            "file": "studio8_boom-chromium-360-still-back.png",
+            "sha256": "bed594dfa7361bf3ba14cdfd6472a48b7eb6a5e6a0f76555fdb8547e4f735939"
+          }
+        },
+        "clip": {
+          "x": 14.40625,
+          "y": 68.15625,
+          "width": 331.1875,
+          "height": 186.28125
+        },
+        "start": {
+          "draws": 12,
+          "instances": 0,
+          "matrices": 6,
+          "perspective": 2
+        },
+        "end": {
+          "draws": 18,
+          "instances": 0,
+          "matrices": 10,
+          "perspective": 2
+        }
+      }
+    ],
+    "warnings": []
+  }
+}

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Print Works</title>
+<style>
+*{box-sizing:border-box}
+body{background:var(--base);color:var(--ink);font:16px/1.55 system-ui;margin:0}
+main{max-width:1220px;margin:auto;padding:clamp(16px,4vw,56px)}
+header,footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header,output{font:700 .8rem/1.35 ui-monospace,monospace;letter-spacing:.06em}
+header{text-transform:uppercase;border-bottom:1px solid;padding-bottom:1em}
+h1{font:var(--weight,600) clamp(2.6rem,7.2vw,6.7rem)/1 var(--font,system-ui);letter-spacing:-.058em;margin:.26em 0}
+section{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr);gap:4vw;align-items:center;padding:22px 0}
+p{max-width:35ch;margin:1.1rem 0 1.7rem}
+button{background:var(--ink);color:var(--base);font:700 1rem system-ui;cursor:pointer;border:0;border-radius:var(--radius,0);padding:14px 22px}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:5px}
+svg,canvas{display:block;width:100%}
+canvas{height:clamp(290px,49vw,570px)}
+figure{margin:0}
+dialog{border:1px solid var(--ink);background:var(--base);color:var(--ink);padding:clamp(21px,4vw,42px);width:min(90vw,29rem)}
+dialog::backdrop{background:#111b22ba}
+h2{font:500 2.3rem/1.1 var(--font,system-ui);margin:10px 0}
+@media(prefers-reduced-motion:no-preference){dialog[open]{animation:arrive .18s ease-out}@keyframes arrive{from{opacity:0;transform:translateY(10px)}}}
+@media(max-width:740px){
+ section{grid-template-columns:minmax(0,1fr);gap:14px;padding-top:18px}
+ figure{grid-row:1}
+ canvas{height:min(85vw,43svh)}
+ svg{max-height:42svh}
+ p{margin:.55em 0 1em}
+ footer{gap:9px}
+}
+:root{--base:#ffdf55;--ink:#25212b;}
+
+</style></head>
+<body>
+<main>
+<header><strong>Factory 17</strong><span>Press test</span></header>
+<section>
+<article><h1>Print Works</h1><p>Lower the steel plate to pull an impression. Reverse at any point.</p>
+<footer><button type="button" aria-pressed="false">Lower platen</button><output></output></footer></article>
+<figure><svg role="img" aria-label="Steel platen on two guide rods" viewBox="0 0 450 404">
+<defs><pattern id="stripe" width="34" height="30" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><rect width="17" height="30" fill="#211e29"/></pattern></defs>
+<rect width="450" height="404" fill="#25212b"/><path stroke="#8a8388" stroke-width="17" d="M66 32V357M384 32V357"/>
+<rect x="39" y="337" width="372" height="33" fill="#bdada4"/><rect x="79" y="319" width="292" height="17" fill="#fff6e4"/>
+<g id="platen"><path d="M225 -145V98" stroke="#d1c8b8" stroke-width="60"/><rect x="43" y="98" width="364" height="66" rx="5" fill="#ff552e"/><rect x="43" y="128" width="364" height="24" fill="url(#stripe)"/><rect x="58" y="164" width="334" height="21" fill="#eadacb"/></g>
+<rect x="32" y="19" width="386" height="40" fill="#ffdf55"/></svg></figure>
+</section>
+</main>
+
+<script type="module">
+const control=document.querySelector('main button');
+const status=document.querySelector('output');
+const steel=document.querySelector('#platen');
+function draw(t){steel.setAttribute('transform','translate(0 '+134*t+')')}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+const state={f:0};
+let expanded=false;
+const motion=window.gsap.to(state,{f:1,duration:.65,ease:"power2.inOut",paused:true,onUpdate:()=>draw(state.f)});
+draw(0);
+function setPosition(){
+ if(reduce.matches){motion.pause().progress(+expanded);draw(+expanded)}
+ else if(expanded)motion.play();
+ else motion.reverse();
+}
+reduce.addEventListener('change',setPosition);
+control.addEventListener('click',()=>{
+ expanded=!expanded;
+ control.setAttribute('aria-pressed',String(expanded));
+ status.value=expanded?'Ink pressed':'At rest';
+ setPosition();
+});
+</script>
+</body></html>

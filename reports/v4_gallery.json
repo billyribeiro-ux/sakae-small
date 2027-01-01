@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "errors": [],
+  "shots": [
+    "studies-1440.png",
+    "forms-390.png"
+  ],
+  "html": "e394b4d3a9fa6b439f1c9c02d177e4d7720133dd1875ca6e10ffd6143611821b",
+  "receipt": "05109a71dd39f1f7b51b270a55627c8d485a3b0d10325a2499a7f6aa5129557c",
+  "targets": 420
+}

@@ -1,0 +1,8 @@
+{
+  "id": "readcamera",
+  "answer": "34c5312a353d074785637f2e764b5af40331ea4a2c82fb66c3c8b8d740475729",
+  "grade": {
+    "passed": false,
+    "reason": "action_mismatch"
+  }
+}

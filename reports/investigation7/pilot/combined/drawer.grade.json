@@ -1,0 +1,143 @@
+{
+  "binding": "8a596639aebd4ea371cb30b059845ae6443a9fb20e7981c237c5e52dc38ff2fd",
+  "grade": {
+    "passed": false,
+    "reason": "activation; interruption state; reduced endpoint",
+    "warnings": [],
+    "runs": [
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "activation",
+          "interruption state"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_drawer-chromium-360-motion-initial.png",
+            "sha256": "658a561f2f2faa99fcf1b5b006fc3cd780e36b45b587d7088337110c84d93903"
+          },
+          "mid": {
+            "file": "pilot_drawer-chromium-360-motion-mid.png",
+            "sha256": "366a1d92d731e77cb5515f72ee26dc36589d155ab9c5fb5fb78c086dad795923"
+          },
+          "end": {
+            "file": "pilot_drawer-chromium-360-motion-end.png",
+            "sha256": "e4eb33f1030f70daccc9a55adff9b0479cd908b747266a8cd6a7d0f81ec7570c"
+          },
+          "recovered": {
+            "file": "pilot_drawer-chromium-360-motion-recovered.png",
+            "sha256": "e4eb33f1030f70daccc9a55adff9b0479cd908b747266a8cd6a7d0f81ec7570c"
+          },
+          "back": {
+            "file": "pilot_drawer-chromium-360-motion-back.png",
+            "sha256": "658a561f2f2faa99fcf1b5b006fc3cd780e36b45b587d7088337110c84d93903"
+          }
+        },
+        "clip": {
+          "x": 7.203125,
+          "y": 68,
+          "width": 345.59375,
+          "height": 209.4375
+        },
+        "violations": [],
+        "gl": {
+          "draws": 624,
+          "instances": 0,
+          "matrices": 185,
+          "perspective": 1
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "activation",
+          "interruption state"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_drawer-chromium-1280-motion-initial.png",
+            "sha256": "5c361f689d593d5414b399a0be5302f6f30cf9e00628b3f09fd2dd2339c163a0"
+          },
+          "mid": {
+            "file": "pilot_drawer-chromium-1280-motion-mid.png",
+            "sha256": "f362f16135a19daa82cf5cc3fbd97ee28ae12f2566bc98bf81670ef80e3441e2"
+          },
+          "end": {
+            "file": "pilot_drawer-chromium-1280-motion-end.png",
+            "sha256": "81d20b34da32e44dcebccd67916cb0002bae7b04a87a29edec7fa0c92ff13e33"
+          },
+          "recovered": {
+            "file": "pilot_drawer-chromium-1280-motion-recovered.png",
+            "sha256": "81d20b34da32e44dcebccd67916cb0002bae7b04a87a29edec7fa0c92ff13e33"
+          },
+          "back": {
+            "file": "pilot_drawer-chromium-1280-motion-back.png",
+            "sha256": "5c361f689d593d5414b399a0be5302f6f30cf9e00628b3f09fd2dd2339c163a0"
+          }
+        },
+        "clip": {
+          "x": 316.09375,
+          "y": 137,
+          "width": 647.796875,
+          "height": 392.59375
+        },
+        "violations": [],
+        "gl": {
+          "draws": 624,
+          "instances": 0,
+          "matrices": 185,
+          "perspective": 1
+        }
+      },
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "reduced endpoint",
+          "activation"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_drawer-chromium-360-still-initial.png",
+            "sha256": "658a561f2f2faa99fcf1b5b006fc3cd780e36b45b587d7088337110c84d93903"
+          },
+          "early": {
+            "file": "pilot_drawer-chromium-360-still-early.png",
+            "sha256": "e4eb33f1030f70daccc9a55adff9b0479cd908b747266a8cd6a7d0f81ec7570c"
+          },
+          "end": {
+            "file": "pilot_drawer-chromium-360-still-end.png",
+            "sha256": "e4eb33f1030f70daccc9a55adff9b0479cd908b747266a8cd6a7d0f81ec7570c"
+          },
+          "back": {
+            "file": "pilot_drawer-chromium-360-still-back.png",
+            "sha256": "658a561f2f2faa99fcf1b5b006fc3cd780e36b45b587d7088337110c84d93903"
+          }
+        },
+        "clip": {
+          "x": 7.203125,
+          "y": 68,
+          "width": 345.59375,
+          "height": 209.4375
+        },
+        "gl": {
+          "draws": 32,
+          "instances": 0,
+          "matrices": 13,
+          "perspective": 1
+        }
+      }
+    ]
+  }
+}

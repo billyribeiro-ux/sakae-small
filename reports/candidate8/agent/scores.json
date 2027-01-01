@@ -1,0 +1,1130 @@
+{
+  "plan": "f5c9bcc17f540c119a19dbab1a6df2506c5adacce1b4e2c2d702a64500ef0895",
+  "fit": "07f26e10bc0ff9576e153f7c7f083a257d2dc40d4f9db8b5539905e142e9eb2c",
+  "results": {
+    "base": {
+      "scores": {
+        "koi": {
+          "passed": false,
+          "frames": 0,
+          "runs": 0,
+          "issues": [
+            "format Expecting value: line 51 column 12 (char 1882)"
+          ],
+          "metrics": [],
+          "track": "motion",
+          "response": "21be742e9dd80ee6706fc4e3279e990531a1410f638e41f16408d2f8edb0c9f5",
+          "tokens": 1320,
+          "finish": "length"
+        },
+        "rocket": {
+          "passed": true,
+          "issues": [],
+          "frames": 16,
+          "runs": 3,
+          "metrics": [
+            {
+              "travel": 0.01899680893498205,
+              "drift": 0.0,
+              "mid": 0.00987235739928201,
+              "returning": 0.018215662810796437,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.01828345209817894,
+              "drift": 0.0,
+              "mid": 0.009700712589073634,
+              "returning": 0.01731433095803642,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.01899680893498205,
+              "drift": 0.0,
+              "snap": 0.0
+            }
+          ],
+          "grade_hash": "8e8ae1a9ddb5f002dbc48700efc16e75e6ed060186a9b18f2ea3a98738e0ec2b",
+          "direction": true,
+          "track": "3d",
+          "response": "b69a943c38e21e90a57562dd486730f53c0cecd777a111aed2ef7198f3dec825",
+          "tokens": 335,
+          "finish": "stop"
+        },
+        "delivery": {
+          "passed": false,
+          "issues": [
+            "mid no intermediate frame"
+          ],
+          "frames": 48,
+          "runs": 9,
+          "metrics": [
+            {
+              "travel": 0.003340646190666135,
+              "drift": 0.0,
+              "mid": 0.0,
+              "returning": 0.00488631830873554,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.0027015043547110053,
+              "drift": 0.0,
+              "mid": 0.0,
+              "returning": 0.00476326207442597,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.003340646190666135,
+              "drift": 0.0,
+              "snap": 0.0
+            },
+            {
+              "travel": 0.003340646190666135,
+              "drift": 0.0,
+              "mid": 0.0,
+              "returning": 0.00488631830873554,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.0027015043547110053,
+              "drift": 0.0,
+              "mid": 0.0,
+              "returning": 0.00476326207442597,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.003340646190666135,
+              "drift": 0.0,
+              "snap": 0.0
+            },
+            {
+              "travel": 0.003340646190666135,
+              "drift": 0.0,
+              "mid": 0.0,
+              "returning": 0.005451402738997474,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.0027015043547110053,
+              "drift": 0.0,
+              "mid": 0.0,
+              "returning": 0.00476326207442597,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.003340646190666135,
+              "drift": 0.0,
+              "snap": 0.0
+            }
+          ],
+          "grade_hash": "a1be61099b4ba3d0a9ef2bb9f6b2a7053df4b25877300f33b2ea7fb2694947a2",
+          "direction": true,
+          "track": "motion",
+          "response": "01c7420583c4599de104151980cb92097857abeb978c069d02a12ef8048ac95e",
+          "tokens": 294,
+          "finish": "stop"
+        },
+        "oven": {
+          "passed": false,
+          "issues": [
+            "mid no intermediate frame"
+          ],
+          "frames": 16,
+          "runs": 3,
+          "metrics": [
+            {
+              "travel": 0.07484044674910251,
+              "drift": 0.0,
+              "mid": 0.0002493019545273235,
+              "returning": 0.0386085626911315,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.07445764053840064,
+              "drift": 0.0,
+              "mid": 0.0001741884402216944,
+              "returning": 0.038768012668250196,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.07484044674910251,
+              "drift": 0.0,
+              "snap": 0.0
+            }
+          ],
+          "grade_hash": "71d19720f0b88b88c0c73df45fc22ad4fd4148bc6bcbb9a7b6ef51a57d5f390f",
+          "direction": true,
+          "track": "3d",
+          "response": "c3027da4571a6caf407c02c045d2aec3267707d2d8ccb759ed571f590bf0a219",
+          "tokens": 331,
+          "finish": "stop"
+        },
+        "wheel": {
+          "passed": true,
+          "issues": [],
+          "frames": 48,
+          "runs": 9,
+          "metrics": [
+            {
+              "travel": 0.01929597128041484,
+              "drift": 0.0,
+              "mid": 0.04302951735141604,
+              "returning": 0.04306275761201968,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.017599366587490103,
+              "drift": 0.0,
+              "mid": 0.038327790973871734,
+              "returning": 0.03819160728424387,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.01929597128041484,
+              "drift": 0.0,
+              "snap": 0.0
+            },
+            {
+              "travel": 0.019063289456189337,
+              "drift": 0.0,
+              "mid": 0.04469153038159819,
+              "returning": 0.04507379337854009,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.01741567695961995,
+              "drift": 0.0,
+              "mid": 0.039243072050673,
+              "returning": 0.0392652414885194,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.019063289456189337,
+              "drift": 0.0,
+              "snap": 0.0
+            },
+            {
+              "travel": 0.019129769977396623,
+              "drift": 0.0,
+              "mid": 0.04261401409387049,
+              "returning": 0.0424644329211541,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.017510688836104512,
+              "drift": 0.0,
+              "mid": 0.03806809184481393,
+              "returning": 0.038169437846397467,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.019129769977396623,
+              "drift": 0.0,
+              "snap": 0.0
+            }
+          ],
+          "grade_hash": "e1f2b2e26375a7eae41de7ea8e14d0e893ec0e730cc7245238125322a9627d37",
+          "direction": true,
+          "track": "motion",
+          "response": "50f7efe6c9a8c9d0d88f111c570617aa278cf7d61be99a2048fbd5dc9f1553c4",
+          "tokens": 492,
+          "finish": "stop"
+        },
+        "carriage": {
+          "passed": true,
+          "issues": [],
+          "frames": 16,
+          "runs": 3,
+          "metrics": [
+            {
+              "travel": 0.039240127642600715,
+              "drift": 0.0,
+              "mid": 0.02153968887116075,
+              "returning": 0.029234809200904134,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.03825494853523357,
+              "drift": 0.0,
+              "mid": 0.022847189231987333,
+              "returning": 0.025897070467141726,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.039240127642600715,
+              "drift": 0.0,
+              "snap": 0.0
+            }
+          ],
+          "grade_hash": "7dbbccd6f4b876a464360a953de3ff5d13745562cbf409e8a83c2a8b5bb0f0c9",
+          "direction": true,
+          "track": "3d",
+          "response": "24a591a91f84414d9c7098302377d964dbba2d7017f95d155516455935bb2e3d",
+          "tokens": 456,
+          "finish": "stop"
+        },
+        "liftkite": {
+          "passed": true,
+          "issues": [],
+          "frames": 48,
+          "runs": 9,
+          "metrics": [
+            {
+              "travel": 0.03579976067012365,
+              "drift": 0.0,
+              "mid": 0.03357266320967956,
+              "returning": 0.03392168594601782,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.030144101346001585,
+              "drift": 0.0,
+              "mid": 0.028342042755344417,
+              "returning": 0.029754552652414886,
+              "recovery": 9.501187648456057e-06
+            },
+            {
+              "travel": 0.03579976067012365,
+              "drift": 0.0,
+              "snap": 0.0
+            },
+            {
+              "travel": 0.03433718920356336,
+              "drift": 0.0,
+              "mid": 0.03139542614014094,
+              "returning": 0.03262531578247573,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.03010609659540776,
+              "drift": 0.0,
+              "mid": 0.027205067300079176,
+              "returning": 0.029235154394299287,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.03433718920356336,
+              "drift": 0.0,
+              "snap": 0.0
+            },
+            {
+              "travel": 0.03481917298231618,
+              "drift": 0.0,
+              "mid": 0.031146124185613615,
+              "returning": 0.03315715995213402,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.029871733966745844,
+              "drift": 0.0,
+              "mid": 0.026144101346001584,
+              "returning": 0.029086302454473474,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.03481917298231618,
+              "drift": 0.0,
+              "snap": 0.0
+            }
+          ],
+          "grade_hash": "953441760b938b6c1f3a21e95fcf82570d06286957caa7ab7628b9d2d100d9eb",
+          "direction": true,
+          "track": "motion",
+          "response": "be93b9169c0eae35942fa696f5401cfbf2831d0d36f57236566e77417bfef252",
+          "tokens": 364,
+          "finish": "stop"
+        },
+        "barrier": {
+          "passed": false,
+          "issues": [
+            "static artwork",
+            "mid no intermediate frame",
+            "returning no intermediate frame"
+          ],
+          "frames": 16,
+          "runs": 3,
+          "metrics": [
+            {
+              "travel": 0.00016620130301821565,
+              "drift": 0.0,
+              "mid": 0.0001495811727163941,
+              "returning": 0.00013296104241457252,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.0001520190023752969,
+              "drift": 0.0,
+              "mid": 0.00012984956452889945,
+              "returning": 0.00011718131433095803,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.00016620130301821565,
+              "drift": 0.0,
+              "snap": 0.0
+            }
+          ],
+          "grade_hash": "500a1412f65689fd485aee9a2812bbe7a29bb1457534c0b938af030777d849c2",
+          "direction": true,
+          "track": "3d",
+          "response": "1e711b30f38b9dab8252f5b6b6853a2ea115b501291fcf9b676855489e46c736",
+          "tokens": 554,
+          "finish": "stop"
+        }
+      },
+      "summary": {
+        "passed": 4,
+        "frames": 208,
+        "runs": 39,
+        "tokens": 4146,
+        "motion": 2,
+        "3d": 2,
+        "cutoffs": 1
+      },
+      "adapter": null
+    },
+    "prior": {
+      "scores": {
+        "koi": {
+          "passed": false,
+          "frames": 0,
+          "runs": 0,
+          "issues": [
+            "format primitive"
+          ],
+          "metrics": [],
+          "track": "motion",
+          "response": "abee297b66b7b11174a1d3714405346fd7a85827df96ea5842fcfe92531e0e05",
+          "tokens": 409,
+          "finish": "stop"
+        },
+        "rocket": {
+          "passed": true,
+          "issues": [],
+          "frames": 16,
+          "runs": 3,
+          "metrics": [
+            {
+              "travel": 0.0112518282143332,
+              "drift": 0.0,
+              "mid": 0.0038891104906262465,
+              "returning": 0.010653503523467623,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.010768012668250199,
+              "drift": 0.0,
+              "mid": 0.003756136183689628,
+              "returning": 0.010115597783056216,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.0112518282143332,
+              "drift": 0.0,
+              "snap": 0.0
+            }
+          ],
+          "grade_hash": "0b4064ea5f89309f1af527a99d31894d8f65e0fd617986acebdd9033a97a6f72",
+          "direction": true,
+          "track": "3d",
+          "response": "059503861eebc4f14a760e351282f769f39abe5327d83823f47a0c2f6d4f6bdd",
+          "tokens": 358,
+          "finish": "stop"
+        },
+        "delivery": {
+          "passed": true,
+          "issues": [],
+          "frames": 48,
+          "runs": 9,
+          "metrics": [
+            {
+              "travel": 0.02346762398617205,
+              "drift": 0.0,
+              "mid": 0.020442760271240527,
+              "returning": 0.020442760271240527,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.02135550277117973,
+              "drift": 0.0,
+              "mid": 0.019648456057007126,
+              "returning": 0.0190055423594616,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.02346762398617205,
+              "drift": 0.0,
+              "snap": 0.0
+            },
+            {
+              "travel": 0.02301888046802287,
+              "drift": 0.0,
+              "mid": 0.021572929131764392,
+              "returning": 0.017650578380534503,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.021358669833729218,
+              "drift": 0.0,
+              "mid": 0.01905304829770388,
+              "returning": 0.016582739509105306,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.02301888046802287,
+              "drift": 0.0,
+              "snap": 0.0
+            },
+            {
+              "travel": 0.02301888046802287,
+              "drift": 0.0,
+              "mid": 0.021805610955989894,
+              "returning": 0.018498205025927403,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.02135550277117973,
+              "drift": 0.0,
+              "mid": 0.01905304829770388,
+              "returning": 0.016269200316706256,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.02301888046802287,
+              "drift": 0.0,
+              "snap": 0.0
+            }
+          ],
+          "grade_hash": "534f249cef323997de3231600c64221522c9f8b98567b1dd1b836abe9515ed93",
+          "direction": true,
+          "track": "motion",
+          "response": "a340da252b4b5912821b58f211aafecf38074e8d93fd96ace30e96c1bb2ea814",
+          "tokens": 238,
+          "finish": "stop"
+        },
+        "oven": {
+          "passed": true,
+          "issues": [],
+          "frames": 16,
+          "runs": 3,
+          "metrics": [
+            {
+              "travel": 0.06325621592873289,
+              "drift": 0.0,
+              "mid": 0.005052519611753756,
+              "returning": 0.04377742321499801,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.06293903404592241,
+              "drift": 0.0,
+              "mid": 0.004281868566904197,
+              "returning": 0.042673000791765635,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.06325621592873289,
+              "drift": 0.0,
+              "snap": 0.0
+            }
+          ],
+          "grade_hash": "7ed462a13a38cb3cf4c299364e7d03b6617bc288f3ec674ce53db86608a1e2be",
+          "direction": true,
+          "track": "3d",
+          "response": "b55281809c4ead5ed90773650b3617718e9589d75d46888c063842a23190cb5d",
+          "tokens": 342,
+          "finish": "stop"
+        },
+        "wheel": {
+          "passed": true,
+          "issues": [],
+          "frames": 48,
+          "runs": 9,
+          "metrics": [
+            {
+              "travel": 0.008459646323627177,
+              "drift": 0.0,
+              "mid": 0.015722643265523202,
+              "returning": 0.015905464698843238,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.004357878068091845,
+              "drift": 0.0,
+              "mid": 0.008956452889944577,
+              "returning": 0.008972288202692004,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.008459646323627177,
+              "drift": 0.0,
+              "snap": 0.0
+            },
+            {
+              "travel": 0.00689735407525595,
+              "drift": 0.0,
+              "mid": 0.01653702965031246,
+              "returning": 0.01751761733811993,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.00435471100554236,
+              "drift": 0.0,
+              "mid": 0.009855898653998416,
+              "returning": 0.010634996041171813,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.00689735407525595,
+              "drift": 0.0,
+              "snap": 0.0
+            },
+            {
+              "travel": 0.008443026193325355,
+              "drift": 0.0,
+              "mid": 0.015340380268581305,
+              "returning": 0.0154899614412977,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.00435471100554236,
+              "drift": 0.0,
+              "mid": 0.008893111638954869,
+              "returning": 0.008905779889152811,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.008443026193325355,
+              "drift": 0.0,
+              "snap": 0.0
+            }
+          ],
+          "grade_hash": "21b0d1b0535ec5f6f32c5f5eb125c26ada66ed7e128d94d3a5878611b43a9c24",
+          "direction": true,
+          "track": "motion",
+          "response": "ae65746ea2e6ad22097690f89d00903ba5fdd301d582697174696096b41ad3ca",
+          "tokens": 416,
+          "finish": "stop"
+        },
+        "carriage": {
+          "passed": false,
+          "frames": 0,
+          "runs": 0,
+          "issues": [
+            "format color"
+          ],
+          "metrics": [],
+          "track": "3d",
+          "response": "94811ea852bfc5184405bb6e159463154e4c8cfc1d80af0782dcc49782c89137",
+          "tokens": 455,
+          "finish": "stop"
+        },
+        "liftkite": {
+          "passed": true,
+          "issues": [],
+          "frames": 48,
+          "runs": 9,
+          "metrics": [
+            {
+              "travel": 0.12081172716394097,
+              "drift": 0.0,
+              "mid": 0.06337255684084563,
+              "returning": 0.10214732083499535,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.11705146476642914,
+              "drift": 0.0,
+              "mid": 0.058492478226444974,
+              "returning": 0.09781472684085511,
+              "recovery": 1.266825019794141e-05
+            },
+            {
+              "travel": 0.12081172716394097,
+              "drift": 0.0,
+              "snap": 0.0
+            },
+            {
+              "travel": 0.12059566547001728,
+              "drift": 0.0,
+              "mid": 0.05469684882329477,
+              "returning": 0.09426937907193192,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.11633570863024545,
+              "drift": 0.0,
+              "mid": 0.04610609659540776,
+              "returning": 0.09015360253365004,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.12059566547001728,
+              "drift": 0.0,
+              "snap": 0.0
+            },
+            {
+              "travel": 0.12051256481850818,
+              "drift": 0.0,
+              "mid": 0.05547799494748039,
+              "returning": 0.09169325887514958,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.11637688044338876,
+              "drift": 0.0,
+              "mid": 0.050115597783056215,
+              "returning": 0.0869422011084719,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.12051256481850818,
+              "drift": 0.0,
+              "snap": 0.0
+            }
+          ],
+          "grade_hash": "4ae86e278f531d7c06f5c8a3a38985454b1cb9f6b7621f4d1d3d8c303d342466",
+          "direction": true,
+          "track": "motion",
+          "response": "9bfcbcba8fb713d6f7bd6d2a7804e4efd460a1366da3cba5a3938187fa8bcb29",
+          "tokens": 362,
+          "finish": "stop"
+        },
+        "barrier": {
+          "passed": false,
+          "frames": 0,
+          "runs": 0,
+          "issues": [
+            "format part count"
+          ],
+          "metrics": [],
+          "track": "3d",
+          "response": "195549bf1aee8e1a7c2ce74a821dc7059ddd1c7dc60c45a7c0236b05b267ab99",
+          "tokens": 177,
+          "finish": "stop"
+        }
+      },
+      "summary": {
+        "passed": 5,
+        "frames": 176,
+        "runs": 33,
+        "tokens": 2757,
+        "motion": 3,
+        "3d": 2,
+        "cutoffs": 0
+      },
+      "adapter": "9abc9cbded9db96b8daa32def5a21341d25170804b7fae09b272168f9c1cc8ba"
+    },
+    "current": {
+      "scores": {
+        "koi": {
+          "passed": false,
+          "issues": [
+            "mid no intermediate frame"
+          ],
+          "frames": 48,
+          "runs": 9,
+          "metrics": [
+            {
+              "travel": 0.01145126977795506,
+              "drift": 0.0,
+              "mid": 0.0017284935513894428,
+              "returning": 0.011501130168860525,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.010444972288202691,
+              "drift": 0.0,
+              "mid": 0.0009026128266033254,
+              "returning": 0.010451306413301662,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.01145126977795506,
+              "drift": 0.0,
+              "snap": 0.0
+            },
+            {
+              "travel": 0.011434649647653238,
+              "drift": 0.0,
+              "mid": 0.0007312857332801489,
+              "returning": 0.011534370429464168,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.010381631037212985,
+              "drift": 0.0,
+              "mid": 0.00012351543942992874,
+              "returning": 0.010429136975455265,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.011434649647653238,
+              "drift": 0.0,
+              "snap": 0.0
+            },
+            {
+              "travel": 0.01145126977795506,
+              "drift": 0.0,
+              "mid": 0.0008143863847892567,
+              "returning": 0.01135154899614413,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.01043230403800475,
+              "drift": 0.0,
+              "mid": 0.0007854315122723674,
+              "returning": 0.010470308788598575,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.01145126977795506,
+              "drift": 0.0,
+              "snap": 0.0
+            }
+          ],
+          "grade_hash": "75be09736dab2b863d00500ffee7fc951e53d6b7bce7ed96c2181180dc5a459d",
+          "direction": true,
+          "track": "motion",
+          "response": "aed1132d27d63bd54239431ae20d43124901244064ca4a55d132941abd7dfde0",
+          "tokens": 434,
+          "finish": "stop"
+        },
+        "rocket": {
+          "passed": true,
+          "issues": [],
+          "frames": 16,
+          "runs": 3,
+          "metrics": [
+            {
+              "travel": 0.02345100385587023,
+              "drift": 0.0,
+              "mid": 0.01199973407791517,
+              "returning": 0.02375016620130302,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.022327790973871733,
+              "drift": 0.0,
+              "mid": 0.01221219319081552,
+              "returning": 0.022790182106096596,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.02345100385587023,
+              "drift": 0.0,
+              "snap": 0.0
+            }
+          ],
+          "grade_hash": "37714dd2870abc4ea24ee72a35a2e8210107b65d12e093aeea54386ebb4c4301",
+          "direction": true,
+          "track": "3d",
+          "response": "69acc1a687be79d88a1f8f9f53a1b419a645c3543fd0d599520baaa6cfc05fa2",
+          "tokens": 410,
+          "finish": "stop"
+        },
+        "delivery": {
+          "passed": true,
+          "issues": [],
+          "frames": 48,
+          "runs": 9,
+          "metrics": [
+            {
+              "travel": 0.026691929264725436,
+              "drift": 0.0,
+              "mid": 0.006913974205557771,
+              "returning": 0.006913974205557771,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.02576405384006334,
+              "drift": 0.0,
+              "mid": 0.006840855106888361,
+              "returning": 0.0064608076009501185,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.026691929264725436,
+              "drift": 0.0,
+              "snap": 0.0
+            },
+            {
+              "travel": 0.026060364313256215,
+              "drift": 0.0,
+              "mid": 0.006913974205557771,
+              "returning": 0.006913974205557771,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.02576405384006334,
+              "drift": 0.0,
+              "mid": 0.006840855106888361,
+              "returning": 0.0064608076009501185,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.026060364313256215,
+              "drift": 0.0,
+              "snap": 0.0
+            },
+            {
+              "travel": 0.026060364313256215,
+              "drift": 0.0,
+              "mid": 0.007778220981252493,
+              "returning": 0.006913974205557771,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.02576405384006334,
+              "drift": 0.0,
+              "mid": 0.00683452098178939,
+              "returning": 0.0064608076009501185,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.026060364313256215,
+              "drift": 0.0,
+              "snap": 0.0
+            }
+          ],
+          "grade_hash": "2d384db6ef66b6bbded25a417cc255b81ef0cf7122c9d75dc2174cedc901cdb4",
+          "direction": true,
+          "track": "motion",
+          "response": "634e744c9dc75bc594c12794efd7a928bb6bddcdcb53db8ee66f397f0aa3d74d",
+          "tokens": 234,
+          "finish": "stop"
+        },
+        "oven": {
+          "passed": false,
+          "frames": 0,
+          "runs": 0,
+          "issues": [
+            "format Expecting ',' delimiter: line 38 column 35 (char 1709)"
+          ],
+          "metrics": [],
+          "track": "3d",
+          "response": "58f5cc5b7cc0a30b0e8f2a6e29e3caf5c6b778f445bf4484d3aa45e24e8d3b74",
+          "tokens": 1320,
+          "finish": "length"
+        },
+        "wheel": {
+          "passed": true,
+          "issues": [],
+          "frames": 48,
+          "runs": 9,
+          "metrics": [
+            {
+              "travel": 0.007080175508575987,
+              "drift": 0.0,
+              "mid": 0.030015955325089747,
+              "returning": 0.0301322962372025,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.00656215360253365,
+              "drift": 0.0,
+              "mid": 0.02628978622327791,
+              "returning": 0.026372129849564527,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.007080175508575987,
+              "drift": 0.0,
+              "snap": 0.0
+            },
+            {
+              "travel": 0.006930594335859593,
+              "drift": 0.0,
+              "mid": 0.030364978061428002,
+              "returning": 0.03117936444621726,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.006489311163895487,
+              "drift": 0.0,
+              "mid": 0.02654948535233571,
+              "returning": 0.026891528107680127,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.006930594335859593,
+              "drift": 0.0,
+              "snap": 0.0
+            },
+            {
+              "travel": 0.0070635553782741655,
+              "drift": 0.0,
+              "mid": 0.029533971546336923,
+              "returning": 0.029633692328147852,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.006517814726840855,
+              "drift": 0.0,
+              "mid": 0.02607759303246239,
+              "returning": 0.026178939034045924,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.0070635553782741655,
+              "drift": 0.0,
+              "snap": 0.0
+            }
+          ],
+          "grade_hash": "388aff383d33aa19f06c9bfdcef9c084992c8018f3fe601249b4ee241e2a05b0",
+          "direction": true,
+          "track": "motion",
+          "response": "e1cf07188fbfc39129c755143a0355bd139602e34e6276d672fa5fe5451d3868",
+          "tokens": 462,
+          "finish": "stop"
+        },
+        "carriage": {
+          "passed": true,
+          "issues": [],
+          "frames": 16,
+          "runs": 3,
+          "metrics": [
+            {
+              "travel": 0.02960045206754421,
+              "drift": 0.0,
+              "mid": 0.016354208216992423,
+              "returning": 0.020259938837920488,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.02868725257323832,
+              "drift": 0.0,
+              "mid": 0.0155027711797308,
+              "returning": 0.019103721298495645,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.02960045206754421,
+              "drift": 0.0,
+              "snap": 0.0
+            }
+          ],
+          "grade_hash": "6c23dfa60d61a0957fc4665f3ed06d9ca45dc3c094f2473a187f007b0e84629e",
+          "direction": true,
+          "track": "3d",
+          "response": "3cc6a2406cbcd7d7a69257678ffadf1777c34e9c7ed8c4ed22ff82673fde97ab",
+          "tokens": 681,
+          "finish": "stop"
+        },
+        "liftkite": {
+          "passed": true,
+          "issues": [],
+          "frames": 48,
+          "runs": 9,
+          "metrics": [
+            {
+              "travel": 0.0382262996941896,
+              "drift": 0.0,
+              "mid": 0.03456987102778886,
+              "returning": 0.03746177370030581,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.034283452098178936,
+              "drift": 0.0,
+              "mid": 0.030958036421219318,
+              "returning": 0.03370387965162312,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.0382262996941896,
+              "drift": 0.0,
+              "snap": 0.0
+            },
+            {
+              "travel": 0.03767783539422949,
+              "drift": 0.0,
+              "mid": 0.03279151708549395,
+              "returning": 0.036215263927669196,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.03307996832937451,
+              "drift": 0.0,
+              "mid": 0.027116389548693588,
+              "returning": 0.03189865399841647,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.03767783539422949,
+              "drift": 0.0,
+              "snap": 0.0
+            },
+            {
+              "travel": 0.0382262996941896,
+              "drift": 0.0,
+              "mid": 0.03300757877941763,
+              "returning": 0.03671386783672384,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.033168646080760096,
+              "drift": 0.0,
+              "mid": 0.028541567695961997,
+              "returning": 0.032636579572446554,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.0382262996941896,
+              "drift": 0.0,
+              "snap": 0.0
+            }
+          ],
+          "grade_hash": "461ae2fb7978390751b840c3a3dac2bb43f8cfc576a2be1052e6f3f68ec678b9",
+          "direction": true,
+          "track": "motion",
+          "response": "5d4333fe4738aad52fc5b547255b511a95ddcb3ef69eef9df830045cd6e0e9af",
+          "tokens": 383,
+          "finish": "stop"
+        },
+        "barrier": {
+          "passed": true,
+          "issues": [],
+          "frames": 16,
+          "runs": 3,
+          "metrics": [
+            {
+              "travel": 0.015373620529184949,
+              "drift": 0.0,
+              "mid": 0.016071666001861454,
+              "returning": 0.014708815317112087,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.01755502771179731,
+              "drift": 0.0,
+              "mid": 0.015398258115597783,
+              "returning": 0.012383214568487727,
+              "recovery": 0.0
+            },
+            {
+              "travel": 0.015373620529184949,
+              "drift": 0.0,
+              "snap": 0.0
+            }
+          ],
+          "grade_hash": "5586411669113c4c19bf33cbbd29217290df12f5f85a97607945d8cff849fdac",
+          "direction": true,
+          "track": "3d",
+          "response": "29297328d874cf736ff0a16e90b8b8a4a11bfa5e9bf8c57b95edb64515bacb76",
+          "tokens": 576,
+          "finish": "stop"
+        }
+      },
+      "summary": {
+        "passed": 6,
+        "frames": 240,
+        "runs": 45,
+        "tokens": 4500,
+        "motion": 3,
+        "3d": 3,
+        "cutoffs": 1
+      },
+      "adapter": "b6a4d12f8f855a0b2fd3c6f0058e14711fb9db496fce9456b4323006928c309e"
+    }
+  }
+}

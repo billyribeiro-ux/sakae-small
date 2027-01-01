@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Side A</title>
+<style>
+*{box-sizing:border-box}
+body,h1,p,figure{margin:0}
+button{font:inherit;color:inherit;cursor:pointer;min-height:48px;padding:.7rem 1.6rem;border:0}
+button:focus-visible{outline:2px solid currentColor;outline-offset:-5px}
+body{background:#321f1b;color:#ffecc6;font:16px/1.4 system-ui,sans-serif}
+main{max-width:1380px;margin:auto;padding:clamp(20px,4vw,56px);height:100svh;min-height:520px;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:1.5vh}
+header,footer{display:flex;justify-content:space-between;align-items:center;padding:12px 0}
+header{border-bottom:1px solid;letter-spacing:.14em;text-transform:uppercase;font:12px monospace}
+section{display:flex;align-items:baseline;justify-content:space-between;gap:.6rem;flex-wrap:wrap}
+h1{font:normal clamp(2.6rem,7vw,6rem)/1.1 Georgia,serif;letter-spacing:-.05em}
+p{max-width:27ch;font-size:15px}
+figure{position:relative}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+button{background:#ffba65;color:#321f1b;font-weight:600}
+output{font:14px monospace;letter-spacing:.05em}
+h1{font-size:clamp(3.5rem,8vw,6rem);font-style:italic}
+header{border-bottom:1px solid #9f7969}footer{justify-content:center;gap:3rem}
+figure{background:radial-gradient(ellipse,#db8f4d25,transparent 65%)}
+button{border-radius:6px}output{font:16px Georgia}
+</style>
+</head>
+<body>
+<main>
+  <header><b>Listening room / 01</b><span>FIG. 33</span></header>
+  <section><h1>Side A</h1><p>Move the stylus from its rest to the outer groove of a 12-inch pressing.</p></section>
+  <figure><canvas role="img" aria-label="Walnut turntable, dark vinyl with concentric grooves and an ivory pivoting tonearm"></canvas></figure>
+  <footer><output>Arm parked</output><button data-start="Arm parked" data-end="Needle cued" aria-pressed="false">Cue needle</button></footer>
+</main>
+<script type="module">
+import * as T from 'three';
+const canvas = document.querySelector('canvas');
+const renderer = new T.WebGLRenderer({canvas, antialias:true, alpha:true});
+renderer.setPixelRatio(Math.min(2, devicePixelRatio));
+const scene = new T.Scene(), camera = new T.PerspectiveCamera(33,1,.05,80);
+const studio = new T.Group();
+scene.add(studio, new T.HemisphereLight(0xfff7ee,0x9a8c83,1.85));
+for (const [x,y,z,light,power] of [[4,6,4,0xfff2d3,3.4],[-4,1,2,0xd0edff,1.8],[1,-1,-3,0xffd092,2.7]]) {
+  const key = new T.DirectionalLight(light,power);
+  key.position.set(x,y,z);
+  scene.add(key);
+}
+function solid(geometry,color,metalness,roughness,group,x=0,y=0,z=0) {
+  const mat = new T.MeshStandardMaterial({color,metalness,roughness});
+  const mesh = new T.Mesh(geometry,mat);
+  mesh.position.set(x,y,z);
+  group.add(mesh);
+  return mesh;
+}
+studio.rotation.set(.52,-.16,-.08);
+solid(new T.BoxGeometry(6.9,5.18,.52),0x814021,.05,.66,studio);
+solid(new T.BoxGeometry(6.7,5,.09),0xb86733,.03,.59,studio,0,0,.28);
+function cylinder(x,y,r,height,z,color,metal){
+  const item=solid(new T.CylinderGeometry(r,r,height,96),color,metal,.33,studio,x,y,z);
+  item.rotation.x=Math.PI/2;
+  return item;
+}
+cylinder(-.76,0,2.32,.24,.45,0xad9b81,.7);
+cylinder(-.76,0,2.23,.045,.60,0x141415,.26);
+for(let j=0;j<23;j++){
+  solid(new T.TorusGeometry(.91+j*.056,.009,6,100),0x29282a,.47,.43,studio,-.76,0,.626);
+}
+cylinder(-.76,0,.77,.024,.63,0xf45919,.02);
+cylinder(-.76,0,.46,.025,.65,0xf8e5b9,.13);
+cylinder(-.76,0,.08,.18,.715,0xc1b098,.75);
+cylinder(2.46,1.39,.48,.33,.5,0x292526,.21);
+cylinder(2.46,1.39,.33,.36,.61,0xc3b496,.4);
+cylinder(2.48,-1.34,.19,.44,.52,0x312e2a,.22);
+const swivel=new T.Group(),arm=new T.Group();
+studio.add(swivel);
+swivel.position.set(2.46,1.39,.84);
+swivel.add(arm);
+solid(new T.BoxGeometry(.123,3.77,.13),0xeee7d7,.65,.26,arm,0,-1.51,0);
+solid(new T.BoxGeometry(.39,.45,.28),0x393838,.46,.22,arm,0,.44,0);
+solid(new T.BoxGeometry(.31,.51,.19),0xffc062,.28,.32,arm,0,-3.24,0);
+solid(new T.BoxGeometry(.034,.035,.24),0xedd896,.62,.26,arm,0,-3.31,-.10);
+function pose(t){
+  const u=Math.min(1,Math.max(0,(t-.18)/.64));
+  swivel.rotation.z=-.54*u*u*(3-2*u);
+  arm.rotation.x=-.18*Math.min(1,t/.18,(1-t)/.18);
+}
+function draw(t) {
+  if (!camera.position.z) return;
+  pose(t);
+  renderer.render(scene,camera);
+}
+function resize() {
+  const {clientWidth:w,clientHeight:h} = canvas;
+  if (!(w && h)) return;
+  renderer.setSize(w,h,false);
+  camera.aspect = w/h;
+  camera.position.z = Math.max(10,14.9/camera.aspect);
+  camera.updateProjectionMatrix();
+  draw(value);
+}
+new ResizeObserver(resize).observe(canvas);
+canvas.addEventListener('webglcontextrestored',resize);
+const DURATION = 600;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+const button = document.querySelector('button'), status = document.querySelector('output');
+let value = 0, target = 0, raf = 0;
+function settle() {
+  cancelAnimationFrame(raf);
+  value = target;
+  draw(value);
+  status.textContent = target ? button.dataset.end : button.dataset.start;
+}
+function reverse() {
+  target = 1 - target;
+  button.setAttribute('aria-pressed', String(Boolean(target)));
+  cancelAnimationFrame(raf);
+  if (reduce.matches) return settle();
+  const from = value, start = performance.now();
+  const span = DURATION * Math.abs(target - from);
+  status.textContent = '…';
+  function tick(now) {
+    if (!span || now >= start + span) return settle();
+    const t = Math.max(0, (now - start) / span);
+    value = from + (target - from) * (1 - (1-t)**3);
+    draw(value);
+    raf = requestAnimationFrame(tick);
+  }
+  raf = requestAnimationFrame(tick);
+}
+button.addEventListener('click', reverse);
+reduce.addEventListener('change', settle);
+settle();
+resize();
+</script>
+</body>
+</html>

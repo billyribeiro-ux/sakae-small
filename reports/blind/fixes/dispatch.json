@@ -1,0 +1,4 @@
+{
+  "verdict": "FAIL",
+  "replacement": "export const tags = (names: string[]) => Array.from(new Set(names));"
+}

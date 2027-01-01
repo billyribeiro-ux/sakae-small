@@ -1,0 +1,19 @@
+[
+  "dpo",
+  "layout",
+  "Build a pink and yellow concert poster with four concentric brass bells in CSS. Set the h1 to Low brass. Door policy must reveal Pay at entry, 19:00 and Cash only in a properly named modal. On Escape restore keyboard focus and allow another activation. Deliver one self-contained html fence.",
+  {
+    "title": "Low brass",
+    "button": "Door policy",
+    "output": "Pay at entry",
+    "kind": "toggle",
+    "details": [
+      "19:00",
+      "Cash only"
+    ]
+  },
+  [
+    "modal.showModal())",
+    "modal.showModal(), {once:true})"
+  ]
+]

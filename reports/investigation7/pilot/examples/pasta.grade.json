@@ -1,0 +1,224 @@
+{
+  "binding": "c5484fe25b8383cfa069e85037372eb2ac021be95694e9725537d4c82b9326c8",
+  "grade": {
+    "passed": false,
+    "reason": "event_directive_deprecated; css_unused_selector; initial value; update; live status; cancellation",
+    "warnings": [
+      "event_directive_deprecated",
+      "event_directive_deprecated",
+      "css_unused_selector",
+      "css_unused_selector"
+    ],
+    "runs": [
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "initial value",
+          "update",
+          "live status",
+          "cancellation"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_pasta-chromium-360-motion-initial.png",
+            "sha256": "217dae4b8da1335972ba6749b2fdebfc81c38ffceb6d590eb189c01dad39f5f1"
+          },
+          "end": {
+            "file": "pilot_pasta-chromium-360-motion-end.png",
+            "sha256": "1454577aa5c0ba2cd26d97b4619f36600955da4257499a009fb0a205e74450fb"
+          }
+        },
+        "violations": []
+      },
+      {
+        "name": "chromium",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "initial value",
+          "update",
+          "live status",
+          "cancellation"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_pasta-chromium-1280-motion-initial.png",
+            "sha256": "8a75e1223a328fb37e916369679614e926f5b8bfde063c56bfe784356cdb48c8"
+          },
+          "end": {
+            "file": "pilot_pasta-chromium-1280-motion-end.png",
+            "sha256": "b6da7172ad79a2ae9536e72456baad65c3afb542a999d4d70f0cf8411db07626"
+          }
+        },
+        "violations": []
+      },
+      {
+        "name": "chromium",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "initial value",
+          "update",
+          "live status",
+          "cancellation"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_pasta-chromium-360-still-initial.png",
+            "sha256": "217dae4b8da1335972ba6749b2fdebfc81c38ffceb6d590eb189c01dad39f5f1"
+          },
+          "end": {
+            "file": "pilot_pasta-chromium-360-still-end.png",
+            "sha256": "3bcbca4058ab069595d76d77fbfd00605afe6375d281e8ee96c83d463867ca6b"
+          }
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "initial value",
+          "update",
+          "live status",
+          "cancellation"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_pasta-firefox-360-motion-initial.png",
+            "sha256": "8fd42a3c87b7a3b76af916d3039afbd93d2e235eccd4a5efed44d80804e411c4"
+          },
+          "end": {
+            "file": "pilot_pasta-firefox-360-motion-end.png",
+            "sha256": "197a32212fe79fe7914959aef7e94496e53bd1fcca59196319e5da1eea322e91"
+          }
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "initial value",
+          "update",
+          "live status",
+          "cancellation"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_pasta-firefox-1280-motion-initial.png",
+            "sha256": "1fd1de4639ae5d58917fcc5fb97d83d5a6e039feccb5dc6d3fe34a53c7f299e2"
+          },
+          "end": {
+            "file": "pilot_pasta-firefox-1280-motion-end.png",
+            "sha256": "b44c408f955621421bdfe84e1e00ac5679c55f6621fb1482fe976209ca697a2b"
+          }
+        }
+      },
+      {
+        "name": "firefox",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "initial value",
+          "update",
+          "live status",
+          "cancellation"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_pasta-firefox-360-still-initial.png",
+            "sha256": "8fd42a3c87b7a3b76af916d3039afbd93d2e235eccd4a5efed44d80804e411c4"
+          },
+          "end": {
+            "file": "pilot_pasta-firefox-360-still-end.png",
+            "sha256": "197a32212fe79fe7914959aef7e94496e53bd1fcca59196319e5da1eea322e91"
+          }
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 360,
+        "reduced": false,
+        "issues": [
+          "initial value",
+          "update",
+          "live status",
+          "cancellation"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_pasta-webkit-360-motion-initial.png",
+            "sha256": "8934f289c41347a3cbc8b524a03a2d1aaa3994ddc7a9519302b318dcdfc319f0"
+          },
+          "end": {
+            "file": "pilot_pasta-webkit-360-motion-end.png",
+            "sha256": "d200482794588c11d2a04a8cfcdae12770f9f5312ea2a41d4aecbcc82951a100"
+          }
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 1280,
+        "reduced": false,
+        "issues": [
+          "initial value",
+          "update",
+          "live status",
+          "cancellation"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_pasta-webkit-1280-motion-initial.png",
+            "sha256": "0e8129b11cb6f424b6d4ce5947c556f29ea3f97b11fe7fdaf684f7dcd6ed61d5"
+          },
+          "end": {
+            "file": "pilot_pasta-webkit-1280-motion-end.png",
+            "sha256": "0ba0adbe1052c30108d28779beef8baed32eb13bcbea6d416e97c56a383cb55e"
+          }
+        }
+      },
+      {
+        "name": "webkit",
+        "width": 360,
+        "reduced": true,
+        "issues": [
+          "initial value",
+          "update",
+          "live status",
+          "cancellation"
+        ],
+        "errors": [],
+        "network": [],
+        "frames": {
+          "initial": {
+            "file": "pilot_pasta-webkit-360-still-initial.png",
+            "sha256": "8934f289c41347a3cbc8b524a03a2d1aaa3994ddc7a9519302b318dcdfc319f0"
+          },
+          "end": {
+            "file": "pilot_pasta-webkit-360-still-end.png",
+            "sha256": "d200482794588c11d2a04a8cfcdae12770f9f5312ea2a41d4aecbcc82951a100"
+          }
+        }
+      }
+    ]
+  }
+}
